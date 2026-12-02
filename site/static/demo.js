@@ -1,0 +1,206 @@
+/* The demo page: one conversation with the model in the slot.
+
+   corn-web.js is him; this file is only the page around him. It knows
+   nothing about a version of the world -- the frame, the window, the decode
+   and the opening lines all come from the slot's model.json -- so swapping
+   the model (scripts/export_web_demo.py) is never an edit here.
+
+   Three things it does on purpose:
+
+   * It checks him before it lets anyone talk to him. The slot carries
+     parity.json, PyTorch's own answers to a handful of prompts; the page
+     replays them in this browser and, if they differ, says so and stays
+     shut. A port that computes something else would still write fluent
+     lines, and they would be read as his.
+   * It tells a visitor what he cannot read instead of guessing. His
+     vocabulary is closed: a word outside it has no id, so the line is not
+     sent and the word is named. The line shown in the conversation is the
+     line as he read it.
+   * It shows what he can still see. He reads a fixed window; when a chat
+     outgrows it the lines that have slid out are set pale, since from then
+     on he is answering without them.
+
+   "New conversation" empties the history and his cache. Nothing is stored
+   and nothing is sent anywhere: there is no request after the model loads. */
+(function () {
+  "use strict";
+  var talk = document.getElementById("talk");
+  if (!talk || !window.CornWeb) return;
+  function $(id) { return document.getElementById(id); }
+  var lines = $("lines"), form = $("say"), input = $("line"), send = form.querySelector("button"),
+      again = $("again"), cannot = $("cannot"), room = $("room"), check = $("check"),
+      picks = Array.prototype.slice.call(document.querySelectorAll("#openers button"));
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var PACE = 26;                        // ms a piece: fast enough to be him, slow enough to read as writing
+  var model = null, chat = null, rows = [], busy = false, epoch = 0;
+
+  function shown(fn) {                  // never while the page is only prerendered: that would fetch 4 MB on a hover
+    if (document.prerendering) document.addEventListener("prerenderingchange", fn, { once: true });
+    else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn, { once: true });
+    else fn();
+  }
+
+  function quote(words) {
+    var q = words.map(function (w) { return "“" + w + "”"; });
+    return q.length < 2 ? q[0] : q.slice(0, -1).join(", ") + " or " + q[q.length - 1];
+  }
+
+  function say(msg) { cannot.textContent = msg || ""; }
+
+  function complain(read) {
+    var one = read.unknown.length === 1, msg = "He has never seen " + (one ? "the word " : "") + quote(read.unknown) + ".";
+    if (model.tok.syllables.length && read.unknown.some(function (w) { return /^[A-Z][a-z]+$/.test(w); }))
+      msg += " If that is a name, he can only read one spelt from two-letter syllables.";
+    else if (read.unknown.some(function (w) { return /['’]/.test(w); }))
+      msg += " He has no apostrophe: try the words written out.";
+    say(msg);
+    input.setAttribute("aria-invalid", "true");
+  }
+
+  function lock(on) {
+    send.disabled = on;
+    picks.forEach(function (b) { b.disabled = on; });
+  }
+
+  function row(who, label, text) {
+    var li = document.createElement("li"), k = document.createElement("span"), body = document.createElement("span");
+    li.className = who; k.className = "k"; k.textContent = label; body.className = who === "you" ? "m" : "a";
+    body.textContent = text;
+    li.appendChild(k); li.appendChild(body); lines.appendChild(li);
+    var r = { el: li, body: body, end: Infinity };
+    rows.push(r);
+    return r;
+  }
+
+  // What he can still see, and how full his window is.
+  function refresh() {
+    var from = chat.view(), seen = Math.min(chat.hist.length, chat.window);
+    rows.forEach(function (r) { r.el.classList.toggle("gone", r.end <= from); });
+    room.textContent = rows.length ? "he is reading " + seen + " of " + chat.window + " pieces" +
+      (from > 0 ? "; the pale lines have slid out of his view" : "") : "";
+    again.disabled = !rows.length;
+  }
+
+  function follow() {
+    var over = form.getBoundingClientRect().bottom - (innerHeight - 12);
+    if (over > 0) scrollBy({ top: over, behavior: reduce ? "auto" : "smooth" });
+  }
+
+  function tell(text, refocus) {
+    if (busy || !chat) return;
+    var read = model.tok.readLine(text), f = model.meta.frame;
+    if (!read.ids.length && !read.unknown.length) return;
+    if (read.unknown.length) { complain(read); return; }
+    if (f.open.length + f.user.length + read.ids.length + f.say.length > chat.window) { say("That is more than he reads at once."); return; }
+    say(""); input.removeAttribute("aria-invalid"); input.value = "";
+    var mine = row("you", "you", read.text), his = row("him", "he wrote", ""), ids = [];
+    mine.end = chat.hist.length + f.user.length + read.ids.length + f.say.length;
+    his.el.classList.add("writing");
+    busy = true; lock(true); again.disabled = false;
+    var run = ++epoch, it = chat.reply(read.ids);
+    (function step() {
+      if (run !== epoch) return;        // the conversation was cleared under him
+      var n = it.next();
+      if (n.done) {
+        his.el.classList.remove("writing");
+        if (!ids.length) { his.body.textContent = "(he wrote nothing)"; his.body.className = "m"; }
+        his.end = chat.hist.length;
+        busy = false; lock(false); refresh(); follow();
+        if (refocus) input.focus();
+        return;
+      }
+      if (n.value >= 0) {
+        ids.push(n.value);
+        his.body.textContent = model.tok.decode(ids).replace(/^\s+/, "");
+        follow();
+      }
+      if (reduce) step(); else setTimeout(step, n.value < 0 ? 0 : PACE);
+    })();
+  }
+
+  function fresh() {
+    epoch++;
+    chat.reset();
+    rows = []; lines.textContent = ""; input.value = "";
+    busy = false; lock(false); say(""); input.removeAttribute("aria-invalid");
+    refresh();
+    input.focus();
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); tell(input.value, true); });
+  again.addEventListener("click", function () { if (chat) fresh(); });
+  picks.forEach(function (b) { b.addEventListener("click", function () { tell(b.textContent, false); }); });
+  input.addEventListener("input", function () {
+    if (!model) return;
+    var read = model.tok.readLine(input.value);
+    if (read.unknown.length) complain(read); else { say(""); input.removeAttribute("aria-invalid"); }
+  });
+
+  // Every word he can read, on request: built once from the id table.
+  var open = $("words-open"), fold = $("words");
+  if (open && fold) open.addEventListener("click", function () {
+    var list = fold.querySelector(".wordlist");
+    if (model && !list.textContent) {
+      var t = model.tok, seen = {}, out = [];
+      for (var i = t.nSpecials; i < t.nWords; i++) {
+        var w = t.table[i].trim();
+        if (!/^[A-Za-z]+$/.test(w)) continue;
+        var key = w.toLowerCase();
+        if (!(key in seen) || (seen[key] !== key && w === key)) seen[key] = w;
+      }
+      Object.keys(seen).sort().forEach(function (k) { out.push(seen[k]); });
+      list.textContent = out.join("  ");
+    }
+    var on = fold.classList.toggle("open");
+    open.setAttribute("aria-expanded", on ? "true" : "false");
+    open.textContent = on ? "Hide the words" : "Show every word he can read";
+  });
+
+  // PyTorch's answers, replayed here one prompt at a time so the page never
+  // stalls on them. Resolves to the merged result, or null when parity.json
+  // could not be fetched (then he is unchecked, which the page says).
+  function verify() {
+    return fetch($("demo-parity").href, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (ref) {
+      var parts = [{ encode: ref.encode, forward: [] }].concat(ref.forward.map(function (f) { return { encode: [], forward: [f] }; }));
+      var all = { prompts: 0, lines: 0, worst: 0, bad: [] };
+      return parts.reduce(function (p, part) {
+        return p.then(function () {
+          return new Promise(function (done) {
+            setTimeout(function () {
+              var got = CornWeb.parity(model, part);
+              all.prompts += got.prompts; all.lines += got.lines; all.worst = Math.max(all.worst, got.worst);
+              all.bad = all.bad.concat(got.bad);
+              done();
+            }, 0);
+          });
+        });
+      }, Promise.resolve()).then(function () { all.ok = !all.bad.length && all.prompts > 0; return all; });
+    }, function () { return null; });
+  }
+
+  shown(function () {
+    CornWeb.load($("demo-model").href, $("demo-weights").href).then(function (m) {
+      model = m;
+      say("Checking him against PyTorch.");
+      return verify();
+    }).then(function (got) {
+      if (got && !got.ok) {
+        check.textContent = "differs from PyTorch: " + got.bad[0];
+        say("This browser computes him differently from PyTorch, so the page will not put words in his mouth.");
+        if (window.console) console.warn("corn-web parity", got.bad);
+        return;
+      }
+      check.textContent = got ? "agrees with PyTorch on " + got.prompts + " prompts, to " + got.worst.toFixed(5)
+                              : "could not be checked against PyTorch";
+      chat = new CornWeb.Chat(model);
+      input.disabled = false; lock(false); say(""); refresh();
+      talk.classList.add("ready");
+    }).catch(function (err) {
+      say("He could not be fetched. Reload the page to try again.");
+      if (window.console) console.error(err);
+    });
+  });
+})();

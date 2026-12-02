@@ -228,6 +228,60 @@ pre code{font-size:13.5px;overflow-wrap:normal;white-space:pre}
 .index-thread li a{display:grid;grid-template-columns:34px minmax(0,1fr)}
 .index-thread .fn{font-size:16px}
 
+/* Talking to him: a specimen slip that is still being written. A page of the
+   book and not a chat window -- his lines are set as his quoted lines are
+   everywhere else, and the page grows as a page does. */
+.talk{margin-top:34px;--c:var(--accent)}
+.bench{grid-column:2;max-width:36em;min-width:0}
+.bench-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-height:1.6em;margin:0 0 6px;
+  font-size:14px;color:var(--muted)}
+.bench-head .room{font-style:italic;font-variant-numeric:lining-nums tabular-nums}
+.again{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto;font-size:14.5px;font-style:italic;
+  color:var(--ink);border-bottom:1px solid var(--rule);white-space:nowrap}
+.again svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.again:hover{color:var(--accent)}
+.again:disabled{color:var(--rule);border-bottom-color:transparent;cursor:default}
+.talk .slip{background:var(--slip);border-left:3px solid var(--c);padding:14px 20px 15px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14.5px;line-height:1.5}
+.lines{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:5.2em minmax(0,1fr);column-gap:14px;row-gap:5px;align-items:baseline}
+.lines li{display:contents}
+.lines .k,.say .k{font-family:"Spectral",serif;font-style:italic;font-size:13.5px;color:var(--muted);text-align:right}
+.lines .m{color:var(--muted)}
+.lines .a{color:var(--ink);overflow-wrap:anywhere}
+.lines .m{overflow-wrap:anywhere}
+.lines li > *{transition:opacity .4s ease}
+.lines li.gone > *{opacity:.38}
+.lines li.him:not(:last-child) > *{margin-bottom:7px}
+.lines:empty::before{content:attr(data-empty);grid-column:2;font-family:"Spectral",serif;font-style:italic;color:var(--muted)}
+.lines .writing .a::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.18em;background:var(--c);opacity:.7}
+.say{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;column-gap:14px;align-items:baseline;
+  margin-top:12px;padding-top:11px;border-top:1px solid var(--rule)}
+.say input{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;
+  padding:2px 2px 3px;width:100%;min-width:0;outline:none}
+.say input:focus-visible{border-bottom-width:2px;padding-bottom:2px}
+.say input::placeholder{color:var(--muted);opacity:.7}
+.say input:disabled{border-bottom-color:var(--rule)}
+.say input[aria-invalid]{border-bottom-color:var(--accent)}
+.say button{font-family:"Spectral SC",serif;font-size:15px;letter-spacing:.03em;padding:0 2px 1px;border-bottom:2px solid var(--c)}
+.say button:hover{color:var(--accent)}
+.say button:disabled{color:var(--muted);border-bottom-color:var(--rule);cursor:default}
+.again:focus-visible,.say button:focus-visible,.openers button:focus-visible,.hint button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.cannot{min-height:1.5em;margin:8px 0 0;font-size:14.5px;font-style:italic;color:var(--accent);line-height:1.45}
+.openers{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:7px 8px;align-items:baseline;font-size:14.5px;color:var(--muted)}
+.openers span{font-style:italic;flex:0 0 100%}
+.openers button{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;line-height:1.5;color:var(--soft);
+  background:var(--slip);padding:2px 9px 3px;text-align:left}
+.openers button:hover:not(:disabled){color:var(--accent)}
+.openers button:disabled{opacity:.55;cursor:default}
+.about{padding-bottom:90px}
+.facts{display:grid;grid-template-columns:8.2em minmax(0,1fr);margin:1.3em 0;border-top:1px solid var(--ink);font-size:15.5px;line-height:1.45}
+.facts dt,.facts dd{margin:0;padding:7px 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-style:italic;color:var(--muted);padding-right:14px}
+.facts dd{font-variant-numeric:lining-nums}
+.facts dt:last-of-type,.facts dd:last-of-type{border-bottom-color:var(--ink)}
+.about .hint{margin:0 0 10px}
+.wordlist{margin:0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;line-height:1.75;color:var(--soft);white-space:pre-wrap}
+
 /* Turning the page */
 .turn{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:56px 0 0;padding:14px 0 0;border-top:1px solid var(--ink);font-style:italic;font-size:17px}
 .turn .sc{display:block;font-style:normal;font-size:13px;color:var(--muted)}
@@ -331,4 +385,11 @@ kbd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;border:1px
   .part-head .cloth{display:none}
   .running{flex-direction:column;gap:6px}
   .running nav{justify-content:flex-start}
+  .talk .marginal{margin:0 0 16px}
+  .talk .slip{padding:12px 12px 13px}
+  .lines,.say{grid-template-columns:4.1em minmax(0,1fr);column-gap:10px}
+  .say{grid-template-columns:4.1em minmax(0,1fr) auto}
+  .say input{font-size:16px}         /* under 16px, a phone zooms the page on focus */
+  .bench-head{flex-wrap:wrap}
+  .facts{grid-template-columns:6.6em minmax(0,1fr)}
 }
