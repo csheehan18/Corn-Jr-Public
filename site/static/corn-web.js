@@ -10,11 +10,17 @@
    is written to be read against the Python it copies, one piece each:
 
      Tokenizer   corn/wordtok.py  WordTokenizer (pieces, spell, encode)
+     SpeltTokenizer  corn/spelltok.py  SpeltTokenizer (the word-first models)
+     tidy        scripts/wordfirst_typed.py  tidy()
+     flags       scripts/wordfirst_talk.py  rule_flags(), the best-of rules
      Session     corn/model.py    CornModel.forward, one position at a time
                                   against a key/value cache
-     sample      corn/model.py    CornModel._sample_next
+     sample      corn/model.py    CornModel._sample_next (min_p included)
      Chat        scripts/probe_textworld_chats.py  decode(): the frame, the
-                                  window and the stop the hand-read chats used
+                                  window and the stop the hand-read chats used;
+                 replyOne: scripts/wordfirst_talk.py best_of(), one message
+                                  and one reply, for a model.json whose
+                                  `turns` is "one"
      parity      what holds the port to PyTorch: scripts/export_web_demo.py
                  writes prompts with PyTorch's answers, and this replays them
 
@@ -103,6 +109,198 @@
     return s;
   };
 
+  // ---- the spelt tokenizer (the 1M word-first models) -------------------------
+  // corn/spelltok.py SpeltTokenizer: taught and common words one id each, any
+  // other word of letters spelt from letter chunks, greedy longest match from
+  // the left. The table is specials, whole pieces, then each chunk bare and
+  // with its leading space. A piece that is not letters must be in the table.
+  var APOS_PIECE = / ?[A-Za-z]+(?:'[A-Za-z]+)?| ?[^\sA-Za-z]|\n/gu;
+
+  function SpeltTokenizer(spec) {
+    this.kind = "spelt";
+    this.table = spec.table;
+    this.nSpecials = spec.n_specials;
+    this.nWords = spec.n_words;              // specials + whole pieces: what a reader counts as his words
+    this.chunks = spec.chunks;
+    this.apostrophe = !!spec.apostrophe;
+    this.syllables = [];
+    this.id = new Map();
+    for (var i = 0; i < this.nWords; i++) this.id.set(this.table[i], i);
+    this.chunk = new Map();
+    for (i = 0; i < this.chunks.length; i++) this.chunk.set(this.chunks[i], this.nWords + 2 * i);
+    this.longest = this.chunks.reduce(function (a, c) { return Math.max(a, c.length); }, 0);
+    var marks = this.table.slice(0, this.nSpecials).sort(function (a, b) { return b.length - a.length; });
+    this.special = new RegExp("(" + marks.map(escapeRe).join("|") + ")");
+  }
+
+  SpeltTokenizer.prototype.spell = function (piece) {
+    var lead = piece.charAt(0) === " ", w = lead ? piece.slice(1) : piece;
+    if (!w || !/^[A-Za-z]+$/.test(w)) return null;
+    var ids = [], i = 0;
+    while (i < w.length) {
+      for (var n = Math.min(this.longest, w.length - i); n > 0; n--) {
+        var c = this.chunk.get(w.slice(i, i + n));
+        if (c !== undefined) { ids.push(c + (lead && i === 0 ? 1 : 0)); i += n; break; }
+      }
+      if (n === 0) return null;
+    }
+    return ids;
+  };
+
+  function splitWith(re, seg) {
+    var got = seg.match(re) || [], n = 0;
+    for (var i = 0; i < got.length; i++) n += got[i].length;
+    if (n !== seg.length) throw new Error("text the tokenizer cannot split losslessly: " + seg.slice(0, 80));
+    return got;
+  }
+
+  // One piece to ids, or null when it is neither a whole piece nor spellable.
+  SpeltTokenizer.prototype.piece = function (p) {
+    var id = this.id.get(p);
+    if (id !== undefined) return [id];
+    var sp = this.spell(p);
+    if (sp) return sp;
+    if (this.apostrophe && p.indexOf("'") >= 0) {   // a contraction it does not keep: the plain split
+      var parts = splitWith(PIECE, p), out = [];
+      for (var i = 0; i < parts.length; i++) {
+        var got = this.id.has(parts[i]) ? [this.id.get(parts[i])] : this.spell(parts[i]);
+        if (!got) return null;
+        Array.prototype.push.apply(out, got);
+      }
+      return out;
+    }
+    return null;
+  };
+
+  SpeltTokenizer.prototype.encode = function (text) {
+    var out = [], segs = text.split(this.special), re = this.apostrophe ? APOS_PIECE : PIECE;
+    for (var s = 0; s < segs.length; s++) {
+      if (s % 2) { out.push(this.id.get(segs[s])); continue; }
+      if (!segs[s]) continue;
+      var ps = splitWith(re, segs[s]);
+      for (var i = 0; i < ps.length; i++) {
+        var got = this.piece(ps[i]);
+        if (!got) throw new Error(JSON.stringify(ps[i]) + " is not in the vocabulary and is not a word to spell");
+        Array.prototype.push.apply(out, got);
+      }
+    }
+    return out;
+  };
+
+  SpeltTokenizer.prototype.decode = Tokenizer.prototype.decode;
+
+  // A visitor's line: tidied the way scripts/wordfirst_talk.py tidies every
+  // line before he reads it (the deck has no apostrophe and writes every user
+  // line capitalised and closed), then encoded as plain text. What it cannot
+  // read is a symbol outside his marks (a digit, an emoji): named, not sent.
+  SpeltTokenizer.prototype.readLine = function (text) {
+    var clean = tidy(text), ids = [], unknown = [];
+    var ps = clean ? splitWith(this.apostrophe ? APOS_PIECE : PIECE, clean) : [];
+    for (var i = 0; i < ps.length; i++) {
+      var got = this.piece(ps[i]);
+      if (got) { Array.prototype.push.apply(ids, got); continue; }
+      var w = ps[i].trim();
+      if (unknown.indexOf(w) < 0) unknown.push(w);
+    }
+    return { ids: ids, unknown: unknown, text: clean };
+  };
+
+  // ---- the tidier: scripts/wordfirst_typed.py tidy(), step for step ----------
+  var T_WHOLE = { "won't": "will not", "can't": "cannot", "i'm": "I am", "gonna": "going to", "wanna": "want to",
+                  "kinda": "kind of", "gotta": "have to" };
+  var T_BARE = { im: "I am", ive: "I have", dont: "do not", didnt: "did not", cant: "cannot", isnt: "is not",
+                 couldnt: "could not", wouldnt: "would not", shouldnt: "should not", doesnt: "does not",
+                 wasnt: "was not", werent: "were not", arent: "are not", havent: "have not", hasnt: "has not",
+                 theyre: "they are", youre: "you are", thats: "that is", whats: "what is", theres: "there is" };
+  var T_ENDINGS = [["n't", " not"], ["'re", " are"], ["'ll", " will"], ["'ve", " have"], ["'d", " would"],
+                   ["'m", " am"], ["'s", " is"]];
+
+  function keepCase(src, out) {
+    if (out.indexOf("I ") === 0) return out;
+    return /^[A-Z]/.test(src) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+  }
+
+  function tidyWord(w) {
+    var low = w.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(T_WHOLE, low)) return keepCase(w, T_WHOLE[low]);
+    if (Object.prototype.hasOwnProperty.call(T_BARE, low)) return keepCase(w, T_BARE[low]);
+    for (var i = 0; i < T_ENDINGS.length; i++) {
+      var end = T_ENDINGS[i][0];
+      if (low.length > end.length && low.slice(-end.length) === end) return w.slice(0, -end.length) + T_ENDINGS[i][1];
+    }
+    return w;
+  }
+
+  function tidy(line) {
+    var s = line.replace(/[’‘]/g, "'").trim();
+    s = s.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, tidyWord);
+    s = s.replace(/\bhave have to\b/g, "have to");
+    s = s.replace(/'/g, "");
+    s = s.replace(/\bi\b/g, "I");
+    s = s.replace(/\s+/g, " ").trim();
+    s = s.replace(/ +([,.?!])/g, "$1");
+    if (!s) return s;
+    s = s.replace(/([.?!] )([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    if (".?!".indexOf(s.charAt(s.length - 1)) < 0) s += ".";
+    return s;
+  }
+
+  // ---- best of N: scripts/wordfirst_talk.py's rules, exact and model-free ----
+  var WORD = /[A-Za-z]+(?:'[A-Za-z]+)?/g;
+  var FUNCTION = new Set(("a an the and or but so if then than that this these those it its it's is am are was were be been " +
+    "being do does did done have has had having i me my mine you your yours he him his she her hers we us our they them " +
+    "their there here what who how why when where which to of in on at for from with by about as up out off over into not " +
+    "no yes oh ah aw too very just really so all any some one more most much many can could will would should may might " +
+    "must let us that's i'm you're what's well now still also").split(" "));
+
+  function words(text) { return text.match(WORD) || []; }
+
+  function stem(w) {
+    w = w.toLowerCase();
+    var ends = ["ing", "ed", "es", "s", "d"];
+    for (var i = 0; i < ends.length; i++) {
+      var s = ends[i];
+      if (w.length - s.length >= 3 && w.slice(-s.length) === s) return w.slice(0, -s.length);
+    }
+    return w;
+  }
+
+  function pyCapitalize(w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+
+  // Rule (a): words of his reply that are neither whole pieces nor in the
+  // user's line (case and one ending aside) nor words he says in his own deck.
+  function speltWords(tok, said, user, text) {
+    var have = new Set();
+    words(user).forEach(function (w) { have.add(w.toLowerCase()); });
+    Array.from(have).forEach(function (w) { have.add(stem(w)); });
+    return words(text).filter(function (w) {
+      var forms = [w, w.toLowerCase(), pyCapitalize(w)], whole = false;
+      for (var i = 0; i < forms.length && !whole; i++) whole = tok.id.has(forms[i]) || tok.id.has(" " + forms[i]);
+      var low = w.toLowerCase();
+      return !whole && !have.has(low) && !said.has(low) && !have.has(stem(w)) && !said.has(stem(w));
+    });
+  }
+
+  // Rule (b): three or more words said twice back to back, or one content word four times.
+  function repeats(text) {
+    var ws = words(text).map(function (w) { return w.toLowerCase(); }), k, i, j;
+    for (k = 3; k <= Math.floor(ws.length / 2); k++) {
+      for (i = 0; i + 2 * k <= ws.length; i++) {
+        for (j = 0; j < k && ws[i + j] === ws[i + k + j]; j++);
+        if (j === k) return true;
+      }
+    }
+    var c = new Map();
+    for (i = 0; i < ws.length; i++) if (!FUNCTION.has(ws[i])) c.set(ws[i], (c.get(ws[i]) || 0) + 1);
+    return Array.from(c.values()).some(function (n) { return n >= 4; });
+  }
+
+  function flags(tok, said, user, text, ended) {
+    var sp = speltWords(tok, said, user, text);
+    return { a: sp.length > 0, b: repeats(text), c: !ended, spelt: sp };
+  }
+
   // He was taught without contractions ("I am", "do not"), and has no
   // apostrophe to read one with. Only where the expansion is the one reading:
   // a possessive 's is left alone and reported.
@@ -162,7 +360,9 @@
     var total = last.offset + last.shape.reduce(function (a, b) { return a * b; }, 1);
     if (w.length !== total) throw new Error("model.bin holds " + w.length + " weights; model.json describes " + total);
     this.meta = meta;
-    this.tok = new Tokenizer(meta.tokenizer);
+    this.tok = meta.tokenizer.kind === "spelt" ? new SpeltTokenizer(meta.tokenizer) : new Tokenizer(meta.tokenizer);
+    this.said = new Set(meta.said || []);
+    this.oneLine = meta.turns === "one";
     this.C = meta.n_embd; this.H = meta.n_head; this.L = meta.n_layer;
     this.T = meta.block_size; this.V = meta.vocab_size; this.eps = meta.ln_eps;
     this.params = total;
@@ -284,10 +484,12 @@
     return n;
   };
 
-  // corn/model.py _sample_next: temperature, keep the top k, draw.
-  function sample(logits, temperature, topK, rng) {
+  // corn/model.py _sample_next: temperature, keep the top k, drop every word
+  // under min_p times the likeliest (on the tempered scores), draw.
+  function sample(logits, temperature, topK, rng, minP) {
     var n = logits.length, k = Math.min(topK || n, n), temp = Math.max(temperature, 1e-6);
     var sorted = Float64Array.from(logits).sort(), thresh = sorted[n - k], top = sorted[n - 1];
+    if (minP) thresh = Math.max(thresh, top + temp * Math.log(minP));
     var p = new Float64Array(n), sum = 0, i, best = 0;
     for (i = 0; i < n; i++) {
       if (logits[i] > logits[best]) best = i;
@@ -315,12 +517,60 @@
   Chat.prototype.reset = function () { this.hist = this.m.meta.frame.open.slice(); this.s.ids.length = 0; };
 
   // The first position of the history he still reads.
-  Chat.prototype.view = function () { return Math.max(0, this.hist.length - this.window); };
+  Chat.prototype.view = function () { return this.m.oneLine ? this.hist.length : Math.max(0, this.hist.length - this.window); };
+
+  // One candidate reply to the prompt in `ids`: drawn at `how`, scored as
+  // scripts/wordfirst_talk.py score() scores it -- the mean log-probability,
+  // at temperature 1, of each piece he wrote and of the end marker. A reply
+  // stops at the first marker; only <|end|> counts as ended (rule c).
+  Chat.prototype.draw = function* (ids, how) {
+    var m = this.m, s = this.s, out = [], lp = 0, n = 0, ended = false, i;
+    for (i = s.keep(ids); i < ids.length; i++) s.push(ids[i]);
+    for (var k = 0; k < m.meta.decode.max_new && s.ids.length <= m.T; k++) {
+      var lg = s.logits(), top = lg[argmax(lg)], z = 0;
+      for (i = 0; i < lg.length; i++) z += Math.exp(lg[i] - top);
+      var t = how.greedy ? argmax(lg) : sample(lg, how.temperature, how.top_k, this.rng, how.min_p);
+      lp += lg[t] - top - Math.log(z); n++;
+      if (m.tok.table[t].indexOf("<|") === 0) { ended = m.tok.table[t] === "<|end|>"; if (!ended) { lp -= lg[t] - top - Math.log(z); n--; } break; }
+      out.push(t);
+      if (s.ids.length >= m.T) break;
+      s.push(t);
+      if (k % 12 === 11) yield -1;
+    }
+    return { ids: out, ended: ended, score: n ? lp / n : -Infinity };
+  };
+
+  // One message, one reply (the word-first models: their deck holds no second
+  // turn). The greedy reply and `best` draws at the decode settings; a draw
+  // that breaks a rule is dropped and the one he scores highest is kept, or
+  // the highest of all when none passes (scripts/wordfirst_talk.py best_of).
+  // Yields -1 while he works, then the kept reply's ids. this.last says what
+  // he weighed.
+  Chat.prototype.replyOne = function* (lineIds, userText) {
+    var m = this.m, f = m.meta.frame, d = m.meta.decode, tok = m.tok;
+    var ids = f.open.concat(f.user, lineIds, f.say), best = d.best || 0, cands = [];
+    var hows = best ? [{ greedy: true }] : [];
+    for (var k = 0; k < (best || 1); k++) hows.push({ temperature: d.temperature, top_k: d.top_k, min_p: d.min_p });
+    for (k = 0; k < hows.length; k++) {
+      var c = yield* this.draw(ids, hows[k]);
+      c.text = tok.decode(c.ids).trim();
+      c.flags = flags(tok, m.said, userText, c.text, c.ended);
+      cands.push(c);
+      yield -1;
+    }
+    var ok = cands.filter(function (c) { return !(c.flags.a || c.flags.b || c.flags.c); });
+    var pool = ok.length ? ok : cands, pick = pool[0];
+    pool.forEach(function (c) { if (c.score > pick.score) pick = c; });
+    this.last = { cands: cands, pick: cands.indexOf(pick), nonePass: !ok.length };
+    this.hist = ids.concat(pick.ids, f.end);
+    for (k = 0; k < pick.ids.length; k++) yield pick.ids[k];
+  };
 
   // One exchange, as a generator so the page can show each piece as he writes
   // it: yields -1 while he is reading a long history, then each id of his
   // reply. Returns after the reply is closed in the history.
-  Chat.prototype.reply = function* (lineIds) {
+  Chat.prototype.reply = function* (lineIds, userText) {
+    if (this.m.oneLine) { yield* this.replyOne(lineIds, userText || this.m.tok.decode(lineIds)); return; }
     var m = this.m, f = m.meta.frame, d = m.meta.decode, s = this.s;
     this.hist = this.hist.concat(f.user, lineIds, f.say);
     var ids = this.hist.slice(-this.window);
@@ -367,6 +617,25 @@
         s.push(f.greedy[i]);
       }
     });
+    // The word-first models' extras: the tidier, the best-of rules, and the
+    // score each greedy reply gets (scripts/wordfirst_talk.py, run in Python).
+    (ref.tidy || []).forEach(function (e) {
+      var got = tidy(e.typed);
+      if (got !== e.tidied) out.bad.push("tidy " + JSON.stringify(e.typed) + ": " + JSON.stringify(got) + ", not " + JSON.stringify(e.tidied));
+    });
+    (ref.flags || []).forEach(function (e) {
+      var got = flags(model.tok, model.said, e.user, e.text, true);
+      if (got.a !== e.a || got.b !== e.b) out.bad.push("rules on " + JSON.stringify(e.text) + ": a " + got.a + " b " + got.b + ", not a " + e.a + " b " + e.b);
+    });
+    (ref.scored || []).forEach(function (e, k) {
+      var chat = new Chat(model), it = chat.draw(e.ids, { greedy: true }), n;
+      while (!(n = it.next()).done);
+      var c = n.value;
+      if (c.ids.join() !== e.reply.join() || c.ended !== e.ended) out.bad.push("greedy reply " + k + ": " + model.tok.decode(c.ids) + ", not " + model.tok.decode(e.reply));
+      else if (!(Math.abs(c.score - e.score) <= tol)) out.bad.push("greedy reply " + k + " scores " + c.score.toFixed(5) + ", not " + e.score.toFixed(5));
+      else out.worst = Math.max(out.worst, Math.abs(c.score - e.score));
+      out.prompts++;
+    });
     out.ok = !out.bad.length && out.prompts > 0;
     return out;
   }
@@ -386,6 +655,6 @@
     });
   }
 
-  return { Tokenizer: Tokenizer, Model: Model, Session: Session, Chat: Chat,
-           sample: sample, argmax: argmax, parity: parity, load: load };
+  return { Tokenizer: Tokenizer, SpeltTokenizer: SpeltTokenizer, Model: Model, Session: Session, Chat: Chat,
+           sample: sample, argmax: argmax, tidy: tidy, flags: flags, parity: parity, load: load };
 });

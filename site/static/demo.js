@@ -48,6 +48,11 @@
   function say(msg) { cannot.textContent = msg || ""; }
 
   function complain(read) {
+    if (model.tok.kind === "spelt") {
+      say("He cannot read " + quote(read.unknown) + ": he knows letters and the marks of his messages, and no numbers or other symbols.");
+      input.setAttribute("aria-invalid", "true");
+      return;
+    }
     var one = read.unknown.length === 1, msg = "He has never seen " + (one ? "the word " : "") + quote(read.unknown) + ".";
     if (model.tok.syllables.length && read.unknown.some(function (w) { return /^[A-Z][a-z]+$/.test(w); }))
       msg += " If that is a name, he can only read one spelt from two-letter syllables.";
@@ -74,6 +79,11 @@
 
   // What he can still see, and how full his window is.
   function refresh() {
+    if (model.oneLine) {
+      room.textContent = rows.length ? "he answers each message on its own: he does not see the ones before it" : "";
+      again.disabled = !rows.length;
+      return;
+    }
     var from = chat.view(), seen = Math.min(chat.hist.length, chat.window);
     rows.forEach(function (r) { r.el.classList.toggle("gone", r.end <= from); });
     room.textContent = rows.length ? "he is reading " + seen + " of " + chat.window + " pieces" +
@@ -92,12 +102,14 @@
     if (!read.ids.length && !read.unknown.length) return;
     if (read.unknown.length) { complain(read); return; }
     if (f.open.length + f.user.length + read.ids.length + f.say.length > chat.window) { say("That is more than he reads at once."); return; }
+    var typed = text.replace(/\s+/g, " ").trim();
     say(""); input.removeAttribute("aria-invalid"); input.value = "";
     var mine = row("you", "you", read.text), his = row("him", "he wrote", ""), ids = [];
     mine.end = chat.hist.length + f.user.length + read.ids.length + f.say.length;
     his.el.classList.add("writing");
     busy = true; lock(true); again.disabled = false;
-    var run = ++epoch, it = chat.reply(read.ids);
+    if (model.oneLine && read.text !== typed) mine.body.title = "you typed: " + typed;
+    var run = ++epoch, it = chat.reply(read.ids, read.text);
     (function step() {
       if (run !== epoch) return;        // the conversation was cleared under him
       var n = it.next();
@@ -153,7 +165,7 @@
     }
     var on = fold.classList.toggle("open");
     open.setAttribute("aria-expanded", on ? "true" : "false");
-    open.textContent = on ? "Hide the words" : "Show every word he can read";
+    open.textContent = on ? "Hide the words" : "Show every word he " + (model && model.tok.kind === "spelt" ? "reads whole" : "can read");
   });
 
   // PyTorch's answers, replayed here one prompt at a time so the page never
@@ -164,7 +176,9 @@
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (ref) {
-      var parts = [{ encode: ref.encode, forward: [] }].concat(ref.forward.map(function (f) { return { encode: [], forward: [f] }; }));
+      var parts = [{ encode: ref.encode, forward: [], tidy: ref.tidy, flags: ref.flags }]
+        .concat(ref.forward.map(function (f) { return { encode: [], forward: [f] }; }))
+        .concat((ref.scored || []).map(function (f) { return { encode: [], forward: [], scored: [f] }; }));
       var all = { prompts: 0, lines: 0, worst: 0, bad: [] };
       return parts.reduce(function (p, part) {
         return p.then(function () {

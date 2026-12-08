@@ -33,11 +33,11 @@
 
 <section class="grid titlepage short">
   <h1>Talk to him</h1>
-  <p class="sub">A Corn-Jr of 1,201,152 parameters, running inside this page. What you write stays in it.</p>
+  <p class="sub">A Corn-Jr of 2,135,168 parameters, running inside this page. What you write stays in it.</p>
 </section>
 
 <section class="grid talk" id="talk">
-  <p class="marginal">He knows 2,520 words and nothing else; the page says so when you use one he has never seen. A name he can read is spelt from two-letter syllables, capital first: Milo, Kate, Dakota.</p>
+  <p class="marginal">He knows 1,871 words whole and spells any other from pieces of letters. He reads letters and the marks of a message, and no numbers. He answers each message on its own.</p>
   <div class="bench">
     <div class="bench-head">
       <span class="room" id="room"></span>
@@ -52,28 +52,30 @@
         <button type="submit" disabled>Send</button>
       </form>
     </div>
-    <p class="cannot" id="cannot" role="status">Fetching him: 4.6 MB, once.</p>
+    <p class="cannot" id="cannot" role="status">Fetching him: 8.1 MB, once.</p>
     <noscript><p class="cannot">He runs in this page, so the page needs JavaScript.</p></noscript>
-    <p class="openers" id="openers"><span>Or send him one of these</span><button type="button" disabled>Hi!</button><button type="button" disabled>How are you?</button><button type="button" disabled>What is your name?</button><button type="button" disabled>I aced my test!</button><button type="button" disabled>I got a dog named Milo!</button><button type="button" disabled>I feel sad today.</button><button type="button" disabled>Do you have a dog?</button><button type="button" disabled>Are you a bot?</button><button type="button" disabled>What should I do tonight?</button><button type="button" disabled>My bus was late this morning.</button><button type="button" disabled>I made some pasta tonight and it came out great.</button><button type="button" disabled>Okay, I have to go.</button></p>
+    <p class="openers" id="openers"><span>Or send him one of these</span><button type="button" disabled>Hi!</button><button type="button" disabled>How are you?</button><button type="button" disabled>I aced my test!</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>I feel sad today.</button><button type="button" disabled>My bus was late this morning.</button><button type="button" disabled>I fixed my bike today.</button><button type="button" disabled>I lost my keys.</button><button type="button" disabled>My sister is visiting this weekend.</button><button type="button" disabled>I am so tired.</button><button type="button" disabled>I finally finished my book.</button><button type="button" disabled>Good night!</button></p>
   </div>
 </section>
 
 <section class="grid about">
   <h2 class="sec">What he is</h2>
   <div class="prose doc">
-    <p>Not the assistant the rest of this record is about: that one has 260 million parameters and gets things done by calling tools. This is a far smaller model, trained from scratch on a made-up world of text messages to find out what so few weights can learn to say. He answers the way a friend texts back, in the words of that world and no others. When he gets something wrong the page leaves it alone: nothing here corrects, filters or retries what he writes.</p>
-    <p>A 1.2M-weight model trained from scratch on a small made-up world of friendly texts. He knows 2,520 words and little outside that world, so expect him to miss anything else.</p>
+    <p>Not the assistant the rest of this record is about: that one has 260 million parameters and gets things done by calling tools. This is a far smaller model, trained from scratch on generated text messages built around everyday words to find out what so few weights can learn to say. He answers the way a friend texts back, in the words of that world and no others. Each message is tidied the way his training lines are written before he reads it (contractions spelt out, a capital and a full stop), and he writes six replies to it: his likeliest and five draws. The page drops any that invent a word, repeat themselves or never end, and shows the one he rates highest, as he was measured. Nothing here edits what he writes: when he gets something wrong, it stays wrong.</p>
+    
     <dl class="facts">
-      <dt>The model</dt><dd><code>nano1m_textworld33_d2_seed2</code>, seed 1338</dd>
-      <dt>Its size</dt><dd>1,201,152 parameters: 4 layers, 4 heads, 128 wide</dd>
-      <dt>What he reads</dt><dd>the last 208 pieces of the conversation, a piece being a word or a mark; a longer one loses its start</dd>
-      <dt>His words</dt><dd>2,520, each read whole; names spelt from 70 syllables</dd>
-      <dt>Taught on</dt><dd>version 33 of the text world: 584 million pieces of generated conversation</dd>
-      <dt>A reply</dt><dd>up to 48 pieces, each drawn at temperature 0.7 from his 50 likeliest</dd>
+      <dt>The model</dt><dd><code>nano1m_wordfirst_chat2p25_8x128</code>, seed 1337</dd>
+      <dt>Its size</dt><dd>2,135,168 parameters: 8 layers, 4 heads, 128 wide</dd>
+      <dt>What he reads</dt><dd>only the message you just sent, up to 68 pieces, a piece being a word, a mark or a part of a spelt word: he was taught one message and one reply, so he does not see the ones before it</dd>
+      <dt>His words</dt><dd>1,871 read whole; any other word of letters spelt from pieces</dd>
+
+      <dt>Taught on</dt><dd><code>wordfirst_chat2</code>: 43 million pieces of generated conversation</dd>
+      <dt>A reply</dt><dd>up to 60 pieces, each drawn from the words he rates at least 30% as likely as his likeliest; the best of 6, as above</dd>
+
       <dt>In this browser</dt><dd id="check">not checked yet</dd>
-      <dt>Put here</dt><dd>1 December 2026</dd>
+      <dt>Put here</dt><dd>8 December 2026</dd>
     </dl>
-    <p class="hint"><button type="button" id="words-open" aria-expanded="false" aria-controls="words">Show every word he can read</button></p>
+    <p class="hint"><button type="button" id="words-open" aria-expanded="false" aria-controls="words">Show every word he reads whole</button></p>
     <div class="fold" id="words"><div><p class="wordlist"></p></div></div>
   </div>
 </section>
