@@ -266,6 +266,12 @@ pre code{font-size:13.5px;overflow-wrap:normal;white-space:pre}
 .say button:hover{color:var(--accent)}
 .say button:disabled{color:var(--muted);border-bottom-color:var(--rule);cursor:default}
 .again:focus-visible,.say button:focus-visible,.openers button:focus-visible,.hint button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.say #want{grid-column:2 / -1;margin-top:10px;font-size:.92em}
+.keep{margin:10px 0 0;font-size:14.5px;font-style:italic;color:var(--muted);line-height:1.45}
+.keep button{font-style:italic;color:var(--ink);border-bottom:1px solid var(--rule)}
+.keep button:hover:not(:disabled){color:var(--accent)}
+.keep button:disabled{color:var(--muted);border-bottom-color:transparent;cursor:default}
+.keep button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
 .cannot{min-height:1.5em;margin:8px 0 0;font-size:14.5px;font-style:italic;color:var(--accent);line-height:1.45}
 .openers{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:7px 8px;align-items:baseline;font-size:14.5px;color:var(--muted)}
 .openers span{font-style:italic;flex:0 0 100%}

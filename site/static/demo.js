@@ -20,8 +20,16 @@
      outgrows it the lines that have slid out are set pale, since from then
      on he is answering without them.
 
-   "New conversation" empties the history and his cache. Nothing is stored
-   and nothing is sent anywhere: there is no request after the model loads. */
+   "New conversation" empties the history and his cache. Nothing is sent
+   anywhere: there is no request after the model loads.
+
+   The log. Every exchange since the page opened is kept in this page's memory
+   (not in storage: closing the page drops it) -- what was typed, the line as
+   he read it, his reply, and the reply the writer hoped for if they wrote
+   one. "Save the log" hands it to the visitor as a .jsonl file made in the
+   page. The hoped-for reply never reaches him: it is a note beside the
+   exchange. Written with a message it belongs to that message; written alone
+   and sent, it is set beside his last reply. */
 (function () {
   "use strict";
   var talk = document.getElementById("talk");
@@ -29,6 +37,7 @@
   function $(id) { return document.getElementById(id); }
   var lines = $("lines"), form = $("say"), input = $("line"), send = form.querySelector("button"),
       again = $("again"), cannot = $("cannot"), room = $("room"), check = $("check"),
+      want = $("want"), save = $("save"), kept = $("kept"), log = [],
       picks = Array.prototype.slice.call(document.querySelectorAll("#openers button"));
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PACE = 26;                        // ms a piece: fast enough to be him, slow enough to read as writing
@@ -60,6 +69,31 @@
       msg += " He has no apostrophe: try the words written out.";
     say(msg);
     input.setAttribute("aria-invalid", "true");
+  }
+
+  function hoped() {
+    if (!want) return "";
+    var h = want.value.replace(/\s+/g, " ").trim();
+    want.value = "";
+    return h;
+  }
+
+  function tally() {
+    if (!save) return;
+    save.disabled = !log.length;
+    if (kept && log.length) kept.textContent = log.length + (log.length === 1 ? " exchange" : " exchanges") +
+      " kept in this page; nothing leaves it unless you save.";
+  }
+
+  function download() {
+    if (!log.length) return;
+    var d = new Date(), two = function (n) { return (n < 10 ? "0" : "") + n; };
+    var stamp = d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + "-" + two(d.getHours()) + two(d.getMinutes());
+    var blob = new Blob([log.map(function (e) { return JSON.stringify(e); }).join("\n") + "\n"], { type: "application/x-ndjson" });
+    var a = document.createElement("a"), url = URL.createObjectURL(blob);
+    a.href = url; a.download = "corn-jr-talk-" + stamp + ".jsonl";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
 
   function lock(on) {
@@ -102,7 +136,7 @@
     if (!read.ids.length && !read.unknown.length) return;
     if (read.unknown.length) { complain(read); return; }
     if (f.open.length + f.user.length + read.ids.length + f.say.length > chat.window) { say("That is more than he reads at once."); return; }
-    var typed = text.replace(/\s+/g, " ").trim();
+    var typed = text.replace(/\s+/g, " ").trim(), wish = hoped(), card = model.meta.card || {};
     say(""); input.removeAttribute("aria-invalid"); input.value = "";
     var mine = row("you", "you", read.text), his = row("him", "he wrote", ""), ids = [];
     mine.end = chat.hist.length + f.user.length + read.ids.length + f.say.length;
@@ -117,6 +151,9 @@
         his.el.classList.remove("writing");
         if (!ids.length) { his.body.textContent = "(he wrote nothing)"; his.body.className = "m"; }
         his.end = chat.hist.length;
+        log.push({ at: new Date().toISOString(), model: card.name || "", seed: card.seed, typed: typed, read: read.text,
+                   reply: ids.length ? his.body.textContent : "", expected: wish });
+        tally();
         busy = false; lock(false); refresh(); follow();
         if (refocus) input.focus();
         return;
@@ -139,7 +176,17 @@
     input.focus();
   }
 
-  form.addEventListener("submit", function (e) { e.preventDefault(); tell(input.value, true); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!input.value.trim() && want && want.value.trim() && log.length && !busy) {
+      log[log.length - 1].expected = hoped();      // written after his reply: a note beside it
+      say("Noted beside his last reply.");
+      input.focus();
+      return;
+    }
+    tell(input.value, true);
+  });
+  if (save) save.addEventListener("click", download);
   again.addEventListener("click", function () { if (chat) fresh(); });
   picks.forEach(function (b) { b.addEventListener("click", function () { tell(b.textContent, false); }); });
   input.addEventListener("input", function () {
@@ -210,7 +257,7 @@
       check.textContent = got ? "agrees with PyTorch on " + got.prompts + " prompts, to " + got.worst.toFixed(5)
                               : "could not be checked against PyTorch";
       chat = new CornWeb.Chat(model);
-      input.disabled = false; lock(false); say(""); refresh();
+      input.disabled = false; if (want) want.disabled = false; lock(false); say(""); refresh();
       talk.classList.add("ready");
     }).catch(function (err) {
       say("He could not be fetched. Reload the page to try again.");

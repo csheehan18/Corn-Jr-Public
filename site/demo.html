@@ -16,8 +16,8 @@
 <link rel="x-demo-model" id="demo-model" href="/Corn-Jr-Public/static/demo/model.json">
 <link rel="x-demo-weights" id="demo-weights" href="/Corn-Jr-Public/static/demo/model.bin">
 <link rel="x-demo-parity" id="demo-parity" href="/Corn-Jr-Public/static/demo/parity.json">
-<script defer src="/Corn-Jr-Public/static/corn-web.js?v=c9b7a89cc48e"></script>
-<script defer src="/Corn-Jr-Public/static/demo.js?v=c9b7a89cc48e"></script>
+<script defer src="/Corn-Jr-Public/static/corn-web.js?v=ba5cfd9cacd1"></script>
+<script defer src="/Corn-Jr-Public/static/demo.js?v=ba5cfd9cacd1"></script>
 
 </head>
 <body>
@@ -33,11 +33,11 @@
 
 <section class="grid titlepage short">
   <h1>Talk to him</h1>
-  <p class="sub">A Corn-Jr of 2,135,168 parameters, running inside this page. What you write stays in it.</p>
+  <p class="sub">A Corn-Jr of 2,372,992 parameters, running inside this page. What you write stays in it.</p>
 </section>
 
 <section class="grid talk" id="talk">
-  <p class="marginal">He knows 1,871 words whole and spells any other from pieces of letters. He reads letters and the marks of a message, and no numbers. He answers each message on its own.</p>
+  <p class="marginal">He knows 3,113 words whole and spells any other from pieces of letters. He reads letters and the marks of a message, and no numbers. He answers each message on its own.</p>
   <div class="bench">
     <div class="bench-head">
       <span class="room" id="room"></span>
@@ -50,10 +50,13 @@
         <label class="k" for="line">to him</label>
         <input id="line" name="line" type="text" maxlength="200" placeholder="Hi!" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" disabled>
         <button type="submit" disabled>Send</button>
+        <label class="k" for="want">you hoped</label>
+        <input id="want" name="want" type="text" maxlength="200" placeholder="a reply you would hope for (optional, kept only in the log)" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" disabled>
       </form>
     </div>
-    <p class="cannot" id="cannot" role="status">Fetching him: 8.1 MB, once.</p>
+    <p class="cannot" id="cannot" role="status">Fetching him: 9.1 MB, once.</p>
     <noscript><p class="cannot">He runs in this page, so the page needs JavaScript.</p></noscript>
+    <p class="keep"><span id="kept">Each exchange is kept in this page until it closes, and goes nowhere unless you save it.</span> <button type="button" id="save" disabled title="Download every exchange since the page opened as a .jsonl file">Save the log</button></p>
     <p class="openers" id="openers"><span>Or send him one of these</span><button type="button" disabled>Hi!</button><button type="button" disabled>How are you?</button><button type="button" disabled>I aced my test!</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>I feel sad today.</button><button type="button" disabled>My bus was late this morning.</button><button type="button" disabled>I fixed my bike today.</button><button type="button" disabled>I lost my keys.</button><button type="button" disabled>My sister is visiting this weekend.</button><button type="button" disabled>I am so tired.</button><button type="button" disabled>I finally finished my book.</button><button type="button" disabled>Good night!</button></p>
   </div>
 </section>
@@ -62,18 +65,18 @@
   <h2 class="sec">What he is</h2>
   <div class="prose doc">
     <p>Not the assistant the rest of this record is about: that one has 260 million parameters and gets things done by calling tools. This is a far smaller model, trained from scratch on generated text messages built around everyday words to find out what so few weights can learn to say. He answers the way a friend texts back, in the words of that world and no others. Each message is tidied the way his training lines are written before he reads it (contractions spelt out, a capital and a full stop), and he writes six replies to it: his likeliest and five draws. The page drops any that invent a word, repeat themselves or never end, and shows the one he rates highest, as he was measured. Nothing here edits what he writes: when he gets something wrong, it stays wrong.</p>
-    
+    <p>Trained with mood rows built from parts kept level across good and bad news. He gives up on far fewer lines than the model before him, is wrong more often when he does answer, and his replies to news can read stiff.</p>
     <dl class="facts">
-      <dt>The model</dt><dd><code>nano1m_wordfirst_chat2p25_8x128</code>, seed 1337</dd>
-      <dt>Its size</dt><dd>2,135,168 parameters: 8 layers, 4 heads, 128 wide</dd>
+      <dt>The model</dt><dd><code>nano1m_wordfirst_partsp25_8x128</code>, seed 1337</dd>
+      <dt>Its size</dt><dd>2,372,992 parameters: 8 layers, 4 heads, 128 wide</dd>
       <dt>What he reads</dt><dd>only the message you just sent, up to 68 pieces, a piece being a word, a mark or a part of a spelt word: he was taught one message and one reply, so he does not see the ones before it</dd>
-      <dt>His words</dt><dd>1,871 read whole; any other word of letters spelt from pieces</dd>
+      <dt>His words</dt><dd>3,113 read whole; any other word of letters spelt from pieces</dd>
 
-      <dt>Taught on</dt><dd><code>wordfirst_chat2</code>: 43 million pieces of generated conversation</dd>
+      <dt>Taught on</dt><dd><code>wordfirst_parts</code>: 37 million pieces of generated conversation</dd>
       <dt>A reply</dt><dd>up to 60 pieces, each drawn from the words he rates at least 30% as likely as his likeliest; the best of 6, as above</dd>
 
       <dt>In this browser</dt><dd id="check">not checked yet</dd>
-      <dt>Put here</dt><dd>8 December 2026</dd>
+      <dt>Put here</dt><dd>9 December 2026</dd>
     </dl>
     <p class="hint"><button type="button" id="words-open" aria-expanded="false" aria-controls="words">Show every word he reads whole</button></p>
     <div class="fold" id="words"><div><p class="wordlist"></p></div></div>
