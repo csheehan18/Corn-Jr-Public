@@ -28,8 +28,10 @@
    he read it, his reply, and the reply the writer hoped for if they wrote
    one. "Save the log" hands it to the visitor as a .jsonl file made in the
    page. The hoped-for reply never reaches him: it is a note beside the
-   exchange. Written with a message it belongs to that message; written alone
-   and sent, it is set beside his last reply. */
+   exchange. Each finished reply of his carries a small arrow at its right
+   edge; the arrow opens one small box under it, and what is written there is
+   set on that exchange in the log as soon as the box closes (Enter, Keep, or
+   a click anywhere else; Escape leaves the log as it was). */
 (function () {
   "use strict";
   var talk = document.getElementById("talk");
@@ -37,7 +39,7 @@
   function $(id) { return document.getElementById(id); }
   var lines = $("lines"), form = $("say"), input = $("line"), send = form.querySelector("button"),
       again = $("again"), cannot = $("cannot"), room = $("room"), check = $("check"),
-      want = $("want"), save = $("save"), kept = $("kept"), log = [],
+      save = $("save"), kept = $("kept"), log = [], slip = lines.parentNode, box = null, boxIn = null, boxFor = null,
       picks = Array.prototype.slice.call(document.querySelectorAll("#openers button"));
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PACE = 26;                        // ms a piece: fast enough to be him, slow enough to read as writing
@@ -71,18 +73,63 @@
     input.setAttribute("aria-invalid", "true");
   }
 
-  function hoped() {
-    if (!want) return "";
-    var h = want.value.replace(/\s+/g, " ").trim();
-    want.value = "";
-    return h;
+  // The reply the writer hoped for. One box for the page, set under whichever arrow opened it.
+  function mark(btn, entry) {
+    btn.classList.toggle("has", !!entry.expected);
+    btn.title = entry.expected ? "you hoped: " + entry.expected : "Write the reply you hoped for";
+    btn.setAttribute("aria-label", btn.title);
+  }
+
+  function shut(keep) {
+    if (!boxFor) return;
+    var f = boxFor;
+    boxFor = null;
+    if (keep) { f.entry.expected = boxIn.value.replace(/\s+/g, " ").trim(); mark(f.btn, f.entry); }
+    box.hidden = true; f.btn.setAttribute("aria-expanded", "false");
+  }
+
+  function hope(btn, entry) {
+    var same = boxFor && boxFor.btn === btn;
+    shut(true);
+    if (same) return;
+    if (!box) {
+      var lab = document.createElement("label"), ok = document.createElement("button");
+      box = document.createElement("form"); boxIn = document.createElement("input");
+      box.className = "hopebox"; box.setAttribute("autocomplete", "off");
+      boxIn.type = "text"; boxIn.id = "hoped"; boxIn.maxLength = 200; boxIn.spellcheck = false;
+      boxIn.setAttribute("enterkeyhint", "done"); boxIn.setAttribute("autocapitalize", "sentences");
+      lab.htmlFor = "hoped"; lab.textContent = "The reply you hoped for";
+      ok.type = "submit"; ok.textContent = "Keep";
+      box.appendChild(lab); box.appendChild(boxIn); box.appendChild(ok);
+      box.addEventListener("submit", function (e) { e.preventDefault(); shut(true); input.focus(); });
+      box.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || !boxFor) return;
+        var b = boxFor.btn;
+        shut(false); b.focus();
+      });
+      slip.appendChild(box);
+    }
+    boxFor = { btn: btn, entry: entry };
+    boxIn.value = entry.expected || "";
+    box.style.top = (btn.offsetTop + btn.offsetHeight + 4) + "px";
+    box.hidden = false; btn.setAttribute("aria-expanded", "true");
+    boxIn.focus(); boxIn.select();
+  }
+
+  function arrow(r, entry) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "hope"; b.setAttribute("aria-expanded", "false");
+    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13"/><path d="M9 4l4 4-4 4"/></svg>';
+    mark(b, entry);
+    b.addEventListener("click", function () { hope(b, entry); });
+    r.el.appendChild(b);
   }
 
   function tally() {
     if (!save) return;
     save.disabled = !log.length;
     if (kept && log.length) kept.textContent = log.length + (log.length === 1 ? " exchange" : " exchanges") +
-      " kept in this page; nothing leaves it unless you save.";
+      " kept in this page; nothing leaves it unless you save. The arrow beside a reply of his takes the one you hoped for.";
   }
 
   function download() {
@@ -136,8 +183,8 @@
     if (!read.ids.length && !read.unknown.length) return;
     if (read.unknown.length) { complain(read); return; }
     if (f.open.length + f.user.length + read.ids.length + f.say.length > chat.window) { say("That is more than he reads at once."); return; }
-    var typed = text.replace(/\s+/g, " ").trim(), wish = hoped(), card = model.meta.card || {};
-    say(""); input.removeAttribute("aria-invalid"); input.value = "";
+    var typed = text.replace(/\s+/g, " ").trim(), card = model.meta.card || {};
+    shut(true); say(""); input.removeAttribute("aria-invalid"); input.value = "";
     var mine = row("you", "you", read.text), his = row("him", "he wrote", ""), ids = [];
     mine.end = chat.hist.length + f.user.length + read.ids.length + f.say.length;
     his.el.classList.add("writing");
@@ -151,9 +198,9 @@
         his.el.classList.remove("writing");
         if (!ids.length) { his.body.textContent = "(he wrote nothing)"; his.body.className = "m"; }
         his.end = chat.hist.length;
-        log.push({ at: new Date().toISOString(), model: card.name || "", seed: card.seed, typed: typed, read: read.text,
-                   reply: ids.length ? his.body.textContent : "", expected: wish });
-        tally();
+        var entry = { at: new Date().toISOString(), model: card.name || "", seed: card.seed, typed: typed, read: read.text,
+                      reply: ids.length ? his.body.textContent : "", expected: "" };
+        log.push(entry); arrow(his, entry); tally();
         busy = false; lock(false); refresh(); follow();
         if (refocus) input.focus();
         return;
@@ -169,6 +216,7 @@
 
   function fresh() {
     epoch++;
+    shut(true);
     chat.reset();
     rows = []; lines.textContent = ""; input.value = "";
     busy = false; lock(false); say(""); input.removeAttribute("aria-invalid");
@@ -176,15 +224,9 @@
     input.focus();
   }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!input.value.trim() && want && want.value.trim() && log.length && !busy) {
-      log[log.length - 1].expected = hoped();      // written after his reply: a note beside it
-      say("Noted beside his last reply.");
-      input.focus();
-      return;
-    }
-    tell(input.value, true);
+  form.addEventListener("submit", function (e) { e.preventDefault(); tell(input.value, true); });
+  document.addEventListener("mousedown", function (e) {      // a click anywhere else keeps what was written
+    if (boxFor && !box.contains(e.target) && !boxFor.btn.contains(e.target)) shut(true);
   });
   if (save) save.addEventListener("click", download);
   again.addEventListener("click", function () { if (chat) fresh(); });
@@ -257,7 +299,7 @@
       check.textContent = got ? "agrees with PyTorch on " + got.prompts + " prompts, to " + got.worst.toFixed(5)
                               : "could not be checked against PyTorch";
       chat = new CornWeb.Chat(model);
-      input.disabled = false; if (want) want.disabled = false; lock(false); say(""); refresh();
+      input.disabled = false; lock(false); say(""); refresh();
       talk.classList.add("ready");
     }).catch(function (err) {
       say("He could not be fetched. Reload the page to try again.");

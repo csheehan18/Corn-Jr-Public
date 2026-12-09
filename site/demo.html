@@ -16,8 +16,8 @@
 <link rel="x-demo-model" id="demo-model" href="/Corn-Jr-Public/static/demo/model.json">
 <link rel="x-demo-weights" id="demo-weights" href="/Corn-Jr-Public/static/demo/model.bin">
 <link rel="x-demo-parity" id="demo-parity" href="/Corn-Jr-Public/static/demo/parity.json">
-<script defer src="/Corn-Jr-Public/static/corn-web.js?v=ba5cfd9cacd1"></script>
-<script defer src="/Corn-Jr-Public/static/demo.js?v=ba5cfd9cacd1"></script>
+<script defer src="/Corn-Jr-Public/static/corn-web.js?v=f36ab93b3c96"></script>
+<script defer src="/Corn-Jr-Public/static/demo.js?v=f36ab93b3c96"></script>
 
 </head>
 <body>
@@ -50,13 +50,11 @@
         <label class="k" for="line">to him</label>
         <input id="line" name="line" type="text" maxlength="200" placeholder="Hi!" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" disabled>
         <button type="submit" disabled>Send</button>
-        <label class="k" for="want">you hoped</label>
-        <input id="want" name="want" type="text" maxlength="200" placeholder="a reply you would hope for (optional, kept only in the log)" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" disabled>
       </form>
     </div>
     <p class="cannot" id="cannot" role="status">Fetching him: 9.1 MB, once.</p>
     <noscript><p class="cannot">He runs in this page, so the page needs JavaScript.</p></noscript>
-    <p class="keep"><span id="kept">Each exchange is kept in this page until it closes, and goes nowhere unless you save it.</span> <button type="button" id="save" disabled title="Download every exchange since the page opened as a .jsonl file">Save the log</button></p>
+    <p class="keep"><span id="kept">Each exchange is kept in this page until it closes, and goes nowhere unless you save it. The arrow beside a reply of his takes the one you hoped for.</span> <button type="button" id="save" disabled title="Download every exchange since the page opened as a .jsonl file">Save the log</button></p>
     <p class="openers" id="openers"><span>Or send him one of these</span><button type="button" disabled>Hi!</button><button type="button" disabled>How are you?</button><button type="button" disabled>I aced my test!</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>I feel sad today.</button><button type="button" disabled>My bus was late this morning.</button><button type="button" disabled>I fixed my bike today.</button><button type="button" disabled>I lost my keys.</button><button type="button" disabled>My sister is visiting this weekend.</button><button type="button" disabled>I am so tired.</button><button type="button" disabled>I finally finished my book.</button><button type="button" disabled>Good night!</button></p>
   </div>
 </section>

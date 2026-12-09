@@ -266,7 +266,26 @@ pre code{font-size:13.5px;overflow-wrap:normal;white-space:pre}
 .say button:hover{color:var(--accent)}
 .say button:disabled{color:var(--muted);border-bottom-color:var(--rule);cursor:default}
 .again:focus-visible,.say button:focus-visible,.openers button:focus-visible,.hint button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-.say #want{grid-column:2 / -1;margin-top:10px;font-size:.92em}
+.talk .slip{position:relative}
+.lines{grid-template-columns:5.2em minmax(0,1fr) auto}
+.lines .k{grid-column:1}
+.lines .m{grid-column:2 / -1}
+.lines .a,.lines .him .m{grid-column:2}
+.hope{grid-column:3;align-self:start;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:var(--muted)}
+.hope svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.hope:hover,.hope[aria-expanded="true"]{color:var(--accent)}
+.hope.has{color:var(--ink)}
+.hope.has svg{stroke-width:2.2}
+.hope:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+.hopebox{position:absolute;right:14px;z-index:2;width:min(25em,calc(100% - 28px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;
+  align-items:baseline;padding:9px 12px 11px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 6px 18px rgba(30,27,22,.13)}
+.hopebox[hidden]{display:none}
+.hopebox label{grid-column:1 / -1;font-family:"Spectral",serif;font-style:italic;font-size:13.5px;color:var(--muted)}
+.hopebox input{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:0 0 3px;min-width:0;outline:0}
+.hopebox input:focus-visible{border-bottom-width:2px;padding-bottom:2px}
+.hopebox button{font-family:"Spectral SC",serif;font-size:15px;letter-spacing:.03em;padding:0 2px 1px;border-bottom:2px solid var(--c)}
+.hopebox button:hover{color:var(--accent)}
+.hopebox button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
 .keep{margin:10px 0 0;font-size:14.5px;font-style:italic;color:var(--muted);line-height:1.45}
 .keep button{font-style:italic;color:var(--ink);border-bottom:1px solid var(--rule)}
 .keep button:hover:not(:disabled){color:var(--accent)}
@@ -393,9 +412,9 @@ kbd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;border:1px
   .running nav{justify-content:flex-start}
   .talk .marginal{margin:0 0 16px}
   .talk .slip{padding:12px 12px 13px}
-  .lines,.say{grid-template-columns:4.1em minmax(0,1fr);column-gap:10px}
+  .lines,.say{grid-template-columns:4.1em minmax(0,1fr) auto;column-gap:10px}
   .say{grid-template-columns:4.1em minmax(0,1fr) auto}
-  .say input{font-size:16px}         /* under 16px, a phone zooms the page on focus */
+  .say input,.hopebox input{font-size:16px}         /* under 16px, a phone zooms the page on focus */
   .bench-head{flex-wrap:wrap}
   .facts{grid-template-columns:6.6em minmax(0,1fr)}
 }
