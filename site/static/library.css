@@ -287,6 +287,15 @@ pre code{font-size:13.5px;overflow-wrap:normal;white-space:pre}
 .hopebox button{font-family:"Spectral SC",serif;font-size:15px;letter-spacing:.03em;padding:0 2px 1px;border-bottom:2px solid var(--c)}
 .hopebox button:hover{color:var(--accent)}
 .hopebox button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.hopebox textarea{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:0 0 3px;min-width:0;outline:0;
+  resize:none;overflow:hidden;line-height:1.4;grid-column:1 / -1}
+.hopebox textarea:focus-visible{border-bottom-width:2px;padding-bottom:2px}
+.hopebox.train{position:static;width:auto;margin:4px 0 14px;box-shadow:none}
+.hopebox .acts{display:flex;gap:16px;align-items:baseline}
+.hopebox.train .acts{grid-column:1 / -1;justify-self:end;margin-top:4px}
+.hopebox.train .acts button:not(.good):not([type=submit]){border-bottom-color:var(--rule);color:var(--muted)}
+.hopebox .good{color:var(--accent)}
+@media (pointer:coarse){.hopebox.train .acts{gap:22px}.hopebox.train .acts button{padding:6px 4px 4px}}
 .keep{margin:10px 0 0;font-size:14.5px;font-style:italic;color:var(--muted);line-height:1.45}
 .keep button{font-style:italic;color:var(--ink);border-bottom:1px solid var(--rule)}
 .keep button:hover:not(:disabled){color:var(--accent)}

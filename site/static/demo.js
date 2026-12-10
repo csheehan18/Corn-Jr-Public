@@ -51,7 +51,17 @@
    conversation, a reload or the box changing starts the next id. He still
    reads only the message just sent -- the box groups the file for a
    multi-turn deck later; it changes nothing he sees. Unticked, an exchange
-   carries neither field. */
+   carries neither field.
+
+   The loop is built for cranking these out on a phone (owner, 2026-12-09:
+   "a better work flow for me to crank these out"). In training mode the box
+   opens by itself when a reply finishes, already holding his reply, so a
+   near-miss is a two-word edit; Good keeps his reply as the right one in one
+   tap, Clear empties the box to write from scratch. Each exchange carries a
+   "verdict": "good" (the kept reply is his), "fixed" (you changed it) or
+   "skipped" (you moved on), so a deck built from the file never has to read
+   an empty "expected" as either. Leaving the box untouched -- the next
+   message, a tap elsewhere -- is a skip, never a quiet Good. */
 (function () {
   "use strict";
   var talk = document.getElementById("talk");
@@ -100,40 +110,72 @@
     btn.setAttribute("aria-label", btn.title);
   }
 
-  function shut(keep) {
+  // How the box closes: "keep" (Enter or Keep), "good" (training mode's Good: his reply was the one),
+  // "away" (a click elsewhere, the next message, New conversation) or "cancel" (Escape: nothing changes).
+  // Away keeps what was written -- except in training mode, where the box opens holding his own reply:
+  // leaving that untouched is not a verdict that he was right, so the exchange stays as it was.
+  function shut(how) {
     if (!boxFor) return;
-    var f = boxFor;
+    var f = boxFor, text = boxIn.value.replace(/\s+/g, " ").trim();
     boxFor = null;
-    if (keep) { f.entry.expected = boxIn.value.replace(/\s+/g, " ").trim(); mark(f.btn, f.entry); trainKeep(f.entry); }
+    if (how === "away") how = train && boxIn.value === f.start ? "cancel" : "keep";
+    if (how === "good") text = f.entry.reply;
+    if (how === "keep" || how === "good") {
+      f.entry.expected = text;
+      if (train) f.entry.verdict = !text ? "skipped" : text === f.entry.reply ? "good" : "fixed";
+      mark(f.btn, f.entry); trainKeep(f.entry);
+    }
     box.hidden = true; f.btn.setAttribute("aria-expanded", "false");
   }
 
   function hope(btn, entry) {
     var same = boxFor && boxFor.btn === btn;
-    shut(true);
+    shut("away");
     if (same) return;
     if (!box) {
-      var lab = document.createElement("label"), ok = document.createElement("button");
-      box = document.createElement("form"); boxIn = document.createElement("input");
-      box.className = "hopebox"; box.setAttribute("autocomplete", "off");
-      boxIn.type = "text"; boxIn.id = "hoped"; boxIn.maxLength = 200; boxIn.spellcheck = false;
+      var lab = document.createElement("label"), ok = document.createElement("button"), acts = document.createElement("span");
+      box = document.createElement("form"); boxIn = document.createElement(train ? "textarea" : "input");
+      box.className = "hopebox" + (train ? " train" : ""); box.setAttribute("autocomplete", "off");
+      if (train) { boxIn.rows = 1; boxIn.addEventListener("input", grow); } else boxIn.type = "text";
+      boxIn.id = "hoped"; boxIn.maxLength = 200; boxIn.spellcheck = false;
       boxIn.setAttribute("enterkeyhint", "done"); boxIn.setAttribute("autocapitalize", "sentences");
-      lab.htmlFor = "hoped"; lab.textContent = "The reply you hoped for";
-      ok.type = "submit"; ok.textContent = "Keep";
-      box.appendChild(lab); box.appendChild(boxIn); box.appendChild(ok);
-      box.addEventListener("submit", function (e) { e.preventDefault(); shut(true); input.focus(); });
+      lab.htmlFor = "hoped"; lab.textContent = train ? "The reply you hoped for: edit his, or keep it as Good" : "The reply you hoped for";
+      ok.type = "submit"; ok.textContent = "Keep"; acts.className = "acts";
+      if (train) {
+        var good = document.createElement("button"), wipe = document.createElement("button");
+        good.type = wipe.type = "button"; good.className = "good"; good.textContent = "Good"; wipe.textContent = "Clear";
+        good.title = "His reply was the right one"; wipe.title = "Empty the box to write your own";
+        good.addEventListener("click", function () { shut("good"); input.focus(); });
+        wipe.addEventListener("click", function () { boxIn.value = ""; grow(); boxIn.focus(); });
+        acts.appendChild(wipe); acts.appendChild(good);
+      }
+      acts.appendChild(ok);
+      box.appendChild(lab); box.appendChild(boxIn); box.appendChild(acts);
+      box.addEventListener("submit", function (e) { e.preventDefault(); shut("keep"); input.focus(); });
       box.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && e.target === boxIn && !e.shiftKey) { e.preventDefault(); shut("keep"); input.focus(); return; }
         if (e.key !== "Escape" || !boxFor) return;
         var b = boxFor.btn;
-        shut(false); b.focus();
+        shut("cancel"); b.focus();
       });
-      slip.appendChild(box);
+      if (train) slip.insertBefore(box, form); else slip.appendChild(box);   // training: in the flow, never over the line you type next
     }
-    boxFor = { btn: btn, entry: entry };
-    boxIn.value = entry.expected || "";
-    box.style.top = (btn.offsetTop + btn.offsetHeight + 4) + "px";
+    boxIn.value = entry.expected || (train ? entry.reply : "");
+    boxFor = { btn: btn, entry: entry, start: boxIn.value };
     box.hidden = false; btn.setAttribute("aria-expanded", "true");
-    boxIn.focus(); boxIn.select();
+    if (!train) {                      // under the whole reply, so a long one is never covered
+      var home = box.offsetParent || slip, said = btn.parentNode.querySelector(".a, .m") || btn,
+          low = Math.max(said.getBoundingClientRect().bottom, btn.getBoundingClientRect().bottom);
+      box.style.top = (low - home.getBoundingClientRect().top + 4) + "px";
+    }
+    grow();
+    boxIn.focus();
+    if (train) boxIn.setSelectionRange(boxIn.value.length, boxIn.value.length); else boxIn.select();
+  }
+
+  function grow() {                    // training mode's box wraps and is as tall as what it holds
+    if (!boxIn || boxIn.tagName !== "TEXTAREA") return;
+    boxIn.style.height = "auto"; boxIn.style.height = boxIn.scrollHeight + "px";
   }
 
   function arrow(r, entry) {
@@ -293,7 +335,9 @@
   }
 
   function follow() {
-    var over = form.getBoundingClientRect().bottom - (innerHeight - 12);
+    var low = form.getBoundingClientRect().bottom;
+    if (box && !box.hidden) low = Math.max(low, box.getBoundingClientRect().bottom);
+    var over = low - (innerHeight - 12);
     if (over > 0) scrollBy({ top: over, behavior: reduce ? "auto" : "smooth" });
   }
 
@@ -304,7 +348,7 @@
     if (read.unknown.length) { complain(read); return; }
     if (f.open.length + f.user.length + read.ids.length + f.say.length > chat.window) { say("That is more than he reads at once."); return; }
     var typed = text.replace(/\s+/g, " ").trim(), card = model.meta.card || {};
-    shut(true); say(""); input.removeAttribute("aria-invalid"); input.value = "";
+    shut("away"); say(""); input.removeAttribute("aria-invalid"); input.value = "";
     var mine = row("you", "you", read.text), his = row("him", "he wrote", ""), ids = [];
     mine.end = chat.hist.length + f.user.length + read.ids.length + f.say.length;
     his.el.classList.add("writing");
@@ -320,9 +364,11 @@
         his.end = chat.hist.length;
         var entry = { at: new Date().toISOString(), model: card.name || "", seed: card.seed, typed: typed, read: read.text,
                       reply: ids.length ? his.body.textContent : "", expected: "" };
+        if (train) entry.verdict = "skipped";
         trainTurn(entry); log.push(entry); arrow(his, entry); tally(); trainKeep(entry);
         busy = false; lock(false); refresh(); follow();
-        if (refocus) input.focus();
+        if (train && ids.length) { hope(his.el.querySelector(".hope"), entry); follow(); }
+        else if (refocus) input.focus();
         return;
       }
       if (n.value >= 0) {
@@ -336,7 +382,7 @@
 
   function fresh() {
     epoch++;
-    shut(true);
+    shut("away");
     trainThread();
     chat.reset();
     rows = []; lines.textContent = ""; input.value = "";
@@ -347,7 +393,7 @@
 
   form.addEventListener("submit", function (e) { e.preventDefault(); tell(input.value, true); });
   document.addEventListener("mousedown", function (e) {      // a click anywhere else keeps what was written
-    if (boxFor && !box.contains(e.target) && !boxFor.btn.contains(e.target)) shut(true);
+    if (boxFor && !box.contains(e.target) && !boxFor.btn.contains(e.target)) shut("away");
   });
   if (save) save.addEventListener("click", download);
   again.addEventListener("click", function () { if (chat) fresh(); });
