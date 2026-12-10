@@ -31,7 +31,20 @@
    exchange. Each finished reply of his carries a small arrow at its right
    edge; the arrow opens one small box under it, and what is written there is
    set on that exchange in the log as soon as the box closes (Enter, Keep, or
-   a click anywhere else; Escape leaves the log as it was). */
+   a click anywhere else; Escape leaves the log as it was).
+
+   Training mode (owner, 2026-12-09: "one big json file for my training
+   data ... just for me"). Off for everyone, and with no trace in the page's
+   markup: opening the page once as demo.html#train turns it on in that
+   browser (a localStorage flag), demo.html#notrain turns it off. While it is
+   on, every exchange is also written to this browser's IndexedDB, so the
+   store outlives the page, a reload and a swapped model, and a hoped-for reply
+   written later is written there too. A line under the log counts it and
+   hands the whole store back as one .json file (an array, one exchange to a
+   line). It is hidden, not locked: the page is public and so is this file,
+   and nobody can be kept out of a mode that only ever writes to their own
+   browser. What it keeps never leaves that browser either, so a visitor who
+   finds it collects data only for themselves. */
 (function () {
   "use strict";
   var talk = document.getElementById("talk");
@@ -84,7 +97,7 @@
     if (!boxFor) return;
     var f = boxFor;
     boxFor = null;
-    if (keep) { f.entry.expected = boxIn.value.replace(/\s+/g, " ").trim(); mark(f.btn, f.entry); }
+    if (keep) { f.entry.expected = boxIn.value.replace(/\s+/g, " ").trim(); mark(f.btn, f.entry); trainKeep(f.entry); }
     box.hidden = true; f.btn.setAttribute("aria-expanded", "false");
   }
 
@@ -132,15 +145,92 @@
       " kept in this page; nothing leaves it unless you save. The arrow beside a reply of his takes the one you hoped for.";
   }
 
-  function download() {
-    if (!log.length) return;
+  function stamp() {
     var d = new Date(), two = function (n) { return (n < 10 ? "0" : "") + n; };
-    var stamp = d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + "-" + two(d.getHours()) + two(d.getMinutes());
-    var blob = new Blob([log.map(function (e) { return JSON.stringify(e); }).join("\n") + "\n"], { type: "application/x-ndjson" });
-    var a = document.createElement("a"), url = URL.createObjectURL(blob);
-    a.href = url; a.download = "corn-jr-talk-" + stamp + ".jsonl";
+    return d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + "-" + two(d.getHours()) + two(d.getMinutes());
+  }
+
+  function hand(text, type, name) {
+    var a = document.createElement("a"), url = URL.createObjectURL(new Blob([text], { type: type }));
+    a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  function download() {
+    if (!log.length) return;
+    hand(log.map(function (e) { return JSON.stringify(e); }).join("\n") + "\n", "application/x-ndjson",
+         "corn-jr-talk-" + stamp() + ".jsonl");
+  }
+
+  // Training mode: the same entries, also kept in IndexedDB across visits.
+  var TRAIN_KEY = "corn-jr-train", train = null;
+  (function () {
+    var h = location.hash, on = false;
+    try {
+      if (h === "#train") localStorage.setItem(TRAIN_KEY, "1");
+      else if (h === "#notrain") localStorage.removeItem(TRAIN_KEY);
+      on = localStorage.getItem(TRAIN_KEY) === "1";
+    } catch (e) { on = false; }
+    if (h === "#train" || h === "#notrain") history.replaceState(null, "", location.pathname + location.search);
+    if (!on || !window.indexedDB) return;
+    train = { db: null, keys: new Map(), count: 0, line: null, n: null, save: null, wipe: null };
+    var req = indexedDB.open(TRAIN_KEY, 1);
+    req.onupgradeneeded = function () { req.result.createObjectStore("exchanges", { autoIncrement: true }); };
+    req.onsuccess = function () {
+      train.db = req.result;
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+      var c = store("readonly").count();
+      c.onsuccess = function () { train.count = c.result; trainTally(); };
+    };
+    req.onerror = function () { train = null; };
+    var p = document.createElement("p"), n = document.createElement("span"),
+        s = document.createElement("button"), w = document.createElement("button");
+    p.className = "keep train"; s.type = w.type = "button";
+    s.textContent = "Save the training file"; w.textContent = "Clear it";
+    s.title = "Download every exchange kept in training mode, across visits, as one .json file";
+    w.title = "Delete every exchange kept in training mode in this browser";
+    p.appendChild(n); p.appendChild(document.createTextNode(" ")); p.appendChild(s);
+    p.appendChild(document.createTextNode(" · ")); p.appendChild(w);
+    train.line = p; train.n = n; train.save = s; train.wipe = w;
+    var at = kept && kept.parentNode;
+    if (at) at.parentNode.insertBefore(p, at.nextSibling);
+    s.addEventListener("click", trainDownload);
+    w.addEventListener("click", function () {
+      if (!train.db || !train.count) return;
+      if (!confirm("Delete all " + train.count + " exchanges kept in training mode in this browser? This cannot be undone.")) return;
+      var r = store("readwrite").clear();
+      r.onsuccess = function () { train.keys = new Map(); train.count = 0; trainTally(); };
+    });
+    trainTally();
+  })();
+
+  function store(mode) { return train.db.transaction("exchanges", mode).objectStore("exchanges"); }
+
+  function trainTally() {
+    if (!train) return;
+    train.n.textContent = "Training mode: " + (train.db ? train.count + (train.count === 1 ? " exchange" : " exchanges") +
+      " kept in this browser across visits." : "opening the store.");
+    train.save.disabled = train.wipe.disabled = !train.db || !train.count;
+  }
+
+  function trainKeep(entry) {                 // a new exchange, or a hoped-for reply set on one already kept
+    if (!train || !train.db) return;
+    var key = train.keys.get(entry), r = key === undefined ? store("readwrite").add(entry) : store("readwrite").put(entry, key);
+    r.onsuccess = function () {
+      if (key === undefined) { train.keys.set(entry, r.result); train.count++; trainTally(); }
+    };
+  }
+
+  function trainDownload() {
+    if (!train || !train.db) return;
+    var r = store("readonly").getAll();
+    r.onsuccess = function () {
+      var all = r.result;
+      if (!all.length) return;
+      hand("[\n" + all.map(function (e) { return JSON.stringify(e); }).join(",\n") + "\n]\n", "application/json",
+           "corn-jr-training-" + stamp() + ".json");
+    };
   }
 
   function lock(on) {
@@ -200,7 +290,7 @@
         his.end = chat.hist.length;
         var entry = { at: new Date().toISOString(), model: card.name || "", seed: card.seed, typed: typed, read: read.text,
                       reply: ids.length ? his.body.textContent : "", expected: "" };
-        log.push(entry); arrow(his, entry); tally();
+        log.push(entry); arrow(his, entry); tally(); trainKeep(entry);
         busy = false; lock(false); refresh(); follow();
         if (refocus) input.focus();
         return;
