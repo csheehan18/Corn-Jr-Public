@@ -292,6 +292,9 @@ pre code{font-size:13.5px;overflow-wrap:normal;white-space:pre}
 .keep button:hover:not(:disabled){color:var(--accent)}
 .keep button:disabled{color:var(--muted);border-bottom-color:transparent;cursor:default}
 .keep button:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.keep .multi{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--ink);cursor:pointer;width:fit-content}
+.keep .multi input{width:16px;height:16px;margin:0;accent-color:var(--accent);flex:none}
+@media (pointer:coarse){.keep .multi{padding:6px 0}.keep .multi input{width:20px;height:20px}}
 .cannot{min-height:1.5em;margin:8px 0 0;font-size:14.5px;font-style:italic;color:var(--accent);line-height:1.45}
 .openers{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:7px 8px;align-items:baseline;font-size:14.5px;color:var(--muted)}
 .openers span{font-style:italic;flex:0 0 100%}

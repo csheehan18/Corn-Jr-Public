@@ -44,7 +44,14 @@
    line). It is hidden, not locked: the page is public and so is this file,
    and nobody can be kept out of a mode that only ever writes to their own
    browser. What it keeps never leaves that browser either, so a visitor who
-   finds it collects data only for themselves. */
+   finds it collects data only for themselves.
+
+   A box on that line keeps exchanges as one conversation: while it is ticked
+   each exchange carries "conversation" (an id) and "turn" (1, 2, ...), and New
+   conversation, a reload or the box changing starts the next id. He still
+   reads only the message just sent -- the box groups the file for a
+   multi-turn deck later; it changes nothing he sees. Unticked, an exchange
+   carries neither field. */
 (function () {
   "use strict";
   var talk = document.getElementById("talk");
@@ -174,7 +181,7 @@
     } catch (e) { on = false; }
     if (h === "#train" || h === "#notrain") history.replaceState(null, "", location.pathname + location.search);
     if (!on || !window.indexedDB) return;
-    train = { db: null, keys: new Map(), count: 0, line: null, n: null, save: null, wipe: null };
+    train = { db: null, keys: new Map(), count: 0, line: null, n: null, save: null, wipe: null, multi: null, conv: null, turn: 0 };
     var req = indexedDB.open(TRAIN_KEY, 1);
     req.onupgradeneeded = function () { req.result.createObjectStore("exchanges", { autoIncrement: true }); };
     req.onsuccess = function () {
@@ -193,6 +200,18 @@
     p.appendChild(n); p.appendChild(document.createTextNode(" ")); p.appendChild(s);
     p.appendChild(document.createTextNode(" · ")); p.appendChild(w);
     train.line = p; train.n = n; train.save = s; train.wipe = w;
+    var lab = document.createElement("label"), box = document.createElement("input");
+    box.type = "checkbox"; box.id = "train-multi";
+    try { box.checked = localStorage.getItem(TRAIN_KEY + "-multi") === "1"; } catch (e) {}
+    lab.className = "multi"; lab.htmlFor = "train-multi";
+    lab.title = "He still reads only your last message; this only groups the exchanges in the training file";
+    lab.appendChild(box); lab.appendChild(document.createTextNode(" Keep these as one conversation"));
+    p.appendChild(lab);
+    train.multi = box;
+    box.addEventListener("change", function () {
+      try { localStorage.setItem(TRAIN_KEY + "-multi", box.checked ? "1" : "0"); } catch (e) {}
+      trainThread();
+    });
     var at = kept && kept.parentNode;
     if (at) at.parentNode.insertBefore(p, at.nextSibling);
     s.addEventListener("click", trainDownload);
@@ -204,6 +223,17 @@
     });
     trainTally();
   })();
+
+  // A conversation in the file: exchanges sent while the box is ticked share
+  // an id and count their turns from 1. New conversation, a reload, or the box
+  // changing either way starts the next one.
+  function trainThread() { if (train) { train.conv = null; train.turn = 0; } }
+
+  function trainTurn(entry) {
+    if (!train || !train.multi.checked) return;
+    if (!train.conv) train.conv = new Date().toISOString().replace(/\D/g, "").slice(0, 14) + "-" + Math.random().toString(36).slice(2, 6);
+    entry.conversation = train.conv; entry.turn = ++train.turn;
+  }
 
   function store(mode) { return train.db.transaction("exchanges", mode).objectStore("exchanges"); }
 
@@ -290,7 +320,7 @@
         his.end = chat.hist.length;
         var entry = { at: new Date().toISOString(), model: card.name || "", seed: card.seed, typed: typed, read: read.text,
                       reply: ids.length ? his.body.textContent : "", expected: "" };
-        log.push(entry); arrow(his, entry); tally(); trainKeep(entry);
+        trainTurn(entry); log.push(entry); arrow(his, entry); tally(); trainKeep(entry);
         busy = false; lock(false); refresh(); follow();
         if (refocus) input.focus();
         return;
@@ -307,6 +337,7 @@
   function fresh() {
     epoch++;
     shut(true);
+    trainThread();
     chat.reset();
     rows = []; lines.textContent = ""; input.value = "";
     busy = false; lock(false); say(""); input.removeAttribute("aria-invalid");
