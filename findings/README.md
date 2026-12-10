@@ -271,6 +271,156 @@ citation in the tree resolving to one that exists.
 | 238 | [He writes worst exactly where he reads worst, message by message](238-the-260m-writes-badly-on-the-messages-he-reads-worst-auc-0-71-and-0-71-inside-category-message-length-explains-none-of-it-and-at-5m-the-link-is-near-chance-0-54.md) |
 | 239 | [The count book judges replies a little, and picks no better](239-the-count-book-judges-his-replies-at-auc-0-65-and-its-pick-reads-206-of-248-against-the-plain-beams-205-paired-13-to-12-it-reads-topic-and-not-stance.md) |
 | 240 | [Real exchanges around "never mind" taught the 5M nothing measurable](240-two-speaker-subtitle-exchanges-around-never-mind-maybe-hmm-at-half-a-percent-leave-the-5m-inside-its-band-on-seen-and-unseen-wordings-and-it-writes-no-fitting-reply.md) |
+| 241 | [A rule for common answers fixes the stock answers, not the score](241-taking-a-common-answers-usual-pull-off-the-book-drops-sad-and-long-from-34-to-19-and-leaves-the-wishes-level-and-the-betting-book-swaps-them-for-romantic.md) |
+| 242 | [Counting builds a net in a minute that trained ones still beat](242-a-net-counted-in-under-a-minute-reads-25-percent-next-word-against-the-trained-5ms-34-and-a-dozen-one-pass-additions-land-within-a-point.md) |
+| 243 | [A trained layer on counted facts fixes pronouns, not depth](243-a-trained-chooser-on-the-frozen-counted-net-lifts-he-she-from-72-to-87-and-a-second-layer-stacked-on-it-costs-nothing-and-buys-nothing-over-the-extra-steps.md) |
+| 244 | [A wider window helps recall only when training keeps whole conversations](244-the-block-pilot-a-2048-window-recalls-a-note-20-turns-back-only-when-training-windows-start-at-the-conversation-and-follow-ups-fail-on-the-label-not-the-reach.md) |
+| 245 | [Fixing the follow-up label teaches the label, not the move](245-labelling-every-c1-follow-up-follow-teaches-the-label-on-two-seeds-but-a-held-out-what-about-x-still-does-not-compose-and-acknowledgements-catch-the-label.md) |
+| 246 | [Pre-freeze data check: acks fixed, follow-ups unmoved, small talk worse](246-pre-freeze-bundle-acknowledgements-read-as-chat-on-both-seeds-wider-compose-wording-composes-nothing-and-small-talk-answers-fall-13-14-to-3-4.md) |
+| 247 | [Hand-backs answered again; a chat turn between still blocks follow-ups](247-fixed-bundle-small-talk-answers-recover-to-12-16-of-48-hand-backs-answered-about-himself-but-follow-ups-past-a-chat-turn-still-compose-10-17.md) |
+| 248 | [The last: line triples follow-ups, but he copies it unswapped](248-last-line-triples-follow-ups-to-52-and-32-of-252-short-of-56-he-copies-the-line-and-drops-the-new-entity-on-an-unseen-carrier.md) |
+| 249 | [Fresh names lift follow-ups at one seed; the copy grabs "what"](249-fresh-c1-names-double-what-about-at-one-seed-and-lift-same-for-to-92-percent-at-both-the-runtime-copy-adds-23-40-points-but-copies-what-or-about-on-a-third.md) |
+| 250 | [Choosing among places, the count book is no clear win; nothing stops](250-the-count-book-picks-117-of-232-places-level-by-its-rule-under-the-260m-and-no-reader-has-a-stop.md) |
+| 251 | [Thirty-eight times the text leaves the count book's choosing flat](251-a-book-of-the-260ms-own-5b-tokens-picks-128-of-232-flat-by-its-rule-and-reads-the-wishes-44-of-96-while-the-cue-alone-reads-146.md) |
+| 252 | [Five billion tokens count into a net in 25 seconds, gaining little](252-the-counted-net-builds-from-2-8-billion-words-in-25-seconds-and-reads-the-next-word-0-291-against-0-276-for-a-38th-of-the-text.md) |
+| 253 | [Tokens become the book's word stream in a minute, identical](253-the-token-file-becomes-the-books-word-stream-on-the-card-in-61-seconds-identical-word-for-word-and-with-its-vocabulary-in-74.md) |
+| 254 | [Voting rules and rare runs lift the counted net eleven points](254-how-the-counts-vote-copy-and-rare-runs-lift-the-counted-net-from-0-297-to-0-414-and-its-web-gain-carries-recall.md) |
+| 255 | [Counting runs of word kinds lifts the counted net where runs fail](255-counting-runs-of-word-classes-lifts-the-counted-net-1-4-web-points-on-400m-words-and-4-0-on-1-2b-most-where-no-run-was-met.md) |
+| 256 | [Three sizes of word kinds bring the counted net near the 260M](256-three-sizes-of-word-classes-lift-the-counted-net-to-0-482-and-0-421-on-fresh-text-against-the-260ms-0-521-and-0-373-its-web-lead-at-matched-runs.md) |
+| 257 | [A small attention head adds nothing to the counted net on chat](257-a-small-attention-head-choosing-from-the-counted-nets-shortlist-reads-0-492-on-held-out-chat-the-net-alone-0-493-the-260m-0-644.md) |
+| 258 | [Ten times the text lets a head lift the counted net](258-with-ten-times-the-chat-text-the-head-over-the-counted-nets-shortlist-reads-0-524-against-the-nets-0-493-and-the-head-alone-0-464.md) |
+| 259 | [At thirty times the text the counted net still carries the head](259-at-thirty-times-the-chat-text-the-head-over-the-counted-nets-shortlist-reads-0-545-the-head-alone-0-482-the-net-0-493.md) |
+| 260 | [A bigger head lifts the head alone, not the net and head](260-a-wider-or-deeper-head-does-not-lift-the-counted-net-and-head-on-chat-0-551-and-0-539-against-0-545-the-head-alone-gains-3-5.md) |
+| 261 | [Telling the head how sure the net is changes nothing](261-telling-the-head-the-counted-nets-match-state-does-not-lift-it-0-546-against-0-545-the-nets-whole-lead-lives-where-a-run-of-four-was-met.md) |
+| 262 | [Mixing the two heads lifts chat to 0.575](262-mixing-the-head-alone-with-the-head-over-the-counted-nets-shortlist-reads-0-575-on-held-out-chat-against-0-551-for-either-best.md) |
+| 263 | [Held-out chat was training text; fresh chat reads the mix at 0.269](263-held-out-chat-sits-six-times-in-the-training-stream-on-250-fresh-exchanges-the-mix-reads-0-269-and-the-260m-0-360.md) |
+| 264 | [Chat kept once and reply weighting leave fresh chat unchanged](264-heads-trained-on-chat-kept-once-and-weighted-to-replies-read-fresh-chat-as-before-0-249-against-0-253-the-mix-13-under-the-260m-on-replies.md) |
+| 265 | [Book and head barely read the message; their training chat was recited](265-the-book-and-head-barely-read-the-message-0-31-against-the-260ms-0-92-and-the-heads-training-chat-sits-in-the-books-text-at-0-61.md) |
+| 266 | [A message-aware head on 6M clean words matches like the book](266-a-message-aware-head-on-6m-words-of-chat-the-book-never-counted-matches-replies-at-0-252-every-head-on-that-little-text-sits-near-the-book.md) |
+| 267 | [Given context, the word head matches like the 20M; book adds nothing](267-with-three-exchanges-before-it-the-head-alone-matches-replies-at-0-608-beside-the-20ms-0-612-and-the-book-adds-nothing-to-matching.md) |
+| 268 | [Two fresh sets: word head ties the 20M; book costs matching](268-on-two-fresh-sets-and-six-lead-ins-the-word-head-ties-the-20m-and-the-book-added-to-it-buys-next-word-right-at-the-cost-of-matching-and-loss.md) |
+| 269 | [Pretrained on 500M stream words, the head beats the 20M](269-the-head-alone-pretrained-on-500m-words-of-the-stream-beats-the-20m-by-10-4-pooled-and-closes-a-third-of-the-gap-to-the-260m.md) |
+| 270 | [A learned book switch gains next words but raises log loss](270-a-learned-switch-adds-the-book-for-1-3-more-next-words-right-but-raises-log-loss-at-every-strength-on-fresh-chat.md) |
+| 271 | [A counted trigger table lifts next words, not message reading](271-a-counted-message-to-reply-trigger-table-adds-0-8-next-words-right-to-the-book-but-matching-only-by-topic-under-a-plain-overlap-floor.md) |
+| 272 | [Beyond copying, the message never moves the counted book's next word](272-beyond-copying-nine-counted-ways-to-read-the-message-never-move-the-books-next-word-on-fresh-chat-the-wider-list-and-the-copy-head-do.md) |
+| 273 | [The 260M's edge over the book is reading the message](273-on-the-books-own-next-word-places-the-260m-leads-by-0-92-fair-and-6-4-top-1-and-with-the-wrong-message-falls-to-the-books-level.md) |
+| 274 | [Turned down, the small wins let counted pages read the message](274-a-perfect-pointer-into-counted-conditional-pages-is-worth-half-the-260ms-message-gain-no-counted-chooser-finds-it-and-re-tuning-around-them-reads-6-257.md) |
+| 275 | [Weighed together, words tell good news from bad; scenes never helped](275-weighed-together-by-iterative-scaling-a-messages-words-tell-good-news-from-bad-on-four-fresh-sets-67-of-80-against-adding-61-and-no-scene-structure-helped.md) |
+| 276 | [Mined opener and question frames fit good news where counted chains failed](276-counted-chains-pick-which-stock-reply-and-break-when-they-build-one-mined-opener-and-question-units-chosen-apart-fit-good-news-12-of-20-where-chains-fit-4-to-7.md) |
+| 277 | [Over 100 fixed pairs, question choice costs four times the misread side](277-on-100-fixed-news-pairs-judged-blind-and-kept-the-frame-writer-fits-75-and-46-with-the-true-side-66-and-37-with-the-readers-and-its-own-question-choice-costs-four-times-the-misreads.md) |
+| 278 | [Shown negation turning news good, the counting network memorises the examples](278-a-counting-network-learns-no-negation-from-the-news-0-of-12-like-backprop-and-taught-40-sets-of-it-learns-the-taught-words-40-of-40-and-carries-to-no-new-word-0-of-12.md) |
+| 279 | [On real words, learned word features carry no taught turn, backprop included](279-learned-cards-behind-a-wall-carry-no-taught-turn-on-real-words-counting-and-backprop-alike-every-line-fires-and-the-relation-becomes-a-second-mood-channel.md) |
+| 280 | [Sharing credit makes counting match backprop; everyday words outvote the taught flip](280-counting-reads-news-as-well-as-backprop-once-each-word-shares-the-credit-and-a-taught-flip-forms-but-everyday-words-outvote-it-sealed-set-4-2-3-of-12.md) |
+| 281 | [Pointing that multiplies lifts taught tests, but no selective negation forms](281-pointing-that-multiplies-reads-taught-test-sets-8-of-12-to-5-and-a-sealed-set-3-to-2-and-its-negation-stays-shut-for-every-word-with-or-without-the-news-idioms.md) |
+| 282 | [Negation forms only when it is the only route; words limit reading](282-a-learned-negation-sign-forms-exact-and-selective-only-with-the-adder-closed-and-the-contrary-news-out-and-reads-no-better-because-sealed-words-carry-no-evidence.md) |
+| 283 | [Varied teaching passes a sealed set by covering more turners](283-teaching-each-meaning-five-ways-passes-a-counted-sealed-set-7-of-12-against-5-by-teaching-three-more-turners-while-shared-turners-tie-and-one-in-neither-turns-nothing.md) |
+| 284 | [Filtering cut chat pairs by word list changes nothing; most stay cut](284-dropping-the-chat-only-5ms-context-cut-pairs-by-word-list-reads-39-against-39-of-100-and-a-hand-read-finds-65-percent-of-what-it-kept-still-cut.md) |
+| 285 | [A one-word hook rule does not catch the chat 5Ms' failures](285-a-one-word-hook-rule-on-the-chat-pairs-does-not-catch-the-5ms-failures-and-the-hand-read-drifts-are-mostly-not-in-the-data.md) |
+| 286 | [A lookup of the training pairs predicts where the chat 5Ms fail](286-a-lookup-of-the-training-pairs-predicts-which-exam-messages-the-chat-5ms-fail-41-and-20-points-on-two-arms-strong-on-one-partial-on-the-other.md) |
+| 287 | [All-new words around a made-up word do not teach it better](287-teaching-a-made-up-word-with-all-new-words-around-it-does-not-beat-repeated-contexts-and-only-the-260m-can-be-read.md) |
+| 288 | [A 5M trained only on a 1,000-word world chats no better](288-a-5m-trained-only-on-a-thousand-word-world-writes-coherent-stories-and-chats-no-better-than-the-chat-only-5m.md) |
+| 289 | [A 1M reads a new message's mood but never says new names](289-a-1m-on-a-synthetic-texting-world-answers-new-sentence-shapes-and-new-things-in-the-right-mood-and-never-says-a-new-name.md) |
+| 290 | [A 1M copies names it has said, never names only read](290-a-1m-copies-any-name-it-has-said-however-rare-and-never-one-it-has-only-read.md) |
+| 291 | [A 1M copies never-seen spelt names; each seed learns half](291-a-1m-copies-a-never-seen-spelt-name-and-each-seed-learns-only-half-of-the-copy.md) |
+| 292 | [Three times the training gives one model the whole name copy](292-three-times-the-training-joins-the-two-halves-of-the-name-copy-at-both-seeds-200-of-200-new-names.md) |
+| 293 | [The long 1Ms' single opener was greedy decoding, not lost variety](293-the-long-1ms-one-phrase-opener-was-greedy-decoding-sampled-at-0-7-they-vary-and-still-copy-every-name.md) |
+| 294 | [Read on sense, the long 1Ms get every new name right](294-read-on-sense-the-long-1ms-make-sense-of-every-new-name-and-of-no-new-thing-they-name.md) |
+| 295 | [A 1M asks how it went, but not about new kinds](295-a-1m-learns-to-ask-how-it-went-but-never-asks-about-a-kind-no-question-showed.md) |
+| 296 | [A question that names nothing doesn't save unfamiliar kinds](296-a-fallback-question-chosen-before-the-word-slot-does-not-rescue-a-kind-he-cannot-name.md) |
+| 297 | [A way out at the gap is taken where words are missing](297-a-way-out-placed-at-the-gap-is-taken-where-the-word-is-missing.md) |
+| 298 | [Way outs at every noun mend reactions but blur asking](298-a-way-out-at-every-noun-mends-reactions-but-blurs-asking.md) |
+| 299 | [Kind-neutral ways out lose the uncertainty signal at both seeds](299-kind-neutral-ways-out-lose-the-uncertainty-signal-at-both-seeds.md) |
+| 300 | [Version 6's selective way out holds at four seeds; version 8's never](300-version-6-s-selective-way-out-holds-at-four-seeds-version-8-s-at-none.md) |
+| 301 | [Reaction ways out keep the question's way out selective](301-reaction-ways-out-keep-the-question-s-way-out-selective.md) |
+| 302 | [Dropping five question ways out leaves three seeds of four selective](302-dropping-five-question-ways-out-leaves-the-way-out-selective-at-three-seeds-of-four.md) |
+| 303 | [Neither of version 8's last two ways out breaks the signal alone](303-neither-of-version-8-s-last-two-ways-out-breaks-the-signal-alone.md) |
+| 304 | [Version 8's design weakens the way out; the corpus draw moves it](304-version-8-s-design-weakens-the-way-out-and-the-corpus-draw-moves-it.md) |
+| 305 | [One trained sentence carried the way out into an unseen frame](305-one-trained-sentence-carried-the-way-out-into-an-unseen-frame.md) |
+| 306 | [Putting back one sentence restores the way out in the unseen frame](306-putting-back-one-sentence-restores-the-way-out-in-the-unseen-frame.md) |
+| 307 | [Sharing a use does not carry the way out to another opener](307-sharing-a-use-does-not-carry-the-way-out-to-another-opener.md) |
+| 308 | [Greetings read the conversation, but distance became a shortcut](308-greetings-read-the-conversation-but-distance-became-a-shortcut.md) |
+| 309 | [Matching the distance in both cases removes the shortcut](309-matching-the-distance-in-both-cases-removes-the-shortcut.md) |
+| 310 | [A simpler, wider voice stays sensible and reads fresher](310-a-simpler-wider-voice-stays-sensible-and-reads-fresher.md) |
+| 311 | [A wider reaction pool doubles freshness and stays sensible](311-a-wider-reaction-pool-doubles-freshness-and-stays-sensible.md) |
+| 312 | [Thanks, goodbyes and offer answers install; a bare yes becomes an acceptance](312-thanks-goodbyes-and-answers-to-his-offers-install-and-a-bare-yes-becomes-an-acceptance.md) |
+| 313 | [A yes or no reads his question, and world chats run clean](313-yes-and-no-after-his-questions-read-the-question-and-world-chats-run-clean.md) |
+| 314 | [Small talk said alone installs, and real chats reach 80](314-small-talk-said-alone-installs-and-real-chats-reach-80.md) |
+| 315 | [Questions about him install, but the name header breaks his copying](315-questions-about-him-install-but-the-name-header-breaks-his-copying.md) |
+| 316 | [Saying an unseen name breaks copying; a header alone rarely does](316-saying-a-name-he-cannot-see-breaks-copying-a-header-alone-rarely-does.md) |
+| 317 | [Keeping his name near its header does not fix copying](317-keeping-his-name-near-its-header-does-not-fix-copying.md) |
+| 318 | [A budget grown with the world restores his name and his copying](318-a-budget-grown-with-the-world-gives-him-his-name-and-his-copying-back.md) |
+| 319 | [Bait shows he copies the nearest name and answers the opener](319-bait-shows-he-copies-the-nearest-name-and-answers-the-opener.md) |
+| 320 | [Names not his install, but each new template brings its own shortcut](320-names-that-are-not-his-install-but-each-new-template-brings-its-own-shortcut.md) |
+| 321 | [One fixed name and a two-part rule close most shortcuts; one remains](321-a-fixed-name-and-one-two-part-rule-close-most-shortcuts-a-name-between-still-wins.md) |
+| 322 | [He remembers past other names, binds no species; start windows change nothing](322-he-remembers-past-other-names-but-binds-no-species-and-start-windows-change-nothing-at-this-length.md) |
+| 323 | [Practice binds species, a kept shape returns; one opener still decides](323-enough-practice-binds-the-species-and-a-kept-shape-comes-back-but-do-you-have-still-follows-the-opener.md) |
+| 324 | [New sentences appear only at trained seams; 27 of 28 make sense](324-new-sentences-appear-only-after-a-trained-seam-and-27-of-28-make-sense.md) |
+| 325 | [A seam-joined reason carries to held things (90%); memory items slip](325-a-reason-joined-at-a-seam-carries-to-held-things-90-percent-but-memory-items-slip.md) |
+| 326 | [Held piece-pairs come out 6-11x rarer than trained ones; food is fixed](326-held-piece-pairs-come-out-6-to-11-times-rarer-than-trained-ones-and-food-is-fixed.md) |
+| 327 | [A shared reaction skips its held kind, leaks into a held thing](327-a-shared-reaction-stays-out-of-its-held-kind-but-leaks-into-a-held-thing.md) |
+| 328 | [Thousands of uses in another family do not open a held cell](328-thousands-of-uses-in-another-family-do-not-open-a-held-cell.md) |
+| 329 | [Taught in two families, "not" turns new ones; one frame stays shut](329-taught-in-two-families-not-turns-new-families-frames-and-a-verb-but-i-am-not-sad-stays-shut.md) |
+| 330 | [Words widened 2.5 times: copying holds, thin words fail, name memory slips](330-words-widened-2-5-times-copying-holds-thin-words-fail-name-memory-slips.md) |
+| 331 | [Taught that order decides, he reads only the word beside "now"](331-taught-that-order-decides-he-reads-only-the-word-beside-now.md) |
+| 332 | [He copies the word better as his held-out loss gets worse](332-he-copies-the-word-better-as-his-held-out-loss-gets-worse.md) |
+| 333 | [Read blind, a hundred passes is enough and three hundred adds nothing](333-read-blind-a-hundred-passes-is-enough-and-three-hundred-adds-nothing.md) |
+| 334 | [A model four times larger copies the user's thing no better](334-a-model-four-times-larger-copies-the-users-thing-no-better.md) |
+| 335 | [Advice made for each thing does not make him copy the thing](335-advice-made-for-each-thing-does-not-make-him-copy-the-thing.md) |
+| 336 | [A ring of uncounted things makes him swap more, not copy](336-a-ring-of-uncounted-things-makes-him-swap-more-not-copy.md) |
+| 337 | [An added ring costs nothing, and a larger model memorises instead](337-an-added-ring-costs-nothing-and-a-larger-model-memorises-instead.md) |
+| 338 | [A deck twice as wide lets the larger model pay](338-a-deck-twice-as-wide-lets-the-larger-model-pay.md) |
+| 339 | [Two in three counted thing swaps were not swaps](339-two-in-three-counted-thing-swaps-were-not-swaps.md) |
+| 340 | [Wider pools at the same words read the same](340-wider-pools-at-the-same-words-read-the-same.md) |
+| 341 | [Taking the likeliest word fixes a fifth of his wrong replies](341-taking-the-likeliest-word-fixes-a-fifth-of-his-wrong-replies.md) |
+| 342 | [The larger model carries three times the words at no cost](342-the-larger-model-carries-three-times-the-words-at-no-cost.md) |
+| 343 | [His data recites a third; his own part is the opening line](343-his-data-recites-a-third-and-what-is-his-is-the-opening-line.md) |
+| 344 | [At one size, each extra layer reads a little cleaner](344-two-layers-are-too-few-and-four-and-seven-read-the-same.md) |
+| 345 | [Spelt unknown words start right and end as a word he knows](345-spelt-unknown-words-start-right-and-end-as-a-word-he-knows.md) |
+| 346 | [Practice on invented words lets him copy a few never-seen words](346-practice-on-invented-words-lets-him-copy-a-few-never-seen-words.md) |
+| 347 | [Fresh words each pass teach him to copy never-seen words](347-fresh-words-each-pass-teach-him-to-copy-never-seen-words.md) |
+| 348 | [Running his layers twice adds steps, not storage, and no cleaner replies](348-running-his-layers-twice-adds-steps-not-storage-and-no-cleaner-replies.md) |
+| 349 | [Four in five of his extra openers are recall, not the pools](349-four-in-five-of-his-extra-openers-are-recall-not-the-pools.md) |
+| 350 | [Fewer passes barely cut his recall and cost no clean replies](350-fewer-passes-barely-cut-his-recall-and-cost-no-clean-replies.md) |
+| 351 | [Fresh replies every pass end his recall but expose the pools](351-fresh-replies-every-pass-end-his-recall-but-expose-the-pools.md) |
+| 352 | [The generator's own replies read clean, so the gap is his](352-the-generators-own-replies-read-clean-so-the-gap-is-his.md) |
+| 353 | [The smaller model still carries 737 words; the larger reads cleaner](353-the-4x128-still-carries-the-deck-at-737-words-but-the-8x128-reads-cleaner.md) |
+| 354 | [Two slots are a table at ten and compose at thirty](354-two-slots-are-a-table-at-ten-a-slot-and-compose-at-thirty.md) |
+| 355 | [The widened deck recites less, but its narrow slots are tables](355-the-widened-deck-recites-less-but-its-narrow-slots-are-tables.md) |
+| 356 | [Twenty-five phrases a slot lift the seam fivefold, not to composing](356-twenty-five-phrases-a-slot-lift-the-seam-fivefold-not-to-composing.md) |
+| 357 | [Wide seams hold like narrow ones, and the garble is elsewhere](357-wide-seams-hold-like-narrow-ones-and-the-garble-is-elsewhere.md) |
+| 358 | [A comma between two clauses doubles the seam](358-a-comma-between-two-clauses-doubles-the-seam.md) |
+| 359 | [Most of his garble is the dice: greedy cuts it four fifths](359-most-of-his-garble-is-the-dice-greedy-cuts-it-four-fifths.md) |
+| 360 | [At greedy the larger model still garbles less: size holds](360-at-greedy-the-larger-model-still-garbles-less-size-holds.md) |
+| 361 | [At greedy the widened deck reads worse: width costs](361-at-greedy-the-widened-deck-reads-worse-width-costs.md) |
+| 362 | [A cleaner deck reads the same at the model](362-a-cleaner-deck-reads-the-same-at-the-model.md) |
+| 363 | [He says one thing's line for another, or bridges a rare middle](363-he-says-one-things-line-for-another-or-bridges-a-rare-middle.md) |
+| 364 | [General lines cut his wrong replies on ten rules](364-general-lines-cut-his-wrong-replies-on-ten-rules.md) |
+| 365 | [On ten more rules, general lines cut wrongs, not awkward](365-on-ten-more-rules-general-lines-cut-wrongs-not-awkward.md) |
+| 366 | [Dice only at the forks: min-p gives variety back at greedy's garble](366-dice-only-at-the-forks-min-p-gives-variety-back-at-greedys-garble.md) |
+| 367 | [He reacts to a detail the user said, on pairs never trained](367-he-reacts-to-a-detail-the-user-said-even-on-pairs-never-trained.md) |
+| 368 | [He copies a new person into a fitting reaction](368-he-copies-a-person-never-seen-as-a-detail-into-a-fitting-reaction.md) |
+| 369 | [Tidying a typed line reads like the deck line](369-tidying-a-typed-line-reads-like-the-deck-line.md) |
+| 370 | [Trained on typed lines, he reads them nine points under deck lines](370-trained-on-typed-lines-he-reads-them-nine-points-under-the-deck-line.md) |
+| 371 | [Twelve situations, read blind: he meets everyday lines and misses the rest](371-twelve-situations-read-blind-he-meets-everyday-lines-and-misses-the-rest.md) |
+| 372 | [He learns to greet and to admit, and over-admits on everyday words](372-he-learns-to-greet-and-to-admit-and-over-admits-on-everyday-words.md) |
+| 373 | [Known feeling words and true fragments halve his wrong admissions](373-known-feeling-words-and-true-fragments-halve-his-wrong-admissions.md) |
+| 374 | [Best of five at chat time halves his garble](374-best-of-five-at-chat-time-halves-his-garble.md) |
+| 375 | [Everyday verbs are learned, and not felt on stranger lines](375-everyday-verbs-on-the-rules-that-answer-them-are-learned-and-not-felt-on-stranger-lines.md) |
+| 376 | [The verbs placed where they live stay learned and reach no stranger](376-the-everyday-verbs-placed-where-their-verbs-live-stay-learned-and-move-no-stranger-line.md) |
+| 377 | [A lowered capital reaches no bare past: the line start is spelt](377-soft-capitals-reach-no-bare-past-because-a-line-start-word-is-its-own-piece.md) |
+| 378 | [Given its mid-line piece, a bare past opening is understood](378-a-spelt-opening-word-given-as-its-mid-line-piece-is-understood-but-a-lowered-wh-question-word-is-not.md) |
+| 379 | [Three hundred natural lines: two readers agree, noise is twenty of 600](379-three-hundred-natural-lines-read-by-two-blind-readers-set-the-baseline-and-a-noise-floor-of-twenty-in-600.md) |
+| 380 | [Picking his naming admission leads; adding words moves almost nothing](380-picking-his-naming-admission-leads-the-ceilings-and-adding-words-moves-almost-nothing.md) |
+| 381 | [Picking his naming admission gains, mostly by admitting words everyone knows](381-picking-his-naming-admission-gains-mostly-by-admitting-words-everyone-knows.md) |
+| 382 | [The voice sounds human and keeps his page rate; reading caps it](382-the-voice-sounds-human-and-keeps-his-page-rate-reading-caps-it.md) |
+| 383 | [A per-situation voice reads human and reads natural lines no worse](383-a-per-situation-voice-reads-human-and-reads-natural-lines-no-worse.md) |
+| 384 | [A quarter of his replies admit; recited beat built two to one](384-a-quarter-of-his-replies-admit-recited-beat-built-two-to-one.md) |
+| 385 | [Wider lines and more moods end giving up, not misreading](385-wider-lines-and-more-moods-end-giving-up-not-misreading.md) |
+| 386 | [Counting words reads moods as well as he does](386-counting-words-reads-moods-as-well-as-he-does.md) |
+| 387 | [Level parts: he answers far more strangers and composes a little](387-level-parts-he-answers-far-more-strangers-and-composes-a-little.md) | The person's side rebuilt from parts level across moods (`WF_PARTS=1`: 529 bases x 12 operators, 20 reply kinds, 10,000 rows a pass on the voice2 stack). On 179 fresh stranger lines giving up falls 39.3 -> 16.4% and replies on the line's side of glad / sorry double (25.5 -> 51.0%, all picks, balanced), but among signed picks he is no more often right (65.6 against 63.1) and on operator forms held out whole he reads 65.3 against a word-counter's 50.0 and a bar of 70: he composes a little, unevenly (did not 81.5, is not 46.7). Replies trail the control on sounding human (61-64 of 90 against 84-87 on a blind row sheet) and by-heart rises 19 points. Dose and levelling are not separated; the blind verdict rows were not read. Nothing adopted. |
+| 388 | [Five times the steps: the operator flip arrives late](388-five-times-the-steps-the-operator-flip-arrives-late.md) | 387's parts deck unchanged, trained 5x longer (44,815 iterations against the passes rule's 8,963; three seeds; Murty et al. 2023's structural grokking). Operator forms held out whole read 78.1% right side against 387's 65.3 and the bar of 70, every seed 76.8+; is not / has not 46 -> 70 pooled, flips 58.9 -> 73.4. The gain is late (56.6 at 8,960, 78.1 at the end, still climbing) and survives a second decode draw (63.3 -> 78.5). On fresh stranger lines he is right among signed picks 71.9 against 65.6 and a word-counter's 66.7, giving up 15.1. Price: by heart 69.0 -> 75.8, and good news read as bad a little more often. The passes rule stopped training before the rule was found. Nothing adopted. |
+| 389 | [Two-part replies: he builds new pairs, but they land less](389-two-part-replies-he-builds-new-pairs-but-they-land-less.md) | 387's parts deck with every family reply rebuilt as 'reaction, question' from 27,735 pairs, a quarter never trained, no whole reply repeated more than 46 times (was 250); 44,815 iterations, three seeds, against 388's long runs. 23.1% of his two-slot replies are pairs he never saw (bar 10%); by heart over N + O 75.8 -> 25.1; held operator forms 82.5 against 78.1, right kind 67.7 against 47.5; set Q signed 71.3 against 71.9. Fails on sense: never-trained pairs read on the page and sendable 22 of 40 blind against 31 of 40 for trained ones -- about half the misses are the wrong side, a third a catch-all question that does not fit the event. Nothing adopted. |
+| 390 | [Reading first: he follows his read, and events are the weak step](390-reading-first-he-follows-his-read-and-events-are-the-weak-step.md) | 389's two-slot deck with a read written before every reply (the event's own mood, the operator, the whole: 'bad, did not, good'; on <|obs|>, tokenizer unchanged), three seeds at 389's length. He follows his read on 99.9% of replies, and 169 of 170 wrong-side replies follow a wrong read. Reading is not better (held operator forms 82.2 against 82.5, set Q 71.9 against 71.3; bars 86 / 75), but the read's columns place the failure: operator named 94%, combining right 95% when the steps are right, the event's own mood 80% -- and on strangers' lines the read gets the mood 51.5%, a quarter of bad news read 'plain'. What he lacks is which events are good or bad, not operators. Nothing adopted. |
 
 Design decisions that are not findings live in
 [DESIGN-NOTES.md](../DESIGN-NOTES.md). Results from *outside* this project — read but

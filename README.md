@@ -26,7 +26,7 @@ cites and the ones that cite it. It is built from this repo's own files, in
 
 ## Start here
 
-You don't need to read 241 findings. These are the ones I'd point anyone to
+You don't need to read 391 findings. These are the ones I'd point anyone to
 first, grouped by what they taught me.
 
 ### Models take the cheapest route the data allows
@@ -137,7 +137,7 @@ a claim about the model.
 
 | Folder | What it is |
 |---|---|
-| [`findings/`](findings/) | All 241 findings. [`findings/README.md`](findings/README.md) is the full index, one plain headline each. |
+| [`findings/`](findings/) | All 391 findings. [`findings/README.md`](findings/README.md) is the full index, one plain headline each. |
 | [`GLOSSARY.md`](GLOSSARY.md) | Every in-house word the findings use, one sentence each. |
 | [`harness/`](harness/) | The runtime: the server, tool backends, the local web app ("the studio"), the voice client, and the evaluation suites. |
 | [`corn/`](corn/) | The parts of the model code the runtime needs: the model, decoding, tools, and the answer reader. |

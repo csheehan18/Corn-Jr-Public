@@ -1465,3 +1465,909 @@ The WS-B pilot, `nano20m_v3_extract` x2 against `nano20m_v3` x2, **27 of 27 pre-
 [Two-hundred-and-fortieth finding](240-two-speaker-subtitle-exchanges-around-never-mind-maybe-hmm-at-half-a-percent-leave-the-5m-inside-its-band-on-seen-and-unseen-wordings-and-it-writes-no-fitting-reply.md)
 
 **Can a 5M learn what a short turn like "never mind", "maybe" or "hmm" does -- so that reworded ones it never saw ("forget it", "perhaps", "um") read right too -- from real exchanges around them?** Not at this dose. Two 5Ms read half a percent of their training as real two-speaker film-subtitle exchanges around such turns, against two reading the same amount of ordinary short exchanges. On thirty-six hand-written situations where only the short turn decides the fitting reply, neither the wordings they were shown nor the reworded ones moved past the spread of ten ordinary 5Ms, and none of the four wrote a single fitting reply (0 of 144, read blind). The first batch of subtitle exchanges failed its own quality check (14 of 50 were real replies, because plain subtitles do not say who is speaking) and was replaced, before any training, by exchanges marked as two speakers (31 of 50). The shipped 260M reads the same items at 0.75 and 0.64, and reads the reworded turns better with his own preceding line removed (0.78). Licenses: the lookup-or-inference question is not answered here, because nothing was learned to compare; it needs more real two-speaker data or the 260M.
+
+## 241 — A rule for common answers fixes the stock answers, not the score
+
+[Two-hundred-and-forty-first finding](241-taking-a-common-answers-usual-pull-off-the-book-drops-sad-and-long-from-34-to-19-and-leaves-the-wishes-level-and-the-betting-book-swaps-them-for-romantic.md).
+
+**Does a second count rule for commonness -- each label's usual pull taken off, each voter heard by how picky it is -- lose the book's stock answers without costing the ruler read?** Half. With the usual pull off, `sad` and `long` fall from 34 picks to 22 (19 with both rules) for 12 asked, and the wishes stay level (48-50 of 96 against 51) because the same subtraction costs the common answers that were asked for (`social` 0 of 4, `educational` 3 of 8). The margin gets better at telling right from wrong (AUC 0.78 against 0.67). Picky voters alone, the cell the settings half chose, read 29 stock picks, 49 wishes and 92 of 141 fields against 97: they turn up lines met once. The betting book wins held-out bets at 0.522 against 0.195, drops `sad` and `long` to 10 and reads the wishes worse (44), picking `romantic` 50 times for 24. The wrong `long` picks left are all walks: the label is common for the topic, which is the next read.
+
+## 242 — Counting builds a net in a minute that trained ones still beat
+
+[Two-hundred-and-forty-second finding](242-a-net-counted-in-under-a-minute-reads-25-percent-next-word-against-the-trained-5ms-34-and-a-dozen-one-pass-additions-land-within-a-point.md).
+
+**How far does a net get whose every weight is counted, with no training step?** To a quarter of next words. Finding 221's count book, given counted word-order tables, exact runs of three and four words and a memory of recent words, reads 25.1-25.3% of 5,000 held-out next words (committed) against the trained 5M's 33.7% and the 20M's 36.6% on the same text, and 77-79% on he/she against 92-93% (probe only). It is 36M stored numbers, builds in 37 s, and runs on the processor. About a dozen further one-pass additions -- word groups, two counted attention heads, a correcting layer, punctuation, borrowing through nearest neighbours, a layer solved by least squares -- each land within a point of 25%. Mixed into a trained model it adds 0.9 points to the 5M and 0.2 to the 20M, only where the last three words had been met. The one clear mover was the solved layer repeated over 60 passes, 25.1% to 26.7% and still rising. Everything but the committed benchmark is a scratch read from `scripts/booknet/`, not saved.
+
+## 243 — A trained layer on counted facts fixes pronouns, not depth
+
+[Two-hundred-and-forty-third finding](243-a-trained-chooser-on-the-frozen-counted-net-lifts-he-she-from-72-to-87-and-a-second-layer-stacked-on-it-costs-nothing-and-buys-nothing-over-the-extra-steps.md).
+
+**Does a small trained part on the frozen counted net close the gap counting could not, and do such layers stack?** Pronouns yes, depth not yet. A trained chooser over 28 earlier words, fetching counted lines, lifts he/she from 72.1% to 80.9-82.5%; with a trained value 86.8-87.1%, against the trained 5M's 92.2%. Rebuilt so a layer starts at exactly the scores below it and the layer below is frozen, one layer reads 27.5-27.9% next word and two, after a joint pass, 28.8-28.9% -- level with both fitted together and with one layer given the same steps. Stacking one at a time costs nothing; the second layer bought no more than the extra steps. Two seeds, committed.
+
+## 244 — A wider window helps recall only when training keeps whole conversations
+
+[Two-hundred-and-forty-fourth finding](244-the-block-pilot-a-2048-window-recalls-a-note-20-turns-back-only-when-training-windows-start-at-the-conversation-and-follow-ups-fail-on-the-label-not-the-reach.md).
+
+**Does a 2048 training window buy depth at nano, and at what cost?** Only for recall, and only aligned. Six 20M runs on the v5 1.0 corpus: unaligned, a wider block recalls a note worse (30 -> 24 -> 15 of 36 at depth 0); with windows snapped to the conversation's start and the slice at 10%, 2048 recalls 28-30 of 36 to depth 6 and 21/15/18 at 10/15/20 turns back, against 4/3/4 unaligned. Follow-ups ("what about Spain?") fail everywhere because he labels them `ask` not `follow`; with the corpus's label the same model composes 46 of 50. The copy rows hold by outcome; by the registered rule's letter `temporal.route` falls, every miss but two a corpus-taught call resolving to the right date. `run_all` on a v5 nano checkpoint: 72 of 76 after a runtime fix (the v5 decline's owner-only refusal).
+
+## 245 — Fixing the follow-up label teaches the label, not the move
+
+[Two-hundred-and-forty-fifth finding](245-labelling-every-c1-follow-up-follow-teaches-the-label-on-two-seeds-but-a-held-out-what-about-x-still-does-not-compose-and-acknowledgements-catch-the-label.md).
+
+**Does labelling every C1 follow-up `follow` (finding 244's cause) fix the follow-up?** The label, yes; the move, no. The render pass had written `follow` only on the turn-2 carrier words, so 63,805 of 73,518 gold follow-ups went out as `ask`, `note` or `send`; now all render `follow`. One aligned 2048 nano arm on the fixed slice, two seeds against P1's `2048_al` on two: `turn2.chain_ellipsis` under his own label 47 and 43 of 50 against 5 and 15. The held-out "what about Spain?" is labelled `follow` 345 and 143 of 360 against 0, but composed reads 56 and 0 of 252 at depths 0-6 against 19 and 41 -- he re-issues turn 1 or searches the literal words. The first seed's recall cost was one note decoded as `parts: note` and a routing habit the control shares. Real on both seeds: acknowledgements ("got it", "great") catch `follow` (1,125 and 643 of 2,376 against 0); the slice has none labelled `chat`. The controls' recall spans 206 and 144 at depths 0-6, so finding 244's 28-30 is the high seed. Next levers: follow-up wording variety, and acknowledgements labelled `chat`.
+
+## 246 — Pre-freeze data check: acks fixed, follow-ups unmoved, small talk worse
+
+[Two-hundred-and-forty-sixth finding](246-pre-freeze-bundle-acknowledgements-read-as-chat-on-both-seeds-wider-compose-wording-composes-nothing-and-small-talk-answers-fall-13-14-to-3-4.md).
+
+**Does the 1.0 data as it stands before the freeze fix what it was built to fix?** A nano bundle at two seeds against finding 245's follow arm: C1's ack split, C1's compose wording widened (24 -> 24 + 1,714 carriers), C10's dialogue slices and the varied read-back ask. Acknowledgements are fixed: after "got it" or "ok cool" the label is `chat` on 2,364 and 2,376 of 2,376 chat-filler turns, against `follow` on 1,125 and 643. The wider wording composes nothing: "what about X?" composes 21 and 15 of 252 at depths 0-6 against 56 and 0, and its `follow` label falls from 345 and 143 to 144 and 125 -- part of 245's label transfer was the short-turn default. Small talk got worse: replies that take the person's answer and go on (blind hand count) fall from 13 and 14 of 48 to 4 and 3; he turns the question back, the likeliest source C10's screen that keeps every `I` out of his lines (62% questions back), not separated in a bundle. Every hold row holds; recall 145 and 224 at depths 0-6. Next: the bundle without C10's dialogue slices, ~1.5 h of card; the follow-up's suspect is now reach past the turn between.
+
+
+
+## 247 — Hand-backs answered again; a chat turn between still blocks follow-ups
+
+[Two-hundred-and-forty-seventh finding](247-fixed-bundle-small-talk-answers-recover-to-12-16-of-48-hand-backs-answered-about-himself-but-follow-ups-past-a-chat-turn-still-compose-10-17.md).
+
+**Do finding 246's four fixes undo its small-talk fall and teach the follow-up past a chat turn?** The bundle again at two nano seeds, against both 245's follow arm and 246's bundle: C10's tokens from web (the unmarked SODA restored), the person's hand-back kept and answered from a hand-written pool built from parts (728 dialogues, `move: self`), all-question dialogues dropped (question after question 69% -> 27%), and a chat turn between 47.5% of C1's follow-ups and their lookup. Small talk comes back: replies that take the person's answer (blind hand count, all 288 re-marked under one rule) read 12 and 16 of 48 against the bundle's 4 and 4 and the control's 14 and 14 -- split against the registered 13+, the kill far off; on the two hand-back cases 10 and 12 of 16 against the control's 5 and 6, seed 1 writing `move: self` in the pool's voice and seed 2 answering in SODA's. The bridge composes nothing: "what about X?" 17 and 10 of 252 at depths 0-6, its kill met -- the follow-up past a chat turn is not a data-shape problem at nano scale; the next read is the 260M. Acks stay `chat`; recall and explicit each miss their hold at one seed. New: "good thanks, yourself?" is read as thanks on all six checkpoints.
+
+## 248 — The last: line triples follow-ups, but he copies it unswapped
+
+[Two-hundred-and-forty-eighth finding](248-last-line-triples-follow-ups-to-52-and-32-of-252-short-of-56-he-copies-the-line-and-drops-the-new-entity-on-an-unseen-carrier.md).
+
+**Does the runtime's `last:` line (D-A1.24), the latest lookup's query above every later `<|user|>`, make the follow-up compose?** Trained into finding 247's arm as the one change, at two nano seeds. It helps and is not the fix: "what about X?" composes 52 and 32 of 252 at depths 0-6 against the control's 17 and 10 -- 3x at both seeds, above the kill (21) and under the win line (56). No registered cost: explicit questions 330 and 311 of 360, every hold met at both seeds, chat fillers labelled `follow` split (0, 257). By hand the commonest miss is the line re-issued whole (`last: the capital of spain` -> "what about italy?" -> `the capital of spain`), and the composes sit on a few lexical pairs. The data never teaches the copy: all 54,196 web follow turns under a `last:` line in C1 swap one span. But "what about" is held out of C1 by design and no follow names a real country, so the row reads the line plus an unseen carrier -- finding 145's carrier-word wall. The separating probe, run (trained carriers "same for {e}?", "check {e}"): between by its registered rule -- the line adds ~20-30 of 252 over the control on every carrier at both seeds, a trained carrier lifts the control as much as the line arm, and which place pair composes barely moves with either (brazil -> kenya 15 of 21 cells on three of four arms; chile -> finland never on the line arms): a lexical prior, not a learned swap; the next read is the 260M. New: the line arms write a `last:` line of their own on 5-7% of turns (controls 0); built the same day as a runtime cut (`carryline.own_last_at`, wired into `split_emission`, the decode stop and the social path; `check_agent.py`), not a bind: all 599 sat after his say. It took them to 0, with composed moving -2 to +5 against a run-to-run spread of 2 measured on an identical re-serve. Then the owner's follow ban (a follow's search may not re-issue the last one, masked at the old name's first piece): null, +5/+2 and -1/-2 composed of 252 on "what about". Forced off the old name, his raw second choice is a new invented corpus-style name ("the capital of Halalvmar") on 68 of 90 and 18 of 19, the new place on 16 and 1. C1's follow slot installed a name-shape, not a copy from the person's line; the lever is C1's entities (real names beside invented, copied from the line), not the runtime.
+
+## 249 — Fresh names lift follow-ups at one seed; the copy grabs "what"
+
+[Two-hundred-and-forty-ninth finding](249-fresh-c1-names-double-what-about-at-one-seed-and-lift-same-for-to-92-percent-at-both-the-runtime-copy-adds-23-40-points-but-copies-what-or-about-on-a-third.md).
+
+**Do finding 248's two levers make the follow-up compose: fresh compose names in C1, and the runtime's ban-plus-copy?** Read on a wide grid of 60 place pairs (420 cases a serve). The weights are split. On the held-out "what about X?", seed 1 composes 246 of 420 against the control's 120. Seed 2 reads 70 against 107, flat (24% vs 25%) on the cases where turn 1 was answered. Its loss is a third of its first questions sent to the date tool. On the trained "same for X?" the fresh arm reads 92-93% at both seeds against 52-56%. The runtime copy lifts the control by 40 and 23 points but copies the carrier's own word ("the population of what") on 29% and 48% of fires, over its 10% cost line; refusing a copy that starts on a common word (a bpe8k id under 2,000, threshold read off C1) takes it to 355 and 270 of 420 with the new place copied on every fire. Forced off the old name, his second choice is the new place on 30% and 23% of fires (control 9%, 13%). The holds fall at one seed each: recall at seed 1 and explicit questions at seed 2, both to a date-tool misroute. A suspect is the fresh pool's 29 date words. Two more seeds and a carrier-aware copy are named.
+
+## 250 — Choosing among places, the count book is no clear win; nothing stops
+
+[Two-hundred-and-fiftieth finding](250-the-count-book-picks-117-of-232-places-level-by-its-rule-under-the-260m-and-no-reader-has-a-stop.md).
+
+**Can the count book choose the place that answers a wish, and say when none does?** Read on the batches where the small model fails to choose (a wish and two or three place descriptions), with the settings chosen on half the concepts and the other half read once. The book picks the answering place on 117 of 232 (0.50; chance 0.41). The two 20Ms that read the same text pick 102 and 101, so the book is ahead but not readably (paired p 0.21 and 0.16), and under its 0.55 line: level. The 100M picks 128 and the 260M 145, the 260M clearly ahead of the book. Nothing tells a batch that holds the answer from one that does not: the book reads 0.51 and every model 0.48 to 0.57, where 0.50 is a coin. The margin between first and second choice says a little about which picks are right (0.59). The cause is the pages and not the neutral words around the cue: with only the cue voting the book reads 0.56. A page holds a word in its commonest sense in this text, so "buzz" is the bee and "date" is the date tool, and "candlelit" was met five times. Where a word has one sense ("outdoors") the book beats every model shown. A page keyed on a word and its neighbour, and more text, are the two repairs named; neither is tried.
+
+## 251 — Thirty-eight times the text leaves the count book's choosing flat
+
+[Two-hundred-and-fifty-first finding](251-a-book-of-the-260ms-own-5b-tokens-picks-128-of-232-flat-by-its-rule-and-reads-the-wishes-44-of-96-while-the-cue-alone-reads-146.md).
+
+**Does a count book built from the 260M's own five billion tokens choose better than one built from 130 million?** No, at the settings fixed beforehand. It picks the answering place on 128 of 232 held-back batches where the small book picked 117 and the 260M 145, and on the other half it fell from 121 to 105, so over all 436 it reads 233 against 238 and the 260M's 273. It still cannot tell when no place answers (0.51, a coin). On the word-meaning test it reads 44 of 96 against the small book's 51 on the gated half, and level over all 192 (106 against 104). What the text did buy shows only when the venue word and the neutral tail are kept from voting: then the big book reads 265 of 436 against the small book's 244 and the 260M's 273, and its lines no longer rest on a handful of meetings. So the bigger book knows what the clue means about as well as the 260M; it does not know which words in a description are the clue, and every word votes. Two rules for weighting voters that need no label did not recover it on both halves. More text also sharpened each word's commonest sense without adding a second: "date" is still the calendar tool on ten million meetings. More text is closed for this book. The next read is who chooses the words that vote, with the small model marking the answering span and the book weighing it as the candidate. Nothing read was fresh, and the amount of text and its recipe changed together.
+
+## 252 — Five billion tokens count into a net in 25 seconds, gaining little
+
+[Two-hundred-and-fifty-second finding](252-the-counted-net-builds-from-2-8-billion-words-in-25-seconds-and-reads-the-next-word-0-291-against-0-276-for-a-38th-of-the-text.md).
+
+**Can the counted, untrained net be built from all five billion tokens quickly, and what does the extra text buy?** Yes on speed: every table for 2.8 billion words builds on the graphics card in 25 seconds, 340 million stored numbers in 2.1 GB, where the old builder took 37 seconds for a 38th of that and could not hold the whole text. A check against a plain loop passes. The text is streamed through the card in pieces and nothing larger than a piece is sorted. Little on accuracy: the full net names the next word 0.291 of the time on held-out text against 0.276 for the same builder on an even 38th of it, and 0.175 against 0.170 on web text alone. Memory limits forced the full net to keep only runs of three words met 80 times; at equal thresholds the extra text is worth four points. Where the text never held the exact run of three or four words, both nets read 0.15. The first control, the head of the file, turned out to be web text only, because the file is laid down source by source; it was replaced by an evenly spread sample and both are reported. The trained models were not read on these places. The 25 seconds starts from a cached word stream that still takes eight minutes to make once.
+
+## 253 — Tokens become the book's word stream in a minute, identical
+
+[Two-hundred-and-fifty-third finding](253-the-token-file-becomes-the-books-word-stream-on-the-card-in-61-seconds-identical-word-for-word-and-with-its-vocabulary-in-74.md).
+
+**Can the slow step before the counted net, turning five billion tokens into a stream of word ids, run on the graphics card without creating Python words?** Yes, and the output is identical. Tokens are expanded to bytes from a table, lower-cased by arithmetic, cut into words by the same apostrophe rule the regular expression uses, and each word becomes one 64-bit number that is looked up. The whole file takes 60.8 seconds where the two Python passes took 495, and not one of 2.8 billion words differs from the cached stream. Starting from the token file with no word list given, the same code finds the 20,000 commonest words, their exact counts and the totals, and writes the stream in 73.9 seconds, again identical. A first try at that stage stopped on its own check: sampling every 25th large piece missed three common words, because the file is laid down source by source; sampling a small chunk every million tokens fixed it. With the 25-second net build, token file to counted net is now about 100 seconds.
+
+## 254 — Voting rules and rare runs lift the counted net eleven points
+
+[Two-hundred-and-fifty-fourth finding](254-how-the-counts-vote-copy-and-rare-runs-lift-the-counted-net-from-0-297-to-0-414-and-its-web-gain-carries-recall.md).
+
+**How much better can the counted net guess the next word without any training of the network itself?** About eleven points, from 0.297 to 0.414 on mixed text and 0.185 to 0.297 on web text. The biggest single step was free: letting an exact match of three or four words speak without the weaker tables outvoting it. Keeping word runs met only three times, which the full net had to throw away for memory, made a slice of the text as good as the whole; and once rare runs are kept, more text keeps helping, which corrects finding 252. Copying what followed the last word earlier in the passage helped, most where the net knew least; runs of five and six words helped mixed text; tuning the sixteen numbers that turn counts into a guess, one set for each length of match, helped a little. Swapping in similar words, word vectors and a topic pull did not help. Part of the web gain on the largest slices is recall of pages that also sit in the held-out web text. Its writing stays on topic a little longer and stopped looping once copy was made to ignore its own words. None of it was pre-registered, and the instruments are unguarded.
+
+## 255 — Counting runs of word kinds lifts the counted net where runs fail
+
+[Two-hundred-and-fifty-fifth finding](255-counting-runs-of-word-classes-lifts-the-counted-net-1-4-web-points-on-400m-words-and-4-0-on-1-2b-most-where-no-run-was-met.md).
+
+**Can the counted net guess the next word where it never met the last few words together?** Better than before, by counting kinds of words instead of words. The 20,000 words are sorted into 1,024 groups by how they are used -- the 256 commonest alone, the rest clustered -- and the net counts what word followed runs of two to four groups. On 400 million words that lifts web text from 0.251 to 0.265 and mixed text from 0.365 to 0.375, and by 3 points where no exact run was met; on 1.2 billion words web text goes from 0.297 to 0.338, and the places with no exact run gain 7 points. The gain is in the rarer words, and the tables counted on whole groups did the work while those keyed on the exact last word barely voted. Both pre-registered tests held. On the way, the groups were first built on the graphics card, where two builds differ; the first read was on groups that were then deleted, and the record is a re-run on groups built the same way every time. The tuning also became ten times faster once its tables stopped filling the card.
+
+## 256 — Three sizes of word kinds bring the counted net near the 260M
+
+[Two-hundred-and-fifty-sixth finding](256-three-sizes-of-word-classes-lift-the-counted-net-to-0-482-and-0-421-on-fresh-text-against-the-260ms-0-521-and-0-373-its-web-lead-at-matched-runs.md).
+
+**Do several sizes of word group help, and where does the counted net then stand against a trained model?** Adding broad groups (128, carrying runs of up to six) and narrow ones (4,096) beside the 1,024 lifts the net on 1.2 billion words from 0.435 to 0.486 on mixed text and 0.338 to 0.412 on web text, most on the rarer words; the pre-registered test held on 400 million words. On stretches of the held-out text no earlier read had touched, it reads the same, 0.482 and 0.421. On those places the 260M trained on the same text reads 0.521 and 0.373 when, like the net, it only has to pick a word: the net is about four points under it on mixed text and five over it on web text. The web lead sits where the net matched a three- or four-word phrase, and part of it is memory of pages; where the net matched nothing, the 260M is ahead. The right word is in the net's top 64 guesses 85 to 90 times in 100.
+
+## 257 — A small attention head adds nothing to the counted net on chat
+
+[Two-hundred-and-fifty-seventh finding](257-a-small-attention-head-choosing-from-the-counted-nets-shortlist-reads-0-492-on-held-out-chat-the-net-alone-0-493-the-260m-0-644.md).
+
+**Can a small model that reads the whole conversation, choosing among the counted net's 64 best guesses, make it chat better?** Not after a minute of training on a million words of chat. On held-out chat the net alone names the next word 0.493 of the time and the net with the head 0.492; the same small model without the net reads 0.303, and the 260M trained on the same text 0.644. The net's shortlist had room -- the right word is in its top five 78 times in 100 and its top 64 96 times -- but the head learned to agree with the net. Read by hand, its replies are fluent chat that ends its turn properly and mostly ignores what was said, while the small model alone writes word salad and the 260M usually answers. The head memorised its training text within its first few hundred steps, so the likeliest cause is too little of it; the next test feeds it four and ten times more. The pre-registered test that the head beats the net failed. The same work made the net's shortlists 1.75 times faster and the trained models' reads 1.9 times faster, both checked to give identical answers.
+
+## 258 — Ten times the text lets a head lift the counted net
+
+[Two-hundred-and-fifty-eighth finding](258-with-ten-times-the-chat-text-the-head-over-the-counted-nets-shortlist-reads-0-524-against-the-nets-0-493-and-the-head-alone-0-464.md).
+
+**Was finding 257's head starved of text, and does more of it let the head improve on the counted net?** Yes to both. Trained on one, four and ten times as much chat, the small model choosing from the net's 64 best guesses names the next word on held-out chat 0.488, 0.507 and 0.524 of the time, against 0.493 for the net alone -- three points better at ten times, which passed the test written down before the run, and its lead grows with text. The same small model without the net climbs much faster, 0.306 to 0.464, but at ten times the text is still under what the net and model managed with the least text, so here the net is worth more than ten times the training text. Every model kept improving for longer as text was added, which is what starvation looks like when it is relieved. Read by hand, about half of its ten replies now answer what was said, against two at the start; the 260M, at 0.644, is still well ahead.
+
+## 259 — At thirty times the text the counted net still carries the head
+
+[Two-hundred-and-fifty-ninth finding](259-at-thirty-times-the-chat-text-the-head-over-the-counted-nets-shortlist-reads-0-545-the-head-alone-0-482-the-net-0-493.md).
+
+**With three times more chat again, does the small model catch up with the net it reads from?** No. Trained on thirty times finding 257's chat, the small model choosing from the net's 64 best guesses names the next word on held-out chat 0.545 of the time against the net's 0.493 -- five points better, as predicted. The same small model without the net reaches 0.482, still under the net alone and 6.3 points under the pair, the same gap as at ten times the text: the prediction that it would close to about four was wrong. Both models gained less for this tripling than for the tenfold before and both stopped long before their step limit, which points at the small model's size as the next limit. Read by hand, five of its ten replies answer what was said, as at ten times; the 260M, at 0.644, is ten points ahead.
+
+## 260 — A bigger head lifts the head alone, not the net and head
+
+[Two-hundred-and-sixtieth finding](260-a-wider-or-deeper-head-does-not-lift-the-counted-net-and-head-on-chat-0-551-and-0-539-against-0-545-the-head-alone-gains-3-5.md).
+
+**Does a bigger small model let the net and model pair improve on finding 259?** No. Made twice as wide, the small model alone gets three points better and for the first time beats the counted net alone (0.517 against 0.493), but the pair moves from 0.545 to 0.551, which is within noise; made twice as deep, the pair reads 0.539. So the pair's limit is not the small model's size but what it is given -- the net's shortlist, how much of the net it can see, or the net itself. At equal size the net is still worth about three and a half points to the model, down from six with the small one. The first wide run failed to train at the old learning rate and looked like the net making things worse; a lower rate fixed it. Read by hand, the pair answers three to five of ten openers at every size.
+
+## 261 — Telling the head how sure the net is changes nothing
+
+[Two-hundred-and-sixty-first finding](261-telling-the-head-the-counted-nets-match-state-does-not-lift-it-0-546-against-0-545-the-nets-whole-lead-lives-where-a-run-of-four-was-met.md).
+
+**Does it help the small model to be told how sure the counted net is at each word?** No: 0.546 against 0.545, in every kind of place. The model already reads the net's certainty from how its 64 scores spread. Splitting the test by what the net matched shows where the net is worth anything: three quarters of chat places continue a four-word run the net has counted, and there the net and model beat an equally strong model alone by four points; in the other quarter the model alone does as well or better. The net is a memory of runs it has seen, so a bigger net -- matching four-word runs in more places -- is where to look next.
+
+## 262 — Mixing the two heads lifts chat to 0.575
+
+[Two-hundred-and-sixty-second finding](262-mixing-the-head-alone-with-the-head-over-the-counted-nets-shortlist-reads-0-575-on-held-out-chat-against-0-551-for-either-best.md).
+
+**Can the small model that reads the counted net and the one that does not be combined?** Yes, and for free: blending their guesses, 60 % the one that reads the net and 40 % the other, names the next word on held-out chat 0.575 of the time, against 0.551 for the better of the two alone -- 2.4 points, decisively, with the blend chosen before the test was read. It helps in every kind of place, not only where the net is unsure, so the two simply make different mistakes. It is the counted net's best chat score so far, 6.9 points under the 260M. Read by hand, the blended replies answer about half of ten openers, the same as before: the score has risen across four findings and the replies have not.
+
+## 263 — Held-out chat was training text; fresh chat reads the mix at 0.269
+
+[Two-hundred-and-sixty-third finding](263-held-out-chat-sits-six-times-in-the-training-stream-on-250-fresh-exchanges-the-mix-reads-0-269-and-the-260m-0-360.md).
+
+**Was the held-out chat of the last six findings really unseen?** No. The chat source was too small for its share of the training mix, so it was read seven times, and the held-out part was cut from the seventh reading -- every held-out conversation is in the training text about six times, and nearly all of them were inside the windows the small models trained on. On 250 conversations written fresh, every model scores far lower: the counted net 0.229 instead of 0.493, the blended pair 0.269 instead of 0.575, and the 260M 0.360 instead of 0.644. The net still helps the small model on genuinely new chat, by about half as much as it seemed; the gain from widening the small model was memory; and the 260M's lead grows to nine points. The other conversation test file carries training copies too.
+
+## 264 — Chat kept once and reply weighting leave fresh chat unchanged
+
+[Two-hundred-and-sixty-fourth finding](264-heads-trained-on-chat-kept-once-and-weighted-to-replies-read-fresh-chat-as-before-0-249-against-0-253-the-mix-13-under-the-260m-on-replies.md).
+
+**Was the head on chat held back by the copies in its training text, and does weighting replies close the gap to the 260M on replies?** No to both. With every chat conversation kept once (a quarter of them were distinct), the head choosing from the counted net's list reads the 250 fresh exchanges at 0.249 against 0.253 before (p 0.34); weighting reply words three times moves replies +0.6 and messages -1.0, neither a hold. Mixed with the head alone, nothing moves (0.270 against 0.269). On reply words every mix stays about 13 points under the 260M. Read by hand, the reply-weighted head answers six of ten openers against four or five before -- too few to count.
+
+## 265 — Book and head barely read the message; their training chat was recited
+
+[Two-hundred-and-sixty-fifth finding](265-the-book-and-head-barely-read-the-message-0-31-against-the-260ms-0-92-and-the-heads-training-chat-sits-in-the-books-text-at-0-61.md).
+
+**Is the book-and-head line short of words, or of answering?** Of answering. Scored on whether a reply is likelier after its own message than after nine others, the 260M passes 0.916 of the 250 fresh exchanges, a small 20M chat model 0.608, and the book and heads only 0.22 to 0.37 -- a gap of 55 to 60 points where next-word accuracy showed 9. The book is not what is missing: it already lists the 260M's right word at 0.965 of the places the 260M gets right. And the head learned on text the book had by heart: 0.61 of its training places have a copy in the 400M book's counted text (0.84 in the 1.2B's), so it was taught to trust a reciting book. The books' own tuning sets are in their text too, which voids the 1.2B's tie with the 400M.
+
+## 266 — A message-aware head on 6M clean words matches like the book
+
+[Two-hundred-and-sixty-sixth finding](266-a-message-aware-head-on-6m-words-of-chat-the-book-never-counted-matches-replies-at-0-252-every-head-on-that-little-text-sits-near-the-book.md).
+
+**Does a head built to read the message -- told which words are the message, able to copy from it, and choosing with the book's list as evidence -- match replies to messages, trained on chat the book never counted?** Not at that size. Trained on the 6.3M words of plain chat the 400M book had not counted, it matches at 0.252, beside 0.228 for two plain heads on the same text and 0.264 for the same head on chat the book had counted: every pre-registered row but next-word fails. Every head trained on that little text sits near the book alone (0.216); the heads trained on 19 to 30 times more chat read 0.31 and 0.37. The amount of text is what has moved matching; the design and the leak are untested at this size rather than refuted.
+
+## 267 — Given context, the word head matches like the 20M; book adds nothing
+
+[Two-hundred-and-sixty-seventh finding](267-with-three-exchanges-before-it-the-head-alone-matches-replies-at-0-608-beside-the-20ms-0-612-and-the-book-adds-nothing-to-matching.md).
+
+**Was finding 265's reply-matching ruler fair to the heads, and does the book help a model that reads the message?** No, and no. The heads never trained on a text that starts at the message, and 265's ruler started every text there. With three other fresh exchanges placed first, the head alone trained on the 30x chat, which never sees the book, matches at 0.608 against the 20M chat model's 0.612 (the 260M 0.900). By hand, it now answers most openers on topic, where before it said "no way i'm not being" to all of them. Adding the book never raises matching: it lowers the head (0.552 mixed) and the 20M (-8.4 at half weight), and leaves the 260M flat at best. The heads trained on 6.3M words stay low with the lead-in, so finding 266 stands. The message-aware head's copying and roles add 2 to 3 points, though its gate barely trained.
+
+## 268 — Two fresh sets: word head ties the 20M; book costs matching
+
+[Two-hundred-and-sixty-eighth finding](268-on-two-fresh-sets-and-six-lead-ins-the-word-head-ties-the-20m-and-the-book-added-to-it-buys-next-word-right-at-the-cost-of-matching-and-loss.md).
+
+**Is finding 267's result a level or an artefact, and does adding the book to the head's scores, rather than averaging it in, help?** It is a level, and adding does not help matching. With 1 to 6 exchanges before the message, and on a second fresh set written by a second hand, the head alone with no book ties the 20M chat model (every paired p at least 0.42) and sits about 30 points under the 260M on both sets (0.61 against 0.90 on the first, 0.40 against 0.73 on the harder second). Multiplying the book in raises next-word top-1 by 2 to 4 points but raises log loss and lowers matching at every weight, once there is any lead-in. A weight that depends on the context is the one form still untested.
+
+## 269 — Pretrained on 500M stream words, the head beats the 20M
+
+[Two-hundred-and-sixty-ninth finding](269-the-head-alone-pretrained-on-500m-words-of-the-stream-beats-the-20m-by-10-4-pooled-and-closes-a-third-of-the-gap-to-the-260m.md).
+
+**Does the head alone, trained on the broad 5B stream rather than repeated chat, get past the 20M chat model at matching a reply to its message?** Yes. A two-layer head with no book, trained on 500M words from outside the 400M slice with windows starting anywhere, matches at 0.656 on the first fresh set and 0.560 on the harder second, beating the 20M by 10.4 points pooled (p 6e-05), and by 16.4 on the second set. Every pre-registered row holds: the start-of-text fault is gone and next word improves. It is still 17 to 24 points under the 260M, and the gain flattened: 23 points from 30M to 120M words, 6 from 120M to 500M. By hand it takes the subject from the message but often gets the feeling wrong, answering a delayed flight with "that's great news".
+
+## 270 — A learned book switch gains next words but raises log loss
+
+[Two-hundred-and-seventieth finding](270-a-learned-switch-adds-the-book-for-1-3-more-next-words-right-but-raises-log-loss-at-every-strength-on-fresh-chat.md).
+
+**Does a learned switch let the 400M book help the pretrained head without the cost a fixed weight had?** No. Trained to decide, place by place, how much to trust the book's list, the switch raises the head's next-word right by about 1.2 points on both fresh sets, but raises its log loss on both and slightly lowers matching, so three of four pre-registered rows fail. Turning the switch down after the fact never lowers the loss below the head alone. On fresh chat the book's top word is right no more often than the head's own, so it holds no word-level knowledge the head lacks there. The switch also trusted the book more where the book was less sure, having been trained on text the head had already seen.
+
+## 271 — A counted trigger table lifts next words, not message reading
+
+[Two-hundred-and-seventy-first finding](271-a-counted-message-to-reply-trigger-table-adds-0-8-next-words-right-to-the-book-but-matching-only-by-topic-under-a-plain-overlap-floor.md).
+
+**Can the book read the message without training, through counted word associations that stand in for attention?** No. A table counted from about a million chat exchanges, of which message words tend to appear in replies, lets every message word vote on the book's next word. It adds 0.8 points of next words right, all in common words, but moves matching only 1.4 points. It does no better than a plain word-overlap score that ignores order, and gains more on replies whose words were shuffled than on real ones, so what it detects is topic. By hand it brings the message's subject into the reply and also keeps replies from ending. The trained head remains the only route found to reading the message.
+
+## 272 — Beyond copying, the message never moves the counted book's next word
+
+[Two-hundred-and-seventy-second finding](272-beyond-copying-nine-counted-ways-to-read-the-message-never-move-the-books-next-word-on-fresh-chat-the-wider-list-and-the-copy-head-do.md).
+
+**Can counted, training-free additions make the book choose its next word the way attention does?** Partly. Counted attention over a million past exchanges, word vectors and a hub correction lift reply matching on fresh chat from 0.184 to about 0.37, near the 20M's 0.392. Keeping the book's own top 1,024 words instead of 64 and a counted copy head cut fair log loss from 8.42 to 6.52. But the top pick stays at 0.10-0.115. Nine ways of bringing the message into the next word -- neighbours, topic lift, cross-turn links, re-asking every word, a form head, voting heads, a conversation cache, two-step expansion, a round-trip check -- each tie or lose to a control given the wrong message or none. Beyond copying its words, the message does not help the counted book pick the next word; only the copy head, with its induction cue, moves the pick. Four measuring holes were fixed on the way. Sets A and B were not opened.
+
+## 273 — The 260M's edge over the book is reading the message
+
+[Two-hundred-and-seventy-third finding](273-on-the-books-own-next-word-places-the-260m-leads-by-0-92-fair-and-6-4-top-1-and-with-the-wrong-message-falls-to-the-books-level.md).
+
+**Where does the counted book stand against the trained models on its own next-word places, and does their edge come from the message?** On set C's 1,802 reply places the book system (book top 1,024 + small book + copy head) reads fair log loss 6.546 and top-1 0.112, level with the 20M (6.455 / 0.109) and behind the pretrained head (6.037 / 0.116) and the 260M (5.631 / 0.176). Swap each exchange's message for another's and the 260M falls to 6.479 / 0.123, about the book's level: the message is worth 0.85 nats and 5.3 points of top-1 to it (140 : 45), against 0.45 to the head and 0.35 to the 20M. Most of the 260M's lead over the book is message reading, which confirms finding 272 from the trained side. The book alone cannot be given the control (its lists were scored with the real message), and set C is the only set read.
+
+## 274 — Turned down, the small wins let counted pages read the message
+
+[Two-hundred-and-seventy-fourth finding](274-a-perfect-pointer-into-counted-conditional-pages-is-worth-half-the-260ms-message-gain-no-counted-chooser-finds-it-and-re-tuning-around-them-reads-6-257.md).
+
+**Can the book get attention with no training -- counted values for the message's words, and a formula for which to trust?** Half of it. Conditional pages (what a message word predicts given the reply's previous word, counted over 842,387 past exchanges, only ever boosting) give a perfect pointer +2.8 top-1 from the message on set C's book and +4.25 on the best book system, about half and most of what the message is worth to the 260M (+5.3). No counted rule for choosing the page -- uniform, how much a page sharpens the guess, its leave-one-out record over the corpus, or its agreement with the other pages here -- recovers more than +0.4 without hurting log loss; on the 670 places where the message matters to the 260M the best counted rule reaches +0.7 against the perfect pointer's +5.2. Testing the owner's worry that small wins were blocking attention found them too loud rather than in the way: re-tuning the best system's sharpness, small book and copy head together takes set C from 6.352 to 6.281, and putting the pages first with the three re-tuned around them reads 6.257 / 0.1215, an interior optimum over two grids, with the pages now carrying message signal they did not carry stacked last. Averages over all reply places and a better-against-worse gate hide message reading, which lives at 37.5% of places as a few large wins. Development set C only (about 800 cells read); a new fresh pair is owed for the confirm.
+
+## 275 — Weighed together, words tell good news from bad; scenes never helped
+
+[Two-hundred-and-seventy-fifth finding](275-weighed-together-by-iterative-scaling-a-messages-words-tell-good-news-from-bad-on-four-fresh-sets-67-of-80-against-adding-61-and-no-scene-structure-helped.md).
+
+**Can a reader made only of counts tell good news from bad well enough for the reply to take the right side, and what shape does it have to be?** Weighing every word beside the others it travels with, by iterative scaling and no backprop, reads 17, 16, 18 and 16 of 20 on four fresh minimal-pair sets against adding's 15, 17, 15 and 14 (67 against 61 of 80), and 0.949 balanced accuracy on a never-fitted tenth against 0.938. What it removes is borrowing: a thing word inherits the event word it rides with ("match" -1.88 under adding, -0.01 weighed together). Every use of counted scenes made reading worse -- scene-relative, explaining away, a joint mixture (held 0.790), judging against a scene midpoint -- because the scenes group by event and take it. Co-training on bulk exchanges added noise; phrases tied. On fresh whole messages the reader still misreads enough that the writer gave 3 to 7 cheerful replies to 20 bad messages; what is left is sense, unseen words, two-word events and world knowledge.
+
+## 276 — Mined opener and question frames fit good news where counted chains failed
+
+[Two-hundred-and-seventy-sixth finding](276-counted-chains-pick-which-stock-reply-and-break-when-they-build-one-mined-opener-and-question-units-chosen-apart-fit-good-news-12-of-20-where-chains-fit-4-to-7.md).
+
+**With the side known, can a counted writer say something that fits this news rather than a stock line?** Not by walking a counted chain: with a good-or-bad switch, a per-word head, a copied noun or a tense factor it reaches the bad-news line (13-14 of 20) but fits good news 4 to 7 of 20, because the chain picks which stock line to say and breaks when it builds one. Mined opener and question units, chosen apart by side, tense and the message's words with the question's slot filled from the message, fit 16 / 1 cheerful on bad news and 12 / 2 on good, and wrote 10 fitting replies found in no corpus reply. Three follow-ups stopped on counts: the news is 95% about the speaker, so no question learned another person; safe questions fixed two replies and broke two; an unsure fallback caught 1 of 4 misreads. One writer read good news 12, 11 and 8 on three sets.
+
+## 277 — Over 100 fixed pairs, question choice costs four times the misread side
+
+[Two-hundred-and-seventy-seventh finding](277-on-100-fixed-news-pairs-judged-blind-and-kept-the-frame-writer-fits-75-and-46-with-the-true-side-66-and-37-with-the-readers-and-its-own-question-choice-costs-four-times-the-misreads.md).
+
+**Once the reader, the judge and the small sets are taken out of the score, how good is the best counted writer, and which part costs most?** On 100 fixed bad/good pairs, judged blind and kept, the side reader is right on 169 of 200 and the frame writer fits 66 bad / 37 good with its side, 75 / 46 with the true side. The reader costs 18 fits (0 messages the other way, p < 0.001) and every one of the 30 wrong-side replies; the writer's own question choice costs about four times that -- 58 wrong questions (41 on good news), 15 about the wrong person, 6 cut off -- because it picks a question by the message's topic, not its event. The 20-pair sets had read its good news at 40-60%; the bench reads 37%.
+
+## 278 — Shown negation turning news good, the counting network memorises the examples
+
+[Two-hundred-and-seventy-eighth finding](278-a-counting-network-learns-no-negation-from-the-news-0-of-12-like-backprop-and-taught-40-sets-of-it-learns-the-taught-words-40-of-40-and-carries-to-no-new-word-0-of-12.md).
+
+**Can a network that learns by counting grow its own feature -- a word that turns the news around -- and carry it to new words?** A classification Boltzmann machine trained by the local two-phase rule fits a turn it is shown (4 of 4 on one set, every start). Trained on the news it gets 0 of 12 test sets, and so does backprop, because the data never makes the turn the deciding cue. Taught 40 written sets on other words, it learns all 40 and carries to none of the 12: its turn units key on the taught words (+1.12 log-odds on them, +0.24 on the test) and push untaught negations toward good regardless. In one layer over raw words a turn can only gate on word identity; carrying it needs a learned feature underneath -- the test named next is a second layer over the bad-word and good-word detectors the news already grows.
+
+## 279 — On real words, learned word features carry no taught turn, backprop included
+
+[Two-hundred-and-seventy-ninth finding](279-learned-cards-behind-a-wall-carry-no-taught-turn-on-real-words-counting-and-backprop-alike-every-line-fires-and-the-relation-becomes-a-second-mood-channel.md).
+
+**Does the ten-word toy's turn -- learned word features under an upper layer that never sees the word -- carry on real words?** No. Plan B gives each real word an 8-number feature set and trains it together with the layer above by counting, on the 31,265 news messages plus 40 taught sets of negation. Every pre-registered line fired on all three starts, and the backprop comparison failed the same lines: turned-good test messages 1, 4 and 6 of 12 (backprop 2), and the untaught controls turned as many as the taught nets. Read by hand, the relation between a pointing word and its target read all eight numbers of the target and became a second mood channel (not -> hurting +13.8), counting overshot (held news .911 against .941), and the pointer saturated by position. The shape was the limit, not the counting.
+
+## 280 — Sharing credit makes counting match backprop; everyday words outvote the taught flip
+
+[Two-hundred-and-eightieth finding](280-counting-reads-news-as-well-as-backprop-once-each-word-shares-the-credit-and-a-taught-flip-forms-but-everyday-words-outvote-it-sealed-set-4-2-3-of-12.md).
+
+**What do backprop's small steps do that counting's do not, and how far can the counting net's negation be taken?** Counting's terms equal backprop's gradient, so only the step differs, and the gap was overshoot: each word stepped as if it alone had to fix its message's mistake. Sharing each message's credit across its words (Generalized Iterative Scaling's 1/C, made local) reads held news .947, level with plain gradient descent and ahead of Adam. Where the movement goes does not separate the rules; only one global step size learns common words first, and it ends where the rest end. Reading the target as its mood alone, with the pointer held still at first, turned both halves of 5, 7 and 5 test sets but 4, 2 and 3 of 12 on a sealed set (line 6). Taken apart, the turners are strong (don't -87) but everyday words became amplifiers (a +32, my +31, i +30) that point at the same content word and outvote them.
+
+## 281 — Pointing that multiplies lifts taught tests, but no selective negation forms
+
+[Two-hundred-and-eighty-first finding](281-pointing-that-multiplies-reads-taught-test-sets-8-of-12-to-5-and-a-sealed-set-3-to-2-and-its-negation-stays-shut-for-every-word-with-or-without-the-news-idioms.md).
+
+**If a turner multiplies its target instead of adding to it, so no count of amplifiers outvotes it, does the turn carry?** It lifts the taught test sets on every start (both halves right on 8, 7, 8, 8, 8 of 12 against 5, 7, 6, 4, 5) but a second sealed set reads 3 against 2, under the line of 6, untaught turners 0 of 4, and the bench costs 5. The learned flip never became selective: phi .04-.12 for every word, a uniform damping. Freeing it from decay changed nothing; a scale-free step shut it; dropping the news messages whose turners are idioms (3,503, or all 6,715 with a turner) left it shut. The untested account: every net fits the 40 teaching sets without the flip, so it never gets the error that would open it -- the cheapest route the lines allow is the adder.
+
+## 282 — Negation forms only when it is the only route; words limit reading
+
+[Two-hundred-and-eighty-second finding](282-a-learned-negation-sign-forms-exact-and-selective-only-with-the-adder-closed-and-the-contrary-news-out-and-reads-no-better-because-sealed-words-carry-no-evidence.md).
+
+**If a turner has no route to the score but its flip, does the flip open, turn only on turning words, and carry?** It opens: with a turner's own lean and push held at zero the flip turned selective for the first time (not, don't, never, won't, longer 1.0; function words under .02) and reached untaught words through their features (hasn't .98, wouldn't .94); with them open it shut on every design. A pointed flip reverses only a target given over half the turner's look; a sign on the whole message opened only once the 6,715 news messages holding a turner were dropped, and then it was exact (every not / didn't / don't / never message its plain half's evidence reversed). It does not read better: both halves right on 4 test sets to the earlier pick's 8, and 3 against 2 on the last sealed set, whose words the news barely holds (tumour, cottage, gang in 0 messages). Every miss is the words, a turner the teaching pairs let it skip (will, is and a carry won't, stopped and no), or a rare word's untrained features.
+
+## 283 — Varied teaching passes a sealed set by covering more turners
+
+[Two-hundred-and-eighty-third finding](283-teaching-each-meaning-five-ways-passes-a-counted-sealed-set-7-of-12-against-5-by-teaching-three-more-turners-while-shared-turners-tie-and-one-in-neither-turns-nothing.md).
+
+**Does showing every meaning five ways make a learned negation carry to a sealed set whose words the network knows?** On FRESH4 -- the first sealed set counted against the news first -- the multiply net on VARY (twelve meanings, each half five ways, fourteen negating words) is the first design to clear the line: both halves right 7 of 12 against 5 on the 40 template sets (every start 6-7 against 5), turned-against-plain 19 against 13, bench 166 against 158; the template-matched test set reads 6 against 8. By hand the gain is coverage: on the eight sets whose negating word both teachings hold the nets tie exactly (5 / 5, 13 / 13), and all of it is isn't, haven't and doesn't, which VARY teaches on both sides and the 40 sets never show. wasn't, in neither, turns nothing on 21 networks. A taught negating word carries; an untaught one does not borrow from its siblings; five wordings did not make any one carry further. Training moved to the 3080 in the run (12-14 s against 400-680 s a net, every message read identically).
+
+## 284 — Filtering cut chat pairs by word list changes nothing; most stay cut
+
+[Two-hundred-and-eighty-fourth finding](284-dropping-the-chat-only-5ms-context-cut-pairs-by-word-list-reads-39-against-39-of-100-and-a-hand-read-finds-65-percent-of-what-it-kept-still-cut.md).
+
+**Was finding 219's chat-only 5M taught replies to turns it never sees, and does filtering those out buy coherence?** The memorise meter read most of its framed exchanges as answers to a turn the frame dropped. One seed retrained with them filtered by a word list answers 39 of 100 fresh messages against 219's 39, re-labelled blind in the same sitting (web blend 23): no effect. But the meter's clean sample, read by hand, found 26 of 40 kept messages still cut ("For a few weeks now.", "She did."), so the run measured a partial dose. One-word messages still draw scene continuations; "that's great" openings halved, inside the seed's own spread.
+
+## 285 — A one-word hook rule does not catch the chat 5Ms' failures
+
+[Two-hundred-and-eighty-fifth finding](285-a-one-word-hook-rule-on-the-chat-pairs-does-not-catch-the-5ms-failures-and-the-hand-read-drifts-are-mostly-not-in-the-data.md).
+
+**Would a rule reading which message words set reply phrases have caught the chat 5Ms' failures?** No. Built and checked against finding 284's 300 blind labels, pre-registered: messages with the strongest hooks pass more often, not less, and failed replies carry a hooked phrase no more often than passed ones. What it finds are conventions ("passed" -> "sorry to hear"), which make messages easy. The hand-read drifts ("painting" -> "paint the walls", "cinema" -> "fun to drive") occur in none of the training pairs: the model composes them, so no read of the data sees them.
+
+## 286 — A lookup of the training pairs predicts where the chat 5Ms fail
+
+[Two-hundred-and-eighty-sixth finding](286-a-lookup-of-the-training-pairs-predicts-which-exam-messages-the-chat-5ms-fail-41-and-20-points-on-two-arms-strong-on-one-partial-on-the-other.md).
+
+**Does a small model fail where the cheapest learner of its data fails?** For each exam message, the stand-in takes the reply to the most similar training message. Read blind, the 5M passes 66% of the items where the stand-in passes and 25% where it fails on finding 219's chat-only (+41 points, +29 within kinds of message), 51% against 32% on the filtered arm (+20, +13 within kinds, none where nothing in training is close). The pre-registered row R held, against my guess. One reader labelled both sides, so the gaps may be inflated; a second reader and a second exam come before the meter carries it.
+
+## 287 — All-new words around a made-up word do not teach it better
+
+[Two-hundred-and-eighty-seventh finding](287-teaching-a-made-up-word-with-all-new-words-around-it-does-not-beat-repeated-contexts-and-only-the-260m-can-be-read.md).
+
+**Does a word's lesson teach the meaning better when no two sentences share a word?** Not on one made-up word ("blick" for "cold", 32 real web sentences a lesson). Only the 260M can be read: with real synonyms in the word's place, the reads find "cold" at 260M (chilly nearest on 24 of 24) and not at 5M or 20M (0-2). At ten sightings on the 260M, the lesson of repeated contexts ("hot and blick water") leads on both scores, most of its fit lead on four test pairs that share its words; a blind read of 240 continuations finds it writing blick as cold more often (46 of 120 against 34) and wrongly more often (17 against 10), with the same accuracy when either commits (73% and 77%). One base, one replicate. The likely cause is that the repeated frame is a strong definition by contrast and the varied one never confirms its hints; the next arm holds each context's strength equal.
+
+## 288 — A 5M trained only on a 1,000-word world chats no better
+
+[Two-hundred-and-eighty-eighth finding](288-a-5m-trained-only-on-a-thousand-word-world-writes-coherent-stories-and-chats-no-better-than-the-chat-only-5m.md).
+
+**Can a 5M fill a small world?** Two 5Ms trained only on real text that uses 1,000 base words (stories, chat pairs, conversation; 84 hand-written units) write coherent story continuations on 9 and 12 of 15 openings, but answer the everyday exam no better than the chat-only 5M: 14 and 15 of the 26 in-world messages against 17, and 13 and 14 of the 74 with unseen words against 28, all read blind in one sitting. Their in-world replies often open like the chat-only 5M's (14 of 26), because both learned chat from the same SODA conversations; the world got there on half the chat and wrote stories besides. Shrinking the vocabulary did not lift the chat ceiling at 5M; the chat data's habits look like the limit.
+
+## 289 — A 1M reads a new message's mood but never says new names
+
+[Two-hundred-and-eighty-ninth finding](289-a-1m-on-a-synthetic-texting-world-answers-new-sentence-shapes-and-new-things-in-the-right-mood-and-never-says-a-new-name.md).
+
+**Does a ~1M trained on a world written for it answer the message?** Two 877k models on a generated texting world (a friend who is always positive, full words; 445 whole-word ids) answer fresh messages in trained shapes on 24 and 23 of 24, messages in sentence shapes never trained on 24 and 17 of 24, and messages about a thing never an event in training on 20 and 20 of 28. Every miss on a new thing is one miss: he names a trained thing of the same kind in its place ("Give your dog a hug" for the parrot), 0 of 16; the replies that name nothing all fit. The mood and kind of event carry to new shapes and new things; a name he has only read is recalled from his own stock, not copied. The next arm makes recall cost more than copying. Read-only probes (same day): each held word sits with its kind in his word table; he copies the new name (+4 to +6 nats when the message names it, and one seed's attention rests on it as hard as on a dog) but it starts ~5 nats behind words he has said; on one seed new openings shrink how much the deciding word counts from ~15 nats to 2-4.
+
+## 290 — A 1M copies names it has said, never names only read
+
+[Two-hundred-and-ninetieth finding](290-a-1m-copies-any-name-it-has-said-however-rare-and-never-one-it-has-only-read.md).
+
+**Does a 1M say a new name once its stock of names is too big to bet on?** No. The texting world's second version gives every kind 30-45 things and pets ~170 names. Both 1Ms copy every trained name and thing at rank 1, including names each said in ~1/170 of the pet replies, and never say one they have only read: 0 of 64 replies naming a thing named the held one, and for held pet names the push at the naming slot is negative -- he calls the pet "your dog" instead. Copying in these models is recognising a word he says, not a pointer; finding 289's diagnosis (too small a stock) was wrong. A pointer would need names too many to know, such as names spelt from shared pieces.
+
+## 291 — A 1M copies never-seen spelt names; each seed learns half
+
+[Two-hundred-and-ninety-first finding](291-a-1m-copies-a-never-seen-spelt-name-and-each-seed-learns-only-half-of-the-copy.md).
+
+**When every pet name is spelt fresh from shared syllables, does a 1M copy one it has never seen?** Yes, for the first time in this line of work, and each seed learned half of it. On 200 new three-syllable names, seed 1337 gets the first syllable right on all of them and writes 123 exactly, losing only the third syllable ("Mugafo" for Mugazo); seed 1338 gets every later syllable right and writes the first as "Le" 369 of 400 times ("Lenima" for Binima). Names met in training are copied no better, so it is a mechanism. In the blind read the new names come back exactly 7 and 3 of 12 times; whole words he has never said are still never said. The world, not the size, stood between a 1M and copying; starting a name and continuing one are two moves.
+
+## 292 — Three times the training gives one model the whole name copy
+
+[Two-hundred-and-ninety-second finding](292-three-times-the-training-joins-the-two-halves-of-the-name-copy-at-both-seeds-200-of-200-new-names.md).
+
+**Are finding 291's two half-copies a budget or a fork?** A budget. Trained three times as long, both 1Ms write all 200 never-seen three-syllable names exactly, and every met name besides; a third seed at the short budget has neither half settled. At the short budget the missing half is a missing look -- no head attends to a name's first syllable when it must be written -- and in both long models one head points at the next piece of the name at every step. The long models still answer the world (24 of 24) but each has collapsed its good-news opener onto one phrase: the copy sharpened and the speech flattened.
+
+## 293 — The long 1Ms' single opener was greedy decoding, not lost variety
+
+[Two-hundred-and-ninety-third finding](293-the-long-1ms-one-phrase-opener-was-greedy-decoding-sampled-at-0-7-they-vary-and-still-copy-every-name.md).
+
+**Did three times the training trade the reply's variety for the name copy?** No. The world draws its opening phrase at random from a pool, so a well-trained model gives the phrases near-even odds and greedy decoding always takes the same one. The long models' odds over the pool are as close to the training odds as the short models', and sampled at temperature 0.7 they open with 15 distinct phrases, write replies the world could have written 479 of 480 times, and copy 200 and 199 of 200 never-seen names. Finding 292's "the speech flattened" was greedy decoding; greedy counts of distinct replies measure the top choice, not the range.
+
+## 294 — Read on sense, the long 1Ms get every new name right
+
+[Two-hundred-and-ninety-fourth finding](294-read-on-sense-the-long-1ms-make-sense-of-every-new-name-and-of-no-new-thing-they-name.md).
+
+**Read on the owner's bar -- what he says must make sense, copying or not -- how do the text-world 1Ms do?** Sampled at 0.7 and read blind, the two long models make sense on all 12 never-seen pet names at both seeds, nearly always by saying the name, and on every seen message; the short models, whose copies are half-built, write names that are no one's and make sense on 1 and 2 of 12. On things he has never said, all four make sense only when they name nothing: every one of 75 replies that names such a thing names the wrong one. Training longer bought the names and nothing on things; a thing that is a whole word he has never said cannot be copied the way a spelt name can.
+
+
+## 295 — A 1M asks how it went, but not about new kinds
+
+[Two-hundred-and-ninety-fifth finding](295-a-1m-learns-to-ask-how-it-went-but-never-asks-about-a-kind-no-question-showed.md).
+
+**Does an asking section -- you mention something, come back, he asks how it went -- generalise beyond the kinds of event it was shown?** Added to the text world as 40% of examples at the long budget, both seeds ask and react perfectly on the kinds they were shown (14 of 14 each), react to the answer rather than the setup's lean (8 of 8), and lose nothing on reports (24 of 24). On shows, never asked about in training, neither seed asks a sensible question once (0 of 8): every question names another kind's thing. The slot read shows why: inside a question the mentioned show ranks 6-382, and the frame picks the kind while the slot fills from that kind's things. Saying a word in one frame is not saying it in another; across three intervening turns the right word slips to a same-kind neighbour on 3 of 8.
+
+## 296 — A question that names nothing doesn't save unfamiliar kinds
+
+[Two-hundred-and-ninety-sixth finding](296-a-fallback-question-chosen-before-the-word-slot-does-not-rescue-a-kind-he-cannot-name.md).
+
+**Do a wider naming slot and a question that names nothing get him to ask sensibly about a kind he never asked about?** Version 5 of the text world adds 140 things (the words his questions name go from ~170 to ~310) and makes a quarter of his questions name nothing. On version 4's exact tests, show questions make sense 2 and 2 of 8 (from 0 and 0), all by "How did it go?"; the other six name a wrong thing, and the show is never named. Distance improves (7 of 8 from 5). The fallback was learned as a random quarter, chosen at the question's first word -- before the slot where he would find he lacks the word -- so it cannot rescue the unfamiliar case. Version 2's "your dog" worked because it sat at the slot: a way out only helps where the uncertainty is.
+
+## 297 — A way out at the gap is taken where words are missing
+
+[Two-hundred-and-ninety-seventh finding](297-a-way-out-placed-at-the-gap-is-taken-where-the-word-is-missing.md).
+
+**Does a way out placed at the gap -- "So, how was the whole thing?" beside "So, how was the comic?" -- get taken when he does not have the word?** Version 6 of the text world moves finding 296's no-name question from the question's first word to the naming position, nothing else changed. His questions about shows, never asked about in training, make sense 7 and 4 of 8 (from 2 and 2), all by the way out; at the forced gap " whole" takes 0.61 and 0.39 for a show against 0.27 and 0.20 for a known kind, and on known kinds he names the thing 14 of 14. Placement was the lever: at the gap the way out works like version 2's "your dog", taken where the word is missing. It is sense, not copying -- the show is never named, and at one seed the copy weakened.
+
+## 298 — Way outs at every noun mend reactions but blur asking
+
+[Two-hundred-and-ninety-eighth finding](298-a-way-out-at-every-noun-mends-reactions-but-blurs-asking.md).
+
+**Does a way out at every noun he says -- reactions, comments, wishes, pets and outings, not only his question -- carry finding 297's gain further?** Version 7 of the text world gives all 57 of his naming templates a way out at the gap and fixes two slips every version carried. Reactions after a show recover (7 and 6 of 8, from 4 and 5) and reports reach 24 of 24, but questions about a show fall to 4 and 4 of 8 (from 7 and 4): most ways out belong to one kind ("there" to outings, "your little one" to pets), so a misread kind now yields the wrong kind's way out, and at one seed the way out stopped telling known from unknown. A way out should sit at the gap and say nothing the word would say.
+
+## 299 — Kind-neutral ways out lose the uncertainty signal at both seeds
+
+[Two-hundred-and-ninety-ninth finding](299-kind-neutral-ways-out-lose-the-uncertainty-signal-at-both-seeds.md).
+
+**If only ways out that fit any kind of event are kept, does the selective way out of finding 297 come back?** Version 8 of the text world keeps 15 neutral ways out and removes 29 that say a kind. His questions about a show make sense 3 and 1 of 8 (version 6: 7 and 4), and at the gap " whole" is no likelier for a show than for a known kind at either seed (0.13 vs 0.13, 0.21 vs 0.16). Finding 298's diagnosis is not supported. Version 6 is the only version with ways out in questions alone, and the only one selective at both seeds -- either ways out in reactions dilute it, or version 6's two seeds were a good draw; two more seeds of each will tell.
+
+## 300 — Version 6's selective way out holds at four seeds; version 8's never
+
+[Three-hundredth finding](300-version-6-s-selective-way-out-holds-at-four-seeds-version-8-s-at-none.md).
+
+**Is finding 297's selective way out real, or two lucky seeds?** Versions 6 and 8 were trained at two more seeds each and read blind together. Version 6 takes "whole thing" more for a missing word at all four seeds (+0.16 to +0.36 over known kinds) and asks sensibly about a show 4-7 of 8; version 8 never does (+0.00 to +0.05, 1-5 of 8). The way out in questions alone is real; version 8's changes -- most likely ways out spread into his reactions, though it also dropped three question frames' ways out -- remove it.
+
+## 301 — Reaction ways out keep the question's way out selective
+
+[Three-hundred-and-first finding](301-reaction-ways-out-keep-the-question-s-way-out-selective.md).
+
+**Did ways out in his reactions break version 8's selective way out?** Version 9 is version 6 plus only the seven kind-neutral reaction ways out and the slip fixes. The question's way out stays selective at both seeds (+0.23, +0.28 over known kinds; version 8 never above +0.05), with show questions 4 and 4 of 8 and show reactions 6 and 5. Reaction ways out were not the cause; version 8's dropped question ways out (rides, lost things, projects), its pet way out or its setup way out were. Likeliest: a way out offered in every kind's question stands for "no word", one in three kinds' questions does not.
+
+## 302 — Dropping five question ways out leaves three seeds of four selective
+
+[Three-hundred-and-second finding](302-dropping-five-question-ways-out-leaves-the-way-out-selective-at-three-seeds-of-four.md).
+
+**Is offering the way out in every kind's question what keeps it selective?** Version 10 is version 9 with the five question ways out version 8 dropped removed again. Over four seeds the way out stays selective at three (-0.05, +0.16, +0.19, +0.36; version 8 none of four, version 6 four of four), show questions 3-5 of 8. Where the way out lives is not what broke version 8, though it may weaken it. Left: version 8's pet way out ("your pet" where a name would be copied) and setup way out ("Good luck with it!" right after you name the thing) -- both put a way out where the word was just given.
+
+## 303 — Neither of version 8's last two ways out breaks the signal alone
+
+[Three-hundred-and-third finding](303-neither-of-version-8-s-last-two-ways-out-breaks-the-signal-alone.md).
+
+**Does a way out placed where the word was just given break the question's selective way out?** Version 11 adds to version 9 either "your pet" for the pet's name or "Good luck with it!" right after you name the thing. All four runs stay selective (+0.31, +0.19 with the pet way out; +0.31, +0.37 with the setup way out). Every one of version 8's four differences from version 9 has now been tested alone, and none reproduces version 8's loss (0 of 4 seeds selective): either they add up, or version 8 carries a difference not yet named. The pet way out does cost the pet-name copy, as expected.
+
+## 304 — Version 8's design weakens the way out; the corpus draw moves it
+
+[Three-hundred-and-fourth finding](304-version-8-s-design-weakens-the-way-out-and-the-corpus-draw-moves-it.md).
+
+**What made version 8 lose the selective way out?** Rebuilt on version 9's code with a corpus matching version 8's on every count, frame and tokenizer piece, it stays selective (+0.22, +0.11); version 8's own code at a new corpus draw splits (+0.01, +0.12). Over eight runs version 8's design averages +0.07 against +0.26 for versions 6 and 9: its changes add up to weaken the signal, none switches it off, and the corpus draw moves the result as much as the seed. Findings 296-303 trained one draw per version, so their calls between nearby versions are weaker than they read; compare means over four or more runs spanning two or more draws.
+
+## 305 — One trained sentence carried the way out into an unseen frame
+
+[Three-hundred-and-fifth finding](305-one-trained-sentence-carried-the-way-out-into-an-unseen-frame.md).
+
+**Is version 9's selective way out real over two corpus draws, and what was version 8 missing?** Version 9 redrawn reads +0.07 and +0.36: a four-run mean of +0.24, +0.17 over version 8's design. Three of the test's eight show gaps ask "Did you like the ___?", a frame no corpus contains. He offers "whole thing" there only when "Did you finish the whole thing?" was trained: raw 0.29-0.79 at all 14 runs with it, 0.00-0.24 at all 12 without (versions 8, 10 and 12 dropped it). In the trained "How was the ___?" frame the designs do not differ. A way out reaches an unseen frame only through a trained frame of the same shape, so offer it in every shape the gap appears in.
+
+## 306 — Putting back one sentence restores the way out in the unseen frame
+
+[Three-hundred-and-sixth finding](306-putting-back-one-sentence-restores-the-way-out-in-the-unseen-frame.md).
+
+**Does "Did you finish the whole thing?" alone bring "whole thing" into the unseen "Did you like the ___?" frame?** Version 13 is version 10 with only that line put back. Across four seeds he puts 0.53, 0.22, 0.23 and 0.52 on "whole" at those gaps, ranking it first at 11 of 12 (version 10 at the same seeds: 0.00-0.15, first at 1 of 12). Show questions rise from 3-5 to 5-6 of 8. One trained sentence shape carries the way out into a new shape; give the way out in every shape the gap can take.
+
+## 307 — Sharing a use does not carry the way out to another opener
+
+[Three-hundred-and-seventh finding](307-sharing-a-use-does-not-carry-the-way-out-to-another-opener.md).
+
+**Once "Did you like the ___?" is used where "How was the ___?" is, does the way out reach it by meaning?** Version 14 asks "Did you like the ___?" about cooking, outings and rides, never with the way out. At four seeds " whole" after it is 0.00 for every show (untrained opener: up to 0.17; with a same-shaped line: up to 0.57), and he names a cab or a mall instead. Show questions fall to 2-3 of 8. At 1M the way out is what an opener is most often followed by, not a decision: it has to be in the data of every opener that needs it, as that opener's dominant follower.
+
+## 308 — Greetings read the conversation, but distance became a shortcut
+
+[Three-hundred-and-eighth finding](308-greetings-read-the-conversation-but-distance-became-a-shortcut.md).
+
+**Does he greet you openly when nothing is pending and follow up only on what you set up?** Version 15 adds open greetings, with every one of your greetings seen both ways. Hand read blind, 256 of 256 greeting replies make sense at both seeds, held greetings included, and they are fresh (19 of 20 distinct for open greetings). A cold prompt reads as the middle of a conversation, so a chat must start at a marked boundary. But in training a pending follow-up was never more than two turns back, so he took distance as the cue: setups four turns back now get "How is everything going?" (46-48 of 48; version 9: 0). Give both cases the same spread of distances.
+
+## 309 — Matching the distance in both cases removes the shortcut
+
+[Three-hundred-and-ninth finding](309-matching-the-distance-in-both-cases-removes-the-shortcut.md).
+
+**With pending follow-ups and open greetings the same number of turns in, does the distance shortcut go?** Version 16 draws 1-3 turns before your greeting in both cases and keeps four out of training. Hand read blind, all 320 greeting replies make sense at both seeds, including four turns back both ways: he asks about the turtle when it is pending and greets openly when nothing is. Version 4's far questions return to 8 of 8 (version 15: 1 and 0), and replies stay fresh (16-19 distinct of 20). Every feature that is not the cue needs the same range in both cases.
+
+## 310 — A simpler, wider voice stays sensible and reads fresher
+
+[Three-hundred-and-tenth finding](310-a-simpler-wider-voice-stays-sensible-and-reads-fresher.md).
+
+**With simple one-line greetings, wider pools and more question shapes, does he sound natural and stay sensible?** Version 17 adds "Hi there, what is up?"-style greetings, drops "Hi hi!" and "Hey hey!", doubles the open greetings and gives each kind five or six question shapes. Hand read blind, 312 of 320 replies make sense (version 16: 320), and they are fresher (pending 18.3 distinct of 20, from 16.4). The misses cluster at one seed, where finished turns four back sometimes get an invented follow-up (4 of 16). Joining "Hey, welcome back," to "So, how..." reads clunky.
+
+## 311 — A wider reaction pool doubles freshness and stays sensible
+
+[Three-hundred-and-eleventh finding](311-a-wider-reaction-pool-doubles-freshness-and-stays-sensible.md).
+
+**With every reaction pool widened, does he react with more variety and still make sense?** Version 18 adds new openers, comments and follow-ups for every family and both moods, plus wider feeling replies, and redraws any reaction that says a word twice. Sampled 20 times, a reaction now uses 20.4 distinct sentences (version 17: 10.9) at both seeds, and 174 of 176 reactions make sense by hand. The misses are both "Want to celebrate together?" after feeling calm. Greetings and version 4's questions hold. Freshness follows the data one for one, and a check over the whole corpus caught two slips that sampling missed.
+
+## 312 — Thanks, goodbyes and offer answers install; a bare yes becomes an acceptance
+
+[Three-hundred-and-twelfth finding](312-thanks-goodbyes-and-answers-to-his-offers-install-and-a-bare-yes-becomes-an-acceptance.md).
+
+**With answers to his offers, thank you, short answers and goodbyes built to the generator rules, does a real chat hold together longer?** A new score reads twenty ten-message chats by hand. Version 18 made sense on 42 of 100 replies in real chat and finished no chat clean. Version 19 makes sense on 65 and 59, finishes 3 and 2 chats clean, and answers no-news messages correctly 271 of 280 times, held wordings included. Thank-you and goodbye slips nearly vanish, and nothing else regresses. But because "Yes." only ever followed an offer in training, a yes with no offer now gets an acceptance. The fix is to show yes and no after his ordinary questions too.
+
+## 313 — A yes or no reads his question, and world chats run clean
+
+[Three-hundred-and-thirteenth finding](313-yes-and-no-after-his-questions-read-the-question-and-world-chats-run-clean.md).
+
+**With yes and no after his ordinary questions, does the question decide his reply?** Version 20 sorts his yes/no questions into ten kinds by what they mean ("Did you get there early?" against "Were you late?"), so the same "Yes." gets a glad reply after one kind and a sorry reply after another. He reads the question (139 of 144 on trained wordings). Chats inside his world now run perfectly: 100 of 100 replies and every chat clean at both seeds. Real chats reach 70 and 71 of 100. What is left in real chat is mostly two unbuilt sections: questions about him and small talk.
+
+## 314 — Small talk said alone installs, and real chats reach 80
+
+[Three-hundred-and-fourteenth finding](314-small-talk-said-alone-installs-and-real-chats-reach-80.md).
+
+**Can he answer small talk said on its own?** Remarks like "It is so sunny today." had only ever appeared as a tail after news, so said alone they got a news reaction. Version 21 adds them alone, thirteen kinds each with fitting replies, while the same words keep riding after news. He tells the two apart: 174 of 176 small-talk replies make sense, real chats reach 80 of 100 at both seeds, and small-talk slips fall from 16 to none. A held wording ("It is so nice out.") reads half right, pulled toward the wind remark by shared words. Asked about himself, he borrows your lines ("nothing much going on"), which says what comes next: questions about him.
+
+## 315 — Questions about him install, but the name header breaks his copying
+
+[Three-hundred-and-fifteenth finding](315-questions-about-him-install-but-the-name-header-breaks-his-copying.md).
+
+**Can he answer questions about himself, with his name, Corn-Jr, on a header he copies?** The self installs: he answers what he is, what he is up to, food, pets and feelings honestly and in his own voice, and real chats reach 90 of 100. The name does not. A fresh name at the top of every conversation, usually never used and often out of view when it is, taught him that a name slot is a guess, and that broke his copying everywhere: a pet name he had copied 97% of the time in earlier versions now comes back with the wrong first syllable.
+
+## 316 — Saying an unseen name breaks copying; a header alone rarely does
+
+[Three-hundred-and-sixteenth finding](316-saying-a-name-he-cannot-see-breaks-copying-a-header-alone-rarely-does.md).
+
+**Why did the name header break his copying?** Two twins of version 22 answer it. Without the header and its name answers he copies new names as well as ever. With the header present but never said, three seeds of four still copy. With the name answers, where his own name was often out of view when he had to say it, every seed breaks. Training him to say something he cannot see taught him to guess, and the guessing spread to every name. The fix keeps every name answer close to its header.
+
+## 317 — Keeping his name near its header does not fix copying
+
+[Three-hundred-and-seventeenth finding](317-keeping-his-name-near-its-header-does-not-fix-copying.md).
+
+**Does keeping every name he says close to its header fix his copying?** No. With his name almost always in view, three seeds of four still lost the ability to copy a new name. He says "Corn-Jr" perfectly, because it starts with one whole word, but a made-up name spelt in pieces comes back half right: one seed copies the start and invents the rest, another the reverse. Copying a multi-piece name from the header is the hard part, and while he learns it he learns to guess.
+
+## 318 — A budget grown with the world restores his name and his copying
+
+[Three-hundred-and-eighteenth finding](318-a-budget-grown-with-the-world-gives-him-his-name-and-his-copying-back.md).
+
+**Was the broken name copy a budget?** Yes. The world had grown while the training budget stayed fixed, so he read it less than once, and copying his name from the header got a tenth of the practice it needed. At twice the budget he copies names again at both seeds; at three times he says a never-seen name whole every time, and "Corn-Jr" too. The header design stands; the budget has to grow with the world.
+
+## 319 — Bait shows he copies the nearest name and answers the opener
+
+[Three-hundred-and-nineteenth finding](319-bait-shows-he-copies-the-nearest-name-and-answers-the-opener.md).
+
+**Does he combine what he learned?** Mostly not. Tested with mixes the training never had, he copies whatever name is closest (your name, a name you call him) instead of the one at the top, forgets his name when it is asked far down, and picks his answer from the first words, so "Do you like my dog?" gets a line about food. Each failure is a shortcut the data left open.
+
+## 320 — Names not his install, but each new template brings its own shortcut
+
+[Three-hundred-and-twentieth finding](320-names-that-are-not-his-install-but-each-new-template-brings-its-own-shortcut.md).
+
+**Does training other names and mixed openers fix it?** What was trained works: he greets you by your name and gives his, says he does not know your name yet, and answers about your dog rather than food. But each new pattern opened a new shortcut. Any sentence before "What is your name?" became an introduction, "No, I am ..." leaked into other questions, and a sad message followed by "How are you?" got a cheerful answer. Every new pattern needs its look-alikes trained too, and every test re-run.
+
+## 321 — One fixed name and a two-part rule close most shortcuts; one remains
+
+[Three-hundred-and-twenty-first finding](321-a-fixed-name-and-one-two-part-rule-close-most-shortcuts-a-name-between-still-wins.md).
+
+**Do the look-alikes close the shortcuts?** Most of them. With his name fixed as Corn-Jr and one rule (answer the first part of a message, then its question), a sad message with "How are you?" gets comfort again and a weather remark with "What is your name?" gets both answered. Read blind, he is sensible 72% of the time against 56%. What is left is the same mistake again: if a pet is named between your introduction and "What is my name?", he says the pet's name, because training never put another name in between.
+
+## 322 — He remembers past other names, binds no species; start windows change nothing
+
+[Three-hundred-and-twenty-second finding](322-he-remembers-past-other-names-but-binds-no-species-and-start-windows-change-nothing-at-this-length.md).
+
+**Can he remember across turns?** Yes, past other names. Asked your name after a dog was named since, or your dog after a neighbor's dog, he answers right every time, six turns back too, and the three fixes (a wrong name in a greeting, "Do you have time?", "Wait,") all took. But he does not tell your cat from your dog: any "my pet" answers. Starting training windows at each conversation's start made no difference at this length.
+
+## 323 — Practice binds species, a kept shape returns; one opener still decides
+
+[Three-hundred-and-twenty-third finding](323-enough-practice-binds-the-species-and-a-kept-shape-comes-back-but-do-you-have-still-follows-the-opener.md).
+
+**Does he tell your cat from your dog with enough practice?** Yes. With eight times the practice, and your other pet named sometimes before and sometimes after, he names the right pet, and says you have not told him when only the other one was named. "I am Tozeso. What is your name?" works again once the build refused to drop it, he says his name only when asked, and his replies vary more. But "Do you have a home?" still gets whatever "Do you have" line comes to hand: what the thing is does not decide the answer.
+
+## 324 — New sentences appear only at trained seams; 27 of 28 make sense
+
+[Three-hundred-and-twenty-fourth finding](324-new-sentences-appear-only-after-a-trained-seam-and-27-of-28-make-sense.md).
+
+**Where do his new sentences come from?** From seams. Before training showed many greetings joined to many questions, he never wrote a sentence he had not been given. After it, he joined a greeting to a question in new ways ("Hi again, how did the brownies turn out?"), and 27 of 28 made sense, asking about what you had actually said. The one bad sentence broke in the middle of a clause, where nothing was trained to join. So seams can be built on purpose, which is what composed replies plan to do.
+
+## 325 — A seam-joined reason carries to held things (90%); memory items slip
+
+[Three-hundred-and-twenty-fifth finding](325-a-reason-joined-at-a-seam-carries-to-held-things-90-percent-but-memory-items-slip.md).
+
+**Can he answer "Do you have a home?" without ever being asked it?** Yes, when the answer is built from two parts: a yes, sort of or no that depends on the kind of thing, and a reason he already gives about himself. Never asked "Do you have a home?", he says "I do! I live right here, on this computer."; for a face, "No, I am an AI."; for feelings, "Sort of. Not the way you do." Held cells went from 26% to 90%. Two costs: a pizza, which was left out of the new family, now sometimes gets a yes, and two memory questions got worse for a reason not yet known.
+
+## 326 — Held piece-pairs come out 6-11x rarer than trained ones; food is fixed
+
+[Three-hundred-and-twenty-sixth finding](326-held-piece-pairs-come-out-6-to-11-times-rarer-than-trained-ones-and-food-is-fixed.md).
+
+**Can he mix and match pieces of an answer he never saw together?** A little. Each "Do you have ___?" answer was built from a reaction, a reason and a tail, and about a quarter of the pairings were never shown. He said a never-shown pairing 10 times in 468 chances, and all 10 made sense ("I do! I am Corn-Jr, your friend."). Free mixing would give about 100. Holding a pairing out everywhere teaches him that it never happens, and he learned that. Food now answers no every time (60 of 60), but it became the biggest group, and a never-asked home or buddy sometimes gets "I cannot eat". Dropping one question shape did not fix memory, so that slip has another cause.
+
+## 327 — A shared reaction skips its held kind, leaks into a held thing
+
+[Three-hundred-and-twenty-seventh finding](327-a-shared-reaction-stays-out-of-its-held-kind-but-leaks-into-a-held-thing.md).
+
+**If "Of course!" starts his yes-answers about seven kinds of thing, will he use it for the eighth, where he never has?** Almost never: about 1-2% of the time, against about 25% for the openers he has seen there. That is the same as when the opener had fewer partners. He keeps a table of which opener goes with which thing. On a thing he has never been asked about ("Do you have a home?"), the table runs out and the most common opener comes back, up to a quarter of the time. So mixing and matching works for new things, and not for new pairings on familiar ones. The food leak is mostly fixed (home and buddy 10 of 12 each).
+
+## 328 — Thousands of uses in another family do not open a held cell
+
+[Three-hundred-and-twenty-eighth finding](328-thousands-of-uses-in-another-family-do-not-open-a-held-cell.md).
+
+**If he says "Sure do!" 26,000 times in other conversations, will he start using it where he never has?** No. "Do you have a minute?" never got "Sure do!" in training, and it still almost never does (0.1% of the probability, 0 of 48 samples), the same as before. How often he says a piece elsewhere is not what lets him reuse it. One difference stands out: "Yes!", which does leak a little, comes after 18,000 different kinds of message; the new "Sure do!" came after six. Breadth, not count, is the candidate. Together with findings 326 and 327, this closes the idea of new pairings on familiar things at this size. New things are what he composes.
+
+## 329 — Taught in two families, "not" turns new ones; one frame stays shut
+
+[Three-hundred-and-twenty-ninth finding](329-taught-in-two-families-not-turns-new-families-frames-and-a-verb-but-i-am-not-sad-stays-shut.md).
+
+**If "not" is made the word that decides his reply in a couple of kinds of news, does it work in kinds where he never saw it decide?** Mostly yes. Before, he had read "not" 172,000 times and never needed it, so "My bus was not late" got "That is so annoying." Taught with twins in just two families ("was late" / "was not late"), he turned every trained message, and also a family he never saw it in (16 of 16), words never said after "not" ("not nice", "not delicious": 32 of 32), a shorter frame, and "My bus is not late" (32 of 32) though "is not" is in no training line. Teaching it in four families instead of two changed nothing that two had not already done. Three things stayed shut. "I have not passed" borrowed nothing from "was not": each way of saying "not" needs its own teaching. A bad word turned good ("not awful") worked in half the runs, all or nothing. And "I am not sad" read 0 of 144, because 24,000 old lines say "I am not sure why" after either mood: he had been taught that "am not" changes nothing. So a small word costs a few twinned lines per way of saying it, not a rebuild of every section, and what the old lines already say about it has to be counted first.
+
+## 330 — Words widened 2.5 times: copying holds, thin words fail, name memory slips
+
+[Three-hundred-and-thirtieth finding](330-words-widened-2-5-times-copying-holds-thin-words-fail-name-memory-slips.md).
+
+**If he is given two and a half times the words in the same sentences, does he still work, and what does a new word cost?** He still works: 2,370 of 2,608 replies make sense. The words went from 992 to 2,520, mostly things a message can be about (kimchi, snorkel, lighthouse), plus new mood and feeling words, in a world three times the size. He copies a new word correctly even when it was practised a quarter as much as an old one (when he names a new thing it is the right one 134 of 136 times), and he reads every new mood word (99-100%). What a word costs turned out to be a count. Some words were taught in only one kind of conversation; if he had said such a word about 190 times he used it sensibly in a kind of conversation that never contained it (126 of 128), and at about 90 times he did not (33 of 64, naming a wrong thing 23 times). So a word does not have to be taught everywhere, but it does have to be said enough. Two things did not come free. Telling him "my collie is Nuridi" and asking "what is my collie called?" fails for a kind of pet he never practised remembering (he says "you have not told me" 40 of 48 times), however well he knows the word. And remembering a pet's name got worse overall: 45 of 48 before, 36 of 48 now, on the same questions. Everything else older held, the "not" from the finding before included. One of my own measures was wrong and is said so: I scored copying by whether his reply names the thing, but most sensible replies name nothing, in training too.
+
+## 331 — Taught that order decides, he reads only the word beside "now"
+
+[Three-hundred-and-thirty-first finding](331-taught-that-order-decides-he-reads-only-the-word-beside-now.md).
+
+**If the only way to answer a message is to notice how its words are arranged, does he learn to read arrangement?** Partly, and in the narrowest way he could. Every message in a new section said how something was and how it is now: "I was sad before, but I am happy now." deserves a glad reply, "I was happy before, but I am sad now." a sorry one. Both hold the same words, so picking out mood words cannot tell them apart. On sentences like the ones he trained on, he got all 192 replies right; a copy of him trained on lines where both mood words agreed got 90, about a coin toss, which is what a word-spotter should get. But what he learned was not "find the clause about now". It was "look at the mood word just before the word *now*". Move "now" ("I was sad, but now I am happy.") and he answers the first mood word instead: sorry, every time. The same reading did carry to words he never practised it on: shows and books in the same sentence shape got the right mood 58 times of 64. But he answered a book as if it were a place ("What did you do there?"), because that sentence shape only ever held places. He also got worse at "I lost my keys, but then I found them.", which he now mostly answers with sympathy. Nothing older broke. The repo's own memorise meter had already shown that neighbouring word pairs could solve the section, and he used exactly those pairs. So "make word-spotting fail" is only half the rule. The next try would also make every two-word shortcut fail, by moving "now" around. No data rule was added.
+
+## 332 — He copies the word better as his held-out loss gets worse
+
+[Three-hundred-and-thirty-second finding](332-he-copies-the-word-better-as-his-held-out-loss-gets-worse.md).
+
+**Does the meter meant to size the word-first models -- his loss on exchanges he trained on against exchanges held back -- say what his replies say?** No. A ~274k model trained 10, 30 and 100 times over the pilot's 5,100 generated exchanges (102 words) did best on held-back loss at 30 passes, and by that meter 100 passes memorises. Read by hand, the 100-pass model is far better: 28 clean replies of 50 against 13, and it says the user's word back on 90% of held-back lines against 73% (at 30 passes it swaps in a neighbour: phone for computer, mom for rabbit). Splitting the loss explains it: the word he says back keeps getting easier on new lines, while the rest of the wording -- which of a few stock openings and tips this line was given -- gets harder, because that is recall a new line cannot reward. So the gap is read in two columns from here, and only the word column sizes stage 3. Fill-the-blank sits far above chance (nouns 36% top-1 against 2%), and most misses put a sensible word first. One seed; the hand read was not blind across the two lengths.
+
+## 333 — Read blind, a hundred passes is enough and three hundred adds nothing
+
+[Three-hundred-and-thirty-third finding](333-read-blind-a-hundred-passes-is-enough-and-three-hundred-adds-nothing.md).
+
+**How long should the small word-first model train, and did the revised generator help?** The same ~274k model was trained 30, 100 and 300 times over the revised data, and 50 of its replies to held-back messages were read with the three runs shuffled together so the reader could not tell which was which. 100 passes beat 30 clearly (26 clean replies against 15); 300 added nothing (25), while its loss on everything but the copied word climbed. So about 100 passes is the length. The revised data, whose replies name the user's thing again, taught the copy sooner -- he kept the user's word 86% of the time at 30 passes against 73% before -- but by 100 passes the replies were no better than on the first data: the commonest mistake is still swapping the user's thing for a similar one (a keyboard becomes a computer), and the new replies give him a second place to make it. One seed, one size, and all the test messages came from the generator itself.
+
+## 334 — A model four times larger copies the user's thing no better
+
+[Three-hundred-and-thirty-fourth finding](334-a-model-four-times-larger-copies-the-users-thing-no-better.md).
+
+**Is the small word-first model's commonest mistake -- swapping the user's thing for a similar one -- a matter of size?** No. The same data and training length at about 274k, 560k and 940k parameters swap the user's thing about equally often (49, 46 and 41 of 506 replies to unseen messages), keep the user's word about equally often (89-91%), and, read blind, give about as many good replies (26, 29 and 27 of 50). Bigger models make fewer outright wrong replies, but mostly by making them awkward instead. So the copy does not fail for lack of room; the next check is whether the swaps come from sampling (drawing words at random by their probability) rather than from what he learned. Re-reading the smallest model's replies blind gave exactly the same totals as the first time, a sign the hand labels are steady.
+
+## 335 — Advice made for each thing does not make him copy the thing
+
+[Three-hundred-and-thirty-fifth finding](335-advice-made-for-each-thing-does-not-make-him-copy-the-thing.md).
+
+**Was the swap -- the user's thing replaced by a similar one -- caused by replies that only ever spoke to the kind of thing?** No. The generator was rebuilt so each thing gets its own advice, remarks and questions (a keyboard is held upside down to drain; a laptop's work is backed up), and pairs of same-kind things sit side by side in the data. Trained the same way on it, the small model swaps the user's thing just as often (36 against 38 of 390 unseen messages), keeps the user's word just as often (89%), and its loss on that word is unchanged to the third decimal (0.705 against 0.702). Read blind, its replies were a little worse (21 good of 50 against 26), mostly from more garbled runs. So what a reply says about a thing does not teach him to say the thing back; the next suspect is that the word list is small enough for him to guess a likely word from memory instead of copying it.
+
+
+## 336 — A ring of uncounted things makes him swap more, not copy
+
+[Three-hundred-and-thirty-sixth finding](336-a-ring-of-uncounted-things-makes-him-swap-more-not-copy.md).
+
+**Does giving each kind of thing many members -- too many to guess from memory -- make the small model copy the user's thing?** Not at this size. The generator put 235 extra things (14 to 70 per kind) into 744 of its 5,100 exchanges, always named back, and was trained beside the same generator without them, two seeds each. With the ring he swapped the user's thing more (97 and 85 against 57 and 56 of 317 unseen messages), read blind he was worse (12 good of 50 against 21, mostly garbled runs), and he named even his most-practised ring things back only about a third of the time -- recalling a well-practised neighbour ("baking contest" for every contest) instead. The ring took slots the ordinary words would have had, so the cost may be that trade rather than the width itself; two follow-up arms that would separate them are named.
+
+## 337 — An added ring costs nothing, and a larger model memorises instead
+
+[Three-hundred-and-thirty-seventh finding](337-an-added-ring-costs-nothing-and-a-larger-model-memorises-instead.md).
+
+**Was finding 336's loss caused by the ring itself, or by the slots it took -- and is the model simply too small?** The slots. Added on top of the full data instead of replacing part of it, the 744 ring exchanges cost nothing: the small model swaps the user's thing about as often as without them, does a little better on unseen messages, reads the same blind (22 good of 50 both), and names its own ring things back about half the time instead of a third. Four times the width does not help the copy: the larger model names ring things back 55% against 53%, and learns its 5,000 training exchanges almost word for word while doing worse on unseen ones. It is not short of room; the corpus is short of reasons to learn the general move. The text world whose copy worked had over a thousand times more distinct text, so the next variable is the corpus's size, not the model's.
+
+## 338 — A deck twice as wide lets the larger model pay
+
+[Three-hundred-and-thirty-eighth finding](338-a-deck-twice-as-wide-lets-the-larger-model-pay.md).
+
+**Does doubling the word-first deck stop the larger model learning it by heart?** Mostly. With 196 words instead of 102 and about twice as many different replies, the model four times wider memorises less and, read blind, writes the cleanest replies of any run in this line: 37 good of 50 against 21 for the same size on the old deck, and 27 for the small model on the new one. It still swaps the user's thing for another of its kind about as often on old messages, so the copy of the thing has not moved; but the extra things that were practised more were named back four times in five instead of about half the time. Width makes him fluent; practice per thing makes him copy.
+
+## 339 — Two in three counted thing swaps were not swaps
+
+[Three-hundred-and-thirty-ninth finding](339-two-in-three-counted-thing-swaps-were-not-swaps.md).
+
+**How often does he really put another thing in place of the user's?** About one reply in twenty for the best model, not one in five. The count used since finding 334 called any reply a swap if it said another word from the list -- so "It could help to keep them somewhere warm" for a wet dog counted, because of "help". Counting only other things, and reading 75 by hand, about a third of the old swaps are real: "you already bought gloves" for running shoes, "this backpack is old" for a wallet. Every earlier conclusion still points the same way; the problem is just smaller. Swaps cluster where the message is worded in a way the model never trained on.
+
+## 340 — Wider pools at the same words read the same
+
+[Three-hundred-and-fortieth finding](340-wider-pools-at-the-same-words-read-the-same.md).
+
+**With the word list held still, do more ways to say things make him reply better?** Not that he shows. Two copies of the same 226 words were trained side by side: one from before the thinnest reply rows were given 8-10 more lines each and the false scenes were taken out, one from after. Read blind on messages neither had seen, the old one gave 33 and 32 good replies of 50 and the new one 34 and 32. A second set drawn only from the rows that were changed says the same: 21 and 18 good of 30 against 20 and 19. The new one does repeat a little less of its training word for word, and it stops saying the false lines the data stopped saying, but those are a few lines in a hundred. What he gets wrong is a sentence that falls apart or a thing that is not the user's, and those came out exactly level: 28 and 28, 10 and 10. More ways to say a thing is not what he is short of at this size; the earlier doubling of the whole deck was a far bigger move than this one.
+
+## 341 — Taking the likeliest word fixes a fifth of his wrong replies
+
+[Three-hundred-and-forty-first finding](341-taking-the-likeliest-word-fixes-a-fifth-of-his-wrong-replies.md).
+
+**When a reply falls apart, is that the model or the dice?** Mostly the model. Every reply read so far was written by rolling for each word among the likely ones. Here the same four models answered the same 100 messages twice, once by rolling and once by always taking the likeliest word, and the replies were read mixed together without knowing which was which. Taking the likeliest word gave 268 good replies of 400 against 246, and 36 broken sentences against 47. So the rolling causes about one wrong reply in five; the rest he would say anyway. A broken reply marks a message he has no answer for, and nearly half of them break both ways, often into the same words. Always taking the likeliest word also makes him repeat his training a little more and would give every repeated message the same reply, so it is a way to measure him, not obviously the way to serve him.
+
+## 342 — The larger model carries three times the words at no cost
+
+[Three-hundred-and-forty-second finding](342-the-larger-model-carries-three-times-the-words-at-no-cost.md).
+
+**Does adding 408 new words make him worse at the 226 he already had?** Not the larger model. The deck grew from 226 counted words to 634 -- food, the house, people, everyday things, places, play and school -- and the same small models were trained on the old deck and the new one, two sizes, two seeds each. Read blind on messages that only use the old words, the larger model gave 61 good replies of 100 on the new deck and 62 on the old: level. On messages about the new words it gave 66 good of 100, so it says the new words as well as the old. The smaller model did lose a little on the old words, 46 good against 52, and its extra wrong replies are sentences that fall apart rather than the wrong thing: it cannot even learn its own training deck well any more, so it has reached its limit at this many words. The automatic scores said the new deck was far better at both sizes; reading the replies says it is level, and the reading is the verdict.
+
+## 343 — His data recites a third; his own part is the opening line
+
+[Three-hundred-and-forty-third finding](343-his-data-recites-a-third-and-what-is-his-is-the-opening-line.md).
+
+**When he says a sentence word for word from his training, is that him or his data?** Mostly his data. Across the reads since finding 336 the count of sentences "said by heart" sat near 40% and looked like a model that recites instead of composing. But the replies he is trained on are built from shared pieces: an opening written for the user's thing, then advice or a question picked from a pool. So the generator's own replies to messages it held back reuse a training sentence too -- 23% of the time on the old deck and 30% on the new one. Against that floor, the larger model recites 16 points more than its data on the old deck and only 9 on the new one, so growing the deck did halve the part that is his own. What is left is in the opening line, the one written for what the user said: he reaches for a whole trained opening 30% of the time where his data does 13%. After the opening he is no more repetitive than his data. The smaller model recites less than its data, and that is because it cannot hold its own deck, not because it composes better.
+
+## 344 — At one size, each extra layer reads a little cleaner
+
+[Three-hundred-and-forty-fourth finding](344-two-layers-are-too-few-and-four-and-seven-read-the-same.md).
+
+**Does the 1M want more layers or wider ones?** A few more layers, a little. The same small model was trained on the full 677-word deck in three shapes with the same number of layer weights -- two wide layers, four medium ones (today's shape) and seven narrow ones -- plus an eight-layer model twice the size, two seeds each. Read blind, 150 replies a shape: two layers gave 88 good replies, four gave 95, seven gave 101 -- each step small enough to be chance, the two ends not -- and the difference is sentences that fall apart. The eight-layer model gave 106, the fewest broken sentences, but it also leaned hardest on replies it was trained on. Counting only good replies that are not a training reply word for word, the seven-layer and eight-layer models tie at 85: the seven-layer one by joining trained sentences in new ways, the eight-layer one by writing new sentences -- "If your little nephew is still late, give him a quick call" is in no training reply. No shape changed how often he names the wrong thing. (Amended the same day: one item's labels had been typed in the wrong order.)
+
+## 345 — Spelt unknown words start right and end as a word he knows
+
+[Three-hundred-and-forty-fifth finding](345-spelt-unknown-words-start-right-and-end-as-a-word-he-knows.md).
+
+**Can he say back a word he has never seen?** Not yet, but spelling got him halfway. With whole words, a word he never saw in training is a blank card, and every run so far named such things back 0 times. A new tokenizer was built beside the old one: common and taught words stay whole, and everything else -- the things he practises copying and the rare words -- is spelt from small letter chunks, so an unknown word is made of familiar pieces. Still 0 of 76 named back right. But in about half the replies he got the start of the word right and then finished it as a word he knows: kheer became knish, keychain became keyboard, headlight became headphones. He copies the first piece and then remembers instead of copying on, because every spelt word in his training is one he can finish from memory. Spelling cost nothing on ordinary replies (103 good of 150 against 106) and helped him copy things he had practised into new kinds of sentence (48 of 64 against 36). The next step is practice he cannot answer from memory: invented words he has to copy piece by piece, as the text world's names were.
+
+## 346 — Practice on invented words lets him copy a few never-seen words
+
+[Three-hundred-and-forty-sixth finding](346-practice-on-invented-words-lets-him-copy-a-few-never-seen-words.md).
+
+**Can practice on made-up words teach him to copy a word he has never seen?** A little, for the first time. Finding 345 showed he copies the first piece of an unknown word and then finishes it as a word he knows. So 2,000 practice lines were added, each naming a made-up word used only once -- half of them built to start like a word he knows and then turn away -- so memory could never finish them. On the same 38 never-seen lines, he said the word back right 11 of 152 times, against 0 without the practice and 0 in every earlier run. Made-up words held out of training came back right 204 of 480 times. Ordinary replies were no worse, 141 good of 200 against 140, and things he had practised came back right in new kinds of sentence 241 of 250 times, against 184. But it is a start: 6 of the 11 were the one word "memorial", and when the word is not his he now tries to spell it out and mostly garbles it, where before he swapped in a word he knew. (Amended the same day: each made-up word was seen about 100 times, so after the first few he could finish it from memory -- most of the practice was recall, not copying. The next read draws new words every pass, as the text world's names were.)
+
+## 347 — Fresh words each pass teach him to copy never-seen words
+
+[Three-hundred-and-forty-seventh finding](347-fresh-words-each-pass-teach-him-to-copy-never-seen-words.md).
+
+**Does practice on made-up words he has never seen before teach him to copy a real word he has never seen?** Yes. The owner spotted why finding 346's practice was weak: each made-up word was seen a hundred times, so after the first few he could finish it from memory. Here, every pass of the training text got its own 2,000 made-up words -- 200,000 in all, each seen about once -- and a second arm got 8,000 made-up words repeated every pass. On the same 38 never-seen lines he now says the word right 55 times of 152 with fresh words and 42 with repeated ones, against 11 before and 0 with no practice; a blind read finds 47 clean replies (fresh) against 9 before. He has almost stopped swapping in a word he knows; when he fails now, he fails partway through spelling the word. Fresh words did better with a quarter of the made-up lines, and nothing else got worse. Four words -- cornbread, playoff, tzatziki and kneepads -- are never said right, and his near-misses drop a letter where the word is spelled in single letters.
+
+## 348 — Running his layers twice adds steps, not storage, and no cleaner replies
+
+[Three-hundred-and-forty-eighth finding](348-running-his-layers-twice-adds-steps-not-storage-and-no-cleaner-replies.md).
+
+**If the model runs its own layers a second time over each reply -- more thinking, no more memory -- does it answer more cleanly or copy new words better?** No. On finding 347's training text, a small model (4 layers) and one twice its size (8 layers) were each trained plain and "looped": the same layers run twice in a row, which doubles the work per word and adds almost no parameters. In a blind read of 600 replies, all four read about the same (105, 96, 95 and 101 clean of 150): no difference large enough to act on. What looping does not add is memory: how many sentences he repeats word for word from training follows the model's size, not how many times it runs its layers. On words he has never seen, the small looped model gets close more often but lands the word less (21 right against 29), and the big one spells further and garbles more; neither gains. With finding 204, looping has now been tried twice at these sizes with nothing to show, so that line closes for now. A side surprise: the plain small model read at least as clean as the big one on this deck.
+
+
+## 349 — Four in five of his extra openers are recall, not the pools
+
+[Three-hundred-and-forty-ninth finding](349-four-in-five-of-his-extra-openers-are-recall-not-the-pools.md).
+
+**When he opens a reply with a sentence straight from his training, is he remembering the one conversation that held it, or would any model built from the same lists say it anyway?** Mostly remembering. Two small models were each trained on half of the conversations, so each one had never seen the other half. Each opens with a sentence from its own half about 15% of the time, but with a sentence only the other half holds about 3% of the time -- exactly as often as the data generator itself does. So about four fifths of the extra copying is memory of conversations he saw a hundred times, keyed by the thing being talked about. Read by hand, the openers he never saw are just as sensible as the ones he remembers: he has learned how to build an opener, and memory only adds the exact wording. That points the fix at seeing each conversation fewer times and giving each thing many ways to open, which is the next test.
+
+## 350 — Fewer passes barely cut his recall and cost no clean replies
+
+[Three-hundred-and-fiftieth finding](350-fewer-passes-barely-cut-his-recall-and-cost-no-clean-replies.md).
+
+**If he sees each training conversation fewer times, does he stop repeating its opening sentence word for word -- and does he get worse at replying?** Neither, much. The same training text was run 100, 50 and 25 times over. The extra word-for-word openers fell only a little: at half the repetitions he still did seven eighths as much of it, and at a quarter, seven tenths. Twenty-five times is already enough for a model this size to learn a sentence by heart, which matches what others found in larger models. In a blind read of 450 replies the three read the same (101, 101 and 96 clean of 150), so fewer repetitions cost nothing either -- and 25 trains in a quarter of the time. His score on unseen sentences did improve with fewer repetitions, but the replies did not read any better, so that score is not a stand-in for reading them. To make him repeat less, each thing needs many ways to open a reply, not fewer passes over the same ones.
+
+## 351 — Fresh replies every pass end his recall but expose the pools
+
+[Three-hundred-and-fifty-first finding](351-fresh-replies-every-pass-end-his-recall-but-expose-the-pools.md).
+
+**If every pass shows him each conversation with a newly written reply, instead of the same reply every time, does he stop repeating replies word for word?** Yes, and he gets better at almost everything else too. Normally the training text shows each conversation 25 times with one fixed reply. Here the user's lines stayed the same but each pass had a freshly written reply, so a line came with about 22 different replies. His extra word-for-word openings disappeared: he now repeats training wording less often than the program that wrote the data. In a blind read of 300 replies he read about as well (104 against 96 clean of 150), handled unseen lines much better, and copied never-seen names far more often (41 against 26 of 76). The catch: 25 fresh replies a line put most of what the data program can ever say into training, so even that program's own new replies are found in training 61% of the time. Once memory is gone, what a reader can spot is the program's limited lists, so widening those lists is the next step, and it can be checked on the computer's processor before training anything.
+
+## 352 — The generator's own replies read clean, so the gap is his
+
+[Three-hundred-and-fifty-second finding](352-the-generators-own-replies-read-clean-so-the-gap-is-his.md).
+
+**Is the model writing worse replies than the program that makes his training data, or is the data itself the limit?** The model, by a wide margin. On 75 conversations he never trained on, the program's own replies were mixed in blind with two of the model's, three replies a line, and every one was graded by whether a friend could send it. The program's replies came out 66 clean, 9 awkward and none wrong; the model's 41 and 45 clean, with 19 wrong each, most of them garbled half-sentences the program never writes. So making the program's replies more correct cannot close the gap. What the program lacks is range: its awkward replies are the template showing through, not misreadings. Levers on the model itself -- size, passes, how a reply is picked, fresh wording each pass -- are where the third of lines he loses can come back.
+
+## 353 — The smaller model still carries 737 words; the larger reads cleaner
+
+[Three-hundred-and-fifty-third finding](353-the-4x128-still-carries-the-deck-at-737-words-but-the-8x128-reads-cleaner.md).
+
+**With 60 more words in the training set (737 in all), does the small model start losing them -- is it time for a bigger model?** By the test written down beforehand, no. The small model (4 layers) still repeats back the thing the user talked about 81-82% of the time, as it did with 677 words, and it repeats the new words about as often as the old ones -- a few points less, which is exactly how much less often the data program itself names them. Two things came with it. The new words' replies come from shorter lists, so after 25 passes most of what the program can say about them is already in training (80% against 63% for the old words); widening those lists is the program's job, not the model's. And in a blind read of 300 replies the bigger model (8 layers) read clearly better, 119 clean of 150 against 100, because its sentences break down half as often -- even though it repeats the user's thing no more often and says more from memory. Earlier size comparisons swung about ten either way, so this one wants a second read before it decides anything.
+
+## 354 — Two slots are a table at ten and compose at thirty
+
+[Three-hundred-and-fifty-fourth finding](354-two-slots-are-a-table-at-ten-a-slot-and-compose-at-thirty.md).
+
+**If a reply is built from two hand-written parts, does he learn to combine any part with any other -- or does he memorise which parts go together?** Both, depending on how wide the lists are. A remark about food or a purchase became one sentence of two parts ("The curry was a great pick, and good food can make the whole day better."), each from a list of 3, 10 or 30, with a quarter of the pairings never shown. With 3 or 10 a list (each pairing seen ~5,000 or ~500 times) he learns the table: a pairing he never saw gets a twentieth to a two-hundredth of the chance of one he did. With 30 a list (each pairing seen ~56 times) he combines: a never-seen pairing gets more than half the chance of a seen one, he writes them on his own 13-16% of the time (25% would be fully free), and they read as sensibly as the seen ones -- blind, 33 of 40 clean against 29 for the narrowest lists. So building replies from parts works at this size once each combination is too rare to memorise, which is what the widening plan bet on; the slot lists should be sized by how often a pairing is seen, not by a fixed number.
+
+## 355 — The widened deck recites less, but its narrow slots are tables
+
+[Three-hundred-and-fifty-fifth finding](355-the-widened-deck-recites-less-but-its-narrow-slots-are-tables.md).
+
+**Did widening the generator's lists -- batches A and B -- make him compose replies instead of reciting them?** Not yet. Trained on the widened deck, he recites much less: about a third of his sentences come straight from training, against half before, and twice as many of his good replies are wholly new text. But read blind he is no better (66 clean of 100 against 71) and garbles a little more, and the test of composition -- slot pairs he never saw said about as readily as ones he did -- reads a tenth, the mark of a memorised table. The reason shows when the slots are split by how many options each offers: slots of seven phrases or fewer stay tables however rarely each pairing is seen, slots of 8-11 sit at a quarter, and the one entry with 25 phrases a slot nears half -- the same climb as the coverage ladder's 3, 10 and 30. So the earlier rule of thumb, "keep each pairing rare", named the wrong knob: what composition needs is many options in every slot, about twenty to thirty.
+
+## 356 — Twenty-five phrases a slot lift the seam fivefold, not to composing
+
+[Three-hundred-and-fifty-sixth finding](356-twenty-five-phrases-a-slot-lift-the-seam-fivefold-not-to-composing.md).
+
+**If a slot offers 25 phrases instead of six, does he start combining them freely?** Partly. Four entries were written with 25 options in each of two slots and trained into the deck. On the test of composition -- pairings he never saw said about as readily as ones he did -- they read a third (0.35), five times the narrow slots in the same runs (0.07), on both seeds and both shapes. So width is the right knob, but 25 options buys a third of the way at this size, not the whole way. The entries differed a lot: one that joins two whole thoughts with a comma ("Smart choice, nothing beats something tasty.") reached 0.61, while the three that hang a reason, a manner or a time off a phrase sat at 0.25-0.35. When he did say a never-trained pairing, it read cleanly -- eight of eight.
+
+## 357 — Wide seams hold like narrow ones, and the garble is elsewhere
+
+[Three-hundred-and-fifty-seventh finding](357-wide-seams-hold-like-narrow-ones-and-the-garble-is-elsewhere.md).
+
+**Why are some slot entries memorised as tables, and does composing a sentence from parts make him garble more -- or less?** Three answers. First, a slot is not a table because the rest of his data uses its phrases with other partners: how often the second half's phrases appear elsewhere says nothing about how freely he combines them (if anything, a *first* half the data uses widely goes with combining more). Second, building a sentence from two 25-option parts costs nothing at the join: he finishes with a real second part as often as when he recites a narrow entry, and when he does not, two times in three he writes a sensible ending of his own. Third, the rows that gained wide entries garble no less, and almost none of their garble is in the wide sentences -- it sits mid-clause in older lines. Widening buys composition and new text; garble is a separate problem, and size is the one thing that has moved it.
+
+## 358 — A comma between two clauses doubles the seam
+
+[Three-hundred-and-fifty-eighth finding](358-a-comma-between-two-clauses-doubles-the-seam.md).
+
+**Does it matter how the two halves of a slot sentence join?** Yes, as much as how many options each half has. Two advice entries kept their first halves word for word and had their second halves rewritten with the same meanings: from an ending that finishes the phrase ("so the morning is easier") to a whole clause after a comma ("it makes the morning easier"). On the test of composition -- pairings he never saw said about as readily as ones he did -- they went from a third (0.32) to six tenths (0.61), on both seeds and both shapes, while the entries left alone did not move. A clause after a comma stands on its own, so the model stops tying each ending to one beginning; at 25 options a slot that is enough to reach the free combining a 30-option list reached on the small test deck.
+
+## 359 — Most of his garble is the dice: greedy cuts it four fifths
+
+[Three-hundred-and-fifty-ninth finding](359-most-of-his-garble-is-the-dice-greedy-cuts-it-four-fifths.md).
+
+**How much of his garble is the model, and how much is the way we pick his words?** Mostly the picking. Every read since finding 341 let him choose each word by a roll of the dice among his top fifty guesses, a little warmer than his own best guess. Reading the same two trained models again with no dice -- always his single likeliest word -- cut garbled replies from 41 to 9 of 150 and raised clean ones from 90 to 124, on both seeds, read blind. Broken spellings and stray words from other scenes vanished almost entirely; sentences that start on one trained phrase and end on another fell by three quarters; copying mistakes ("a busy the new kindergarten") did not move, so those are the model's own. The cost was small: a few more replies recited whole from training (19% against 15%) and slightly less variety across lines. Every earlier comparison was read with the dice and is re-read without them before it is trusted.
+
+## 360 — At greedy the larger model still garbles less: size holds
+
+[Three-hundred-and-sixtieth finding](360-at-greedy-the-larger-model-still-garbles-less-size-holds.md).
+
+**Once the dice are taken out of decoding, is the larger model still cleaner?** Yes, more clearly than before. The two model sizes on the 737-word deck, each read with the dice and with his likeliest word every step, all on one blind sheet: with the dice the larger model reads 105 clean of 150 against 98, close enough to be noise; without them it reads 131 against 117, and garbles 3 times against 14. Taking out the dice helps both sizes more than size does -- the small model without dice beats the large one with them -- but size still adds on top. What it removes is one kind of garble: sentences stitched from two trained phrases that do not fit, which the dice do not explain and the larger model makes a quarter as often.
+
+## 361 — At greedy the widened deck reads worse: width costs
+
+[Three-hundred-and-sixty-first finding](361-at-greedy-the-widened-deck-reads-worse-width-costs.md).
+
+**Did widening his data really do nothing, or were the dice hiding a gain?** Neither: it cost. The models trained on the old deck and on the widened deck, each read with the dice and without, on one blind sheet: the old deck reads 129 clean of 150 against the widened deck's 109 without the dice, and 107 against 89 with them -- the same gap both ways, so this time the dice hid nothing. The widened deck's extra wrong replies are mostly awkward ones, and they are its own new phrasings said back as trained ("Buying a curtain is lovely to hear, I am glad."): the new data held clumsy frames, about a fifth of its own replies read awkward at its gate, and the model learned them faithfully. Width still did what it was for -- twice as many of his good replies are sentences of his own -- but more data only helps as far as its sentences are good.
+
+## 362 — A cleaner deck reads the same at the model
+
+[Three-hundred-and-sixty-second finding](362-a-cleaner-deck-reads-the-same-at-the-model.md).
+
+**Does a deck that reads much cleaner make a model that talks cleaner?** Not at the smallest size. A day of cleanup took the deck from 22 awkward replies in 75 to 6, partly by cutting the joints between parts -- no reason after advice, and far fewer questions. Trained on it, the model read 70 clean of 100 against 73 for the old deck, with the same 11-12 awkward. The model always says its most likely reply, and that is built from the deck's most common pieces; the cleanup mostly removed rare pieces and the questions he never chose anyway (at that setting neither model asks one). What still goes wrong is his own: garbled stitches and advice that does not fit. Awkwardness in the data reaches him when it is common, not merely present.
+
+## 363 — He says one thing's line for another, or bridges a rare middle
+
+[Three-hundred-and-sixty-third finding](363-he-says-one-things-line-for-another-or-bridges-a-rare-middle.md).
+
+**When the small model gets a reply wrong, where did the mistake come from?** From two places, almost always. Half the time he says a sentence written for a different thing on the same kind of line: the roof's "no more worrying every time it rains" for a table, the sweater's "now you will be warm again" for a menu. The other half, he starts a sentence that his data says only a handful of times for this thing, loses the middle, and finishes it with a common ending from elsewhere. Both say the same thing: he picks what to say by the kind of line, not by the thing in it. The data was not awkward at these spots, just thin and too specific. So every sentence a kind of line can say should be true of every thing it covers, or name the thing so his copying ties it down.
+
+## 364 — General lines cut his wrong replies on ten rules
+
+[Three-hundred-and-sixty-fourth finding](364-general-lines-cut-his-wrong-replies-on-ten-rules.md).
+
+**If every sentence a kind of line can say is true of every thing it covers, does he stop saying the wrong thing?** On the ten kinds of line where it was tried, yes. The generator dropped the sentences written for one particular thing (the iron's "Back to sharp shirts", the map's "now you will not get lost") and kept only ones that fit them all. Read blind, his replies on those lines went from 80 clean of 100 to 96, and the mistake of saying a neighbour's line went from 5 to none. He did not copy more by heart; what he puts together is just always true now. One of the old runs was a weak seed, so the size wants two more seeds before it is quoted; the direction does not.
+
+## 365 — On ten more rules, general lines cut wrongs, not awkward
+
+[Three-hundred-and-sixty-fifth finding](365-on-ten-more-rules-general-lines-cut-wrongs-not-awkward.md).
+
+**Does finding 364's fix carry to the next ten kinds of line?** Partly. With only general lines on ten more kinds of line (seeing an animal, a favourite place, starting a hobby, passing or failing a test and others), his wrong replies there fell from 9 of 100 to 1, and he composed more of his own sentences instead of copying. But clean only went from 88 to 92, because a few more replies came out loosely joined: "A good meal can turn the whole day around." said about popcorn is true but odd, where the old "A hat is such a nice treat." was simply wrong. Building it showed the price: a general line with no name in it can only be used ten times, so a kind of line needs many lines, each built around the thing's name, or a word runs short of its fifty uses.
+
+
+## 366 — Dice only at the forks: min-p gives variety back at greedy's garble
+
+[Three-hundred-and-sixty-sixth finding](366-dice-only-at-the-forks-min-p-gives-variety-back-at-greedys-garble.md).
+
+**Can a way of decoding keep greedy's cleanliness and give back the variety greedy hides?** Yes, mostly. "Min-p" rolls the dice only among words at least some fraction as likely as his best one. With that fraction at 0.3 he garbled 13 of 150 replies against greedy's 11 and read 117 clean against 114, while almost every reply became different (98.8% against 93%). At 0.1 the variety was wider and he asked more questions, but the garble came back to sampling's level (21). Questions are the one thing the safer setting does not return: they are an unlikely turn at the end of a reply, and the same floor that keeps out garble cuts most of them.
+
+## 367 — He reacts to a detail the user said, on pairs never trained
+
+[Three-hundred-and-sixty-seventh finding](367-he-reacts-to-a-detail-the-user-said-even-on-pairs-never-trained.md).
+
+**Can a reply be about this thing without the model remembering anything about it?** Yes, by reacting to a second fact the user said. "I fixed my roof, my dad helped." gets "Your dad pitching in is so nice, the roof is as good as new." -- the specific part comes from "dad" in the user's line, and the roof only has to be named. On thing-and-fact pairs he never saw together he said the right reaction 93-95% of the time, and on a kind of line where a fact had only ever appeared in other kinds of line, 98-100%. On a blind read 97 of 100 replies answered the fact and 92 were clean. The cost is in copying the thing's name: three replies named a neighbour instead ("the toast" for an egg), because the reply now opens on the reaction and the name sits further back.
+
+## 368 — He copies a new person into a fitting reaction
+
+[Three-hundred-and-sixty-eighth finding](368-he-copies-a-person-never-seen-as-a-detail-into-a-fitting-reaction.md).
+
+**Was finding 367 a lookup -- "dad" in, its stored sentence out?** Mostly not. Here the person is a blank in a sentence picked by the kind of fact ("Your ___ being there is lovely" for someone who came along), and four people -- niece, partner, coach, classmate -- never appear in any such line in training. On lines with one of them he named that person 71% and 88% of the time and used a sentence that fits the fact 89-96%; with a trained person, 99%. When he misses, he names someone *close* -- an aunt for a niece, a teacher for a classmate -- almost never no one. The older deck, which learned each person as its own fact, mostly answers a niece with "Your sister being there is lovely", or copies the person into a sentence that does not fit. On a blind read 62 of 80 replies reacted to the new person, against 12.
+
+## 369 — Tidying a typed line reads like the deck line
+
+[Three-hundred-and-sixty-ninth finding](369-tidying-a-typed-line-reads-like-the-deck-line.md).
+
+**What happens when a person types the way people text?** The 1M model's training lines never hold an apostrophe and always start with a capital, so "i'm gonna fix my roof" is refused outright -- half of 80 typed lines never reached him -- and a line like "my paper is kinda long" reaches him with "my" and "kinda" spelt out letter by letter, because he has only ever read "My" at the start of a line. Those lines read 46% clean against 77% for the same lines written the deck's way. A small tidier that writes contractions out, capitalises and adds the period turns 70 of 70 typed lines back into the exact training-style line, and then he answers them as well as the originals (74% against 71%, the difference being the dice). What it cannot fix is what a person adds or misspells -- "siick", "ok so", "pls" -- which is left for training on casual lines.
+
+## 370 — Trained on typed lines, he reads them nine points under deck lines
+
+[Three-hundred-and-seventieth finding](370-trained-on-typed-lines-he-reads-them-nine-points-under-the-deck-line.md).
+
+**If he is trained on lines typed the way people text, does he still need the tidier?** Partly. The training lines were the same as before, with only the person's half retyped -- "i'm", "gonna", lower case, no period -- and his replies left alone. Every typed line now reaches him (half were refused before), he writes the full form back on his own, and on lines without an apostrophe he went from 46% clean to 66%. But a typed line still reads 66% clean against 76% for the same line written the training way, and typing outside what was trained ("siick", "pls", "my oven's") reads 6 of 20. Nothing was lost on ordinary lines (76% against 74%). The tidier is still at least as good on everything read; training adds a model that is not lost when the tidier misses a form.
+
+## 371 — Twelve situations, read blind: he meets everyday lines and misses the rest
+
+[Three-hundred-and-seventy-first finding](371-twelve-situations-read-blind-he-meets-everyday-lines-and-misses-the-rest.md).
+
+**What does he do with the kinds of thing people actually type, beyond telling him about their day?** A new standing test: 180 lines written for it, fifteen in each of twelve situations -- his home ground, feelings, other people, "not" and "but", questions about the world, two things at once, hello and thanks and bye, questions about him, bare yes and no, follow-ups whose start is missing, open talk ("tell me something fun") and nonsense -- each saying what a good reply would do. On the current model he is on the same page 14% of the time, and the split is sharp: 55% on his home ground, 42% on feelings, about a quarter on other people and on "not", and on greetings, questions about him, yes and no, questions about the world and nonsense, not once in 284 replies. He never says he did not understand; he answers a line nobody typed ("hello!" -> "Yay, you started taglol!"). Asked about himself he often says "I would if I could, but buying a robool is not something I can do" -- a polite refusal of an errand nobody asked for. Even at home the misses have names: "my dad fixed the roof" becomes "you fixed your roof", "the movie was not good" is read as good, and of two things he answers the first. This grid is what every later version is compared with.
+
+## 372 — He learns to greet and to admit, and over-admits on everyday words
+
+[Three-hundred-and-seventy-second finding](372-he-learns-to-greet-and-to-admit-and-over-admits-on-everyday-words.md).
+
+**Teach the little model to say hello and to say "I don't know" -- does it, and what does it cost?** The deck gained greetings, thanks, goodbyes and how-are-you, and five kinds of line he should admit he did not get (a word he does not know, a question about the world, a piece with its start missing, nonsense, a request he cannot do in talk), with the same amount of training per old line as before. On the twelve-situation sheet he went from 104 replies on the same page to 306 of 720: greetings 53 of 60 from none, world questions 38 of 60 from none -- every one an honest "I do not know", never a made-up answer -- and big gains on yes/no, follow-ups and nonsense. On the deck's own unseen lines he almost never says "I don't know" where he should answer (1 in 8,000). But on a stranger's everyday line that holds one word he has to spell, he now says he does not know it two times in three -- some by design (he was taught that "bored" is a word he does not know) -- so his home ground slipped from 84 to 77 of 300, and the pre-registered call is *Gains at a cost*. The new replies are fluent in kind but often give another kind's reason ("I missed the first part" to a clear question), and copy an unknown word whole only half the time; read one by one, about 40 of 75 are clean against the owner's bar of 73.
+
+## 373 — Known feeling words and true fragments halve his wrong admissions
+
+[Three-hundred-and-seventy-third finding](373-known-feeling-words-and-true-fragments-halve-his-wrong-admissions.md).
+
+**Finding 372 taught him to say "I don't know" and he said it too often on ordinary lines -- can that be narrowed without losing the gains?** Two fixes, aimed at the misses: lines like "she said no" still count as pieces of a talk he missed, but a full sentence about someone ("my brother broke my phone") no longer does; and thirty-odd everyday feeling words (bored, lonely, anxious...) became words he knows, answered with a fitting reaction instead of "I don't know that word". Both worked where they aimed: a trained feeling word now gets a kind, fitting reply about 98% of the time, even in sentence shapes he never saw it in, and his wrong "I don't know"s on everyday lines halved (57 to 30 of 300 on the sheet the fixes were designed from) while the gains on greetings and questions grew. But the target was 25, and on a fresh sheet of everyday lines he still says "I don't know" wrongly on 14% of replies. Almost every remaining case is a real word he has to spell ("scared", "stressed", "muddy") -- to him a spelt word still means "admit it". Lines with "not" stay wrong everywhere, since the training text barely has them. Called *Not fixed* by the pre-registered rule.
+
+## 374 — Best of five at chat time halves his garble
+
+[Three-hundred-and-seventy-fourth finding](374-best-of-five-at-chat-time-halves-his-garble.md).
+
+**The little model garbles about a third of the replies it gets wrong -- can choosing among several replies at chat time fix that without training anything?** For each message he now writes six replies (five drawn the usual way and his single likeliest), any with a made-up word, a phrase said twice or no ending is thrown out, and he keeps the one he himself rates most likely. Read blind on 944 replies, garbled replies halved (108 to 52 of 472) and replies on the same page rose seven points (47.5% to 54.4%); greetings went 24 to 28 of 30, replies grew a little longer, and three quarters of the variety stayed. It costs about a third of a second a line on the CPU. The made-up-word rule as first written flagged a third of his own deck replies (he spells his rarer real words too) and was fixed before the read; once fixed it rarely fires, and his own score does nearly all the work. What it cannot fix is what all six replies get wrong -- "not" and "but" lines, two things in a line -- where a removed garble often becomes a smooth reply to some other line. Call by the pre-registered rule: Pick the best. Whether it becomes the default is the owner's call.
+
+## 375 — Everyday verbs are learned, and not felt on stranger lines
+
+[Three-hundred-and-seventy-fifth finding](375-everyday-verbs-on-the-rules-that-answer-them-are-learned-and-not-felt-on-stranger-lines.md).
+
+**Can the little model learn everyday verbs ("mopped", "misplaced", "aced") by hearing them on the lines that already have a reply for that kind of event?** 148 verbs were each attached to a verb the deck already knows ("mop" means "clean") and trained as the deck's own lines said the new way, about 250 uses a verb. On lines he never saw he answers a trained verb in-world every time and keeps the thing 84% of the time (the earlier model: 44-77%) -- the words are learned. But a made-up verb in those same long lines is admitted only 54-68% of the time (needed 90%), and on lines as people really type them nothing moved: 23 of 120 on the same page against 24, because people's lines are spelt on things and feelings far more than on verbs. When he echoes the action he often picks another of the 148 verbs ("you tuned your bike"). Choosing the best of five replies lifted the same sheet to 30 of 120. Call: *Not learned*.
+
+## 376 — The verbs placed where they live stay learned and reach no stranger
+
+[Three-hundred-and-seventy-sixth finding](376-the-everyday-verbs-placed-where-their-verbs-live-stay-learned-and-move-no-stranger-line.md).
+
+**If the 148 everyday verbs are placed where the verbs they stand for already live -- paired with each other, beside greetings, inside the "I do not know" kinds of line -- and said the ways people type, do they reach real messages without the cost the first try had?** Two new decks, three seeds each, beside a third seed of the earlier model. He still answers a trained verb in a line he never saw every time, and now admits a made-up verb in those lines 85-97% of the time (the earlier model 62-78%), short of the 90% asked. The "deep", "taste" and "come" questions he had stopped admitting are admitted again, and the "We got it" loss turned out to be noise: the earlier model's own three seeds read that cell 74, 100 and 0%. What still costs is requests he cannot do in talk: the first new deck reads "Can you rap for me?" as an errand more often. On 60 fresh lines nobody had read, nothing improved -- 22 and 27 of 120 on the same page against the earlier model's 31 -- and where a stranger's verb had become a known word ("vacuumed") he swapped an honest "I never learned that word" for a wrong scene. The natural-frame deck taught nothing its held frames could show, because the one held frame unlike the deck opens on a capitalised past verb that his tokenizer spells letter by letter. Picking the best of five replies took the fresh sheet to 33 and cut garble from 39 to 14. Call: *Still costs*, for both decks.
+
+## 377 — A lowered capital reaches no bare past: the line start is spelt
+
+[Three-hundred-and-seventy-seventh finding](377-soft-capitals-reach-no-bare-past-because-a-line-start-word-is-its-own-piece.md).
+
+**If the tidier's capital on a sentence's first word is what makes him spell "Passed" and say he does not know it, does passing the word lower case -- where the lower-case form is a whole piece -- let him read it?** Not for the lines it was built for. The tokenizer cuts a line's first word as a piece with no leading space, a separate vocabulary from the mid-line pieces, and "bought" or "passed" with no space is no more a piece than "Bought". The fix (`wordfirst_typed.soft_caps`, `wordfirst_talk.py --soft-caps`, off by default) changes 0 of 60 held bare-past lines, 2 of 3,996 held-back scene lines and 10 of 360 sheet lines (Feeling, Who, Where, Say). Unchanged lines read byte-identical replies on all six runs (chat2 and verbs3, three seeds each); the changed held-back lines kept their thing 11 -> 12 of 12 with no false fallback; blind, the changed sheet lines moved 1 pair on and 2 off of 20. Call: No gain. What would reach the bare past is a no-space piece for every word, or a first word read as a mid-line word: 50 of 60 held bare-past lines under verbs3, 24 under chat2.
+
+## 378 — Given its mid-line piece, a bare past opening is understood
+
+[Three-hundred-and-seventy-eighth finding](378-a-spelt-opening-word-given-as-its-mid-line-piece-is-understood-but-a-lowered-wh-question-word-is-not.md).
+
+**If a line's spelt first word is handed to him as the whole piece he reads mid-line -- "Bought an oven." read as " bought an oven." -- does he understand it, though no trained line ever put that piece first?** Yes, on the lines it was built for. On the held bare-past lines it reaches (24 of 60 for the best deck, 50 of 60 for the deck that trained those verbs), "I do not know that word" fell from 20-23 of 24 to 0-1 on the best deck's three seeds and from 40-50 of 50 to 1-4 on the other's, and he answered the thing in his own world on 64-92% of them ("Wow, you passed the assessment yesterday morning!"). Every line it does not change drew the same reply as before on all six runs. Call: Works. But on fresh test lines it moved 2 replies onto the page and 6 off, out of 30: lowered "who" and "where" are the mid-line relative words, so "who made you?" was read as a check-in. The option (`wordfirst_talk.py --mid-start`) stays off; whether it goes on, or a narrower rule that leaves question words alone is read first, is the owner's call. The lasting fix is a tokenizer whose line-start words match its mid-line words.
+
+## 379 — Three hundred natural lines: two readers agree, noise is twenty of 600
+
+[Three-hundred-and-seventy-ninth finding](379-three-hundred-natural-lines-read-by-two-blind-readers-set-the-baseline-and-a-noise-floor-of-twenty-in-600.md).
+
+**How well does today's best small model read 300 messages written the way people type -- and how big a change could this test even see?** The 300 lines come from five writers in five voices, 60 in each of five everyday situations; two readers labelled 1,200 replies blind (two seeds, one reply a line and the best of five a line) and agreed on whether a reply was on the same page for 1,177 of them (98.1%). He is on the same page for 103 / 99 of 600 single replies and 116 / 111 best of five; the two older sets were the easy end (24 and 23 of 60 lines in words he has whole, against 7, 8 and 2 for the new writers, and they read higher). From the same lines at two seeds, a later model must gain more than about 20 replies of 600 before the gain is outside chance; best of five's same-page gain (+12 to +17) is inside that, its garble cut (201 -> 85) far outside, and it loses ground on two things in a line, where its pick is a stock reply. A third look at the 23 page disagreements found four recurring cases, now settled in the reading rules. Two sealed test lines turned out to be inside five training decks (hundreds of times each); nothing has read them, so no number moves.
+
+## 380 — Picking his naming admission leads; adding words moves almost nothing
+
+[Three-hundred-and-eightieth finding](380-picking-his-naming-admission-leads-the-ceilings-and-adding-words-moves-almost-nothing.md).
+
+**Before anything more is built for the small chat model, which ideas could move enough replies on the 300-line test to be worth it?** Each idea got a ceiling -- the replies it could touch that are off the page now, of 600 -- and a realistic estimate. Two cheap chat-time changes clear the 20-reply noise floor: when choosing among five candidate replies, prefer one that says "I do not know X" naming the word he could not read (ceiling 64, realistic +50), and stop throwing out a candidate whose only odd word is a misspelling of the user's own word (33, +20; most of it the same replies). Teaching the same move in training has the biggest ceiling (268) but rests on a transfer the last such deck did not show. Adding words is worth almost nothing: the lines whose every word he knows read well only when written in this repo (26 of 94); from three fresh writers they read 2 of 34, worse than their lines with one unknown word; read by eye, those misses are his own words in other senses ("running on empty"). Ceilings are counts on one model and one test set; the realistic numbers are stated assumptions.
+
+## 381 — Picking his naming admission gains, mostly by admitting words everyone knows
+
+[Three-hundred-and-eighty-first finding](381-picking-his-naming-admission-gains-mostly-by-admitting-words-everyone-knows.md).
+
+**When the small chat model picks among five candidate replies, should it prefer the one that says "I do not know X", naming the word it could not read?** The idea topped the last list of sized ideas (+50 of 600). A reviewer attacked the design first: its misspelling test was so loose it counted "gird" as naming "girl", and the reading rules could not tell an honest "I do not know nostalgic" from a dull "I do not know took". So the rule was made strict, a new reader flag marked admissions of words everyone knows, and three new writers wrote 180 fresh lines that were only decoded after the rules were frozen. Two blind readers then read 716 replies. The rule moves 22 of the 300-line set's 600 picks and 20 of the fresh set's 360, and puts 18 and 12 more replies on the page -- but 21 of its 42 changes admit a basic word ("I wish I could tell you what weird means."), so the call is "ruler artefact": a real gain by the rules, mostly a duller friend. Today's default pick already does the same thing (13 of its 24 on-page admissions on the fresh set are basic words); the fresh American set reads at exactly the old set's rate (18%); and a variant that fixes his misspellings gains nothing real -- the six replies it turned had a near miss that is itself an English word ("wowed" for mowed). Both options stay off; which column counts is the owner's call.
+
+## 382 — The voice sounds human and keeps his page rate; reading caps it
+
+[Three-hundred-and-eighty-second finding](382-the-voice-sounds-human-and-keeps-his-page-rate-reading-caps-it.md).
+
+**If the small chat friend talked in the voice the owner approved -- short, contracted, a reaction and one question -- would he land more replies, or just sound more human?** Before building anything, replies were written in that voice for 180 fresh lines in two ways: by a writer reading the line (the best case: the right reaction is always picked), and by a writer allowed to see only what the model's own reply showed it had understood. Two blind readers marked each reply for "on the same page" and for "could a person send this". Written from the line, the voice is near perfect: a reaction plus a generic question ("Not cool. How long's that been going on?") is good on 163 of 180. Written from what he understood, it lands on 14-28 of 180 -- against 13 for his own reply on the same sheet -- while reading human on about 165 against his 1. So the voice is a large gain in sounding like a person and no loss in understanding, and it adds no understanding either: where his reply was an "I do not know that word", every version lands on 2 of 65. Also found: the deck's own training replies read human on only 8 of 60, and the line tidier turns "my sister's dog" into "My sister is dog".
+
+## 383 — A per-situation voice reads human and reads natural lines no worse
+
+[Three-hundred-and-eighty-third finding](383-a-per-situation-voice-reads-human-and-reads-natural-lines-no-worse.md).
+
+**If his side of the training deck were rewritten in the owner's voice -- short, contracted, a reaction and often a question -- and the small chat friend trained on it, would he sound human, and would he read lines any worse?** The person's side was kept byte for byte and only his replies were rewritten, first by mood (version 1), then by situation (version 2: 264 situations, about 8,000 written phrases). Read blind before training, version 2's own replies were good on 76% of 160, then 88% after a fix round, then 77% on a sheet drawn from the deck that was actually trained -- about 82% overall, under the 85% bar. Trained three times and read blind beside the old deck's three runs, he reads human on about 150 of 180 fresh lines against 10-12, and lands on the page more often on both test sets, every new run above every old one. But understanding is still low: he is on the page on 42-81 of 300 natural lines, about half his replies are a natural-sounding answer to the wrong thing, he says "I don't know" far less and guesses instead, and he names the thing on held-back deck lines less often (65-70% against 91%). Nothing was adopted; the working deck is the owner's call.
+
+## 384 — A quarter of his replies admit; recited beat built two to one
+
+[Three-hundred-and-eighty-fourth finding](384-a-quarter-of-his-replies-admit-recited-beat-built-two-to-one.md).
+
+**Before training anything new, what do the existing blind labels say about whether the voice2 friend recites his deck or builds new replies, and what he misreads?** Each of his 1,440 picks from finding 383 was sorted by whether it is a whole deck reply, deck sentences paired anew, a known frame filled with a new thing, or a new sentence, and each reply was traced back to the situation it was written for (the trace was first checked on 5,000 deck rows whose answer is known, right on 99.5% where the text belongs to one kind). A quarter of his replies are "I don't know" in one form or another -- finding 383 had counted 7-14% with detectors written for the older deck's wording, and is corrected -- and almost none of those land. Leaving those out, a recited reply lands on the page about twice as often as a built one (31% against 15-19%), though 56 built replies are both on the page and human. Reading the mood right matters most on bad news: a bad line answered in sympathy lands 58% of the time, answered cheerfully 4%. No test line asks him anything, so requests remain unread; nothing was trained.
+
+## 385 — Wider lines and more moods end giving up, not misreading
+
+[Three-hundred-and-eighty-fifth finding](385-wider-lines-and-more-moods-end-giving-up-not-misreading.md).
+
+**If the person's side of the deck said things in more ways, and the deck held more moods than glad, would the small chat friend read stranger's lines better?** Two arms were trained on the voice2 deck, three seeds each: one types some "I ..." lines without the "I", the other adds 81 writer-made situations, most of them bad news or mixed. Read blind, neither lands on the page more often: about 18-23% on everyday lines for all three, 20.5% each on the harder set, short of the bar, so nothing is adopted. What changed is giving up: "I don't know that word" fell from about a quarter of his replies to 4% and under. But the replies he gives instead land about one time in four, the same rate as before -- he stopped giving up without reading lines any better. The new situations also taught him that a long line is bad news, and on situations of the new kind he never saw he picks the right mood a bit over half the time.
+
+## 386 — Counting words reads moods as well as he does
+
+[Three-hundred-and-eighty-sixth finding](386-counting-words-reads-moods-as-well-as-he-does.md).
+
+**Does the small chat friend misread a stranger's mood because his deck lacks the words, or because he ignores the words it has?** A simple word-counter -- it only tallies which words appear in glad rows and which in bad-news rows of his training deck -- was set beside him on the same test lines. It reads glad against bad about as well as he does (about 67-68% against his 69% on strangers' lines), and a word-counter trained on natural lines does only 3 points better. The words are there: the deck holds almost all of a stranger's words. What goes wrong is what the deck teaches each word to mean: a word lives in one kind of row, so "about" means bad news and "there" or "tomorrow" means good wherever a stranger uses them. He agrees with the word-counter on most lines where both pick a mood, and widening the deck made him pick a mood more often without making the pick more often right. All seven guesses were wrong.
+
+## 387 — Level parts: he answers far more strangers and composes a little
+
+[Three-hundred-and-eighty-seventh finding](387-level-parts-he-answers-far-more-strangers-and-composes-a-little.md).
+
+**If every word, operator and thing in his mood rows sits about equally under good and bad news, does he start reading a line by combining its parts?** A new family of rows was built that way -- the same base sentence written plain and with "did not", "almost", "stopped" and nine more operators, half of all rows good news -- and three small models were trained with it beside three without. On 179 fresh lines from strangers he gives up far less (16% against 39%) and his reply lands on the right side of glad or sorry twice as often (51% against 26%). But when he commits he is right about as often as before (66% against 63%), and on operator sentences he had never seen whole he is right 65% of the time where pure word-counting gets 50%: some combining, not a lot, and uneven ("did not" 82%, "is not" 47%). His replies in this family sound stiffer than the control's and repeat more. The arm added fourteen times more mood rows than the control has, so more rows and level rows are not told apart. Nothing is adopted.
+
+## 388 — Five times the steps: the operator flip arrives late
+
+[Three-hundred-and-eighty-eighth finding](388-five-times-the-steps-the-operator-flip-arrives-late.md).
+
+**Was finding 387's deck too weak, or was training stopped too early?** The same deck was trained five times longer, three seeds, with snapshots along the way, because published work finds small transformers learn a structural rule long after their training scores level off. On operator sentences he had never seen whole he is now right 78% of the time against 65%, past the bar of 70, and the two operators he could not do -- "is not" and "has not" -- go from below a coin to 70% together. The rise is late and still going at the end. On fresh lines from strangers, when he takes a side he is right 72% of the time, more than pure word-counting (67%) for the first time in this line of work. The price: he repeats training lines word for word a little more (76% against 69%). Nothing is adopted; whether the small decks train longer is the owner's call.
+
+## 389 — Two-part replies: he builds new pairs, but they land less
+
+[Three-hundred-and-eighty-ninth finding](389-two-part-replies-he-builds-new-pairs-but-they-land-less.md).
+
+**Does he recite because the deck lets him?** His replies in the mood family were rebuilt as two parts, a reaction and then a question, with about 27,700 possible pairings, a quarter of them never shown in training, and no finished reply repeated more than 46 times (some had been repeated 250). Trained as long as finding 388, three seeds. He now builds pairings he never saw -- 23% of his two-part replies, close to the quarter that free building would give -- and repeats training lines word for word a third as often (25% against 76%). His reading held and rose a little. What fails is how good the new pairings are: a blind reader passed 22 of 40 never-seen pairings against 31 of 40 seen ones. About half of those misses read the mood wrong, and about a third ask a catch-all question that does not fit ("how long has it been like that?" after a ruined dinner). Nothing is adopted; the question lists are the next fix.
+
+## 390 — Reading first: he follows his read, and events are the weak step
+
+[Three-hundred-and-ninetieth finding](390-reading-first-he-follows-his-read-and-events-are-the-weak-step.md).
+
+**Does he read better if he writes down what he read first?** Every training reply was given a short read before it: the event's own mood, any "not"-type word, and the mood of the whole ("bad, did not, good"). He does not read better -- the scores sit where finding 389 left them. But the read showed what his reading is made of. He follows his own read almost every time, so a wrong reply is always a misread, never a slip. He spots the "not" word 94% of the time and applies it right 95% of the time when he has the event right. What fails is knowing whether the event itself is good or bad: right 80% of the time on held-out sentences, and on strangers' messages he often reads a bad event as having no mood at all ("Spent all morning hunting for my reading glasses") or as good ("My cousin is getting divorced"). The gap is knowledge of events, not structure. Nothing is adopted.
