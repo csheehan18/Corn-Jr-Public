@@ -1,6 +1,50 @@
 {
   "releases": [
     {
+      "id": "v0.02",
+      "title": "Surface-order everyday reader",
+      "date": "2026-12-20",
+      "vocab": "wordfirst_parts3 (8,339 tokens, about 2,000 taught words)",
+      "summary": "Trained from scratch on pure generated text with natural contractions, multi-sentence chat rhythm, and left-to-right mood notes for contrast words. Reads unfamiliar everyday messages more accurately, cuts wrong-side mood flips to 23%, and improves shrug and negation handling.",
+      "metrics": {
+        "strangers": "65.7% raw / 62.3 bal.",
+        "taught_words": "93.5% (67.3/72)",
+        "reciting": "71.1% open",
+        "composing": "28.9% open"
+      },
+      "kpis": [
+        { "label": "Strangers test", "value": "65.7%", "sub": "62.3 balanced (+6.5)", "tone": "green" },
+        { "label": "Taught words", "value": "93.5%", "sub": "67.3 of 72 pairs", "tone": "green" },
+        { "label": "Copied replies (open)", "value": "71.1%", "sub": "35.9% on anchor held", "tone": "amber" },
+        { "label": "New replies (open)", "value": "28.9%", "sub": "64.1% on anchor held", "tone": "slate" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 71.1, "mixed": 14.2, "other_new": 14.7, "note": "71.1% copied · 14.2% mixed · 14.7% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 35.9, "mixed": 40.1, "other_new": 24.0, "note": "35.9% copied · 40.1% mixed · 24.0% new wording" }
+      ],
+      "split_caption": "Every reply is checked against all 853,011 replies from training. Mixed known parts means he joined a known reaction and question that never appeared together. New wording means at least one part was phrased a way training never showed (novelty, not quality).",
+      "extra_bars": [
+        { "label": "Unseen combinations", "value": 97.3, "tone": "green" },
+        { "label": "Taught words", "value": 93.5, "tone": "green" },
+        { "label": "Matching follow up", "value": 84.1, "tone": "green" },
+        { "label": "Strangers (raw)", "value": 65.7, "tone": "slate" },
+        { "label": "Open test (balanced)", "value": 55.6, "tone": "slate" }
+      ],
+      "op_bars": [
+        { "label": "at least", "value": 90.0 },
+        { "label": "thought", "value": 89.5 },
+        { "label": "though", "value": 84.7 },
+        { "label": "did not", "value": 83.3 },
+        { "label": "not", "value": 80.0 },
+        { "label": "is not", "value": 77.3 },
+        { "label": "but", "value": 76.2 },
+        { "label": "then", "value": 71.8 },
+        { "label": "even though", "value": 70.4 },
+        { "label": "no one", "value": 66.7 }
+      ],
+      "limits": "Answers one message at a time with no memory. Because all training text is generated, unfamiliar real messages still flip to the wrong mood about 23% of the time, punt to neutral about 6% of the time, and can still miss subtle everyday events or sarcasm."
+    },
+    {
       "id": "v0.01",
       "title": "Pure synthetic reader",
       "date": "2026-12-19",

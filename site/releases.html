@@ -50,7 +50,23 @@
         <tbody>
           
           <tr>
-            <td><strong>v0.01</strong> <span class="rel-badge">latest</span></td>
+            <td><strong>v0.02</strong> <span class="rel-badge">latest</span></td>
+            <td>2026-12-20</td>
+            <td>2.66M</td>
+            <td>10.1 MB</td>
+            <td>65.7% raw / 62.3 bal.</td>
+            <td>93.5% (67.3/72)</td>
+            <td>71.1% open</td>
+            <td>28.9% open</td>
+            <td class="rel-actions">
+              <a href="/Corn-Jr-Public/demo.html?model=v0.02">Try</a>
+              <span class="sep">·</span>
+              <a href="/Corn-Jr-Public/static/releases/v0.02/model.bin" download="corn-jr-v0.02.bin">Weights</a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>v0.01</strong></td>
             <td>2026-12-19</td>
             <td>2.66M</td>
             <td>10.1 MB</td>
@@ -69,6 +85,212 @@
       </table>
     </div>
 
+    
+    <article class="rel-card" id="v0.02">
+      <div class="rel-card-head">
+        <div>
+          <h2>v0.02 <span class="rel-title">· Surface-order everyday reader</span></h2>
+          <p class="rel-sub">2026-12-20 · <code>corn-jr-v0.02</code> (seed 1337) · 2,658,816 params (8L · 4H · 128D) · 10.1 MB</p>
+        </div>
+        <div class="rel-card-cta">
+          <a class="rel-btn" href="/Corn-Jr-Public/demo.html?model=v0.02">Try v0.02</a>
+        </div>
+      </div>
+
+      <p class="rel-sum">Trained from scratch on pure generated text with natural contractions, multi-sentence chat rhythm, and left-to-right mood notes for contrast words. Reads unfamiliar everyday messages more accurately, cuts wrong-side mood flips to 23%, and improves shrug and negation handling.</p>
+
+      
+      <div class="kpi-grid">
+        
+        <div class="kpi is-green">
+          <span class="kpi-lab">Strangers test</span>
+          <span class="kpi-val">65.7%</span>
+          <span class="kpi-sub">62.3 balanced (+6.5)</span>
+        </div>
+        
+        <div class="kpi is-green">
+          <span class="kpi-lab">Taught words</span>
+          <span class="kpi-val">93.5%</span>
+          <span class="kpi-sub">67.3 of 72 pairs</span>
+        </div>
+        
+        <div class="kpi is-amber">
+          <span class="kpi-lab">Copied replies (open)</span>
+          <span class="kpi-val">71.1%</span>
+          <span class="kpi-sub">35.9% on anchor held</span>
+        </div>
+        
+        <div class="kpi is-slate">
+          <span class="kpi-lab">New replies (open)</span>
+          <span class="kpi-val">28.9%</span>
+          <span class="kpi-sub">64.1% on anchor held</span>
+        </div>
+        
+      </div>
+      
+
+      <div class="viz-grid">
+        
+        <section class="viz-box">
+          <h3>Core scores</h3>
+          <div class="bar-list">
+            
+            <div class="bar-row">
+              <span class="bar-lab">Unseen combinations</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 97.3%"></span></span>
+              <span class="bar-num">97.3%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Taught words</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 93.5%"></span></span>
+              <span class="bar-num">93.5%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Matching follow up</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 84.1%"></span></span>
+              <span class="bar-num">84.1%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Strangers (raw)</span>
+              <span class="bar-track"><span class="bar-fill is-slate" style="width: 65.7%"></span></span>
+              <span class="bar-num">65.7%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Open test (balanced)</span>
+              <span class="bar-track"><span class="bar-fill is-slate" style="width: 55.6%"></span></span>
+              <span class="bar-num">55.6%</span>
+            </div>
+            
+          </div>
+        </section>
+        
+
+        
+        <section class="viz-box">
+          <h3>Copied vs. new replies</h3>
+          <div class="split-legend">
+            <span><i class="sw-dot is-amber"></i>Copied word for word</span>
+            <span><i class="sw-dot is-green"></i>Mixed known parts</span>
+            <span><i class="sw-dot is-slate"></i>New wording</span>
+          </div>
+          <div class="split-list">
+            
+            <div class="split-row">
+              <div class="split-head"><strong>Open chat (286 everyday lines)</strong><span>71.1% copied · 14.2% mixed · 14.7% new wording</span></div>
+              <div class="split-track">
+                <span class="split-seg is-amber" style="width: 71.1%" title="Copied word for word: 71.1%"></span>
+                <span class="split-seg is-green" style="width: 14.2%" title="Mixed known parts: 14.2%"></span>
+                <span class="split-seg is-slate" style="width: 14.7%" title="New wording: 14.7%"></span>
+              </div>
+            </div>
+            
+            <div class="split-row">
+              <div class="split-head"><strong>Anchor held (700 new combos)</strong><span>35.9% copied · 40.1% mixed · 24.0% new wording</span></div>
+              <div class="split-track">
+                <span class="split-seg is-amber" style="width: 35.9%" title="Copied word for word: 35.9%"></span>
+                <span class="split-seg is-green" style="width: 40.1%" title="Mixed known parts: 40.1%"></span>
+                <span class="split-seg is-slate" style="width: 24.0%" title="New wording: 24.0%"></span>
+              </div>
+            </div>
+            
+          </div>
+          <p class="split-note">Every reply is checked against all 853,011 replies from training. Mixed known parts means he joined a known reaction and question that never appeared together. New wording means at least one part was phrased a way training never showed (novelty, not quality).</p>
+        </section>
+        
+      </div>
+
+      
+      <section class="viz-box viz-wide">
+        <h3>Contrast and negation words on unseen strangers</h3>
+        <div class="op-grid">
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">at least</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 90.0%"></span></span>
+            <span class="bar-num">90.0%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">thought</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 89.5%"></span></span>
+            <span class="bar-num">89.5%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">though</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 84.7%"></span></span>
+            <span class="bar-num">84.7%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">did not</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 83.3%"></span></span>
+            <span class="bar-num">83.3%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">not</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 80.0%"></span></span>
+            <span class="bar-num">80.0%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">is not</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 77.3%"></span></span>
+            <span class="bar-num">77.3%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">but</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 76.2%"></span></span>
+            <span class="bar-num">76.2%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">then</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 71.8%"></span></span>
+            <span class="bar-num">71.8%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">even though</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 70.4%"></span></span>
+            <span class="bar-num">70.4%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">no one</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 66.7%"></span></span>
+            <span class="bar-num">66.7%</span>
+          </div>
+          
+        </div>
+      </section>
+      
+
+      <div class="rel-bottom">
+        <dl class="facts rel-facts">
+          <dt>Words</dt><dd>wordfirst_parts3 (8,339 tokens, about 2,000 taught words)</dd>
+          <dt>Files</dt>
+          <dd class="rel-dl">
+            <a href="/Corn-Jr-Public/static/releases/v0.02/model.bin" download="corn-jr-v0.02.bin"><code>model.bin</code></a>
+            (10.1 MB, sha256 <code>db60d9a09f83</code>)<span class="sep">&nbsp;·</span>
+            <a href="/Corn-Jr-Public/static/releases/v0.02/model.json" download="corn-jr-v0.02.json"><code>model.json</code></a><span class="sep">&nbsp;·</span>
+            <a href="/Corn-Jr-Public/static/releases/v0.02/parity.json" download="corn-jr-v0.02-parity.json"><code>parity.json</code></a>
+          </dd>
+        </dl>
+        
+        <div class="rel-limit">
+          <span class="rel-limit-lab">Known limits</span>
+          <p>Answers one message at a time with no memory. Because all training text is generated, unfamiliar real messages still flip to the wrong mood about 23% of the time, punt to neutral about 6% of the time, and can still miss subtle everyday events or sarcasm.</p>
+        </div>
+        
+      </div>
+    </article>
     
     <article class="rel-card" id="v0.01">
       <div class="rel-card-head">

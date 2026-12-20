@@ -44,7 +44,7 @@
       <label class="model-pick-wrap" for="model-pick">
         <span class="model-pick-lab">Model</span>
         <select id="model-pick" class="model-pick" aria-label="Choose model version">
-          <option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
+          <option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
         </select>
       </label>
       
@@ -84,16 +84,16 @@
     <summary>About this model</summary>
     <div class="prose doc chat-details-body">
       <p>A tiny model trained from scratch on everyday messages to see how well a few million weights can read what someone means. Your message is tidied to match training (expanded contractions, capital letter, ending punctuation). Then six replies are generated: his top pick plus five draws. Any reply with invented words, repeats, or no ending is dropped, and the highest scoring one is shown.</p>
-      <p>v0.01: 2,000 taught everyday words (Stages A + B), reads mood before replying, and clean shrug/contrast notes. Pure synthetic data: ~59% raw / 55.8 balanced on unseen strangers; 92.1% on taught-word pairs.</p>
+      <p>v0.02: surface-order contrast notes, contractions, real-world sentence shapes, and 2,000 taught words. Pure synthetic data: 65.7% raw / 62.3 balanced on unseen strangers; 93.5% on taught-word pairs; 97.3% on unseen combinations.</p>
       <dl class="facts">
-        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.01</code>, seed <span id="fact-seed">1337</span></dd>
+        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.02</code>, seed <span id="fact-seed">1337</span></dd>
         <dt>Size</dt><dd id="fact-size">2,658,816 parameters: 8 layers, 4 heads, 128 wide</dd>
         <dt>Context</dt><dd>One message at a time, up to 68 tokens (no chat memory yet)</dd>
         <dt>Vocabulary</dt><dd id="fact-words">4,990 words known whole; any other word is spelled from smaller letter pieces</dd>
         <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts3</code>: 220M tokens</dd>
         <dt>Weights</dt><dd><a id="fact-dl" href="/Corn-Jr-Public/static/demo/model.bin" download="corn-jr.bin">Download float32 weights</a> · <a href="/Corn-Jr-Public/releases.html">All releases</a></dd>
         <dt>Check</dt><dd id="check">not checked yet</dd>
-        <dt>Published</dt><dd id="fact-date">19 December 2026</dd>
+        <dt>Published</dt><dd id="fact-date">20 December 2026</dd>
       </dl>
       <p class="hint"><button type="button" id="words-open" aria-expanded="false" aria-controls="words">Show known vocabulary</button></p>
       <div class="fold" id="words"><div><p class="wordlist"></p></div></div>
