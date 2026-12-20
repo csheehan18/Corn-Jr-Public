@@ -13,7 +13,7 @@
         { "state": "done", "text": "Warm two-slot voice & everyday chat foundation" },
         { "state": "done", "text": "Explicit mood note before every reply (<|obs|>)" },
         { "state": "done", "text": "Stage A + B vocabulary (2,000 taught words, 4,990 whole)" },
-        { "state": "done", "text": "Clean shrug & contrast notes (0 broken chains on misses)" },
+        { "state": "done", "text": "Clean shrug & contrast notes (92.1% taught-word test)" },
         { "state": "done", "text": "Live JS browser demo + downloadable float32 weights" }
       ],
       "goal_label": "Shipped stats",
