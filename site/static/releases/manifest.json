@@ -4,18 +4,18 @@
       "id": "v0.01",
       "title": "Pure synthetic reader",
       "date": "2026-12-19",
-      "vocab": "wordfirst_parts3 (8,339 ids; ~2,000 taught everyday words in Stages A + B)",
-      "summary": "First versioned drop of the word-first Corn-Jr trained purely on generated data. He reads a short internal mood note before replying, handles everyday feelings and happenings across Stages A and B, and cleans up the operator-label collisions found in earlier runs.",
+      "vocab": "wordfirst_parts3 (8,339 tokens, about 2,000 taught everyday words)",
+      "summary": "First public drop of the small Corn-Jr, trained from scratch using only generated text. He writes a short mood note before replying, knows everyday feelings and events, and handles contrast words much more cleanly than earlier runs.",
       "highlights": [
-        "Writes an explicit mood note before every reply (including a clean shrug note for mild bad news waved off as okay).",
-        "Reads Stage B deciding words at 92.1% (66.3/72) while holding Stage A words, unseen combinations (95.0%), and right-kind follow-up questions (86.0%).",
-        "Per-operator accuracy on unseen strangers: at least 90.0%, did not 84.2%, no one 81.8%, then 79.0%, is not 78.6%, thought 77.5%, even though 71.8%."
+        "Writes a short mood note before every reply, including a shrug note for small bad news brushed off as okay.",
+        "Scores 92.1% (66.3/72) on the taught words test while keeping 95.0% on unseen word combinations and 86.0% on matching questions.",
+        "Scores on unseen contrast and negation words: at least 90.0%, did not 84.2%, no one 81.8%, then 79.0%, is not 78.6%, thought 77.5%, even though 71.8%."
       ],
       "metrics": {
         "strangers": "59.0% raw / 55.8 bal.",
         "taught_words": "92.1% (66.3/72)"
       },
-      "limits": "Single-turn only. Trained strictly on synthetic data, so open-ended stranger lines still hit ~26% opposite-side flips and occasional off-topic follow-up tails (open set 50.1 balanced)."
+      "limits": "Answers one message at a time with no memory. Because training data is purely generated, harder real messages still flip to the wrong mood about 26% of the time and sometimes pick an odd topic in the reply (open test 50.1 balanced)."
     }
   ]
 }

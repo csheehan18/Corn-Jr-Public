@@ -1,5 +1,5 @@
 {
-  "subtitle": "Where the small ~2.3–2.7M Corn-Jr is headed — one versioned drop at a time.",
+  "subtitle": "Where the small Corn-Jr model is headed, one release at a time.",
   "current": "v0.01",
   "chapters": [
     {
@@ -8,17 +8,17 @@
       "status": "shipped",
       "status_label": "Live now",
       "title": "Pure Synthetic Reader",
-      "summary": "Trained from scratch purely on generated messages. Reads an explicit mood note before speaking, runs live in your browser, and drops at 10.1 MB.",
+      "summary": "Trained from scratch using only generated messages. Writes a short mood note before replying, runs right in your browser, and ships at 10.1 MB.",
       "items": [
-        { "state": "done", "text": "Warm two-slot voice & everyday chat foundation" },
-        { "state": "done", "text": "Explicit mood note before every reply (<|obs|>)" },
-        { "state": "done", "text": "Stage A + B vocabulary (2,000 taught words, 4,990 whole)" },
-        { "state": "done", "text": "Clean shrug & contrast notes (92.1% taught-word test)" },
-        { "state": "done", "text": "Live JS browser demo + downloadable float32 weights" }
+        { "state": "done", "text": "Warm everyday chat voice and reply pools" },
+        { "state": "done", "text": "Short mood note before every reply" },
+        { "state": "done", "text": "2,000 taught everyday words (4,990 known whole)" },
+        { "state": "done", "text": "Clean shrug and contrast notes (92.1% on taught words)" },
+        { "state": "done", "text": "Runs live in the browser with downloadable weights" }
       ],
       "goal_label": "Shipped stats",
       "goal": "2.66M params · 59.0% raw / 55.8 bal. · 10.1 MB",
-      "cta": { "label": "Try v0.01 →", "href": "/demo?model=v0.01" },
+      "cta": { "label": "Try v0.01", "href": "/demo?model=v0.01" },
       "cta2": { "label": "Weights", "href": "/releases#v0.01" }
     },
     {
@@ -27,15 +27,15 @@
       "status": "next",
       "status_label": "Next up",
       "title": "Breaking 70% Reading",
-      "summary": "Adding real, everyday situations beyond synthetic templates — keeping strict leak checks and honest plain / okay calibration.",
+      "summary": "Bringing in real everyday situations beyond generated templates while keeping strict checks against test data.",
       "items": [
-        { "state": "next", "text": "Hybrid real everyday situations (work, health, money, leisure)" },
-        { "state": "todo", "text": "Strict leak checks against every held-out stranger set" },
-        { "state": "todo", "text": "Data vs. capacity check (~2.66M vs. modest step up)" },
-        { "state": "todo", "text": "Cut off-topic follow-up tails in replies" },
-        { "state": "todo", "text": "Keep shrug & plain honest (no ruler gaming)" }
+        { "state": "next", "text": "Real everyday situations (work, health, money, fun)" },
+        { "state": "todo", "text": "Strict overlap checks against every test set" },
+        { "state": "todo", "text": "Test whether data or model size is the limit" },
+        { "state": "todo", "text": "Fewer off topic endings in replies" },
+        { "state": "todo", "text": "Keep plain and shrug replies honest" }
       ],
-      "goal_label": "Target unlock",
+      "goal_label": "Goal",
       "goal": "70%+ raw accuracy on unseen strangers"
     },
     {
@@ -43,16 +43,16 @@
       "tag": "v0.03",
       "status": "exploring",
       "status_label": "Exploring",
-      "title": "Tool-Description Reader",
-      "summary": "Teaching him to decide whether to call a brand-new tool purely by reading its description — without keyword-matching shortcuts.",
+      "title": "Tool Description Reader",
+      "summary": "Teaching Corn-Jr to decide whether to call a brand new tool just by reading its description, without matching keywords.",
       "items": [
-        { "state": "todo", "text": "Standalone (description, message) → call / don't call probe" },
-        { "state": "todo", "text": "Unseen tools held out whole; beat word-overlap baseline" },
-        { "state": "todo", "text": "Negation, tense & chatter-vs-request minimal-pair twins" },
-        { "state": "todo", "text": "One-word description-flip tests (saves vs. deletes)" }
+        { "state": "todo", "text": "Simple yes or no check for each tool and message" },
+        { "state": "todo", "text": "Brand new tools held back for testing" },
+        { "state": "todo", "text": "Tricky pairs with negation, past tense, and small talk" },
+        { "state": "todo", "text": "Swap one word in a description and flip the answer" }
       ],
-      "goal_label": "Target unlock",
-      "goal": "Zero-shot tool gating from descriptions"
+      "goal_label": "Goal",
+      "goal": "Pick new tools purely from their description"
     },
     {
       "id": "v0.04",
@@ -60,15 +60,15 @@
       "status": "later",
       "status_label": "Later",
       "title": "Small Daily Companion",
-      "summary": "Turning a sharp tiny reader into a fast, private, multi-turn local assistant that runs anywhere.",
+      "summary": "Turning a sharp tiny reader into a fast, private local assistant that runs anywhere.",
       "items": [
-        { "state": "todo", "text": "Multi-turn memory beyond a single message" },
-        { "state": "todo", "text": "Wire verified description reading to live pluggable tools" },
-        { "state": "todo", "text": "Richer, grounded conversational replies" },
-        { "state": "todo", "text": "Quantized / even smaller browser download" }
+        { "state": "todo", "text": "Remember earlier messages in a chat" },
+        { "state": "todo", "text": "Connect verified tool reading to live tools" },
+        { "state": "todo", "text": "More natural, grounded replies" },
+        { "state": "todo", "text": "Even smaller download for the browser" }
       ],
-      "goal_label": "Target unlock",
-      "goal": "Tiny, honest, tool-using local assistant"
+      "goal_label": "Goal",
+      "goal": "Tiny, honest, tool using local assistant"
     }
   ]
 }

@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=6ab694013e2b">
-<script defer src="/Corn-Jr-Public/static/library.js?v=6ab694013e2b"></script>
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=d5af076c2971">
+<script defer src="/Corn-Jr-Public/static/library.js?v=d5af076c2971"></script>
 <script type="speculationrules">
 {"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
 </script>
@@ -17,8 +17,8 @@
 <link rel="x-demo-model" id="demo-model" href="/Corn-Jr-Public/static/demo/model.json">
 <link rel="x-demo-weights" id="demo-weights" href="/Corn-Jr-Public/static/demo/model.bin">
 <link rel="x-demo-parity" id="demo-parity" href="/Corn-Jr-Public/static/demo/parity.json">
-<script defer src="/Corn-Jr-Public/static/corn-web.js?v=d34f4b3d236e"></script>
-<script defer src="/Corn-Jr-Public/static/demo.js?v=d34f4b3d236e"></script>
+<script defer src="/Corn-Jr-Public/static/corn-web.js?v=6696dfbbc2e3"></script>
+<script defer src="/Corn-Jr-Public/static/demo.js?v=6696dfbbc2e3"></script>
 
 </head>
 <body>
@@ -56,7 +56,7 @@
     </div>
 
     <div class="slip chat-slip">
-      <ol class="lines chat-lines" id="lines" aria-live="polite" aria-label="Conversation" data-empty="Say something to start — he reads each message on its own."></ol>
+      <ol class="lines chat-lines" id="lines" aria-live="polite" aria-label="Conversation" data-empty="Say something to start. Each message is read on its own."></ol>
       <form class="say chat-say" id="say" autocomplete="off">
         <label class="k sr-only" for="line">Message</label>
         <input id="line" name="line" type="text" maxlength="200" placeholder="Send a message…" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" disabled>
@@ -83,16 +83,16 @@
   <details class="chat-details">
     <summary>About this model</summary>
     <div class="prose doc chat-details-body">
-      <p>A tiny language model trained from scratch on everyday messages to test how much real reading fits inside a few million parameters. Your message is tidied to match training (expanded contractions, capital letter, ending punctuation), then six replies are generated — greedy plus five draws — filtering out invented words, repeats, or unfinished lines and showing the top-scoring one.</p>
+      <p>A tiny model trained from scratch on everyday messages to see how well a few million weights can read what someone means. Your message is tidied to match training (expanded contractions, capital letter, ending punctuation). Then six replies are generated: his top pick plus five draws. Any reply with invented words, repeats, or no ending is dropped, and the highest scoring one is shown.</p>
       <p>v0.01: 2,000 taught everyday words (Stages A + B), reads mood before replying, and clean shrug/contrast notes. Pure synthetic data: ~59% raw / 55.8 balanced on unseen strangers; 92.1% on taught-word pairs.</p>
       <dl class="facts">
         <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.01</code>, seed <span id="fact-seed">1337</span></dd>
         <dt>Size</dt><dd id="fact-size">2,658,816 parameters: 8 layers, 4 heads, 128 wide</dd>
-        <dt>Context</dt><dd>Single message, up to 68 tokens (no multi-turn memory yet)</dd>
-        <dt>Vocabulary</dt><dd id="fact-words">4,990 words whole; any other word of letters spelled from subword pieces</dd>
+        <dt>Context</dt><dd>One message at a time, up to 68 tokens (no chat memory yet)</dd>
+        <dt>Vocabulary</dt><dd id="fact-words">4,990 words known whole; any other word is spelled from smaller letter pieces</dd>
         <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts3</code>: 220M tokens</dd>
         <dt>Weights</dt><dd><a id="fact-dl" href="/Corn-Jr-Public/static/demo/model.bin" download="corn-jr.bin">Download float32 weights</a> · <a href="/Corn-Jr-Public/releases.html">All releases</a></dd>
-        <dt>Parity check</dt><dd id="check">not checked yet</dd>
+        <dt>Check</dt><dd id="check">not checked yet</dd>
         <dt>Published</dt><dd id="fact-date">19 December 2026</dd>
       </dl>
       <p class="hint"><button type="button" id="words-open" aria-expanded="false" aria-controls="words">Show known vocabulary</button></p>

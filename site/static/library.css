@@ -402,10 +402,17 @@ pre code{font-size:13.5px;overflow-wrap:normal;white-space:pre}
   .chat-lines li{max-width:94%}
 }
 
+/* Shared page layout for Releases, Roadmap, and About */
+.page-wrap{padding:44px 0 92px;min-width:0}
+.page-narrow{max-width:740px;margin:0 auto}
+.page-head{margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.page-head h1{margin:0 0 8px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,5vw,56px);line-height:1.03;letter-spacing:-.01em}
+.page-head .sub{margin:0;max-width:60ch;font-size:17.5px;font-style:italic;color:var(--soft);line-height:1.45}
+
 /* Model releases page */
 .releases-sec{padding-bottom:90px}
-.rel-wide{grid-column:1 / -1;max-width:none}
-.rel-intro{max-width:62ch}
+.rel-wide{max-width:none}
+.rel-intro{max-width:64ch;margin:0 0 18px}
 .rel-table-wrap{overflow-x:auto;margin:20px 0 34px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .rel-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45;font-variant-numeric:lining-nums}
 .rel-table th,.rel-table td{padding:9px 12px 9px 0;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}

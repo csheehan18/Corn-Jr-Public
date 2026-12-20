@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=6ab694013e2b">
-<script defer src="/Corn-Jr-Public/static/library.js?v=6ab694013e2b"></script>
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=d5af076c2971">
+<script defer src="/Corn-Jr-Public/static/library.js?v=d5af076c2971"></script>
 <script type="speculationrules">
 {"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
 </script>
@@ -25,14 +25,14 @@
   </header>
   
 
-<section class="grid titlepage short">
-  <h1>Model releases</h1>
-  <p class="sub">Versioned drops of the tiny word-first Corn-Jr, trained from scratch. Try any version in your browser or download its raw float32 weights.</p>
-</section>
+<section class="page-wrap">
+  <header class="page-head">
+    <h1>Releases</h1>
+    <p class="sub">Every drop of Corn-Jr, trained from scratch. Try any version in your browser or download the weights.</p>
+  </header>
 
-<section class="grid releases-sec">
   <div class="prose doc rel-wide">
-    <p class="rel-intro">Each drop is a self-contained checkpoint exported as little-endian float32 (<code>model.bin</code>) alongside its tokenizer and config (<code>model.json</code>), parity-checked against PyTorch in plain JavaScript. Nothing you type leaves your browser.</p>
+    <p class="rel-intro">Each release includes the raw float32 weights (<code>model.bin</code>) along with the word list and config (<code>model.json</code>). Every build is checked to match PyTorch inside plain JavaScript, and nothing you type leaves your browser.</p>
 
     <div class="rel-table-wrap">
       <table class="rel-table">
@@ -40,9 +40,9 @@
           <tr>
             <th>Version</th>
             <th>Date</th>
-            <th>Params</th>
-            <th>Weights</th>
-            <th>Strangers</th>
+            <th>Size</th>
+            <th>Download</th>
+            <th>Strangers test</th>
             <th>Taught words</th>
             <th>Actions</th>
           </tr>
@@ -71,29 +71,29 @@
     <article class="rel-card" id="v0.01">
       <div class="rel-card-head">
         <div>
-          <h2>v0.01 <span class="rel-title">— Pure synthetic reader</span></h2>
+          <h2>v0.01 <span class="rel-title">· Pure synthetic reader</span></h2>
           <p class="rel-sub">2026-12-19 · <code>corn-jr-v0.01</code> (seed 1337)</p>
         </div>
         <div class="rel-card-cta">
-          <a class="rel-btn" href="/Corn-Jr-Public/demo.html?model=v0.01">Try v0.01 →</a>
+          <a class="rel-btn" href="/Corn-Jr-Public/demo.html?model=v0.01">Try v0.01</a>
         </div>
       </div>
 
-      <p>First versioned drop of the word-first Corn-Jr trained purely on generated data. He reads a short internal mood note before replying, handles everyday feelings and happenings across Stages A and B, and cleans up the operator-label collisions found in earlier runs.</p>
+      <p>First public drop of the small Corn-Jr, trained from scratch using only generated text. He writes a short mood note before replying, knows everyday feelings and events, and handles contrast words much more cleanly than earlier runs.</p>
 
       
       <ul class="rel-list">
-        <li>Writes an explicit mood note before every reply (including a clean shrug note for mild bad news waved off as okay).</li><li>Reads Stage B deciding words at 92.1% (66.3/72) while holding Stage A words, unseen combinations (95.0%), and right-kind follow-up questions (86.0%).</li><li>Per-operator accuracy on unseen strangers: at least 90.0%, did not 84.2%, no one 81.8%, then 79.0%, is not 78.6%, thought 77.5%, even though 71.8%.</li>
+        <li>Writes a short mood note before every reply, including a shrug note for small bad news brushed off as okay.</li><li>Scores 92.1% (66.3/72) on the taught words test while keeping 95.0% on unseen word combinations and 86.0% on matching questions.</li><li>Scores on unseen contrast and negation words: at least 90.0%, did not 84.2%, no one 81.8%, then 79.0%, is not 78.6%, thought 77.5%, even though 71.8%.</li>
       </ul>
       
 
       <dl class="facts rel-facts">
-        <dt>Size</dt><dd>2,658,816 parameters (8L · 4H · 128D) · 10.1 MB float32</dd>
-        <dt>Vocabulary</dt><dd>wordfirst_parts3 (8,339 ids; ~2,000 taught everyday words in Stages A + B)</dd>
-        <dt>Strangers</dt><dd>59.0% raw / 55.8 bal.</dd>
+        <dt>Size</dt><dd>2,658,816 parameters (8L · 4H · 128D) · 10.1 MB</dd>
+        <dt>Words</dt><dd>wordfirst_parts3 (8,339 tokens, about 2,000 taught everyday words)</dd>
+        <dt>Strangers test</dt><dd>59.0% raw / 55.8 bal.</dd>
         <dt>Taught words</dt><dd>92.1% (66.3/72)</dd>
-        <dt>Honest limits</dt><dd>Single-turn only. Trained strictly on synthetic data, so open-ended stranger lines still hit ~26% opposite-side flips and occasional off-topic follow-up tails (open set 50.1 balanced).</dd>
-        <dt>Download</dt>
+        <dt>Known limits</dt><dd>Answers one message at a time with no memory. Because training data is purely generated, harder real messages still flip to the wrong mood about 26% of the time and sometimes pick an odd topic in the reply (open test 50.1 balanced).</dd>
+        <dt>Files</dt>
         <dd class="rel-dl">
           <a href="/Corn-Jr-Public/static/releases/v0.01/model.bin" download="corn-jr-v0.01.bin"><code>model.bin</code></a>
           (10.1 MB, sha256 <code>c9ccfee8af8d</code>)
@@ -107,8 +107,8 @@
     
 
     <div class="rel-note">
-      <h3>Loading a drop yourself</h3>
-      <p><code>model.bin</code> stores every tensor (minus tied <code>lm_head.weight</code>) as contiguous little-endian <code>float32</code> in the exact byte order and shapes listed under <code>tensors</code> in <code>model.json</code>. The browser engine (<code>static/corn-web.js</code>) runs it directly with zero dependencies.</p>
+      <h3>Loading the weights yourself</h3>
+      <p><code>model.bin</code> stores every tensor (without the tied output head) as raw float32 values in the exact order and shapes listed inside <code>model.json</code>. The browser engine (<code>static/corn-web.js</code>) runs it directly with no extra libraries.</p>
     </div>
   </div>
 </section>

@@ -193,8 +193,8 @@
   function tally() {
     if (!save) return;
     save.disabled = !log.length;
-    if (kept && log.length) kept.textContent = log.length + (log.length === 1 ? " exchange" : " exchanges") +
-      " kept in this page; nothing leaves it unless you save. The arrow beside a reply of his takes the one you hoped for.";
+    if (kept && log.length) kept.textContent = log.length + (log.length === 1 ? " message" : " messages") +
+      " in this chat. Nothing leaves your browser unless you export it. Use the arrow under a reply to add a better one.";
   }
 
   function stamp() {
@@ -326,7 +326,7 @@
   // What he can still see, and how full his window is.
   function refresh() {
     if (model.oneLine) {
-      room.textContent = rows.length ? "single-turn mode" : "";
+      room.textContent = rows.length ? "one message at a time" : "";
       again.disabled = !rows.length;
       return;
     }
@@ -476,7 +476,7 @@
     set("fact-name", card.name || "");
     set("fact-seed", card.seed != null ? String(card.seed) : "");
     set("fact-size", (card.params || 0).toLocaleString() + " parameters: " + m.meta.n_layer + " layers, " + m.meta.n_head + " heads, " + m.meta.n_embd + " wide");
-    set("fact-words", nWords.toLocaleString() + (t.kind === "spelt" ? " words whole; any other word of letters spelled from subword pieces" : " words"));
+    set("fact-words", nWords.toLocaleString() + (t.kind === "spelt" ? " words known whole; any other word is spelled from smaller letter pieces" : " words"));
     set("fact-world", (card.world || "") + ": " + Math.round((card.tokens_seen || 0) / 1000000) + "M tokens");
     set("fact-date", card.exported || "");
     var dl = $("fact-dl");
