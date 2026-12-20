@@ -9,12 +9,17 @@
       "highlights": [
         "Writes a short mood note before every reply, including a shrug note for small bad news brushed off as okay.",
         "Scores 92.1% (66.3/72) on the taught words test while keeping 95.0% on unseen word combinations and 86.0% on matching questions.",
+        "On unseen everyday lines he recites a trained reply 74.8% of the time and composes a new pair 24.3% of the time (12.7% true recombined known parts). On the anchor held set he recites 32.5% and composes 67.5% (43.4% true recombined).",
         "Scores on unseen contrast and negation words: at least 90.0%, did not 84.2%, no one 81.8%, then 79.0%, is not 78.6%, thought 77.5%, even though 71.8%."
       ],
       "metrics": {
         "strangers": "59.0% raw / 55.8 bal.",
-        "taught_words": "92.1% (66.3/72)"
+        "taught_words": "92.1% (66.3/72)",
+        "reciting": "74.8% open",
+        "composing": "24.3% open"
       },
+      "reciting_detail": "74.8% exact trained replies on open chat (32.5% on anchor held)",
+      "composing_detail": "24.3% never seen two slot pairs on open chat, 12.7% true recombined (67.5% and 43.4% on anchor held)",
       "limits": "Answers one message at a time with no memory. Because training data is purely generated, harder real messages still flip to the wrong mood about 26% of the time and sometimes pick an odd topic in the reply (open test 50.1 balanced)."
     }
   ]
