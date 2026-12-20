@@ -7,26 +7,26 @@ for it: the tokenizer, the training corpus, the model, and the runtime around
 it. It all runs on a single RTX 3080.
 
 The project is also a research log. Every experiment gets a numbered write-up
-called a **finding**, and there are 241 of them here. They record what I
+called a **finding**, and there are 411 of them here. They record what I
 expected, what happened, and what I got wrong, including the experiments that
 failed. This repo holds those findings and the runtime code. The training code
 and weights are not included yet.
 
 Each finding opens with a one-line headline in plain English, and the
-[findings index](findings/README.md) lists all 241 that way. Under the
+[findings index](findings/README.md) lists all 411 that way. Under the
 headline, a finding is a working record written in the project's own
 vocabulary; [GLOSSARY.md](GLOSSARY.md) explains every in-house word in one
 sentence.
 
 To browse them as a book instead, open
 **[The Record](https://csheehan18.github.io/Corn-Jr-Public/)**. It shelves the
-findings in nineteen threads, by subject, and links each one to the findings it
+findings in twenty threads, by subject, and links each one to the findings it
 cites and the ones that cite it. It is built from this repo's own files, in
 [site/](site/).
 
 ## Start here
 
-You don't need to read 391 findings. These are the ones I'd point anyone to
+You don't need to read 411 findings. These are the ones I'd point anyone to
 first, grouped by what they taught me.
 
 ### Models take the cheapest route the data allows
@@ -137,7 +137,7 @@ a claim about the model.
 
 | Folder | What it is |
 |---|---|
-| [`findings/`](findings/) | All 391 findings. [`findings/README.md`](findings/README.md) is the full index, one plain headline each. |
+| [`findings/`](findings/) | All 411 findings. [`findings/README.md`](findings/README.md) is the full index, one plain headline each. |
 | [`GLOSSARY.md`](GLOSSARY.md) | Every in-house word the findings use, one sentence each. |
 | [`harness/`](harness/) | The runtime: the server, tool backends, the local web app ("the studio"), the voice client, and the evaluation suites. |
 | [`corn/`](corn/) | The parts of the model code the runtime needs: the model, decoding, tools, and the answer reader. |

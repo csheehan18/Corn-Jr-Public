@@ -2371,3 +2371,124 @@ The WS-B pilot, `nano20m_v3_extract` x2 against `nano20m_v3` x2, **27 of 27 pre-
 [Three-hundred-and-ninetieth finding](390-reading-first-he-follows-his-read-and-events-are-the-weak-step.md).
 
 **Does he read better if he writes down what he read first?** Every training reply was given a short read before it: the event's own mood, any "not"-type word, and the mood of the whole ("bad, did not, good"). He does not read better -- the scores sit where finding 389 left them. But the read showed what his reading is made of. He follows his own read almost every time, so a wrong reply is always a misread, never a slip. He spots the "not" word 94% of the time and applies it right 95% of the time when he has the event right. What fails is knowing whether the event itself is good or bad: right 80% of the time on held-out sentences, and on strangers' messages he often reads a bad event as having no mood at all ("Spent all morning hunting for my reading glasses") or as good ("My cousin is getting divorced"). The gap is knowledge of events, not structure. Nothing is adopted.
+
+
+## 391 — Events: he reads strangers' news better when he has seen happenings
+
+[Three-hundred-and-ninety-first finding](391-events-he-reads-strangers-news-better-when-he-has-seen-happenings.md).
+
+**Does seeing many everyday happenings teach him which news is good or bad?** Finding 390 found the weak step was knowing whether an event is good or bad. So 2,119 everyday events were written, each a thing that is good or bad to have plus what happened to it ("the fever broke": a bad thing hurt, so good news), and his read before each reply was made one step deeper. On strangers' messages sealed before the build, his read is right 62.5% of the time against 50.6, and every seed beats every seed of the deck without the events. The "no mood at all" reads, where his "I don't know" replies come from, fall from about a quarter to about an eighth. The weak step is now telling whether what happened helped or hurt the thing (77% on held events). On the older stranger set, his signed replies are no more often on the right side: he gives up half as often and commits on harder lines at the old rate. Whether the events join the deck is the owner's call.
+
+## 392 — Half the events: more things matter more than more events a thing
+
+[Three-hundred-and-ninety-second finding](392-half-the-events-more-things-matter-more-than-more-events-a-thing.md).
+
+**Would writing more events keep helping?** The events layer from finding 391 was cut in half two ways, keeping the same amount of training: every thing kept half its events, or half the things kept all of theirs. Half the events for each thing kept almost all the gain on strangers' messages. Half the things kept about three quarters of it. So more events about the same things barely help, and more distinct things help a little. On a thing he has never seen, he falls back to his older one-word read and gets the mood right less often. Either way, writing more of the same kind of events would buy only a few points; the next gains have to come from a different idea.
+
+## 393 — A neighbour barely moves his read, so side-by-side pairs were not built
+
+[Three-hundred-and-ninety-third finding](393-a-neighbour-barely-moves-his-read-the-pairs-arm-is-not-built.md).
+
+**Would putting "helped X" right beside "hurt X" in training teach him the difference?** Before building that, a quick check asked whether he even looks at the message before the one he is reading. With a message about the same thing just before it, whichever way it went, his answers barely changed: less than a point either way. Since the neighbour has almost no pull on him, placing pairs side by side would likely change little, so the arm was not built. The next ideas are a "how does it make them feel" step in his read, and teaching him that helping a bad thing (a cough getting worse) is bad news.
+
+## 394 — He names a stranger's thing two times in five; replies barely change
+
+[Three-hundred-and-ninety-fourth finding](394-he-names-what-a-strangers-line-is-about-two-times-in-five-and-it-barely-changes-his-reply.md).
+
+**If he writes down what a message is about before he answers, does he answer that message rather than any message?** He learnt to do it on lines like his training ones (right about 9 times in 10), but on strangers' messages he names the right thing only about 2 times in 5. He is worst when the message opens with its thing, texting style ("Cough is finally gone"), because his training lines almost always say "my cough". When he does name the right thing, his reply mentions it far more often. But readers judged his replies no more specific to their message than before. The next ideas are training lines that open with their thing, and making the reply carry the thing he named.
+
+## 395 — Training bare openings teaches spellings word by word; mid-start fixes more
+
+[Three-hundred-and-ninety-fifth finding](395-bare-openings-teach-word-by-word-spellings-mid-start-fixes-more.md).
+
+**If his training lines sometimes open on their thing, the way people text ("Cough is finally gone"), does he read those lines better?** Only for the words he was shown that way. The word that opens a message has no space before it, and his vocabulary stores words with one, so "Cough" reaches him spelt in pieces. Training taught him the opening spellings of the words it used, one word at a time, and he got worse on the rest. Simply handing him the first word in its usual form, with no training at all, helped more: on messages that open with their thing he named it 40% of the time instead of 29%. Whether to make that the default is the owner's call.
+
+## 396 — A space before every line helps lines that open on their thing
+
+[Three-hundred-and-ninety-sixth finding](396-a-space-before-every-line-helps-lines-that-open-on-their-thing.md).
+
+**If every message he trains on starts with a word in its usual form, the way he will see it in use, does he read messages better?** Somewhat. On messages that open with their thing ("Cough is finally gone") he named the thing 45% of the time, up from 29%, and better than the 40% from fixing the first word only when he reads. Overall he went from 44% to 48%, just short of the target, with nothing lost elsewhere. He also repeated stock replies from his training less often. The three training runs varied a lot, so this is a promising lead rather than a settled gain; whether to adopt it is the owner's call.
+
+## 397 — The space rule needs every line; a narrow version loses the gain
+
+[Three-hundred-and-ninety-seventh finding](397-the-space-rule-needs-every-line-a-narrow-version-loses-the-gain.md).
+
+**Does the space fix work as well if it only touches messages that open on a real word, leaving "My", "The" and "So" as typed?** No. Changing only those lines kept less than half the gain on the messages it was aimed at, did not help the messages opening on small words, and he read the mood of messages worse. The losses the full fix seemed to cause turned out to be hard messages he misreads either way. The narrower fix also lost the full fix's drop in recited stock replies, so that drop came from rewriting nearly every training line. The full fix stays the candidate; whether to adopt it is the owner's call.
+
+## 398 — On every kind of message he lands a third; misses answer another
+
+[Three-hundred-and-ninety-eighth finding](398-on-every-kind-of-message-he-lands-a-third-and-misses-by-answering-another.md).
+
+**How does he do on everything people actually text, not just news?** Three new writers wrote 315 lines in fifteen kinds: news, feelings, other people, lines that turn on a "not" or a "but", questions, greetings, questions about him, short answers, follow-ups, open chat, typos, jokes, sarcasm and small talk. Two blind readers judged his replies. He was on the same page about a third of the time. His English is fine (almost no garble); half of his replies are smooth answers to some other message, usually a stock "that's rough" or "that's great" reply that never takes up what was said. He does best on greetings and worst on lines that turn on a "not" or a "but", which people write in ways his training never shows him. He often reads the mood right and still replies with something generic. Which kind to fix first is the owner's call.
+
+## 399 — Taught turns compose on his own lines and carry partway to strangers
+
+[Three-hundred-and-ninety-ninth finding](399-taught-turns-compose-on-his-own-lines-and-carry-partway-to-strangers.md).
+
+**If he is taught how people turn a line -- "but", "even though", "at least", "not bad", "I thought it would ... but" -- does he read strangers' turned lines better?** Partly. On new lines built the way he was taught he gets the turn right almost every time (97%, against 49% before), so the rules themselves are learned, including a new "okay" reading for shrugs like "not bad". On lines strangers wrote he goes from 43% to 52%, and replies on the same page from 15% to 22%: every taught run beats every untaught one, but both fall short of the targets set in advance. It costs something: lines where both halves share a mood ("this went wrong and then that went wrong") now read as a turn half the time. Whether to adopt it is the owner's call.
+
+## 400 — Taught turns did not hurt lines that keep one mood
+
+[Four-hundredth finding](400-taught-turns-did-not-hurt-lines-that-keep-one-mood.md).
+
+**Did teaching him how people turn a line ("but", "at least") really make him misread lines that do not turn?** The last finding said so, from 18 test lines. Checked here on 107 strangers' lines whose two halves share a mood ("this went wrong and that went wrong"), labelled by two blind readers: he reads them right 65% of the time with the teaching and 64% without. The cost was noise in a small sample. On the lines that do turn he reads 51% against 20%. People keep one mood across two halves about four times in five, and almost always when they join them with "and". His misses on these lines are a mood word misread inside one half, the same weakness he has on one-part lines. A fix was still designed and registered; it would add a third more training text for a one-in-four chance of helping, and whether to run it is the owner's call.
+
+## 401 — Unseen real words copy worse because of their letter pieces, not memory
+
+[Four-hundred-and-first finding](401-unseen-real-words-copy-worse-because-of-their-letter-pieces-not-memory.md).
+
+**Why does he copy a made-up word from your message better than a real word he has never seen?** The guess was that the words he knows pull a real word toward one of them ("keychain" turning into "keyboard"). Tested on 320 new words in the same four sentences: that is not what happens. Real words that start like a word he knows copy no worse than ones that do not, and when he gets a word wrong it almost never ends as a word he knows. What decides it is how the word is built. He spells unknown words from small letter pieces, and he practised on made-up words whose pieces follow each other in a few familiar ways. Real words, and made-up words built from English letter patterns, step between pieces he never practised stepping between, and that is where he breaks ("tuxedo" becomes "tuscheto", "racquet" becomes "racet"). Made-up words built like English lose even more than real ones, with no memory to blame. So practice on tempting look-alike words would not help; practice on words built like real English might. Nothing is adopted.
+
+## 402 — Finishing the word he starts names the thing five points more often
+
+[Four-hundred-and-second finding](402-finishing-the-word-he-starts-names-the-thing-five-points-more-often.md).
+
+**If he starts spelling a word from your message and the letters run off ("sourdough" becomes "coeddough"), can the program finish the word for him?** Yes. This is a rule at reply time, with no new training: once he begins a word the way a word in your message begins, he may only write that word's letters until it is done. He still chooses the word. On strangers' messages he names the right thing 56% of the time instead of 51%, and it never turned a right answer wrong. In his replies it removes almost all made-up words ("wobgly" becomes "wobbly"). Two cautions: after the finished word he sometimes adds a stray one ("parcel hotel"), and it only helps on models whose read names a thing, which the standard one does not yet. Whether to switch it on is the owner's call.
+
+## 403 — The read can name who and what, at a small mood cost
+
+[Four-hundred-and-third finding](403-the-read-can-name-who-and-what-at-a-small-mood-cost.md).
+
+**Before he replies he notes the mood of your message. Can that note also say who and what the message is about, on today's standard training data, without losing anything?** Mostly yes. On strangers' messages he names the right thing 48% of the time (about what an older test version managed), names the right person 85% of the time, and reads turned lines ("but", "at least") as well as before. Two blind readers found his replies just as often on the same page. One cost: on one of two stranger sets his mood reading is about five points lower. A likely reason was counted but not yet tested: when he cannot name the thing he writes "something", and "something" tends to come with a flat mood. This note is what the two-turn work is built on, because "his second-turn note names the first message's thing" needs a note that names things. Whether it joins the standard is the owner's call.
+
+## 404 — He follows his own practice chats, not strangers' two-message chats
+
+[Four-hundred-and-fourth finding](404-he-follows-his-own-practice-chats-not-strangers-two-message-chats.md).
+
+**Can he follow a two-message chat -- "I lost my bike", then "still no sign of it" -- and know the second message is about the bike?** We gave him 147,000 practice chats like that. On chats built the same way as his practice he got it right 99 times in 100. On two-message chats written by strangers, sealed away before any of this was built, he truly carried the thing across about 7 times in 100, and two blind readers found his replies no better than before. The reason: our practice follow-ups were short and never had a noun of their own ("still broken"), while real people's follow-ups bring details ("had to walk the last two miles"). He learned the cheap rule -- a noun in the second message is the topic -- instead of the real one. Nothing got worse on single messages, and a few reads got better. The next version has to teach who or what a sentence is about, in much more varied wording, and be checked against strangers' chats from the start.
+
+## 405 — Practice words shaped like English lift unseen real-word copy eleven points
+
+[Four-hundred-and-fifth finding](405-practice-words-shaped-like-english-lift-unseen-real-word-copy-eleven-points.md).
+
+**Why does he copy a made-up word better than a real word he has never seen?** Because his practice words were built from letter chunks at random, so he had rarely practised the chunk-to-chunk steps that real English words take. We rebuilt the 19,000 practice words so they are still made up but walk the same steps English does -- like practising scales in the key the songs are actually written in. Copying a real word he has never seen went from 68 right in 100 to 79, in all four runs. His old-style made-up words dropped about 5, and nothing else he does got worse. The owner adopted it the same day: these are now the standard deck's practice words.
+
+## 406 — The copy helper no longer adds a stray word to his note
+
+[Four-hundred-and-sixth finding](406-the-copy-helper-no-longer-adds-a-stray-word-to-his-note.md).
+
+**The helper that finishes a word he starts copying had a habit: after finishing the word it pushed in a second word he never chose.** His private note would say "cottage helped" instead of "cottage". The cause was simple once traced: he wanted to keep spelling, the helper said the word was done, and the next-best thing left was a random word. Now "he wanted to keep going" is read as "the note ends here". On 373 strangers' messages the note names the right thing as often as before (52 in 100, against 48 with no helper), and two-word notes dropped by half. Nothing was retrained; it is a change in how his output is read out.
+
+## 407 — The second two-turn layer carries one in four and costs single messages
+
+[Four-hundred-and-seventh finding](407-the-second-two-turn-layer-carries-one-in-four-and-costs-single-messages.md).
+
+**The first two-message practice taught him a shortcut: if the second message has a noun, that noun is the topic.** The second version was built against that. Its follow-ups carry nouns of their own ("needs a whole new part"), and many have a twin that differs only by naming its subject ("my dryer needs a whole new part"), so the subject is the only clue for whether to look back. On strangers' sealed two-message chats he now truly carries the first message's person or thing 26 times in 100, against 15 for the first version and 0 with none. The bar was 30, so it misses, narrowly. His replies use the first message a third of the time, up from 3 in 100. The cost: the practice also had lines with nothing before them, answered "I think I missed the start of that", and strangers often open a chat with a line shaped like those. He now says that to 5 in 100 ordinary first messages, and one mood read fell 5 points. The first version, with the same amount of training, lost nothing, so the cost is those rows and not the shorter training. Better at two messages, not ready to adopt.
+
+## 408 — The third two-turn layer carries on a fresh set and costs nothing
+
+[Four-hundred-and-eighth finding](408-the-third-two-turn-layer-carries-on-a-fresh-set-and-costs-nothing.md).
+
+**The second two-message practice worked one time in four and made him tell strangers he had missed the start of a chat that had only just begun.** The third version drops the practice lines that taught that, lets the follow-up messages mention any ordinary thing (so a thing named in the second message stops looking like its topic), and has half his replies not repeat the carried thing. It was tested on a new sealed set of strangers' two-message chats, written after the practice data was frozen. His private note for the second message now carries the first message's person or thing 37 times in 100, against 22 for the second version and 0 with none; the bar was 30 and all four runs clear it. The old sealed set agrees, at 34. The cost is gone: he asks 1 in 100 ordinary first messages for the start, as he did with no practice at all, and every single-message read is as good as before or better. What did not move is the reply itself: blind readers put 54 in 100 replies on the right page against 51. Two reasons show in the counts. When his note for the first message misses its topic, he has nothing to carry (2 in 100 against 40 in 100 when it is right). And a right note is not yet a right reply. The first two-turn result to hold its registered bar; whether it joins the standard deck is the owner's decision.
+
+## 409 — A no-side lesson teaches plain and okay; new words alone do not
+
+[Four-hundred-and-ninth finding](409-a-no-side-lesson-teaches-plain-and-okay-new-words-alone-do-not.md).
+
+**His practice deck had taught him that everything that happens is news.** Tell him you put the mower away and he cheered; tell him someone owes you twenty and he said "that's great". Almost no line in the deck simply stated a happening without it being good or bad, and the words people shrug with (whatever, oh well, it's fine) were not in it at all. A new lesson, a tenth of what he reads, is made of plain errands, things said about the listener and small annoyances shrugged off, each paired with a twin that changes one thing and makes it real news ("walked over to the store" against "slipped and fell at the store"). After it he reads a plain line right 55 times in 100 instead of 20, and a shrugged-off one 28 instead of 6. The price is that he reads good news right a little less often (64 against 70). Read blind, his replies to strangers are no worse, and on plain lines far fewer are wrong (4 of 25 against 11). Two side results. A thousand everyday words taught in template sentences were learned and did not help him read strangers' sentences at all: unknown words mark hard lines, they do not make them hard. And the old score was fooled by a model that simply says "bad" more often, so mood is now scored as the average over each mood. Last, of twenty wrong replies eighteen came from reading the line on the wrong side: when he reads the mood right his replies are almost never wrong.
+
+## 410 — Stage B teaches 1,386 words; strangers' lines do not move
+
+[Four-hundred-and-tenth finding](410-stage-b-teaches-1386-words-he-reads-them-strangers-do-not-move.md).
+
+**He learned 1,386 more everyday words, and they work.** Before, tell him your roommate is selfish or the concert was epic and he read it as plain, or said he did not know the word. After a lesson that used each new word in at least 210 practice lines, a tenth of what he reads, he reads the mood of a line decided by one of those words right 67 times in 72, against 23 before: 'my grandma got diagnosed with diabetes' gets 'Oh man, is your grandma okay otherwise?'. The words he already knew, and the 613 taught the week before, read no worse. Four agents built the lesson in parallel, each group checked by a separate agent that saw only the rules and the file. **What did not move is the same as last time: strangers' sealed lines read no better** (55.0 against 56.2, inside the no-loss bar). Knowing more words does not fix the lines he gets wrong, which mostly hold words he already has. One held-out check slipped by about a point past its bar.
