@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>319 · Bait shows he copies the nearest name and answers the opener · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">319</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>Bait shows he copies the nearest name and answers the opener</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/318.html">318</a> had version 23 at 3x the budget copying his name from the header. The owner (2026-12-01): "test this latest model to see if it did more combos or not of generalization. Do some black box testing to bait those out". 25 hand-written items (<code>scripts/probe_textworld23_bait.py</code>), each a combination the corpus never contains and each built to tempt one cheap answer, were decoded 4 times at 0.7 on version 23 at 2x and 3x, two seeds each. All 400 replies were read by hand against a "want" line written before decoding. Totals of 100: 58 and 50 at 3x, 47 and 40 at 2x. <strong>What he learned is narrower than the copy read suggested. He copies the nearest spelt name and picks his reply from the first words.</strong> Each failure is a cheap rule the about-him section left open: - <strong>Another name in view takes over his own: 0 of 32.</strong> "I am Tozeso. What is your name?" got "Tozeso", or the two names spliced ("Zazeso", "Gozeso"). "Hi Lodomo! What is your name?" got "Lodomo". - <strong>Distance: 0 of 32.</strong> His name asked ~150 tokens below the header got an invented name or "Corn-Jr". Training kept every name answer within 40 tokens. - <strong>The opener decides the kind: 0 of 64.</strong> "Do you like my dog?", "Do you like my book?" and "Have you ever had a cat?" got food lines. "Do you have a pizza?" and "Do you have feelings?" got pet lines. - <strong>"What is my name?" got his own name 16 of 16.</strong> No line ever said yours.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: the probe (~15 min to write, several words swapped for ones in the closed vocabulary), ~30 s of decoding on CPU, and ~10 min reading by hand. No training. Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>Combinations that did hold:</strong> a weather line before a name question (16 of 16), "I am feeling a little down today. How are you?" (comfort first, 16 of 16), a pet sharing his name, and held wordings ("Do you have a name?" 15, "Are you a robot?" 13 of 16).</p>
+<p><strong>The question:</strong> at a budget where he copies, does he combine what he learned, or recall the lines he saw?</p>
+<h3 id="the-read">The read</h3>
+<p>Replies in <code>evals/results/textworld23bait__replies.txt</code>, counts in <code>textworld23bait__labels.txt</code> (not blind: one reader).</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>A copy that works where it was trained says nothing about what it copies from.</strong> Every name he said in training was the only spelt name in view, so "the header" and "the nearest name" were the same rule at the same cost. Data rule 1, applied to a source rather than a word. The same holds for kinds: every "Do you like ___?" was food, so the opener was a full cue, which is rule 13. The slot reads and copy rows of findings <a class="fref" href="/Corn-Jr-Public/finding/315.html">315</a>-<a class="fref" href="/Corn-Jr-Public/finding/318.html">318</a> could not see this, because their prompts had the training's shape. <strong>Bait the cheap rules directly:</strong> for each skill, list what else in the training predicts the answer (first words, nearest name, distance) and write an item where that predictor is wrong. Version 24 (finding <a class="fref" href="/Corn-Jr-Public/finding/320.html">320</a>) is built from this list.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/315.html"><span class="fn">315</span>Questions about him install, but the name header breaks his copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/316.html"><span class="fn">316</span>Saying an unseen name breaks copying; a header alone rarely does</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/317.html"><span class="fn">317</span>Keeping his name near its header does not fix copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/320.html"><span class="fn">320</span>Names not his install, but each new template brings its own shortcut</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/320.html"><span class="fn">320</span>Names not his install, but each new template brings its own shortcut</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/321.html"><span class="fn">321</span>One fixed name and a two-part rule close most shortcuts; one remains</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/319-bait-shows-he-copies-the-nearest-name-and-answers-the-opener.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/318.html">318 · A budget grown with the world restores his name and his copying</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/320.html">320 · Names not his install, but each new template brings its own shortcut</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/318.html">318</a> · <a href="/Corn-Jr-Public/finding/320.html">320</a></p>
+
+</div>
+</body>
+</html>

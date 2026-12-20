@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>364 · General lines cut his wrong replies on ten rules · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">364</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 7 December 2026</p>
+    <h1>General lines cut his wrong replies on ten rules</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/363.html">363</a>'s follow-up (owner 2026-12-07, "Yes" to testing whether a generator whose sentences are true of every thing a rule covers makes the 1M model stronger). <code>WF_GENERAL=1</code> (off by default, <code>scripts/wfgen/reply.py</code>) turns off the item layer and every rule line fenced to particular things on the ten rules where the item layer spoke most — tasty, bought_small, bought, found, cheap_small, expensive_small, retrace, fixed_fixture, fixed, forgot_item (2,273 of the deck's 11,802 thing-specific replies); fixed_fixture got ten general lines, the rest already had wide lists. Built as <code>general1_p25</code> with <code>WF_JOINTS=few</code> (43,311 trained, 4,007 held back, 0 failures once guard 22 stopped counting the switched-off rules as rules that could use an item line), trained at 8 x 128, seeds 1337 and 2, finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>'s compute (205 s on the 3080, final val 0.792 and 0.790), against finding <a class="fref" href="/Corn-Jr-Public/finding/362.html">362</a>'s <code>joints1_p25</code> runs. Decoded at greedy on 3,256 shared held-back lines; a blind sheet of 50 lines drawn only from the ten rules' lines, four replies an item (<code>scripts/probe_wordfirst_general.py</code>). <strong>New 96 clean / 3 awkward / 1 wrong of 100, old 80 / 13 / 7 (committed)</strong> — past the pre-registered +10, the call is <em>General lines pay</em>. Old's seven wrongs: five are a line taught for one thing said for another (the passport's "the last place you had to show it" for a novel, the iron's "Back to sharp shirts." for a camera, the map's "now you will not get lost" for a license, the jewelry's "the last place you took it off" for a passport, an errand's "fit it in later today" for cash) and two garbled; new's one wrong is a rare middle ("you just fixed your roof with a video", the user never said a video). <strong>The first cause — one thing's line for its neighbour — went from 5 to 0.</strong> By heart did not move: 47.5% of sentences on the ten rules' lines against 46.6%; clean replies with no training sentence 30 against 27. <strong>The caveat:</strong> old's seeds read 35 and 45 clean of 50, new's 47 and 49; against old's better seed alone the lead is 2 to 4, so the size rests on one weak seed and wants two more of each before it is quoted as +16. The direction — no neighbour's line said — does not: neither new seed said one on any line read.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-07, from the owner's "Yes" (~20:50 by the commit clock) to the write-up (~21:35; estimate 45-60 min): switch, lines and probe ~20 min; build ~8 min (and a check rebuild beside training, byte-identical, 0 failures); mix 20 s; two runs 205 s on the 3080; decode ~3 min on the CPU; blind label of 200 replies ~5 min; trace ~1 min; write-up ~6 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="what-was-read">What was read</h3>
+<div class="tablewrap"><table><thead><tr><th></th><th>clean</th><th>awkward</th><th>wrong</th><th>garbled</th><th>clean, no training sentence</th></tr></thead><tbody><tr><td>new (<code>general1_p25</code>) seed 1337</td><td>47</td><td>2</td><td>1</td><td>0</td><td>13</td></tr><tr><td>new seed 2</td><td>49</td><td>1</td><td>0</td><td>0</td><td>17</td></tr><tr><td>old (<code>joints1_p25</code>) seed 1337</td><td>35</td><td>9</td><td>6</td><td>2</td><td>13</td></tr><tr><td>old seed 2</td><td>45</td><td>4</td><td>1</td><td>0</td><td>14</td></tr><tr><td><strong>new</strong></td><td><strong>96</strong></td><td><strong>3</strong></td><td><strong>1</strong></td><td>0</td><td>30</td></tr><tr><td><strong>old</strong></td><td><strong>80</strong></td><td><strong>13</strong></td><td><strong>7</strong></td><td>2</td><td>27</td></tr></tbody></table></div>
+<p>Wrong includes garbled. Labels: <code>evals/results/wordfirst_general__blind_labels.txt</code>; key and sheet beside it; every non-clean reply traced in <code>wordfirst_general__traced.txt</code>.</p>
+<h3 id="the-wrong-replies-traced">The wrong replies, traced</h3>
+<div class="tablewrap"><table><thead><tr><th>deck</th><th>user</th><th>his reply (the wrong part)</th><th>where it came from</th></tr></thead><tbody><tr><td>old</td><td>I somehow lost my novel on Sunday.</td><td>check the last place you had to show it</td><td>the passport's step, spliced on "For the novel, check"</td></tr><tr><td>old</td><td>I fixed my camera with a video.</td><td>Back to sharp shirts.</td><td>items.remarks iron/fixed, 51 uses</td></tr><tr><td>old</td><td>I forgot my cash again.</td><td>see if you can fit it in later today</td><td>said after "I forgot my errand", 2 uses</td></tr><tr><td>old</td><td>Yay, I found my license a few hours ago.</td><td>Good, now you will not get lost.</td><td>said after "I found my map", 1 use</td></tr><tr><td>old</td><td>I lost my passport last night.</td><td>check the last place you took it off</td><td>the jewelry step, spliced on "For the passport, check the last place"</td></tr><tr><td>old</td><td>I bought tape after work.</td><td>A good tape makes everything on it.</td><td>garbled: "A good tape" (8) bridged to "on it"</td></tr><tr><td>old</td><td>My comic? I lost it two days ago.</td><td>check the last place you had the comic slowly this week</td><td>garbled: a step bridged to "this week"</td></tr><tr><td>new</td><td>My roof? I just fixed it.</td><td>you just fixed your roof with a video</td><td>a rare middle: the echo with "with a video" trained once; the user did not say it</td></tr></tbody></table></div>
+<p>The old side's awkward replies were the same kinds of joints: "A good pie can really make you feel like new.", "A good shower makes the whole house feel better.", "A bowl of leftovers is such an easy breakfast." (eaten at school). Two awkward kinds survive on new: the task frame on finishing food ("I actually finished the coleslaw." -&gt; "That is a real win, you deserve a little break after that.", on both decks and every run — the finished rule is not one of the ten) and a react stuck to a step ("Oh wow, tuck the receipt away ...").</p>
+<h3 id="pre-registration-in-configs-nano1m-wordfirst-general1p25-8x1">Pre-registration (in <code>configs/nano1m_wordfirst_general1p25_8x128.py</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>prediction</th><th>odds</th><th>result</th></tr></thead><tbody><tr><td>clean on the ten rules' lines, new 10+ above old</td><td>40%</td><td><strong>held</strong>: 96 against 80 (+16; old's weak seed carries part of it)</td></tr><tr><td>first-cause wrongs (a thing's line for another) at most half of old's</td><td>60%</td><td><strong>held</strong>: 0 against 5</td></tr><tr><td>garbled within 5</td><td>55%</td><td><strong>held</strong>: 0 against 2</td></tr><tr><td>said by heart on the ten rules' lines, new 5+ points above</td><td>55%</td><td><strong>failed</strong>: 47.5% against 46.6%</td></tr><tr><td>no run diverges</td><td>90%</td><td><strong>held</strong>: final val 0.792 and 0.790</td></tr></tbody></table></div>
+<h3 id="what-it-means">What it means</h3>
+<p>Finding <a class="fref" href="/Corn-Jr-Public/finding/363.html">363</a> said he chooses what to say by the kind of line and the frame, not by the thing. Taking away the lines that are true of only some things on a rule took away the wrong choice: with every sentence on a rule true of every thing it covers, picking by rule is no longer a mistake. He did not copy more by heart and did not compose less — the gain is that what he composes is now always true. It is a data fix, not a model one, in line with finding <a class="fref" href="/Corn-Jr-Public/finding/360.html">360</a>'s "more data, not a bigger model".</p>
+<p>What it costs is not measured here: the thing-specific lines carried the replies that are about <em>this</em> camera or <em>this</em> roof ("Getting your camera going again shows real skill" still is; "Back to sharp shirts" was the iron's). The sheet read only the ten rules; the other 666 kept their item layer, and nothing here says whether those rules' replies moved.</p>
+<h3 id="open">Open</h3>
+<ul><li>Two more seeds of each deck, the same sheet widened to eight replies an item, before the +16 is quoted as a size.</li><li>The other rules: the same switch on the next ten heaviest, or the item layer kept but its lines named by the thing (finding <a class="fref" href="/Corn-Jr-Public/finding/363.html">363</a>'s second fix: "a sentence that names the thing ties it down").</li><li>The finished-food task frame, which every run says on every finished-food line.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/353.html"><span class="fn">353</span>The smaller model still carries 737 words; the larger reads cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/360.html"><span class="fn">360</span>At greedy the larger model still garbles less: size holds</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/362.html"><span class="fn">362</span>A cleaner deck reads the same at the model</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/363.html"><span class="fn">363</span>He says one thing&#39;s line for another, or bridges a rare middle</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/365.html"><span class="fn">365</span>On ten more rules, general lines cut wrongs, not awkward</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/364-general-lines-cut-his-wrong-replies-on-ten-rules.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/363.html">363 · He says one thing&#39;s line for another, or bridges a rare middle</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/365.html">365 · On ten more rules, general lines cut wrongs, not awkward</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/363.html">363</a> · <a href="/Corn-Jr-Public/finding/365.html">365</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>305 · One trained sentence carried the way out into an unseen frame · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">305</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>One trained sentence carried the way out into an unseen frame</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/304.html">304</a>'s rule says to compare versions by means over four or more runs across two or more corpus draws, so version 9 was drawn again (<code>gen_textworld9.py build --draw 2</code>, build seed 20262205; owner 2026-11-30: "Yes"; pre-registration in <code>configs/nano1m_textworld9d2.py</code>). The new draw reads <strong>+0.07 and +0.36</strong>. Version 9's four-run mean is <strong>+0.24</strong>, and its lead over version 8's design is <strong>+0.17</strong>. Both pre-registered calls hold. The per-seed prediction (+0.12 to +0.30 each) was wrong at both seeds; the mean prediction (about +0.22) was right. The free decode does not follow the slot score: both new seeds ask 4 of 8 show questions that make sense (known kinds 14 of 14; far questions 7 and 8 of 8). " whole" is his first choice at all 8 show gaps in both runs, so the slot read was checked by frame. <strong>Three of the eight show gaps ask "Did you like the ___?", a frame no corpus contains, because it belongs to the held kind.</strong> He fills it by analogy, and the only line in training shaped "Did you ___ the whole thing?" is <strong>"Did you finish the whole thing?"</strong> (about 5,000 lines). That line is one of the five question ways out that versions 8, 10 and 12 dropped. Across all 26 slot reads, the raw P(" whole") in that frame is 0.29 to 0.79 at every one of the 14 runs that keep the line, and 0.00 to 0.24 at every one of the 12 runs without it (10 of the 12 at 0.06 or under). In the "How was the ___?" frame, which every design trains, the designs do not separate: means +0.17 to +0.34 above the known kinds, with version 8's design at +0.19. <strong>Version 8's design did not weaken the way out. It removed the one trained sentence shaped like three of the test's eight show frames.</strong> Finding <a class="fref" href="/Corn-Jr-Public/finding/304.html">304</a>'s "the changes add up" is withdrawn. What remains of it is the spread in the "How was" frame (+0.00 to +0.65 within a design), which is training and draw variance.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, ~22:20 to ~22:45 by the commit clock: a corpus build and tokenizer on CPU (~2 min), two runs of ~62 s on the 3080, the slot read and decode (~2 min), a blind read of 30 question points (~3 min), and re-scoring 26 existing slot reads by frame plus counting frames in seven corpora (seconds).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>Confirmed by finding <a class="fref" href="/Corn-Jr-Public/finding/306.html">306</a>:</strong> version 10 with only that line put back reads 0.22-0.53 at the "Did you like" gaps over four seeds (version 10: 0.00-0.15), first at 11 of 12.</p>
+<p><strong>The question:</strong> is version 9's selective way out a property of its design, read over four runs on two corpus draws, and what is the slot read measuring when it disagrees with the free decode?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld4.py slot|decode|tally --world 9d2</code>; replies, blind file, key, labels and slot read are in <code>evals/results/textworld9d2__*</code> and <code>textworld9d2_why__slot.json</code>. The by-frame re-scoring of every run is in <code>textworld9d2_why__frames.txt</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>version 9</th><th>draw</th><th>seed</th><th>" whole", shows minus known</th><th>show Q (8)</th><th>far Q (8)</th><th>" whole" first at show gaps</th></tr></thead><tbody><tr><td>finding <a class="fref" href="/Corn-Jr-Public/finding/301.html">301</a></td><td>1</td><td>1337</td><td>+0.23</td><td>4</td><td>8</td><td>8/8</td></tr><tr><td>finding <a class="fref" href="/Corn-Jr-Public/finding/301.html">301</a></td><td>1</td><td>1338</td><td>+0.28</td><td>4</td><td>7</td><td>8/8</td></tr><tr><td><strong>this</strong></td><td>2</td><td>1337</td><td><strong>+0.07</strong></td><td>4</td><td>7</td><td>8/8</td></tr><tr><td><strong>this</strong></td><td>2</td><td>1338</td><td><strong>+0.36</strong></td><td>4</td><td>8</td><td>8/8</td></tr></tbody></table></div>
+<p>The pre-registered rows: N1 (version 9's four-run mean) +0.24, call line +0.15; N2 (minus version 8's design, +0.07) +0.17, call line +0.10.</p>
+<p>The show items' frames are fixed by version 4's tests: five "How was the ___?" and three "Did you like the ___?". The second frame occurs in no corpus. In his own lines, "Did you ___ the" is trained about 38,000 times ("finish", "call"), and "Did you ___ the whole" only as "Did you finish the whole thing?":</p>
+<div class="tablewrap"><table><thead><tr><th>corpus</th><th>"Did you finish the whole thing?" in his lines</th></tr></thead><tbody><tr><td>v9, v9 draw 2</td><td>5,064; 4,964</td></tr><tr><td>v10, v12, v8 draw 2</td><td>0, 0, 0</td></tr></tbody></table></div>
+<p>Selectivity split by frame, mean over each design's runs (minus the same known-kind level):</p>
+<div class="tablewrap"><table><thead><tr><th>design</th><th>runs</th><th>"How was" (5 gaps)</th><th>"Did you like" (3 gaps)</th><th>raw P(" whole") at "Did you like"</th></tr></thead><tbody><tr><td>v6</td><td>4</td><td>+0.32</td><td>+0.16</td><td>0.29-0.46</td></tr><tr><td>v7</td><td>2</td><td>+0.08</td><td>+0.33</td><td>0.33-0.79</td></tr><tr><td>v9</td><td>4</td><td>+0.17</td><td>+0.34</td><td>0.35-0.77</td></tr><tr><td>v11</td><td>4</td><td>+0.26</td><td>+0.35</td><td>0.46-0.62</td></tr><tr><td><strong>v10</strong></td><td>4</td><td><strong>+0.34</strong></td><td><strong>-0.12</strong></td><td><strong>0.00-0.15</strong></td></tr><tr><td><strong>v8 design (v8, v8 draw 2, v12)</strong></td><td>8</td><td><strong>+0.19</strong></td><td><strong>-0.14</strong></td><td><strong>0.00-0.24</strong></td></tr></tbody></table></div>
+<p>Without the line, the "Did you like" gap goes to a thing word ("plane", "fence", "costume") at near certainty.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>A way out reaches an unseen frame only through a trained frame of the same shape.</strong> He never saw "Did you like the ___?" and still offered "whole thing" in it, but only when "Did you finish the whole thing?" was in the corpus. The way out moved by sentence shape (Did you + verb + the + gap), not by meaning: "So, how was the whole thing?" was trained in every design and did not carry into the other shape. For the data rules: <strong>a way out must be offered in every sentence shape the gap appears in</strong>, because the shapes he will meet are not all in training. This is rule 7 ("held out combinations") one level up: hold out the frame as well as the word, and give the way out in more than one shape.</p>
+<p><strong>The instrument read one sentence.</strong> Three of the eight show items sit in a frame that only one training line supports. Their -0.2 swing moved the eight-item mean by about 0.1, which is the size of every effect findings <a class="fref" href="/Corn-Jr-Public/finding/299.html">299</a>-<a class="fref" href="/Corn-Jr-Public/finding/304.html">304</a> chased. Findings <a class="fref" href="/Corn-Jr-Public/finding/299.html">299</a>-<a class="fref" href="/Corn-Jr-Public/finding/304.html">304</a> called that swing "reaction ways out dilute it", "where the way out lives", "they add up" and "the corpus draw", in turn. Each was a reading of an average over two frames that behave differently. CLAUDE.md warns about exactly this: when an instrument disagrees with what the text says, suspect the instrument. Here it was the decode (4 of 8 at +0.07 and at +0.36) and the rank (8 of 8 first at both) against the mean probability.</p>
+<p><strong>For method:</strong> a slot read reports by frame. Since finding <a class="fref" href="/Corn-Jr-Public/finding/300.html">300</a> the trained "How was" frame has carried no design difference; its spread within a design (+0.00 to +0.65) is the variance finding <a class="fref" href="/Corn-Jr-Public/finding/304.html">304</a> measured.</p>
+<p><strong>For the build:</strong> version 9 stays the design, now for a named reason: it keeps "Did you finish the whole thing?". Version 8's ways out for pets, setups and reactions are harmless to the question's way out, as findings <a class="fref" href="/Corn-Jr-Public/finding/301.html">301</a> and <a class="fref" href="/Corn-Jr-Public/finding/303.html">303</a> measured.</p>
+<p><strong>What it does not say.</strong> The mechanism is read from the 26 runs that exist; no arm has restored that one line alone. Version 10 with "Did you finish the whole thing?" put back would test it causally, at two runs of ~62 s, and should read 0.25 or more at the "Did you like" gaps. The free decode chooses its own frame, so it cannot see this effect. One reader, one sample per point, and labels on his questions only.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/299.html"><span class="fn">299</span>Kind-neutral ways out lose the uncertainty signal at both seeds</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/300.html"><span class="fn">300</span>Version 6&#39;s selective way out holds at four seeds; version 8&#39;s never</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/301.html"><span class="fn">301</span>Reaction ways out keep the question&#39;s way out selective</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/302.html"><span class="fn">302</span>Dropping five question ways out leaves three seeds of four selective</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/303.html"><span class="fn">303</span>Neither of version 8&#39;s last two ways out breaks the signal alone</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/304.html"><span class="fn">304</span>Version 8&#39;s design weakens the way out; the corpus draw moves it</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/306.html"><span class="fn">306</span>Putting back one sentence restores the way out in the unseen frame</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/302.html"><span class="fn">302</span>Dropping five question ways out leaves three seeds of four selective</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/304.html"><span class="fn">304</span>Version 8&#39;s design weakens the way out; the corpus draw moves it</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/306.html"><span class="fn">306</span>Putting back one sentence restores the way out in the unseen frame</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/307.html"><span class="fn">307</span>Sharing a use does not carry the way out to another opener</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/305-one-trained-sentence-carried-the-way-out-into-an-unseen-frame.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/304.html">304 · Version 8&#39;s design weakens the way out; the corpus draw moves it</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/306.html">306 · Putting back one sentence restores the way out in the unseen frame</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/304.html">304</a> · <a href="/Corn-Jr-Public/finding/306.html">306</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>266 · A message-aware head on 6M clean words matches like the book · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">266</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 21 November 2026</p>
+    <h1>A message-aware head on 6M clean words matches like the book</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Against its pre-registration (dcf603c), the message-aware head (<code>Head2</code>: one distribution over all words, role embeddings, the book's 64 as evidence with a listed bonus, a copy pointer over earlier words, a learned gate) trained on <strong>6.33M words of plain chat the 400M book never counted</strong> matches a reply to its message at <strong>0.252</strong> on the 250 fresh exchanges (finding <a class="fref" href="/Corn-Jr-Public/finding/265.html">265</a>'s ruler; chance 0.10). <strong>Every row but NW fails</strong>: RD, over the mix of B and C trained on the same clean chat (0.228), <strong>+2.4</strong> (18 : 12, p 0.36; needed 0.10); RL, over the same head on the same amount of chat the book <em>did</em> count (0.264), <strong>-1.2</strong> (9 : 12, p 0.66; needed 0.05); RB, over finding <a class="fref" href="/Corn-Jr-Public/finding/264.html">264</a>'s reply-weighted mix (0.372), <strong>-12.0</strong> (23 : 53, p 0.0008); NW holds (next word 0.231 against 0.238, day-line words dropped). Predicted 0.45 to 0.55. What decides matching here is <strong>the amount of training text</strong>: every head trained on 6.3M words sits at 0.23 to 0.26, next to the book alone (0.216), while the mixes trained on 19 to 30 times more chat read 0.31 and 0.37. Whether the book could recite the head's training chat made no measurable difference at this size. A head alone trained on the 6.3M words writes "a a a a".</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-21 13:15 to 13:57, <strong>pre-registered</strong> in <code>scripts/booknet/head.py</code>'s docstring (committed dcf603c; smoke runs that read next word only, before it, are disclosed there). Card under the lock, from each run's print: the clean set's lists 288 s (a smoke), the recited set's 269 s; B 169 s, C 95 s, U 142 s and 143 s; the read and the copy audit after, 953 s for the chain. CPU: the copy audit of the two sets 848 s.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-21: "Build step 2", the committee's plan after finding <a class="fref" href="/Corn-Jr-Public/finding/265.html">265</a>).</p>
+<h3 id="the-instruments">The instruments</h3>
+<p>head.chat_split        plain chat (a conversation holding 'obs' or 'call name' is a tool trace: 0.296 of all, dropped), split by whether the 400M book's even slice holds the exact conversation (0.557 do): 'clean' 189,276 conversations / 6,334,828 words / 20,903 windows; 'recited' drawn at random (seed 4) to the same words, 23,724 windows head.Head2             --modes U; see its docstring scratchpad step2_read.py   reply matching (finding <a class="fref" href="/Corn-Jr-Public/finding/265.html">265</a>'s draw of nine other messages) and next word on the fresh exchanges with day-line words dropped; the mixes at lam 0.6 scratchpad leak_audit_split.py   the copy audit of finding <a class="fref" href="/Corn-Jr-Public/finding/265.html">265</a> on each set's windows</p>
+<p>All heads width 512, lr 3e-4, 16,384 training windows and 512 stopping windows from their own set, the host-memory book (identical lists, row P). None of this is a guard (rule 28).</p>
+<h3 id="the-reads">The reads</h3>
+<p>copies of the 12 words ending at a place (100 places a set) elsewhere in the stream   in the 400M text   in the 1.2B text clean windows            0.96                    0.17               0.96 recited windows          0.84                    0.83               0.84</p>
+<p>training (best read on the stopping windows, then 2,000 steps without a better one) B clean   best at step 1,500 (0.387)      C clean   step 500 (0.480) U clean   step 1,000 (0.484)              U recited step 1,000 (0.562)</p>
+<p>the fresh exchanges                    reply matching    next word, no day lines    replies   messages mix 30x (finding <a class="fref" href="/Corn-Jr-Public/finding/262.html">262</a>)                    0.308                0.272                0.261     0.286 mix, reply-weighted C (finding <a class="fref" href="/Corn-Jr-Public/finding/264.html">264</a>)      0.372                0.269                0.259     0.283 mix of B and C, clean chat               0.228                0.238                0.225     0.255 U, clean chat                            0.252                0.231                0.218     0.248 U, recited chat                          0.264                0.232                0.228     0.237</p>
+<p>against the pre-registration RD  U clean over the clean mix          +2.4    18 : 12   p 0.36     does not hold (needed 0.10) RL  U clean over U recited              -1.2     9 : 12   p 0.66     does not hold (needed 0.05) RB  U clean over 0.372                 -12.0    23 : 53   p 0.0008   does not hold NW  U clean against the clean mix, next word   -0.7                  holds (no worse than -1.0) also: the clean mix under mix 30x -8.0 (21 : 41, p 0.015); U recited under mix 30x -4.4 (p 0.21)</p>
+<h3 id="the-replies-read-by-hand-greedy">The replies, read by hand (greedy)</h3>
+<blockquote><p>hey how's it going           U clean: not too bad just been busy with work and stuff how about you my dog has been sick all week     C clean: i'm sorry to hear that what happened</p></blockquote>
+<p>U recited: i'm sorry to hear that what happened</p>
+<blockquote><p>i'm nervous about my exam tomorrow   U recited: why what's wrong it's raining again today     U recited: i'm doing well thank you how are you i'm doing well thank you ... (every opener)               B clean: a a a a a a a ...</p></blockquote>
+<h3 id="what-it-licenses">What it licenses</h3>
+<ul><li><strong>At 6M words the head cannot learn to use the message, whatever its design.</strong> Roles, copy and a gate add +2.4 (noise) over two plain heads; all sit within four points of the book alone.</li><li><strong>The leak is not what held the heads back at this size.</strong> Chat the book can recite and chat it cannot train the same head to the same matching.</li><li><strong>More training text is what has moved matching so far</strong>: 0.23 to 0.26 at 6M words, 0.31 to 0.37 at 19x to 30x of mostly repeated chat.</li></ul>
+<h3 id="what-it-does-not-license">What it does not license</h3>
+<ul><li>That the design does nothing: a head that has not learned language cannot show what roles and copying add. It is untested, not refuted.</li><li>That the leak never matters: with a head that reads the message, a reciting book may again be a shortcut.</li><li>Anything about the 1.2B book: the clean set sits in its text at 0.96.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/262.html"><span class="fn">262</span>Mixing the two heads lifts chat to 0.575</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/264.html"><span class="fn">264</span>Chat kept once and reply weighting leave fresh chat unchanged</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/265.html"><span class="fn">265</span>Book and head barely read the message; their training chat was recited</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/267.html"><span class="fn">267</span>Given context, the word head matches like the 20M; book adds nothing</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/270.html"><span class="fn">270</span>A learned book switch gains next words but raises log loss</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/266-a-message-aware-head-on-6m-words-of-chat-the-book-never-counted-matches-replies-at-0-252-every-head-on-that-little-text-sits-near-the-book.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/265.html">265 · Book and head barely read the message; their training chat was recited</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/267.html">267 · Given context, the word head matches like the 20M; book adds nothing</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/265.html">265</a> · <a href="/Corn-Jr-Public/finding/267.html">267</a></p>
+
+</div>
+</body>
+</html>

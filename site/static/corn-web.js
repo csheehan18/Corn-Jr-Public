@@ -123,6 +123,7 @@
     this.nWords = spec.n_words;              // specials + whole pieces: what a reader counts as his words
     this.chunks = spec.chunks;
     this.apostrophe = !!spec.apostrophe;
+    this.space = !!spec.space;
     this.syllables = [];
     this.id = new Map();
     for (var i = 0; i < this.nWords; i++) this.id.set(this.table[i], i);
@@ -193,16 +194,28 @@
   // line before he reads it (the deck has no apostrophe and writes every user
   // line capitalised and closed), then encoded as plain text. What it cannot
   // read is a symbol outside his marks (a digit, an emoji): named, not sent.
+  // Mirror of scripts/wordfirst_typed.py space_start(): when the line's first
+  // word is a whole lower-case mid-line piece (" fridge"), pass it with a
+  // leading space so training and decoding see the same id.
+  function spaceStart(line, tok) {
+    var ps = line.match(PIECE) || [];
+    if (!ps.length) return line;
+    var w = ps[0];
+    if (!/^[A-Za-z]+$/.test(w) || !tok.id.has(" " + w.toLowerCase())) return line;
+    return " " + w.toLowerCase() + line.slice(w.length);
+  }
+
   SpeltTokenizer.prototype.readLine = function (text) {
     var clean = tidy(text), ids = [], unknown = [];
-    var ps = clean ? splitWith(this.apostrophe ? APOS_PIECE : PIECE, clean) : [];
+    var coded = (clean && this.space) ? spaceStart(clean, this) : clean;
+    var ps = coded ? splitWith(this.apostrophe ? APOS_PIECE : PIECE, coded) : [];
     for (var i = 0; i < ps.length; i++) {
       var got = this.piece(ps[i]);
       if (got) { Array.prototype.push.apply(ids, got); continue; }
       var w = ps[i].trim();
       if (unknown.indexOf(w) < 0) unknown.push(w);
     }
-    return { ids: ids, unknown: unknown, text: clean };
+    return { ids: ids, unknown: unknown, text: clean, coded: coded };
   };
 
   // ---- the tidier: scripts/wordfirst_typed.py tidy(), step for step ----------
@@ -525,19 +538,31 @@
   // stops at the first marker; only <|end|> counts as ended (rule c).
   Chat.prototype.draw = function* (ids, how) {
     var m = this.m, s = this.s, out = [], lp = 0, n = 0, ended = false, i;
+    var reads = !!m.meta.reads, limit = m.meta.decode.max_new + (m.meta.decode.read_extra || 0);
     for (i = s.keep(ids); i < ids.length; i++) s.push(ids[i]);
-    for (var k = 0; k < m.meta.decode.max_new && s.ids.length <= m.T; k++) {
+    for (var k = 0; k < limit && s.ids.length <= m.T; k++) {
       var lg = s.logits(), top = lg[argmax(lg)], z = 0;
       for (i = 0; i < lg.length; i++) z += Math.exp(lg[i] - top);
       var t = how.greedy ? argmax(lg) : sample(lg, how.temperature, how.top_k, this.rng, how.min_p);
       lp += lg[t] - top - Math.log(z); n++;
-      if (m.tok.table[t].indexOf("<|") === 0) { ended = m.tok.table[t] === "<|end|>"; if (!ended) { lp -= lg[t] - top - Math.log(z); n--; } break; }
+      var piece = m.tok.table[t];
+      if (piece.indexOf("<|") === 0 && !(reads && piece === "<|say|>")) {
+        ended = piece === "<|end|>";
+        if (!ended) { lp -= lg[t] - top - Math.log(z); n--; }
+        break;
+      }
       out.push(t);
       if (s.ids.length >= m.T) break;
       s.push(t);
       if (k % 12 === 11) yield -1;
     }
-    return { ids: out, ended: ended, score: n ? lp / n : -Infinity };
+    var readIds = [], replyIds = out;
+    if (reads) {
+      var sayId = m.tok.id.get("<|say|>"), si = out.indexOf(sayId);
+      if (si >= 0) { readIds = out.slice(0, si); replyIds = out.slice(si + 1); }
+      else { readIds = out; replyIds = []; }
+    }
+    return { ids: out, readIds: readIds, replyIds: replyIds, ended: ended, score: n ? lp / n : -Infinity };
   };
 
   // One message, one reply (the word-first models: their deck holds no second
@@ -547,13 +572,14 @@
   // Yields -1 while he works, then the kept reply's ids. this.last says what
   // he weighed.
   Chat.prototype.replyOne = function* (lineIds, userText) {
-    var m = this.m, f = m.meta.frame, d = m.meta.decode, tok = m.tok;
-    var ids = f.open.concat(f.user, lineIds, f.say), best = d.best || 0, cands = [];
+    var m = this.m, f = m.meta.frame, d = m.meta.decode, tok = m.tok, reads = !!m.meta.reads;
+    var ids = f.open.concat(f.user, lineIds, reads ? f.obs : f.say), best = d.best || 0, cands = [];
     var hows = best ? [{ greedy: true }] : [];
     for (var k = 0; k < (best || 1); k++) hows.push({ temperature: d.temperature, top_k: d.top_k, min_p: d.min_p });
     for (k = 0; k < hows.length; k++) {
       var c = yield* this.draw(ids, hows[k]);
-      c.text = tok.decode(c.ids).trim();
+      c.read = reads ? tok.decode(c.readIds).trim() : "";
+      c.text = tok.decode(c.replyIds).trim();
       c.flags = flags(tok, m.said, userText, c.text, c.ended);
       cands.push(c);
       yield -1;
@@ -561,9 +587,9 @@
     var ok = cands.filter(function (c) { return !(c.flags.a || c.flags.b || c.flags.c); });
     var pool = ok.length ? ok : cands, pick = pool[0];
     pool.forEach(function (c) { if (c.score > pick.score) pick = c; });
-    this.last = { cands: cands, pick: cands.indexOf(pick), nonePass: !ok.length };
+    this.last = { cands: cands, pick: cands.indexOf(pick), nonePass: !ok.length, read: pick.read || "" };
     this.hist = ids.concat(pick.ids, f.end);
-    for (k = 0; k < pick.ids.length; k++) yield pick.ids[k];
+    for (k = 0; k < pick.replyIds.length; k++) yield pick.replyIds[k];
   };
 
   // One exchange, as a generator so the page can show each piece as he writes

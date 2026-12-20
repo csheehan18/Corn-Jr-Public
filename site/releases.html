@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Releases · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases" class="here">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<section class="grid titlepage short">
+  <h1>Model releases</h1>
+  <p class="sub">Versioned drops of the tiny word-first Corn-Jr, trained from scratch. Try any version in your browser or download its raw float32 weights.</p>
+</section>
+
+<section class="grid releases-sec">
+  <div class="prose doc rel-wide">
+    <p class="rel-intro">Each drop is a self-contained checkpoint exported as little-endian float32 (<code>model.bin</code>) alongside its tokenizer and config (<code>model.json</code>), parity-checked against PyTorch in plain JavaScript. Nothing you type leaves your browser.</p>
+
+    <div class="rel-table-wrap">
+      <table class="rel-table">
+        <thead>
+          <tr>
+            <th>Version</th>
+            <th>Date</th>
+            <th>Params</th>
+            <th>Weights</th>
+            <th>Strangers</th>
+            <th>Broken chains</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>v0.01</strong> <span class="rel-badge">latest</span></td>
+            <td>2026-12-19</td>
+            <td>2.66M</td>
+            <td>10.1 MB</td>
+            <td>59.0% raw / 55.8 bal.</td>
+            <td>0 of 608 misses</td>
+            <td class="rel-actions">
+              <a href="/Corn-Jr-Public/demo.html?model=v0.01">Try</a>
+              <span class="sep">·</span>
+              <a href="/Corn-Jr-Public/static/releases/v0.01/model.bin" download="corn-jr-v0.01.bin">Weights</a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>v0.00</strong></td>
+            <td>2026-12-09</td>
+            <td>2.37M</td>
+            <td>9.1 MB</td>
+            <td>pre-ruler baseline</td>
+            <td>n/a (no note)</td>
+            <td class="rel-actions">
+              <a href="/Corn-Jr-Public/demo.html?model=v0.00">Try</a>
+              <span class="sep">·</span>
+              <a href="/Corn-Jr-Public/static/releases/v0.00/model.bin" download="corn-jr-v0.00.bin">Weights</a>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    
+    <article class="rel-card" id="v0.01">
+      <div class="rel-card-head">
+        <div>
+          <h2>v0.01 <span class="rel-title">— Pure synthetic reader</span></h2>
+          <p class="rel-sub">2026-12-19 · <code>nano1m_wordfirst_notesclean_8x128</code> (seed 1337)</p>
+        </div>
+        <div class="rel-card-cta">
+          <a class="rel-btn" href="/Corn-Jr-Public/demo.html?model=v0.01">Try v0.01 →</a>
+        </div>
+      </div>
+
+      <p>First versioned drop of the word-first Corn-Jr trained purely on generated data. He reads a short internal mood note before replying, handles everyday feelings and happenings across Stages A and B, and removes the operator-label collisions found in earlier runs.</p>
+
+      
+      <ul class="rel-list">
+        <li>Writes an explicit mood note before every reply (shown inline in the demo, including a clean shrug note for mild bad news waved off as okay).</li><li>Reads Stage B deciding words at 66.3/72 (~92%) while holding Stage A, held combinations (95.0%), and right-kind follow-up questions (86.0%).</li><li>Zero arithmetic breaks on missed chains across 1,734 stranger chains and zero same-side but / even though / though collisions.</li><li>Per-operator accuracy on strangers: at least 90.0%, did not 84.2%, no one 81.8%, then 79.0%, is not 78.6%, thought 77.5%, even though 71.8%.</li>
+      </ul>
+      
+
+      <dl class="facts rel-facts">
+        <dt>Size</dt><dd>2,658,816 parameters (8L · 4H · 128D) · 10.1 MB float32</dd>
+        <dt>Vocabulary</dt><dd>wordfirst_parts3 (8,339 ids; ~2,000 taught everyday words in Stages A + B)</dd>
+        <dt>Strangers</dt><dd>59.0% raw / 55.8 bal.</dd>
+        <dt>Honest limits</dt><dd>Single-turn only. Trained strictly on synthetic data, so open-ended stranger lines still hit ~26% opposite-side flips and occasional off-topic follow-up tails (open set 50.1 balanced).</dd>
+        <dt>Download</dt>
+        <dd class="rel-dl">
+          <a href="/Corn-Jr-Public/static/releases/v0.01/model.bin" download="corn-jr-v0.01.bin"><code>model.bin</code></a>
+          (10.1 MB, sha256 <code>c9ccfee8af8d</code>)
+          <span class="sep">·</span>
+          <a href="/Corn-Jr-Public/static/releases/v0.01/model.json" download="corn-jr-v0.01.json"><code>model.json</code></a>
+          <span class="sep">·</span>
+          <a href="/Corn-Jr-Public/static/releases/v0.01/parity.json" download="corn-jr-v0.01-parity.json"><code>parity.json</code></a>
+        </dd>
+      </dl>
+    </article>
+    
+    <article class="rel-card" id="v0.00">
+      <div class="rel-card-head">
+        <div>
+          <h2>v0.00 <span class="rel-title">— Level mood parts (previous demo)</span></h2>
+          <p class="rel-sub">2026-12-09 · <code>nano1m_wordfirst_partsp25_8x128</code> (seed 1337)</p>
+        </div>
+        <div class="rel-card-cta">
+          <a class="rel-btn" href="/Corn-Jr-Public/demo.html?model=v0.00">Try v0.00 →</a>
+        </div>
+      </div>
+
+      <p>The earlier live browser demo, kept here so you can compare it directly against v0.01. Trained with mood rows built from parts kept level across good and bad news, answering directly without writing a mood note first.</p>
+
+      
+      <ul class="rel-list">
+        <li>Gave up on far fewer lines than the earlier chat2 baseline.</li><li>Runs entirely in the browser via the same plain-JS engine (corn-web.js).</li>
+      </ul>
+      
+
+      <dl class="facts rel-facts">
+        <dt>Size</dt><dd>2,372,992 parameters (8L · 4H · 128D) · 9.1 MB float32</dd>
+        <dt>Vocabulary</dt><dd>wordfirst_parts (3,113 words whole; spelt fallback)</dd>
+        <dt>Strangers</dt><dd>pre-ruler baseline</dd>
+        <dt>Honest limits</dt><dd>No internal mood note, smaller vocabulary (no Stage A/B words), replies can read stiff, and answers without the first-word space rule.</dd>
+        <dt>Download</dt>
+        <dd class="rel-dl">
+          <a href="/Corn-Jr-Public/static/releases/v0.00/model.bin" download="corn-jr-v0.00.bin"><code>model.bin</code></a>
+          (9.1 MB, sha256 <code>21ab2460a4c7</code>)
+          <span class="sep">·</span>
+          <a href="/Corn-Jr-Public/static/releases/v0.00/model.json" download="corn-jr-v0.00.json"><code>model.json</code></a>
+          <span class="sep">·</span>
+          <a href="/Corn-Jr-Public/static/releases/v0.00/parity.json" download="corn-jr-v0.00-parity.json"><code>parity.json</code></a>
+        </dd>
+      </dl>
+    </article>
+    
+
+    <div class="rel-note">
+      <h3>Loading a drop yourself</h3>
+      <p><code>model.bin</code> stores every tensor (minus tied <code>lm_head.weight</code>) as contiguous little-endian <code>float32</code> in the exact byte order and shapes listed under <code>tensors</code> in <code>model.json</code>. The browser engine (<code>static/corn-web.js</code>) runs it directly with zero dependencies.</p>
+    </div>
+  </div>
+</section>
+
+  
+</div>
+</body>
+</html>

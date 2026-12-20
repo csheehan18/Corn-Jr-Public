@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>351 · Fresh replies every pass end his recall but expose the pools · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">351</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 5 December 2026</p>
+    <h1>Fresh replies every pass end his recall but expose the pools</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The fresh-draw read (owner 2026-12-05, "Yes" after finding <a class="fref" href="/Corn-Jr-Public/finding/350.html">350</a>). Finding <a class="fref" href="/Corn-Jr-Public/finding/349.html">349</a> found most of what a 4 x 128 recites over its data's floor is recall of the one exchange that held each opener; finding <a class="fref" href="/Corn-Jr-Public/finding/350.html">350</a> found 25 passes instead of 100 barely cut it. The deck repeats not only each exchange but its one wording, so here passes 1-24 keep every user line, scene and place and draw each deck reply again (<code>gen_wordfirst.py --deck-fresh 25</code>; pass 0, the held-back lines, the tests and all 50,000 invented lines are the control's byte for byte), against finding <a class="fref" href="/Corn-Jr-Public/finding/350.html">350</a>'s 25-pass runs, two seeds each. <strong>His opener excess goes: the control opens with a training sentence 18.0% of the time against its generator's 7.5% (E = +10.45 points); the fresh arm 37.2% against the generator's 44.9% on the same text (E = -7.65), so e = -0.73</strong> and the pre-registered call is <em>The repeated wording is the recall</em>. With no wording tied to a line, he writes training wordings less often than his own generator does. <strong>It cost no clean reply — blind, 104 against 96 of 150 — and almost everything else moved his way:</strong> held-back reply loss 0.71 -&gt; 0.53, the user's thing kept 77% -&gt; 82% of the time, never-seen things said back right 26 -&gt; 41 of 76, garbled runs 25 -&gt; 19. <strong>But counted before any run, the generator's own replies to the held-back lines are 61.3% training sentences against the fresh arm's text (23.7% against the deck as built):</strong> twenty-five draws of every line put most of the pools' wordings into training, so the fresh arm says 45% of its sentences by heart where the control says 26%. Fresh draws end the memory; what a reader can spot is then the pools, which only a wider generator lowers. Six of nine predictions held.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-05, from the owner's "Yes" at ~17:57 to 18:55 by the shell clock (~58 min; the estimate was ~45): the builder option and guard 47 ~15 min; a two-pass check build 13 min; the 25-pass build as twelve parts 27 min of wall clock (CPU), with the pre-registration and the floor count beside it; two runs 120 s on the 3080; decode ~3 min; <code>recite</code> 35 s and <code>never2</code> ~30 s; the blind sheet of 300 replies ~2 min; the write-up ~6 min. A one-process build would have taken ~45 min for the redraw alone.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The build.</strong> <code>gen_wordfirst.py build --invented 2000 --invented-fresh 100 --deck-fresh 25 --invented-block-openings --invented-avoid</code> (inv677's and inv677_s5's held-out words) — fresh677's own flags and seed — with a redraw in each pass 1-24 for every one of the 38,106 deck lines: the same scene and user line, a reply stream of its own a pass, caps counted from zero, never a held-back reply, 30 tries before keeping pass 0's (<code>DECK_FRESH</code>). Twelve parts drew two passes each and a thirteenth build assembled them (<code>--deck-part</code>, <code>--deck-from</code>; <code>data/build_deckfresh.py</code>, 1,375 s for the parts, 1,610 s in all). Guards 1-47 pass; 47 is new and holds the arm to its control (pass 0's user lines in order every pass, no held-back reply, <code>train.txt</code> as <code>deck_passes.jsonl</code> says). Of 914,544 redrawn lines, 96.7% carry a reply other than pass 0's; a line has a median of 22 distinct replies over its 25 passes. Checked against <code>fresh677_p25</code> block by block (1,002,650 each): every user line in place, pass 0 and every invented line identical, 7.1% of deck blocks identical.</p>
+<p><strong>The runs</strong> (pre-registration <code>configs/nano1m_wordfirst_deckfresh677p25_4x128.py</code>, committed before any run in 2d876c29). Mix <code>configs/mix_wordfirst_deckfresh677p25.py</code>, 33,051,177 tokens (the control's 32,871,692), tokenizer <code>wordfirst_fresh677</code>; 4 x 128, four heads, block 128, batch 32, lr 3e-3 to 3e-4, warmup 50, the file once (8,069 iterations; the control's 8,025), compile on, seeds 1337 and 2. On the 3080 through the lock (<code>data/run_wordfirst_deckfresh.py</code>), 60 s each, val 0.7975 and 0.7938.</p>
+<h3 id="the-counts-probe-wordfirst-ring-py-decode-recite-never2-no-w">The counts (<code>probe_wordfirst_ring.py decode</code>, <code>recite</code>, <code>never2 --no-write</code>, all <code>--arms deckfresh</code>)</h3>
+<p>Sampled at 0.7, seed 5101, the 3,688 shared held-back lines of findings <a class="fref" href="/Corn-Jr-Public/finding/348.html">348</a>-<a class="fref" href="/Corn-Jr-Public/finding/350.html">350</a>. Each arm is read against its own training text: the control's is pass 0 (every pass is pass 0), the fresh arm's all 25 passes (954,650 replies, 614,759 distinct). Printouts: <code>evals/results/wordfirst_deckfresh677__decode.txt</code>, <code>__recite.txt</code>, <code>__never2.txt</code>.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>same wording (1337 / 2)</th><th>fresh wording (1337 / 2)</th></tr></thead><tbody><tr><td>generator's own floor: held-back sentences found in training</td><td>23.7%</td><td><strong>61.3%</strong></td></tr><tr><td>generator's openers found in training</td><td>7.5%</td><td>44.9%</td></tr><tr><td>his openers found in training</td><td>18.6% / 17.3%</td><td>37.2% / 37.3%</td></tr><tr><td><strong>opener excess E, mean of seeds</strong></td><td><strong>+10.45</strong></td><td><strong>-7.65</strong></td></tr><tr><td>said by heart, all sentences</td><td>26.4% / 25.4%</td><td>45.0% / 45.9%</td></tr><tr><td>said by heart less the floor</td><td>+2.7 / +1.7</td><td>-16.3 / -15.4</td></tr><tr><td>whole reply found in training (generator 0% in both)</td><td>9.8% / 9.2%</td><td>20.9% / 20.2%</td></tr><tr><td>new 12-word runs (generator 82% / 53%)</td><td>80% / 78%</td><td>61% / 61%</td></tr><tr><td>held-back reply loss</td><td>0.706 / 0.708</td><td><strong>0.532 / 0.528</strong></td></tr><tr><td>reply loss on pass 0's trained lines</td><td>0.359 / 0.371</td><td>0.486 / 0.476</td></tr><tr><td>thing lines kept, of 2,871</td><td>2,222 / 2,227</td><td>2,360 / 2,365</td></tr><tr><td>never-seen things said back right, of 38</td><td>16 / 10</td><td><strong>19 / 22</strong></td></tr><tr><td>held-out invented things said back right, of 120</td><td>110 / 97</td><td>105 / 109</td></tr></tbody></table></div>
+<p><strong>Against one text.</strong> The recite split by build reads every run against both texts (the control's text is the fresh arm's pass 0, so nothing is in it alone). The control, which never saw a redrawn wording, writes one 22.0% of the time (813 and 812 of 3,688 openers) — the pools, learned without being shown those words. The fresh arm writes them 24.3-24.6%. Against the fresh arm's text, then, the control's openers are training sentences 39-41% of the time and the fresh arm's 37%, both under the generator's 44.9%: measured against everything the pools can say, neither model recites more than its generator. The control's excess was which wording it gave — the one it saw a line with 25 times.</p>
+<h3 id="read-by-hand">Read by hand</h3>
+<p>The blind sheet (<code>evals/results/wordfirst_deckfresh677__blind.txt</code>): finding <a class="fref" href="/Corn-Jr-Public/finding/348.html">348</a>'s 75 clean held-back lines, four replies an item — both seeds of both arms — shuffled, labelled with no run beside them and a wrong reply marked by its kind, joined afterwards by <code>tally --arms deckfresh</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>arm</th><th>seed 1337</th><th>seed 2</th><th>cell of 150: clean / awkward / wrong</th><th>garbled run</th><th>another thing</th><th>wrong fact said back</th><th>advice that does not fit</th></tr></thead><tbody><tr><td>same wording</td><td>47 / 11 / 17</td><td>49 / 7 / 19</td><td><strong>96 / 18 / 36</strong></td><td>25</td><td>2</td><td>1</td><td>8</td></tr><tr><td>fresh wording</td><td>54 / 4 / 17</td><td>50 / 8 / 17</td><td><strong>104 / 12 / 34</strong></td><td>19</td><td>3</td><td>1</td><td>11</td></tr></tbody></table></div>
+<p>C = +8, inside the 10-of-150 line. The control's 150 replies are finding <a class="fref" href="/Corn-Jr-Public/finding/350.html">350</a>'s (same lines, same draw) and got the same label all 150 times — but I had labelled them an hour before and knew many on sight, so that says the labels are stable, not that they are right. From the fresh arm: "My shirt is small." -&gt; "Okay, your shirt should fit you, not the other way round."; "Photography is just so fun." -&gt; "Great, photography is a great reason to get outside. So, do you use your phone or a camera?" (where both control runs garble, "Nice, photography is worth more work with someone just as."). Its wrongs are the control's kinds: "Ugh, this belt is really wet." -&gt; "Oof, put a diploma by the door for tonight."; "I rode the first bus home earlier today." -&gt; "You rode the first bus to work, got it."</p>
+<h3 id="predictions-by-row">Predictions, by row</h3>
+<p>Written in <code>configs/nano1m_wordfirst_deckfresh677p25_4x128.py</code> before any run (the floor counted, and the first call's consequence amended for it, before any run).</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>predicted</th><th>got</th><th></th></tr></thead><tbody><tr><td>1. e at most 0.5 (65%)</td><td>0.5 or under</td><td>-0.73</td><td>as predicted</td></tr><tr><td>2. clean, fresh within 10 of same (65%)</td><td>within</td><td>104 against 96</td><td>as predicted</td></tr><tr><td>3. held-back reply loss below 0.706 / 0.708 at both seeds (70%)</td><td>below</td><td>0.532 / 0.528</td><td>as predicted</td></tr><tr><td>4. pass-0 reply loss above 0.359 / 0.371 at both seeds (85%)</td><td>above</td><td>0.486 / 0.476</td><td>as predicted</td></tr><tr><td>5. said by heart less its floor below same's at both seeds (60%)</td><td>below</td><td>-16.3 / -15.4</td><td>as predicted</td></tr><tr><td>6. never-seen right within 5 of same's 26 (65%)</td><td>within 5</td><td>41</td><td>missed: 15 above</td></tr><tr><td>7. whole replies found in training under 9.8% / 9.2% (35%)</td><td>under</td><td>20.9% / 20.2%</td><td>missed</td></tr><tr><td>8. no run diverges (90%)</td><td>none</td><td>none</td><td>as predicted</td></tr><tr><td>9. said by heart above 55% at both seeds (80%)</td><td>above</td><td>45.0% / 45.9%</td><td>missed: under</td></tr><tr><td>call</td><td></td><td>e = -0.73, C = +8</td><td><em>The repeated wording is the recall</em></td></tr></tbody></table></div>
+<p>Six of nine.</p>
+<h3 id="what-it-says">What it says</h3>
+<ol><li><strong>His memory is one wording a line, seen many times.</strong> Take the repetition of the wording away and his opener excess does not shrink, it reverses: he writes training wordings less often than the generator that wrote them. Together with finding <a class="fref" href="/Corn-Jr-Public/finding/350.html">350</a> (fewer passes over the same wording barely helps) this places the recall precisely: not the exchange, not the thing, but the pairing of a line with the same reply pass after pass.</li><li><strong>Fresh draws are better data.</strong> At the same steps and the same lines, the fresh arm reads unseen lines far better (loss 0.71 -&gt; 0.53), keeps the user's thing more, copies never-seen things more (26 -&gt; 41 of 76), and reads no worse by hand. Twenty-two wordings a line instead of one is the generator's variety reaching him, as finding <a class="fref" href="/Corn-Jr-Public/finding/347.html">347</a>'s fresh words did for copying.</li><li><strong>What a reader spots is now the generator.</strong> A perfect copy of the generator would be spotted 61% of the time against this training text; he is spotted 45%. Recitation measured this way is a property of the pools once memory is gone, and the plan's levers 1 and 2 (follow-ups built from parts, many opener wordings per thing) are what lower it — each read on the CPU with <code>floor</code> on a fresh-drawn build, before any run.</li></ol>
+<p><strong>Consequence, as pre-registered (amended before any run):</strong> <em>The repeated wording is the recall</em> — fresh draws are how a deck should be trained, but only once the pools are wide enough that 25 draws do not hold them. Levers 1 and 2 first, read on the CPU.</p>
+<h3 id="what-it-does-not-settle">What it does not settle</h3>
+<p>One generator, one seed of it, two seeds a run; the sheet's seeds sit 4 apart in the fresh arm. The fresh arm trains 0.5% more tokens. The redraw keeps each line's scene, so a line's 22 replies share their situation; a fresh draw of the scene too is not read here. Absolute recitation is read against a training text that grew 16-fold in distinct replies, so said by heart is not comparable across the arms and the excess over each arm's own floor is the measure. The control's labels were read twice by one reader who remembered them.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/347.html"><span class="fn">347</span>Fresh words each pass teach him to copy never-seen words</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/348.html"><span class="fn">348</span>Running his layers twice adds steps, not storage, and no cleaner replies</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/349.html"><span class="fn">349</span>Four in five of his extra openers are recall, not the pools</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/350.html"><span class="fn">350</span>Fewer passes barely cut his recall and cost no clean replies</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/352.html"><span class="fn">352</span>The generator&#39;s own replies read clean, so the gap is his</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/353.html"><span class="fn">353</span>The smaller model still carries 737 words; the larger reads cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/359.html"><span class="fn">359</span>Most of his garble is the dice: greedy cuts it four fifths</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/351-fresh-replies-every-pass-end-his-recall-but-expose-the-pools.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/350.html">350 · Fewer passes barely cut his recall and cost no clean replies</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/352.html">352 · The generator&#39;s own replies read clean, so the gap is his</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/350.html">350</a> · <a href="/Corn-Jr-Public/finding/352.html">352</a></p>
+
+</div>
+</body>
+</html>

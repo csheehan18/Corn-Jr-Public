@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>284 · Filtering cut chat pairs by word list changes nothing; most stay cut · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/reply-judge.html" title="The reply judge"><small>Part</small><span>V</span></a>
+    <p class="cn">284</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/reply-judge.html">The reply judge</a> · 30 November 2026</p>
+    <h1>Filtering cut chat pairs by word list changes nothing; most stay cut</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The memorise meter's first audit of an old finding read finding <a class="fref" href="/Corn-Jr-Public/finding/219.html">219</a>'s chat-only 5M data and found that, cut out of their dialogues, most of its framed one-off exchanges answer a turn the frame dropped ("Yeah, sure. Everything was in the living room...") — a reply that cannot be worked out from its message. One seed was retrained with those exchanges filtered out (<code>scripts/prepare_chat_pairs.py --self-contained</code>: a dialogue's first exchange always, a later one only when its message neither opens on a reply word nor is a short non-greeting), everything else 219's seed 1. <strong>Blind, in one sitting with 219's chat-only and web-blend greedy replies re-labelled by the same reader, the filtered arm answers 39 of 100 fresh messages against 219's 39 and the web blend's 23 — the pre-registered no-effect row (S0, within 1).</strong> The two arms swap 14 items each way. <strong>But the filter did not do what it was built to do</strong>: the meter's new clean sample — random kept rows its rules pass — read by hand, found <strong>26 of 40 still cut from context</strong> ("For a few weeks now.", "She did. I miss her so much.", "I will. Thanks again."); a dialogue's own first line is often mid-scene too. So the arm measured a partial dose — by the hand reads, roughly 85% of messages cut down to roughly 65% — and S0 says that dose moves nothing, not that self-contained pairs would not. Read beside: scene continuations on one-word messages did not fall ("Sounds good." -&gt; "Great! I'll just need your name and address." in both); "that's great" openings halved (28 to 14 of 100) and distinct openings rose (37 to 47), but 219's second seed already read 16 and 44, so one seed cannot separate that from the seed; the language rows are identical (conversational 0.456 nats a byte both). Exam messages far from any training message pass as often as near ones on both arms (35-37% against 45%). The prediction (S narrowly, +5 to +10; fewer scene continuations) failed on both counts. Labels on disk; no number here is a guard.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 13:10 to ~13:55 by the clock from the mix build to this file, the meter's three additions built while the run and decode went; the meter's read of 219's data and the filtered pairs file (~2 min of CPU) came before. The mix ~4 min (estimated 20); one run 296 s on the 3080 (<code>scripts/gpu.py</code>, uncontended); 300 replies decoded in 9 s; the blind read of 300 replies ~10 min. Pre-registered in <code>configs/nano5m_chatsc.py</code>'s docstring and committed before the run (d083262).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-30: "revisit one of our findings that we struggled with and see if there anything we're missing. Like a 5M focused only on coherent chat and see if that data had issues"; then "Let's do just one seed for now. And let's do it with what you suggested for the fixes based on our tools findings"): finding <a class="fref" href="/Corn-Jr-Public/finding/219.html">219</a>'s chat-only 5M answered 34 and 36 of 100 messages. Was its reply frame teaching replies to turns the model never sees, and does removing those buy coherence?</p>
+<h3 id="what-the-meter-read-in-219-s-data">What the meter read in 219's data</h3>
+<p>cut messages   59.2-61.4% of the framed messages open like an answer to a dropped turn (the word list); 2.1% are one or two words — 64k messages, which 219 wrote SODA does not have mood           "that's great"-like replies after a bad-news message 1.1%, "sorry"-like 6.3%: the data teaches the right mood; 219's "great" on bad news fell on exam messages far from any training message coverage       65 of 100 exam messages have no training message within cosine 0.5 (61 after the filter) spans          8.2-9.0% of 8-word windows recur past the sightings line — SODA's stock openers ("I wanted to talk to you about something", 8,683 messages after the filter): a list flag the fix leaves</p>
+<h3 id="the-arm">The arm</h3>
+<p>One change against finding <a class="fref" href="/Corn-Jr-Public/finding/219.html">219</a>'s seed 1: the <code>chat_pairs</code> source reads <code>chat_pairs_soda_sc.txt</code> (1,949,803 of 4,693,325 exchanges kept, 41.5%, every unread byte from 300 MB to the held-out margin, so no pair repeats) at the same 52.4M-token weight. The mix, budget (130.3M train tokens, 5,237 iterations), schedule, shape (6.95M parameters), compile and seed 1337 are 219's. Val loss 1.80 at the end (best 1.83 at 5,125, the checkpoint read). One seed by the owner's call (EXPERIMENTS §1.5 asks two), so no row could pass on this run alone.</p>
+<h3 id="results-blind-one-reader-one-sitting-key-opened-after-all-10">Results (blind, one reader, one sitting; key opened after all 100 verdicts)</h3>
+<p>version                        passes /100   219's labels on the same replies   agreement with 219 self-contained pairs (arm)          39                      —                         — 219's chat-only, seed 1             39                      34                       91 of 100 web-blend control, seed 1           23                      26                       95 of 100</p>
+<p>kind of message (n)        arm   chat-only   web-blend good news (10)               4        6           2 bad news (12)                4        4           7 small talk (12)              4        4           0 questions to him (8)         2        2           2 advice (12)                  2        1           0 feelings (10)                8        8           6 plans (8)                    6        8           1 opinions (8)                 3        3           2 one or two words (12)        2        2           1 odd events (8)               4        1           2</p>
+<p>S0 holds: 39 against 39. The reader is a session later than 219's and agrees with its labels on 91 and 95 of 100; this read is 5 more lenient on the chat-only arm and 3 stricter on the web blend, which is why the control is re-labelled beside the arm rather than taken from 219.</p>
+<h3 id="read-beside-not-gated">Read beside, not gated</h3>
+<ul><li><strong>One-word messages still get scene continuations.</strong> "Sounds good." and "Alright then." -&gt; "Great! I'll just need your name and address."; "Hello!" -&gt; "Hi, I'm looking for a new dress." The filter drops short later messages, but every dialogue's first exchange is kept, and SODA's openers include the same service scenes.</li><li><strong>"That's great" openings 28 -&gt; 14 of 100, distinct two-word openings 37 -&gt; 47, "great" on bad news 3 -&gt; 0.</strong> The data does not explain it: replies opening "that's great" are <em>more</em> common in the filtered file (1.78% against 1.39%). 219's seed 2 read 16 and 44, so the shift sits at the edge of the seed's own spread; seed 2 of this arm would say whether it is real.</li><li><strong>Distance from training does not predict a pass here</strong>: far exam messages (no training message within cosine 0.5) pass 35-37% on both arms, near ones 45%. The earlier "far items pass 15%" read was on 219's labels in finer bands; at this split the gap is small.</li><li><strong>Language rows unchanged</strong>: narrative 1.026 against 1.032, web 1.418 against 1.411, conversational 0.456 against 0.456 nats a byte.</li></ul>
+<h3 id="what-the-meter-caught-about-its-own-fix">What the meter caught about its own fix</h3>
+<p>The filter and the meter's rule 11 are one function (<code>corn.meter.cut_context</code>), so the meter's after-number — 61.4% cut down to 8.9% — grades the filter against itself. The clean sample is what found the truth:</p>
+<p>sample                                   still cut / read   what the misses look like hand read during the build (20 rows)     2-3 of 20          (the build's read: too lenient, or lucky) decoded from the built mix (8)           3 of 8             "They're $2.99 a pound.", "Like I said, ..." the meter's clean sample (40, seed 5)    26 of 40           "For a few weeks now.", "What was he like?", "Not too bad. How about you?", "I will." its leak sample (8 the rule still finds) ~4 of 8            all first lines of dialogues, kept by design: "Yes, Ms. Smith. I understand the rules..."</p>
+<p>A word list catches a reply that opens on a reply word; it cannot see one that opens on anything else, and most do. The fix that would test the question is a different source of messages, not a longer list.</p>
+<h3 id="what-it-means">What it means</h3>
+<ol><li><strong>For the chat-only question</strong>: a partial cut of context-cut pairs buys nothing at 5M. Whether fully self-contained pairs would is still open; this run cannot say.</li><li><strong>For the meter</strong>: rule 11's share is a floor, not a measure — graded a note, uncalibrated. Its first outcome is a null on a dose its own rules overstated. The leak and clean samples are what made that visible, and they belong in every before/after read.</li><li><strong>For the next arm, if the owner wants one</strong>: messages that stand alone by construction — each dialogue's first exchange only, read by hand for mid-scene openers, or a judge that reads the message alone — and the clean sample read again before any GPU time.</li></ol>
+<h3 id="files">Files</h3>
+<p><code>configs/mix_chat_sc.py</code>, <code>configs/nano5m_chatsc.py</code> (pre-registration), <code>scripts/prepare_chat_pairs.py --self-contained</code>; <code>evals/results/reply_chatsc__{blind.txt, blind_key.json, coherence_labels.txt, replies.json, lm.json}</code> (labels in the blind file's order: arm and controls by the key); the meter reads through <code>python scripts/meter.py data/raw/chat_pairs_soda.txt --format user --against data/raw/chat_pairs_soda_sc.txt --sample 40 --seed 5</code>.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/219.html"><span class="fn">219</span>A 5M reading only conversation answers far more messages</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/285.html"><span class="fn">285</span>A one-word hook rule does not catch the chat 5Ms&#39; failures</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/286.html"><span class="fn">286</span>A lookup of the training pairs predicts where the chat 5Ms fail</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/288.html"><span class="fn">288</span>A 5M trained only on a 1,000-word world chats no better</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/289.html"><span class="fn">289</span>A 1M reads a new message&#39;s mood but never says new names</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/284-dropping-the-chat-only-5ms-context-cut-pairs-by-word-list-reads-39-against-39-of-100-and-a-hand-read-finds-65-percent-of-what-it-kept-still-cut.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/240.html">240 · Real exchanges around &#34;never mind&#34; taught the 5M nothing measurable</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/285.html">285 · A one-word hook rule does not catch the chat 5Ms&#39; failures</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/reply-judge.html">The reply judge</a>. By number:
+  <a href="/Corn-Jr-Public/finding/283.html">283</a> · <a href="/Corn-Jr-Public/finding/285.html">285</a></p>
+
+</div>
+</body>
+</html>

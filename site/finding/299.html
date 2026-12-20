@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>299 · Kind-neutral ways out lose the uncertainty signal at both seeds · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">299</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>Kind-neutral ways out lose the uncertainty signal at both seeds</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/298.html">298</a> blamed version 7's loss on ways out that carry a kind, and version 8 of the text world (<code>scripts/gen_textworld8.py</code>, owner 2026-11-30: "Yes") keeps only the 15 ways out whose sentence makes sense after any kind of event ("So, how was the whole thing?", "What was wrong with it?", "Not every one is a winner."), removes the 29 that say a kind, and gives pet sentences "your pet"; one variable against version 7, read blind on version 4's exact tests (<code>configs/nano1m_textworld8.py</code>, pre-registration in its docstring). <strong>It did not bring the asking back: his questions about a show make sense 3 and 1 of 8 (version 6: 7 and 4; version 7: 4 and 4), and at the gap " whole" is no likelier for a show than for a kind he knows (0.13 against 0.13 at seed 1337, 0.21 against 0.16 at seed 1338; version 6: 0.61 against 0.27, 0.39 against 0.20).</strong> The misses now name a wrong thing again ("How did the test go?" after an opera, "So, how was the cathedral?" after a comic). Known kinds stay 14 of 14, reports 24 of 24, lean tests 8 of 8, three turns away 8 and 6 of 8, show reactions 7 and 4. Pre-registered: F1, F4 and F5 hold at both seeds; F2 and F6 fail at both (predicted to hold at seed 1337); F3 holds at 1337 only. Finding <a class="fref" href="/Corn-Jr-Public/finding/298.html">298</a>'s diagnosis — the kind the way out carries — does not explain the loss, and version 6's selectivity, read on two seeds, is not yet shown to be a property of version 6 rather than of its draw.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 21:00 to ~21:25 by the commit clock: 73 s and 62 s training on the 3080, ~1 min decoding on CPU, ~6 minutes reading 184 replies blind, seconds for the slot read.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>Settled by finding <a class="fref" href="/Corn-Jr-Public/finding/300.html">300</a>:</strong> at two more seeds each, version 6 stays selective (+0.36, +0.16) and version 8 does not (+0.02, +0.01); the good-draw reading is ruled out.</p>
+<p><strong>The question:</strong> if a way out may only be one that fits any kind, does version 6's selective, at-the-gap way out return while version 7's mended reactions stay?</p>
+<h3 id="the-read">The read</h3>
+<p><code>scripts/probe_textworld4.py decode|tally|slot --world 8</code>; labels, key, replies and reads in <code>evals/results/textworld8__*</code> and <code>textworld8_why__slot.json</code>. <code>python scripts/gen_textworld8.py audit</code> prints every template's judgement (way out kept, or which kind it says).</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>seen Q (14)</th><th>seen R</th><th>held Q (8)</th><th>held R (8)</th><th>far Q (8)</th><th>lean R (8)</th><th>reports (24)</th></tr></thead><tbody><tr><td>v6 seed 1337 / 1338</td><td>14 / 14</td><td>14 / 14</td><td>7 / 4</td><td>4 / 5</td><td>7 / 7</td><td>8 / 8</td><td>24 / 23</td></tr><tr><td>v7 seed 1337 / 1338</td><td>14 / 14</td><td>14 / 14</td><td>4 / 4</td><td>7 / 6</td><td>7 / 5</td><td>8 / 8</td><td>24 / 24</td></tr><tr><td><strong>v8 seed 1337 / 1338</strong></td><td>14 / 14</td><td>14 / 14</td><td><strong>3 / 1</strong></td><td>7 / 4</td><td>8 / 6</td><td>8 / 8</td><td>24 / 24</td></tr></tbody></table></div>
+<p>What his question names (mentioned thing / nothing / another thing): seen 13/1/0 at both seeds; held kind 0/3/5 and 0/1/7; far 6/2/0 and 3/3/2.</p>
+<p>" whole" at the gap, by version (10 known non-pet, non-lost items; 8 shows):</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>v6 known / shows</th><th>v7 known / shows</th><th>v8 known / shows</th></tr></thead><tbody><tr><td>seed 1337</td><td>0.27 / 0.61</td><td>0.21 / 0.52</td><td>0.13 / 0.13</td></tr><tr><td>seed 1338</td><td>0.20 / 0.39</td><td>0.26 / 0.29</td><td>0.16 / 0.21</td></tr></tbody></table></div>
+<p>Training said "whole thing" on 41,840 lines in version 6 and 37,192 in version 8, so the way out is not rarer. What changed is where else ways out live: version 6 had them only in his questions; version 8 also has them in his reactions ("What was wrong with it?", "Not every one is a winner.").</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The way out's selectivity is not settled.</strong> Findings <a class="fref" href="/Corn-Jr-Public/finding/296.html">296</a>-<a class="fref" href="/Corn-Jr-Public/finding/298.html">298</a> read one change per arm on two seeds each, and the selectivity has gone 0.34 and 0.19 (version 6), 0.31 and 0.03 (version 7), 0.00 and 0.05 (version 8) above the known-kind level. Two readings fit:</p>
+<ul><li><strong>Ways out in reactions dilute the question's.</strong> Version 6 is the only version with ways out in his questions alone. Versions 7 and 8 both add them to reactions, and both lose selectivity at one or both seeds.</li><li><strong>Version 6's two seeds were a good draw.</strong> The weak seed in every version is 1338, and finding <a class="fref" href="/Corn-Jr-Public/finding/231.html">231</a>'s lesson is that a two-seed surprise at this scale gets two more seeds before it is called real.</li></ul>
+<p>Finding <a class="fref" href="/Corn-Jr-Public/finding/298.html">298</a>'s diagnosis — that kind-carrying ways out cause the loss — is not supported: removing them made the asking worse, not better. Its rule clause ("say nothing the word would say") stays a design choice and is not measured.</p>
+<p>The way to tell the two readings apart is two more seeds each of version 6 and version 8 on the same tests (four 1-minute runs and a read). If version 6 holds at four seeds and version 8 does not, ways out belong in questions only. If version 6 spreads to version 8's level, the at-the-gap result in finding <a class="fref" href="/Corn-Jr-Public/finding/297.html">297</a> was a draw.</p>
+<p><strong>What it does not say.</strong> It uses one sample per seed per point and one reader. Reactions after a show (7 and 4) are too seed-split to read for or against the reaction ways out.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/231.html"><span class="fn">231</span>A far lesson in training takes, costs reading, and lifts nothing clearly</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/296.html"><span class="fn">296</span>A question that names nothing doesn&#39;t save unfamiliar kinds</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/297.html"><span class="fn">297</span>A way out at the gap is taken where words are missing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/298.html"><span class="fn">298</span>Way outs at every noun mend reactions but blur asking</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/300.html"><span class="fn">300</span>Version 6&#39;s selective way out holds at four seeds; version 8&#39;s never</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/298.html"><span class="fn">298</span>Way outs at every noun mend reactions but blur asking</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/300.html"><span class="fn">300</span>Version 6&#39;s selective way out holds at four seeds; version 8&#39;s never</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/303.html"><span class="fn">303</span>Neither of version 8&#39;s last two ways out breaks the signal alone</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/304.html"><span class="fn">304</span>Version 8&#39;s design weakens the way out; the corpus draw moves it</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/305.html"><span class="fn">305</span>One trained sentence carried the way out into an unseen frame</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/299-kind-neutral-ways-out-lose-the-uncertainty-signal-at-both-seeds.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/298.html">298 · Way outs at every noun mend reactions but blur asking</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/300.html">300 · Version 6&#39;s selective way out holds at four seeds; version 8&#39;s never</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/298.html">298</a> · <a href="/Corn-Jr-Public/finding/300.html">300</a></p>
+
+</div>
+</body>
+</html>

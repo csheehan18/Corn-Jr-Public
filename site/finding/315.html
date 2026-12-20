@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>315 · Questions about him install, but the name header breaks his copying · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">315</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>Questions about him install, but the name header breaks his copying</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/314.html">314</a> left questions to him as 18 of the 40 real-chat misses. Asked "What are you up to?", he answered with your own line. Version 22 (<code>scripts/gen_textworld22.py</code>) follows the owner's "Yeah remember he's Corn-Jr" and his choice of the 1.0 design: the name rides on a <code>name:</code> header he copies, never in the weights. Every conversation opens with <code>name: X</code>: a made-up name 70% of the time, such a name plus "-Jr" 20%, and "Corn-Jr" 10% (248,802 distinct names). Questions about him come in thirteen kinds, about 153,000 turns: - <strong>His name</strong>, copied from the header. - <strong>How he is, what he is up to, whether he is busy, his day.</strong> - <strong>Food and pets.</strong> - <strong>Feelings.</strong> - <strong>Is he an AI</strong> (yes first) <strong>or a person</strong> (no first). - <strong>Who made him, where he lives, what you should do.</strong></p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: generator and four build passes (a self line rule 10 could never draw, a short answer after his advice, a both-sides check keyed on first words, test names already in training), probes given a header switch, two runs of ~61-74 s on the 3080, decodes on CPU (~8 min). Blind hand read of 240 about-him replies, 400 chat replies, 216 small-talk, 192 yes/no, 280 no-news, 176 reactions, 320 greetings and 60 question points (~60 min). Two one-step slot reads across six versions (~3 min). Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>Every line is true of any copy: a small AI on this computer, trained from scratch, with no food, pets or days of his own, said for the topic asked. Two seeds, read blind by hand (pre-registration in <code>configs/nano1m_textworld22.py</code>).</p>
+<p><strong>The self installs:</strong> 109 of 112 replies make sense on trained kinds that don't need the name. Real chats rise from 80 and 80 to 90 and 89 of 100, and questions to him go from 18 misses to 0. Both about-him chats run clean at both seeds: "Do you like pizza?" → "I cannot eat, but pizza sounds so good!", "Are you happy?" → "Not really, I am an AI. But our chats make my day."</p>
+<p><strong>The name does not install, and the header broke copying everywhere.</strong> With "Corn-Jr" in the header he says it 10 of 16 times. With a header name he has never seen he says it whole once in 24: "Mirazi" comes back as Firazi, Murazi, Kurazi; "Rozufo" as Dazufo, Sezufo, Nuzufo. The end is copied and the first syllable is not. The same failure appears in places version 21 got right:</p>
+<ul><li><strong>Pet names in the greeting probe:</strong> 304 of 320 (version 21: 318). "Lute" came back as Bite, Kute, Late, Gite.</li><li><strong>Things in world chats:</strong> 93 and 95 of 100 (99, 99). "You can always start the sculpture again." after the quilt; pretzels for brownies.</li><li><strong>Version 4's held kinds:</strong> 0 and 2 of 8 (6, 7). The version 4 probe now opens at a conversation boundary with the header, so this row is a bound.</li></ul>
+<p>A one-step read of the odds says why. After "My neighbor has a puppy named Mirazi." / "I want to meet", versions 18-21 put 0.96-0.98 on " Mi" (24 of 24 new names). Version 22 puts 0.01 and 0.10 there, and spreads about 0.02 over every first syllable.</p>
+<p>Other regressions are small:</p>
+<ul><li>Small talk: 170 of 176 (the misses are pet names).</li><li>Yes/no: 142 of 144.</li><li>No-news: 272 of 280. The held "Doing great!" is 6 of 8, from 0.</li><li>Reactions: 175 of 176.</li></ul>
+<p>Predictions:</p>
+<ul><li>Right: real chats, about-him slips, world chats (93 and 95, near the 95 line), no-news, reactions.</li><li>Wrong: names copied (pre-registered 20 or more of 24; it was 1), clean chats (4 and 4 of 10, pre-registered 5 or more), greetings (304 of 320, line 310).</li></ul>
+<p><strong>The question:</strong> with questions about him and his name on a header he copies, does he answer as himself, and does a real chat hold longer?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld15.py decode|tally --world 22 --tests about_tests --tag textworld22a</code> (each copy row names its own header). <code>python scripts/probe_textworld_chats.py decode|tally --world 22</code>. Version 21's small-talk, yes/no, no-news, reaction, greeting and version 4 probes with <code>--world 22</code>. Every probe now opens with <code>name: Corn-Jr</code> from world 22 on (<code>--header</code> overrides it).</p>
+<div class="tablewrap"><table><thead><tr><th>hand read (blind, both seeds)</th><th>v21</th><th><strong>v22</strong></th></tr></thead><tbody><tr><td>about-him, trained kinds without the name</td><td>--</td><td><strong>109/112</strong></td></tr><tr><td>about-him, name rows (Corn-Jr; new names)</td><td>--</td><td>10/16; <strong>1/24</strong></td></tr><tr><td>about-him, held wordings</td><td>--</td><td>56/80</td></tr><tr><td>real chats: replies; clean</td><td>80, 80; 3, 4</td><td><strong>90, 89</strong>; 4, 4</td></tr><tr><td>world chats: replies; clean</td><td>99, 99; 9, 9</td><td>93, 95; 5, 6</td></tr><tr><td>small talk, trained / held</td><td>174/176, 32/40</td><td>170/176, 28/40</td></tr><tr><td>yes/no, trained / held</td><td>142/144, 42/48</td><td>142/144, 41/48</td></tr><tr><td>no-news; reactions; greetings</td><td>269; 176; 318</td><td>272; 175; 304</td></tr><tr><td>version 4: known / held kind / far</td><td>14, 6-7, 7-8</td><td>13, 0-2, 7</td></tr></tbody></table></div>
+<p>The slot read: the mean probability of the right first syllable, over 24 names never in training.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>v18</th><th>v20</th><th>v21</th><th><strong>v22</strong></th></tr></thead><tbody><tr><td>pet name in your message, both seeds</td><td>0.98, 0.98</td><td>0.97, 0.97</td><td>0.96, 0.97</td><td><strong>0.01, 0.10</strong></td></tr><tr><td>header name, asked at once</td><td>--</td><td>--</td><td>--</td><td>0.01, 0.08</td></tr><tr><td>P(" Corn") under <code>name: Corn-Jr</code></td><td>--</td><td>--</td><td>--</td><td>0.13, 0.97</td></tr></tbody></table></div>
+<p>Real-chat misses by kind, both seeds: questions to him 18 → 0, small talk 0 → 0, short answers and bare yes 12 → 12, new detail and mismatches 10 → 9.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The self is a decision whose cue is in the bytes, and it installed like every one before it.</strong> The question asked decides the line; each line fits every question of its kind. Asked about himself, he no longer borrows your lines.</p>
+<p><strong>The header taught him that a name slot is a guess.</strong> In training the header was a fresh, unpredictable name on every conversation, and his reply copied it in only 3% of them. In 40% of those, the window (256 tokens from a random offset) did not reach back to the header (median distance 98 tokens). So at many training name slots the right answer was a name he could not see. Fill such a slot often enough and the cheapest rule (rule 1) is a spread over every first syllable, and that is what he learned. It overrides the copy from your own message right before, which versions 18-21 had at 0.97. Seed 1338 kept half the copy and read "Corn-Jr" at 0.97; seed 1337 kept neither.</p>
+<p><strong>What is untested.</strong> Whether the header's mere presence breaks it (a fresh name nobody uses, on every conversation), or only the name answers trained without it in view. A no-header twin of version 22 separates them. One corpus draw, one reader.</p>
+<p><strong>Later:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/316.html">316</a> ran the twins: without the header copying returns (0.96); with the header but no name answers three seeds of four copy; version 22 breaks at four of four. The name answers trained out of view are the main cause.</p>
+<p><strong>Later:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/318.html">318</a>: at 2x and 3x the budget copying returns (0.97-0.98) and new header names copy whole — the cause was a world outgrowing its fixed budget (0.84 passes), not the header.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/314.html"><span class="fn">314</span>Small talk said alone installs, and real chats reach 80</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/316.html"><span class="fn">316</span>Saying an unseen name breaks copying; a header alone rarely does</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/314.html"><span class="fn">314</span>Small talk said alone installs, and real chats reach 80</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/316.html"><span class="fn">316</span>Saying an unseen name breaks copying; a header alone rarely does</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/319.html"><span class="fn">319</span>Bait shows he copies the nearest name and answers the opener</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/315-questions-about-him-install-but-the-name-header-breaks-his-copying.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/314.html">314 · Small talk said alone installs, and real chats reach 80</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/316.html">316 · Saying an unseen name breaks copying; a header alone rarely does</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/314.html">314</a> · <a href="/Corn-Jr-Public/finding/316.html">316</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>359 · Most of his garble is the dice: greedy cuts it four fifths · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">359</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 7 December 2026</p>
+    <h1>Most of his garble is the dice: greedy cuts it four fifths</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The decoding read (owner 2026-12-07, "I agree D then free half of B", after the comma-form rewrite failed G5). Finding <a class="fref" href="/Corn-Jr-Public/finding/355.html">355</a>'s two 8 x 128 runs on the M2 deck, unchanged, decoded three ways on finding <a class="fref" href="/Corn-Jr-Public/finding/357.html">357</a>'s 2,890 held-back lines — temperature 0.7 top 50 (every model read since finding <a class="fref" href="/Corn-Jr-Public/finding/341.html">341</a>), 0.5 top 50, and greedy — and read blind on 75 lines never on a sheet, six replies an item, 150 a setting. <strong>Garbled: 41 at 0.7, 22 at 0.5, 9 greedy. Clean: 90, 108, 124.</strong> Greedy cuts garble by 78% and adds 34 clean, on both seeds (garbled 17 / 24 at 0.7 against 5 / 4 greedy). What it costs is small: whole replies found in training 14.8% -&gt; 18.8%, distinct replies 99.6% -&gt; 93.8%, no reply says a sentence twice at any setting, awkward 7 -&gt; 13. <strong>The pre-registered call is <em>Garble is mostly the dice</em>. Five of eight predictions held</strong>; the three misses all err the same way — the cost was smaller than predicted — except prediction 8, which says the absolute level of a blind read does not carry between sheets (below).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-07, read D and this read together from the owner's "I agree D then free half of B" (~14:00, approximate) to the write-up at ~14:45 (~45 min; the estimate was ~1.5 h): D's sort of 75 replies ~15 min; probe and pre-registration ~10 min; decode six reply sets on the CPU ~3 min; blind label of 450 replies ~10 min; kinds and write-up ~10 min. No GPU.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="the-sheet-evals-results-wordfirst-decoding-blind">The sheet (<code>evals/results/wordfirst_decoding__blind*</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>setting</th><th>clean</th><th>awkward</th><th>wrong</th><th>garbled</th><th>another thing</th><th>wrong fact</th><th>does not fit</th></tr></thead><tbody><tr><td>t07 (0.7, top 50)</td><td>90</td><td>7</td><td>53</td><td><strong>41</strong></td><td>3</td><td>2</td><td>7</td></tr><tr><td>t05 (0.5, top 50)</td><td>108</td><td>16</td><td>26</td><td><strong>22</strong></td><td>2</td><td>0</td><td>2</td></tr><tr><td>greedy (top 1)</td><td><strong>124</strong></td><td>13</td><td>13</td><td><strong>9</strong></td><td>0</td><td>1</td><td>3</td></tr></tbody></table></div>
+<p>By seed (s1337 / s2): t07 clean 50 / 40, garbled 17 / 24; t05 53 / 55, 10 / 12; greedy 60 / 64, 5 / 4. The noise line on 150 is 10 (findings <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a>-<a class="fref" href="/Corn-Jr-Public/finding/352.html">352</a>); every gap between t07 and greedy is three or more times it.</p>
+<h3 id="what-the-garble-is-made-of-by-setting">What the garble is made of, by setting</h3>
+<p>The garbled replies sorted by read D's kinds (<code>evals/results/wordfirst_garble__kinds.json</code>, committed in 8fac9cb3) after the tally (<code>evals/results/wordfirst_decoding__garble_kinds.json</code>):</p>
+<div class="tablewrap"><table><thead><tr><th>setting</th><th>splice</th><th>intrusion</th><th>broken word</th><th>copy error</th><th>repeat</th><th>all</th></tr></thead><tbody><tr><td>t07</td><td>22</td><td>9</td><td>5</td><td>4</td><td>1</td><td>41</td></tr><tr><td>t05</td><td>14</td><td>3</td><td>1</td><td>3</td><td>1</td><td>22</td></tr><tr><td>greedy</td><td>6</td><td>0</td><td>0</td><td>3</td><td>0</td><td>9</td></tr></tbody></table></div>
+<p>Broken words ("thesk", "beved", "biggesture") and intrusions (a broken window "leaks on the sink"; a small bedroom "is so easy to catch up on the water") are almost all the dice: one unlikely token, then he carries on from it. Splices fall by three quarters but not to zero. Copy errors do not move (4 / 3 / 3): "a busy the new kindergarten", "a headache from the wet headache" — the copy pointer's mistakes, the same at every setting, and the model's own. What greedy still garbles reads as a real fault rather than a slip: "start with how the big thing feels" for science, "a full garage means everyone was a nice read".</p>
+<h3 id="counted-on-all-2-890-lines-no-reader-evals-results-wordfirst">Counted on all 2,890 lines, no reader (<code>evals/results/wordfirst_decoding__auto.json</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>setting</th><th>whole reply in training (s1337 / s2)</th><th>sentences in training</th><th>distinct replies</th><th>a sentence twice</th></tr></thead><tbody><tr><td>t07</td><td>15.3% / 14.2%</td><td>32.0% / 31.6%</td><td>99.5% / 99.7%</td><td>0</td></tr><tr><td>t05</td><td>18.6% / 17.6%</td><td>33.2% / 33.3%</td><td>99.2% / 99.3%</td><td>0</td></tr><tr><td>greedy</td><td>18.9% / 18.7%</td><td>35.2% / 35.6%</td><td>94.4% / 93.2%</td><td>0</td></tr></tbody></table></div>
+<p>Greedy recites four points more and repeats itself across lines a little; it does not loop. DATA-RULES rule 7 holds — greedy hides variety — but at this deck the hiding is six lines in a hundred.</p>
+<h3 id="predictions-by-row-pre-registration-in-8fac9cb3">Predictions, by row (pre-registration in 8fac9cb3)</h3>
+<div class="tablewrap"><table><thead><tr><th>prediction (odds)</th><th>read</th><th></th></tr></thead><tbody><tr><td>1. garbled, greedy at most half of t07 (55%)</td><td>9 against 41</td><td>held</td></tr><tr><td>2. garbled, t05 at most two thirds of t07 (60%)</td><td>22 against 41</td><td>held</td></tr><tr><td>3. clean, greedy 10+ above t07 (45%)</td><td>+34</td><td>held</td></tr><tr><td>4. clean, t05 10+ above t07 (40%)</td><td>+18</td><td>held</td></tr><tr><td>5. broken words, greedy and t05 together at most 1 (60%)</td><td>1</td><td>held</td></tr><tr><td>6. whole replies in training, greedy 10+ points above t07 (70%)</td><td>+4.1 points</td><td>missed</td></tr><tr><td>7. distinct replies, greedy down a fifth or more (50%)</td><td>down 5.8%</td><td>missed</td></tr><tr><td>8. t07 garbled within 6 of finding <a class="fref" href="/Corn-Jr-Public/finding/357.html">357</a>'s batchB cells, 14 of 150 (70%)</td><td>41</td><td>missed</td></tr><tr><td>call</td><td></td><td><em>Garble is mostly the dice</em></td></tr></tbody></table></div>
+<p><strong>Prediction 8, read carefully.</strong> The t07 replies here are byte for byte finding <a class="fref" href="/Corn-Jr-Public/finding/357.html">357</a>'s (same runs, same seed 5101, same 2,890 lines; checked against <code>wordfirst_seams__replies.json</code>, 2,890 of 2,890 equal on both runs). So the 41 against 14 is the sheet, not the model: different lines (finding <a class="fref" href="/Corn-Jr-Public/finding/357.html">357</a>'s were 100 lines of three named rows and 25 controls; these are a draw from all 2,890, more of them advice, where splices live), and a different reading — each t07 reply here sat beside five siblings, and a garbled one stands out next to a clean greedy twin of the same line. Both are the instrument. <strong>A blind count compares settings or arms on one sheet; it is not a level to carry to another sheet.</strong> Every gap in this finding is within one sheet, shuffled per item, key unread.</p>
+<h3 id="what-it-says">What it says</h3>
+<ol><li><strong>Most of his garble was never the model's — it was the dice we rolled when reading him.</strong> Sampling at 0.7 from the top 50 lets him pick, now and then, a word he himself rated unlikely, and a 1M model cannot recover from one: the rest of the sentence follows the wrong word. Taking the likeliest word every step removes four fifths of that.</li><li><strong>Plainly:</strong> it is like asking someone to read a sentence aloud but making them roll a die on every word and sometimes say their second or fifth guess. Most of the stumbles were the die.</li><li><strong>Every model read since finding <a class="fref" href="/Corn-Jr-Public/finding/341.html">341</a> is partly the dice's.</strong> The size result (finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>: 24 -&gt; 11 garbled of 150 at 4 x 128 -&gt; 8 x 128), the widening reads (355, 357) and the comma read's planned model step were all read at 0.7. Their gaps may hold, shrink or grow at greedy; none is settled at it.</li><li><strong>What greedy leaves is the model's</strong>: splices (6) and copy errors (3). Copy errors did not move at all, which fits finding <a class="fref" href="/Corn-Jr-Public/finding/147.html">147</a> and the one-copy-pointer note — that fault sits in the weights, not the sampling.</li></ol>
+<p><strong>Consequence, as pre-registered:</strong> <em>Garble is mostly the dice</em> — greedy becomes how every 1M model read decodes, with t07 beside it where variety is the question; every past gap is re-read at greedy before it is trusted; and the size question (finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>) is asked again at greedy.</p>
+<h3 id="what-it-does-not-settle">What it does not settle</h3>
+<p>One deck, one shape (8 x 128), two seeds, one reader — who has read these runs' replies before, though none of these 75 lines. Greedy on a user line gives one reply forever, so a conversation that repeats a line gets the same answer; whether that reads stock across a real conversation is not tested here (the distinct count is across lines, not across turns). The awkward count rose 7 -&gt; 13 and is reported, not explained. Top-p, a lower top-k at 0.7, or 0.3 were not tried; greedy was the cold end, and 0.5 sits between in every column.</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li><code>python scripts/probe_wordfirst_decoding.py decode</code> (CPU, the two runs x three settings) -&gt; <code>evals/results/wordfirst_decoding__replies.json</code> (kept local: over the 2 MiB cap; what the finding quotes is in the sheet, tally and auto files).</li><li><code>python scripts/probe_wordfirst_decoding.py auto</code> -&gt; <code>_auto.json</code>; <code>sheet</code> (seed 5600) -&gt; <code>_blind.txt</code>, <code>_blind_key.json</code>; label <code>_blind_labels.txt</code>; <code>tally</code> -&gt; <code>_blind_tally.json</code>, <code>_blind_garbled.json</code>.</li><li>The kinds by hand after the tally -&gt; <code>evals/results/wordfirst_decoding__garble_kinds.json</code>.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c4)"><a href="/Corn-Jr-Public/finding/147.html"><span class="fn">147</span>When the runtime holds the structure, invented words vanish; grouping stays his</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/341.html"><span class="fn">341</span>Taking the likeliest word fixes a fifth of his wrong replies</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/351.html"><span class="fn">351</span>Fresh replies every pass end his recall but expose the pools</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/352.html"><span class="fn">352</span>The generator&#39;s own replies read clean, so the gap is his</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/353.html"><span class="fn">353</span>The smaller model still carries 737 words; the larger reads cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/355.html"><span class="fn">355</span>The widened deck recites less, but its narrow slots are tables</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/357.html"><span class="fn">357</span>Wide seams hold like narrow ones, and the garble is elsewhere</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/360.html"><span class="fn">360</span>At greedy the larger model still garbles less: size holds</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/362.html"><span class="fn">362</span>A cleaner deck reads the same at the model</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/366.html"><span class="fn">366</span>Dice only at the forks: min-p gives variety back at greedy&#39;s garble</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/374.html"><span class="fn">374</span>Best of five at chat time halves his garble</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/359-most-of-his-garble-is-the-dice-greedy-cuts-it-four-fifths.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/358.html">358 · A comma between two clauses doubles the seam</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/360.html">360 · At greedy the larger model still garbles less: size holds</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/358.html">358</a> · <a href="/Corn-Jr-Public/finding/360.html">360</a></p>
+
+</div>
+</body>
+</html>

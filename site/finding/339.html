@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>339 · Two in three counted thing swaps were not swaps · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">339</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 2 December 2026</p>
+    <h1>Two in three counted thing swaps were not swaps</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The swap count findings <a class="fref" href="/Corn-Jr-Public/finding/334.html">334</a>-<a class="fref" href="/Corn-Jr-Public/finding/338.html">338</a> quoted — <code>probe_wordfirst_pilot.kept_swapped</code>, pinned in 335 — calls a reply a swap when it misses the user's word and says <em>any</em> other book word the user did not say, verbs and describing words included. Read by hand, most of its swaps are sensible replies that happen to say "help", "go", "start", "wait" or "soon" ("It could help to keep them somewhere warm so they do not get cold." for a wet dog). A new count, <code>thing_swap</code>, takes nouns only, said as nouns, and grades them by how near the other thing is to the user's: <strong>same kind</strong> (concert/festival, rabbit/cat), <strong>near</strong> (the same family of kinds: test/meeting, bike/rain jacket), <strong>another noun</strong> (anything else: "your pockets and bags", "drink some water"). A hand read of 25 of each at the grown 4 x 128 (both decks, both seeds) found real swaps in <strong>18 of 25 same-kind, 23 of 25 near, 11 of 25 other-noun</strong>. Weighted by those rates, <strong>the grown 4 x 128 swaps the thing on about 5% of the 613 lines that carry one (31 and 32 estimated), where the old count said 20% (124 and 121)</strong>; across the four 4 x 128 runs about a third of the old count is real (195 of 573). Every direction the earlier findings drew holds under the new count, and only the size shrinks: size does not fix it (334: 4.0-5.2% at all three widths), swap-mode ring swaps more (336: 12-14% against 7-8%), ring on top costs nothing (337: 6.6-9.6% in all eight cells), the grown deck is level with the old one on the old deck's own lines (338: 5.1-5.9% against 5.4-7.4% at 4 x 128). What it adds: <strong>an older run reading lines phrased the newer deck's way swaps twice as often (12.5-14.6% against 5.4-7.4% on its own build's lines)</strong> — unfamiliar wording, not the thing, is where swaps cluster.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-02, ~40 min: per-word line count and a first read of 40 old-count swaps ~10 min, the new count and re-score of 31 runs' saved replies ~10 min CPU (no decode), hand read of 75 ~8 min, write-up ~12 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The instrument.</strong> <code>scripts/probe_wordfirst_pilot.py thing_swap</code>, beside <code>kept_swapped</code> (kept unchanged, so the earlier numbers reproduce). Kept is decided as before; a swap needs a noun of the book (<code>NOUN_SENSE</code>) in the reply as the word or its plural, not every inflection (<code>plan</code> no longer matches <code>planes</code>), that the user did not say. Same kind means a shared book kind or a shared item same-kind group; near means the same family in <code>FAMILY</code> (food, thing, place, living, happening; any other kind is its own family). Read under the book committed at fe47787, not the working tree, which another session is growing (<code>scripts/probe_wordfirst_swaps.py --head &lt;dir&gt;</code>). Still a bound: a noun said as a verb counts ("plan how you will get there"), a synonym counts ("the test" answered "the exam", "money" answered "bags"), and a real swap across families lands in other-noun, where half the lines are advice.</p>
+<h3 id="the-hand-read-evals-results-wordfirst-swaps-read-txt-labels-">The hand read (<code>evals/results/wordfirst_swaps__read.txt</code>, labels <code>..._read_labels.txt</code>)</h3>
+<p>75 lines, 25 a grade, drawn from the four 4 x 128 runs on the grown set's shared lines, read with no run beside them.</p>
+<div class="tablewrap"><table><thead><tr><th>grade</th><th>lines at 4 x 128 (four runs)</th><th>real of 25 read</th><th>what the misses were</th></tr></thead><tbody><tr><td>same kind</td><td>53</td><td>18</td><td>"pockets and bags" for lost money (three), test -&gt; exam, a tree -&gt; "happy plant", trip -&gt; flight advice, a sweater the user named</td></tr><tr><td>near</td><td>80</td><td>23</td><td>"pay with your phone" for forgotten money (two)</td></tr><tr><td>other noun</td><td>188</td><td>11</td><td>advice naming a helper (drink some water, wear shoes, bring a jacket) and garbled lines with no thing in the thing's place</td></tr></tbody></table></div>
+<p>The real ones are what the earlier findings meant: "Good, you already bought gloves." for running shoes; "Ah, this backpack is old." for a wallet; "Nice, your big sister is excited!" for a brother; "you have the meeting tonight" for a test. A garbled reply with a wrong thing in it is counted real.</p>
+<h3 id="the-re-count-each-run-s-shared-lines-whose-focus-word-is-a-n">The re-count (each run's shared lines whose focus word is a noun; estimate = same x .72 + near x .92 + other x .44)</h3>
+<div class="tablewrap"><table><thead><tr><th>finding, set</th><th>run</th><th>lines</th><th>old count</th><th>same / near / other</th><th>estimated real</th></tr></thead><tbody><tr><td>334, size</td><td>4 x 64 / 4 x 96 / 4 x 128</td><td>276</td><td>29 / 24 / 25</td><td>2/5/19, 6/4/10, 2/7/7</td><td>5.2% / 4.5% / 4.0%</td></tr><tr><td>336, ring</td><td>swap-mode ring, two seeds</td><td>401</td><td>136 / 123</td><td>13/19/67, 14/19/49</td><td>14.0% / 12.2%</td></tr><tr><td>336, ring</td><td>no ring, two seeds</td><td>401</td><td>95 / 86</td><td>7/14/35, 10/10/24</td><td>8.3% / 6.7%</td></tr><tr><td>337, ringtop</td><td>eight cells (no ring / ring on top, 4 x 64 / 4 x 128, two seeds)</td><td>276</td><td>50-67</td><td>2-8 / 5-13 / 16-27</td><td>6.6-9.6%</td></tr><tr><td>338, grow1</td><td>337's 4 x 64, two seeds</td><td>613</td><td>174 / 206</td><td>19/27/55, 29/32/85</td><td>10.2% / 14.3%</td></tr><tr><td>338, grow1</td><td>grown 4 x 64, two seeds</td><td>613</td><td>139 / 125</td><td>12/18/42, 11/12/49</td><td>7.1% / 6.6%</td></tr><tr><td>338, grow1</td><td>337's 4 x 128, two seeds</td><td>613</td><td>179 / 149</td><td>14/38/59, 19/24/56</td><td>11.6% / 9.9%</td></tr><tr><td>338, grow1</td><td><strong>grown 4 x 128, two seeds</strong></td><td>613</td><td>124 / 121</td><td>10/10/34, 10/8/39</td><td><strong>5.1% / 5.2%</strong></td></tr></tbody></table></div>
+<p><strong>By the build a line came from</strong> (grow1 set; 226 lines from 337's build, 387 from the grown one):</p>
+<div class="tablewrap"><table><thead><tr><th>run</th><th>337's lines</th><th>the grown build's lines</th></tr></thead><tbody><tr><td>337's 4 x 64</td><td>6.3% / 13.8%</td><td>12.5% / 14.6%</td></tr><tr><td>grown 4 x 64</td><td>8.3% / 6.5%</td><td>6.4% / 6.7%</td></tr><tr><td>337's 4 x 128</td><td>7.4% / 5.4%</td><td>14.0% / 12.5%</td></tr><tr><td>grown 4 x 128</td><td>5.9% / 5.1%</td><td>4.7% / 5.2%</td></tr></tbody></table></div>
+<p>On the older deck's own lines the grown 4 x 128 is level with 337's (338 said so from the old count). On lines phrased the newer way, the older runs swap two to three times as often as on their own; the grown runs, which saw both phrasings' kind, do not.</p>
+<h3 id="what-it-says">What it says</h3>
+<ul><li>The copy of the user's thing is far less broken than findings <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a>-<a class="fref" href="/Corn-Jr-Public/finding/338.html">338</a> put it: about one line in twenty at the grown 4 x 128, not one in five. Findings <a class="fref" href="/Corn-Jr-Public/finding/334.html">334</a>-<a class="fref" href="/Corn-Jr-Public/finding/338.html">338</a>'s swap numbers are this instrument's, and none of their conclusions turns on the size.</li><li>Swaps cluster where the user's line is worded in a way the run never trained on. That points at reading the line, not at recalling the thing — and at the stranger read (users' own wording) as the test that would show the real rate.</li><li>The older text world (finding <a class="fref" href="/Corn-Jr-Public/finding/330.html">330</a>) is not far off once the count is fixed: it named a wrong thing for 18 of 192 things it never trained (9%) and 0-2 for trained ones, by a hand read of a different shape. The gap I described to the owner from the old count — copying works there and not here — was mostly the instrument.</li></ul>
+<p><strong>What it does not say.</strong> The grade rates come from one read of 75 lines at 4 x 128 on one set and are applied to every run; a garbled run with a different mix of misses would have a different rate. Synonyms, nouns said as verbs and cross-family swaps stay in the count's holes. My own labels.</p>
+<p><strong>Next.</strong> No arm for the thing swap until a read of users' own wording says it is still there; future swap counts quote <code>thing_swap</code>'s same-kind and near (the ring probe prints them beside the old count).</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li><code>git archive fe47787 scripts | tar -x -C &lt;dir&gt;</code>; <code>python scripts/probe_wordfirst_swaps.py --head &lt;dir&gt;</code> — every table above, and the read sheet (byte-identical on a second run).</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/330.html"><span class="fn">330</span>Words widened 2.5 times: copying holds, thin words fail, name memory slips</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/333.html"><span class="fn">333</span>Read blind, a hundred passes is enough and three hundred adds nothing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/334.html"><span class="fn">334</span>A model four times larger copies the user&#39;s thing no better</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/335.html"><span class="fn">335</span>Advice made for each thing does not make him copy the thing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/336.html"><span class="fn">336</span>A ring of uncounted things makes him swap more, not copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/337.html"><span class="fn">337</span>An added ring costs nothing, and a larger model memorises instead</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/338.html"><span class="fn">338</span>A deck twice as wide lets the larger model pay</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/340.html"><span class="fn">340</span>Wider pools at the same words read the same</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/341.html"><span class="fn">341</span>Taking the likeliest word fixes a fifth of his wrong replies</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/342.html"><span class="fn">342</span>The larger model carries three times the words at no cost</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/343.html"><span class="fn">343</span>His data recites a third; his own part is the opening line</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/344.html"><span class="fn">344</span>At one size, each extra layer reads a little cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/346.html"><span class="fn">346</span>Practice on invented words lets him copy a few never-seen words</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/339-two-in-three-counted-thing-swaps-were-not-swaps.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/338.html">338 · A deck twice as wide lets the larger model pay</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/340.html">340 · Wider pools at the same words read the same</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/338.html">338</a> · <a href="/Corn-Jr-Public/finding/340.html">340</a></p>
+
+</div>
+</body>
+</html>

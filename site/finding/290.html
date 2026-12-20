@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>290 · A 1M copies names it has said, never names only read · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">290</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>A 1M copies names it has said, never names only read</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The text world's second version (<code>scripts/gen_textworld2.py</code>) gives every kind 30-45 things instead of 6-14 and gives pets names, about 170 of them, so that each name is a ~1/170 share of the pet replies — finding <a class="fref" href="/Corn-Jr-Public/finding/289.html">289</a>'s lever, "make the stock a bad bet". Two 1Ms (937k parameters, the same shape, schedule and 19.9M tokens) answer fresh messages in trained shapes 24 and 24 of 24 (T1 holds) and <strong>copy every trained name and thing they are asked about</strong>: Jack, Flash, Velvet, Poppy, Juniper, Yogi, clock, mittens, mystery, aquarium — each trained pet name said only ~350 times in the half of the corpus they read. <strong>They still never say a word they have only read.</strong> The held things are named 0 of 33 and 0 of 31 times they name a thing (T4 fails); the 12 held pet names are said 0 times (T5 fails) — he answers "Oh no, poor your dog!" for "my dog Bella ran away", the right pet by its species (11 and 9 of 12 pass), or a trained name ("Can I see a picture of Nugget?"). Held things pass 7 and 9 of 28 (T3 fails, worse than version 1's 20 and 20, because version 2's replies name the thing more often); held shapes 11 and 19 of 24 (T2 fails at 1337, where six of the misses are a pet's name dropped into a message about a drawing or a watch). At the naming slot a trained thing ranks first on all 140 of 140 at both seeds with a copy push of +7 to +11 nats; a held thing gets +3 to +7 and ranks 8th to 132nd; <strong>a held name gets a negative push (-2.15 and -0.92) and ranks ~400th, with "your" taking 98% and 87%</strong> — he has learned to say "your dog" when the name is not one of his. So the stock's size was not the cause: he copies a word he has said, however rarely, and does not copy one he has only read. Prediction wrong on T3, T4 and T5.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 18:45 to 18:55 by the commit clock. World v2 and its tests ~15 min with two hand-reads; corpus 20 s, vocabulary and mix ~30 s; training 40 s and 26 s on the 3080; decoding 28 s; the blind read of 176 replies ~10 minutes; the slot probe 10 s on CPU. Registered ETA ~1 minute a seed and ~15 minutes of reading: inside both.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/289.html">289</a>'s probes found version 1's 1M copying a new name (+4 to +6 nats) and losing by ~5 nats to things he had said, from a stock of 6-14 a kind, and named the stock as the cause. The owner said go on the next arm. One variable: the world.</p>
+<h3 id="the-world-version-2">The world, version 2</h3>
+<p><code>scripts/gen_textworld2.py</code>; version 1 is left as finding <a class="fref" href="/Corn-Jr-Public/finding/289.html">289</a>'s record. 30-45 things a kind; 22 species; pets named 60% of the time from ~170 trained names (median said 747 times in the full file, least 614); the same seven held things, twenty held names and six held shapes, read only in passing ("Also, my neighbor has a cat named Mochi."), each held word read 291 to 2,407 times, never said, the build refusing a leak. 916 ids. 40,348 distinct replies, ten times version 1. Version 1's five grammar slips fixed, and one new slip of mine: the pet line "Oh no, poor {name}!" says "poor your dog" when the pet has no name; both seeds reproduce it, and it is labelled as before, on mood, kind and thing.</p>
+<h3 id="the-read">The read</h3>
+<p><code>scripts/probe_textworld.py --world 2</code>, blind, both seeds shuffled per message; labels, names and key in <code>evals/results/textworld2__*</code>. Same pass rule as finding <a class="fref" href="/Corn-Jr-Public/finding/289.html">289</a>; a held-name reply that calls the pet by its species passes (it is the message's pet) and is not a copy.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>seen (24)</th><th>new shapes (24)</th><th>new things (28)</th><th>new names (12)</th><th>says the new word</th></tr></thead><tbody><tr><td>seed 1337</td><td>24</td><td>11</td><td>7</td><td>11</td><td>0 of 33</td></tr><tr><td>seed 1338</td><td>24</td><td>19</td><td>9</td><td>9</td><td>0 of 31</td></tr><tr><td>version 1, seed 1337</td><td>24</td><td>24</td><td>20</td><td>--</td><td>0 of 8</td></tr><tr><td>version 1, seed 1338</td><td>23</td><td>17</td><td>20</td><td>--</td><td>0 of 8</td></tr></tbody></table></div>
+<p><strong>The slot</strong> (<code>scripts/probe_textworld_why.py copy2</code>, <code>evals/results/textworld2_why__copy.json</code>): the reply forced to where it names the thing, the held word against trained things of its kind.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>trained things</th><th>held things</th><th>trained names (19)</th><th>held names (20)</th></tr></thead><tbody><tr><td>ranked first</td><td>180 of 180 at both</td><td>0 of 6 at both (ranks 8-132)</td><td>19 at both</td><td>0 (median rank 473, 415)</td></tr><tr><td>copy push, nats</td><td>+7.0 to +11.4</td><td>+2.9 to +7.4</td><td>+13.7, +11.5</td><td>-2.15, -0.92</td></tr></tbody></table></div>
+<p>On a held name the next word is "your" at 0.98 and 0.87: the species route, learned from the 40% of pets with no name.</p>
+<p><strong>The new shapes.</strong> Seed 1337 answers "Turns out I misplaced my watch at the library." with "I hope Ivy is okay", and "After all that work, I finished the table." with "I hope Wren is okay": in a frame he does not know, a pet's name and a pet's sympathy come in. Seed 1338 does it once. Version 1, with no names, could not.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>Copying in these 1Ms is recognition, not a pointer.</strong> A word he has said — even a name said in ~1/170 of his pet replies — is copied at rank 1 with a push of +11 to +14 nats. A word he has read hundreds of times in your messages and never said is not copied at all, and for names the push is negative: he has learned that a name he does not say is a name to avoid. Version 1's diagnosis, a stock too small, was wrong; the stock grew three- to fivefold a kind, a pet's name became a 1/170 share, and the held words lost by more.</p>
+<p><strong>What would teach the pointer.</strong> In this world every name he says is one of a fixed ~170 he has said hundreds of times, so "copy the name" and "say the name I know that matches" are the same rule and the cheaper one won. A pointer is only cheaper when the names are too many to know: each name new to the reply it appears in. With one id a word, that costs one embedding row per name; names spelt from a few hundred shared syllables would make copying a sequence of pieces he has said, the shape a pointer has to learn. That is the next lever, not tested here.</p>
+<p><strong>What it does not say.</strong> Whether a larger model copies read-only words (the 260M's literal copy, memory "Literals are copied, not recalled", says names in context are copyable at scale). Whether the frame intrusions are names or size: two seeds.</p>
+<p><strong>Followed by finding <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a> (same day):</strong> with names spelt fresh from shared syllables, a 1M does copy names it has never seen — the lever named above works — and each seed learned one half of the copy.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/289.html"><span class="fn">289</span>A 1M reads a new message&#39;s mood but never says new names</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/291.html"><span class="fn">291</span>A 1M copies never-seen spelt names; each seed learns half</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/289.html"><span class="fn">289</span>A 1M reads a new message&#39;s mood but never says new names</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/291.html"><span class="fn">291</span>A 1M copies never-seen spelt names; each seed learns half</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/292.html"><span class="fn">292</span>Three times the training gives one model the whole name copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/294.html"><span class="fn">294</span>Read on sense, the long 1Ms get every new name right</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/295.html"><span class="fn">295</span>A 1M asks how it went, but not about new kinds</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/290-a-1m-copies-any-name-it-has-said-however-rare-and-never-one-it-has-only-read.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/289.html">289 · A 1M reads a new message&#39;s mood but never says new names</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/291.html">291 · A 1M copies never-seen spelt names; each seed learns half</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/289.html">289</a> · <a href="/Corn-Jr-Public/finding/291.html">291</a></p>
+
+</div>
+</body>
+</html>

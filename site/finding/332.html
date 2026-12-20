@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>332 · He copies the word better as his held-out loss gets worse · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">332</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 2 December 2026</p>
+    <h1>He copies the word better as his held-out loss gets worse</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Word-first stage 2, the pilot (PLAN-WORD-FIRST section 8; owner 2026-12-02: "Yes" to "Should I set up and run the stage-2 pilot?"). A ~274k model (4 layers x 64, 1,203 word ids) on the three-layer generator's pilot build (102 words, 5,100 trained exchanges, 508 held back), one seed, at 10, 30 and 100 passes. The seen-against-unseen loss gap, the pre-registered memorise meter, opened as predicted (+0.10, +0.22, +0.58 nats a reply token) and held-back reply loss was lowest at 30 passes — by that meter 100 passes memorises. By hand the 100-pass model is far better: 28 clean, 8 awkward, 14 wrong of 50 held-back replies against 13/15/22 at 30 passes, and it says the user's word back on 90% of held-back lines against 73%. Split the reply's loss in two and the conflict goes: on held-back lines the word he says back got easier (0.93 -&gt; 0.68) while the rest of the wording got harder (0.69 -&gt; 0.75). The one-number gap mixes understanding (which word) with recall (which of the stock phrasings this line was given), and read alone it would have sized stage 3 wrong.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-02, about 09:07 to 09:27 by the shell clock (~20 min, estimate 35-40): config, tokenizer and probe ~9 min, three runs 99 s on the 3080 (09:16-09:18), reads ~4 min CPU, hand read of 100 replies and the blank misses ~5 min, write-up ~5 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question.</strong> The word-first plan (section 5) sizes its models by one meter: if his loss on exchanges he trained on is no better than on exchanges held back, he is not memorising. The pilot is the first run on the generator's data, and its job is to see whether that meter and the plan's other reads behave before the 16-run grid leans on them.</p>
+<p><strong>The runs</strong> (<code>configs/nano250k_wordfirst_pilot_p10.py</code> holds the pre-registration; <code>_p30</code>, <code>_p100</code> differ only in <code>max_iters</code>). Data <code>configs/mix_wordfirst_pilot.py</code>: the 190,461-token training file read twice so the val tail comes off the second copy and every trained exchange is in the stream whole; the held-back file never enters it. Tokenizer <code>tokenizers/wordfirst_pilot.json</code> (<code>gen_wordfirst.py vocab</code>), built from both files; 5 pieces occur only in held-back text (" breaths", " golf", " grades", " soft", "Pizza"). Run times 40, 19 and 40 s on the 3080.</p>
+<h3 id="the-gap-three-ways-scripts-probe-wordfirst-pilot-py-gap">The gap, three ways (<code>scripts/probe_wordfirst_pilot.py gap</code>)</h3>
+<p>Mean loss a token, nats. "Clean" = held-back exchanges whose user line shares under 80% of its words with every trained line (342 of 508); "near" = the other 166, scored apart. (The meter's own near-copy count on the card was 26 — a stricter test; the 0.8 word-overlap line here is looser and catches the same scene with one word changed.)</p>
+<div class="tablewrap"><table><thead><tr><th>passes</th><th>reply: trained</th><th>near</th><th>clean</th><th>gap</th><th>user line: trained</th><th>clean</th><th>gap</th></tr></thead><tbody><tr><td>10</td><td>1.975</td><td>1.937</td><td>2.074</td><td>+0.099</td><td>2.154</td><td>2.276</td><td>+0.122</td></tr><tr><td>30</td><td>0.472</td><td>0.545</td><td>0.696</td><td>+0.224</td><td>1.446</td><td>1.737</td><td>+0.291</td></tr><tr><td>100</td><td>0.170</td><td>0.582</td><td>0.751</td><td>+0.582</td><td>1.304</td><td>1.966</td><td>+0.661</td></tr></tbody></table></div>
+<p>The reply split (added after the hand read contradicted the row above; written into the probe's header): the reply tokens that are the counted word, and every other reply token.</p>
+<div class="tablewrap"><table><thead><tr><th>passes</th><th>the word: trained</th><th>clean</th><th>the rest: trained</th><th>clean</th></tr></thead><tbody><tr><td>10</td><td>3.790</td><td>4.111</td><td>1.896</td><td>1.986</td></tr><tr><td>30</td><td>0.573</td><td>0.931</td><td>0.467</td><td>0.686</td></tr><tr><td>100</td><td>0.101</td><td>0.681</td><td>0.173</td><td>0.754</td></tr></tbody></table></div>
+<h3 id="saying-the-word-back-decoded-1-sample-at-0-7-decode">Saying the word back (decoded, 1 sample at 0.7, <code>decode</code>)</h3>
+<p>Every gold reply carries the user's word (508 of 508). Share of his held-back replies that do, and how many put a different book word the user never said in its place:</p>
+<div class="tablewrap"><table><thead><tr><th>passes</th><th>word kept</th><th>another word put in</th><th>physical offers</th><th>identical to gold</th></tr></thead><tbody><tr><td>10</td><td>15 (3%)</td><td>472</td><td>2</td><td>0</td></tr><tr><td>30</td><td>372 (73%)</td><td>125</td><td>0</td><td>2</td></tr><tr><td>100</td><td>459 (90%)</td><td>42</td><td>0</td><td>8</td></tr></tbody></table></div>
+<h3 id="the-hand-read-50-clean-held-back-lines-the-same-50-at-both-l">The hand read (50 clean held-back lines, the same 50 at both lengths)</h3>
+<p>Labelled by me with the run known — <strong>not blind across runs</strong>, so the difference is a bound on the order of the two, not an exact size. Clean = right word, right kind of reply, advice that fits; awkward = right sense with a slip or an invented detail; wrong = wrong thing, wrong tone, or nonsense.</p>
+<div class="tablewrap"><table><thead><tr><th>passes</th><th>clean</th><th>awkward</th><th>wrong</th></tr></thead><tbody><tr><td>30</td><td>13</td><td>15</td><td>22</td></tr><tr><td>100</td><td>28</td><td>8</td><td>14</td></tr></tbody></table></div>
+<p>At 30 passes the wrong ones are mostly a swapped thing in his echo, the same kind as the user's: phone -&gt; computer, tired -&gt; nervous, mom -&gt; rabbit, coffee on a book -&gt; juice on a phone, a medal -&gt; a free meal. At 100 passes those mostly go (16 of the 22 wrong ones at 30 are clean or awkward at 100); what is left is the same swap more rarely (burger -&gt; pizza, boss -&gt; teacher, train -&gt; night bus, books -&gt; umbrella), garbled advice ("what sure they have so your steps falls be next week"), and one reply running on into a second <code>&lt;|say|&gt;</code>. One tone slip survives at both lengths: "I am so happy your rabbit is very nervous." The gold replies for the 50 are clean; one held-back user line is the generator's slip ("We worry about my grades.").</p>
+<h3 id="fill-the-blank-blank">Fill the blank (<code>blank</code>)</h3>
+<p>In each user line the counted word is swapped for every other book word of its part of speech in the same form, and the whole line scored; 154 lines skipped (139 whose base form is two parts of speech, 15 plurals). Top-1 = the true word scores best.</p>
+<div class="tablewrap"><table><thead><tr><th>passes</th><th>held back: noun</th><th>adj</th><th>verb</th><th>trained: noun</th><th>adj</th><th>verb</th></tr></thead><tbody><tr><td>chance</td><td>2%</td><td>6%</td><td>3%</td><td>2%</td><td>6%</td><td>3%</td></tr><tr><td>10</td><td>29%</td><td>18%</td><td>33%</td><td>31%</td><td>18%</td><td>36%</td></tr><tr><td>30</td><td>36%</td><td>26%</td><td>69%</td><td>49%</td><td>48%</td><td>75%</td></tr><tr><td>100</td><td>39%</td><td>30%</td><td>70%</td><td>64%</td><td>52%</td><td>87%</td></tr></tbody></table></div>
+<p>Top-1 is a strict bound: by hand, 19 of 22 sampled misses at 30 passes put a sensible word first ("I have to plan the [party]", "My [cat] is new", "This [umbrella] is cheap"); the three that did not ignored a cue word ("Yay, I lost my new cat"; "Tonight, rain is really busy"). The "weakest words" list (bike, cat, dog, computer: 0 of 5) is where many rivals fit the slot, not where he knows the word least.</p>
+<h3 id="predictions-by-row">Predictions, by row</h3>
+<p>Written in <code>configs/nano250k_wordfirst_pilot_p10.py</code> before any run.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>predicted</th><th>got</th><th></th></tr></thead><tbody><tr><td>unreadable unless trained reply loss at 100 is below 10's</td><td>below</td><td>0.170 against 1.975</td><td>readable</td></tr><tr><td>clean reply gap at 10 passes</td><td>under 0.1</td><td>+0.099</td><td>held, but 10 passes barely trained (word kept 3%)</td></tr><tr><td>clean reply gap at 100 passes</td><td>over 0.1</td><td>+0.582</td><td>held — and misleading (below)</td></tr><tr><td>near copies between trained and clean</td><td>every length</td><td>30 and 100 yes; 10 no (1.937, below trained)</td><td>partly</td></tr><tr><td>blank, nouns and adjectives at 30</td><td>2x chance or more</td><td>18x, 4x</td><td>held</td></tr><tr><td>blank, verbs weakest</td><td>weakest</td><td>strongest (69%)</td><td>missed: the tense form and the object narrow a verb's slot more than a noun's</td></tr><tr><td>blank, few-use words worst</td><td>headache, weather worst</td><td>not so: the worst are words with many fitting rivals</td><td>missed (instrument)</td></tr><tr><td>hand read at 30</td><td>35+ of 50 sensible, 0 physical</td><td>28 sensible (13 + 15), 0 physical</td><td>missed; 0 physical held</td></tr><tr><td>call</td><td>--</td><td>none of the three as written</td><td>see below</td></tr></tbody></table></div>
+<p><strong>The call.</strong> None of the three as written: the gap behaved as registered but the hand read missed at 30 passes, nothing memorised early by the gap's own line, and the data was not the cause (the golds read clean). The registered meter is the thing that failed: it ranks 30 passes above 100 and the replies say the opposite. Before stage 3 sizes anything by it, <strong>the gap is read in two columns — the word he says back, and the rest — and only the first decides the size.</strong> The "rest" column rising is expected on a generator whose openings, advice and questions are drawn from stock lists: once he has seen a line often he learns which list entry it was given, and that is the recall a held-back line cannot reward. The pilot's own evidence that this recall is harmless is the hand read; whether it costs anything on stranger messages is for the stranger set.</p>
+<p><strong>Where this sits.</strong> Finding <a class="fref" href="/Corn-Jr-Public/finding/330.html">330</a>'s copying result at 1M (copying holds when the world widens) on a different generator: here copying is what more passes buy, and the loss row hid it. The rule in CLAUDE.md — score structure and vocabulary in separate columns — applied to a loss rather than a label.</p>
+<p><strong>What it does not say.</strong> One seed, one size; the hand read is mine and not blind across the two lengths; nothing here is a stranger set, so every row is in-generator. Whether 100 passes is the best length is open (no 200- or 300-pass run); whether the 5,000-word grid shows the same split is stage 3's.</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li><code>python scripts/gen_wordfirst.py build</code>, then <code>vocab</code>; <code>python scripts/prepare_mix.py --mix configs/mix_wordfirst_pilot.py --tokenizer wordfirst_pilot</code>.</li><li><code>python scripts/gpu.py run --name wordfirst_pilot --detach python -u data/run_wordfirst_pilot.py</code> (the three configs one after another).</li><li><code>python scripts/probe_wordfirst_pilot.py gap</code>, <code>blank</code>, <code>decode</code> (<code>evals/results/wordfirst_pilot__*</code>; the hand-read sheet is <code>wordfirst_pilot__read_p30.txt</code>, its gold replies <code>wordfirst_pilot__read_p30_key.json</code>).</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/330.html"><span class="fn">330</span>Words widened 2.5 times: copying holds, thin words fail, name memory slips</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/333.html"><span class="fn">333</span>Read blind, a hundred passes is enough and three hundred adds nothing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/334.html"><span class="fn">334</span>A model four times larger copies the user&#39;s thing no better</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/332-he-copies-the-word-better-as-his-held-out-loss-gets-worse.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/331.html">331 · Taught that order decides, he reads only the word beside &#34;now&#34;</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/333.html">333 · Read blind, a hundred passes is enough and three hundred adds nothing</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/331.html">331</a> · <a href="/Corn-Jr-Public/finding/333.html">333</a></p>
+
+</div>
+</body>
+</html>

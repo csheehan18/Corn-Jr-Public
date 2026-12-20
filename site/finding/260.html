@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>260 · A bigger head lifts the head alone, not the net and head · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">260</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 20 November 2026</p>
+    <h1>A bigger head lifts the head alone, not the net and head</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">At 30x finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>'s chat windows, on finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>'s saved shortlists and the same 10,000 held-out chat places, finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>'s head (2 layers, 256 wide) was made <strong>wider</strong> (2 x 512, the body 4x) and <strong>deeper</strong> (4 x 256, the body 2x). The head alone (B) gains: <strong>0.482 -&gt; 0.513</strong> at width 512 (row GB +3.1, paired 940 : 629, p 4e-15), 0.517 at width 512 and a third of the learning rate. The head choosing from the counted net's 64 best (C) does not: at width 512 and finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>'s rate it <strong>failed to train</strong> (0.499, its best read at step 8,500, the head alone above it by 1.4); at a third of the rate it reads <strong>0.551 against 0.545</strong> (row G +0.5, paired 567 : 512, p 0.1 — does not hold, needed +1.0); at depth 4 it reads <strong>0.539</strong> (row G4 -0.6, 450 : 510, p 0.06 — does not hold). Predicted +1 to +2 for width and +0.5 to +1.5 for depth: both wrong. At equal width and rate the net adds <strong>3.4</strong> over the head alone (0.551 against 0.517), against 6.3 at finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>'s width — so part of what the net gave the small head was size the head did not have. Every C here still holds over the net alone by 4.6 to 5.8 points. Read by hand, C answers three to five of ten openers at every size, as at finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>; B at width 512 answers none.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-20, 19:02 to 20:24, <strong>pre-registered</strong> in <code>scripts/booknet/head.py</code>'s docstring: width at 497e78b, before any wider head was trained; depth at b229909, before any deeper head was trained. The learning-rate run and the head alone at that rate were the cause probe for the failed C, run after the wider read and named as such in b229909. Card under the lock: the wider pair 1,412 s (B 930 s, C 407 s); C at lr 3e-4 714 s (640 s training); B at lr 3e-4 1,392 s (1,338 s training; the run then stopped at a summary row that assumed a C head — fixed ddc08c0 — so its paired row and replies were not printed); C at depth 4 535 s (460 s training). No shortlists were worked out: all 30x pieces loaded from C: in 9 s.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-20: "I'd like to make widen the heads", then "Could it be a layer count? Like extending it to 4?"). Finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>: three times the text bought C +1.7 and B +2.1, and both heads stopped far under the step cap, so the head's size was the suspect.</p>
+<h3 id="the-instruments">The instruments</h3>
+<p>scripts/booknet/head.py --stage scale --sizes 30 --cap 60000 [--width 512] [--layers 4] [--lr 3e-4] [--modes B|C]</p>
+<p>Finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>'s rule exactly — the same 246,272 windows and saved shortlists, AdamW, 64 windows a step, bf16, compiled, read on the stopping windows every 250 steps, stopped 2,000 steps after the best read — with the head's size, rate and which heads to train set from the command line. Each run read finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>'s saved narrow heads again on the same places for the paired rows G, GB and G4; they read 0.545 and 0.482 again, as in finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>. From b229909 a run prints its loss and stopping read every 1,000 steps. None of this is a guard (rule 28): the numbers are bounds.</p>
+<h3 id="the-reads">The reads</h3>
+<p>held-out chat (val_chat.bin, eleven non-touching blocks), 10,000 places, next word right, 30x B (head alone)   C (net and head)   best step B / C   stopping read C 2 x 256, lr 1e-3 (fdg 259)      0.482           0.545            23250 / 18000      0.619 2 x 512, lr 1e-3                0.513           0.499            17500 /  8500      0.574 2 x 512, lr 3e-4                0.517           0.551            26000 / 14500      0.625 4 x 256, lr 1e-3                  —            0.539              — / 15750      0.619 A  the net alone                0.493 corn_jr_260m_v4 (finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>)   0.644</p>
+<p>against the pre-registrations G   C 2x512 over C 2x256 by 1.0 with a sign test    does not hold   lr 1e-3: -4.6 (396 : 854); lr 3e-4: +0.5 (567 : 512, p 0.1) GB  B 2x512 over B 2x256                            +3.1 (940 : 629, p 4e-15) X   C 2x512 over B 2x512 by 2.0                     lr 1e-3: -1.4 (1154 : 1290) — does not hold; lr 3e-4: +3.4 (means only) G4  C 4x256 over C 2x256 by 1.0 with a sign test    does not hold   -0.6 (450 : 510, p 0.06) C over A                                            +0.7 / +5.8 / +4.6 (lr 1e-3 wide / lr 3e-4 wide / deep)</p>
+<p><strong>The failed wide C.</strong> At finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>'s rate the 512-wide C peaked at step 8,500 at 0.574 on the stopping windows and stopped; a 250-step smoke of the same head had already read 0.491 held out. At a third of the rate the same head read 0.580 by step 1,000 and climbed steadily to 0.625 at 14,500. The head's own word score (its embedding against its state) grows with width while the net's score term does not; the narrower rate was enough, and no other change was tried. B at width 512 trained at either rate (0.513, 0.517).</p>
+<h3 id="the-replies-read-by-hand">The replies, read by hand</h3>
+<p>C at 2 x 512, lr 3e-4: four answer the opener ("not too bad just trying to stay busy", "yeah i love music it's one of my favorite things to do", "that's great news congratulations", the chicken joke), two touch it ("hey how was your day" to the beach, "really why" to the sick dog), four miss ("well you could always help me with my math homework" to can't sleep). C at 2 x 512, lr 1e-3 — the failed one — reads as well or better: five answer, two touch. C at 4 x 256: three answer, two touch ("that's great news how much did you sell it for", "why do you think that is"), five miss. B at 2 x 512 answers none ("i don't have the right hand side of the fence"). Finding <a class="fref" href="/Corn-Jr-Public/finding/259.html">259</a>'s narrow C answered five and touched one. The next-word score and the hand read do not move together here: the failed wide C is the worst by score and among the best by hand.</p>
+<h3 id="what-it-licenses">What it licenses</h3>
+<ul><li><strong>The head's size is not what holds C at about 0.55.</strong> Four times the body in width and twice in depth move C by +0.5 and -0.6, neither real. Whatever limits the net and head is in what the head is given: the shortlist (the right word in the top 64 at 0.962, finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>), what of the net it sees (scores and rank, not the net's match state), or the net itself.</li><li><strong>Part of the net's lead was the small head's poverty.</strong> At width 512 the head alone gains 3.1 to 3.5 and passes the net alone (0.517 against 0.493); the net's lead over an equal head falls from 6.3 to 3.4.</li><li><strong>A wider C needs a lower rate.</strong> At lr 1e-3 the 512-wide C stalls early; a run that changes width and not rate can read as the opposite of the truth.</li></ul>
+<h3 id="what-it-does-not-license">What it does not license</h3>
+<ul><li>That depth or width never helps C: one seed each, one rate for depth, and 4 x 512 was not run.</li><li>Anything about the 1.2B net under a head: not tested.</li></ul>
+<p><strong>Corrected by finding <a class="fref" href="/Corn-Jr-Public/finding/263.html">263</a> (2026-11-20).</strong> The held-out chat here (<code>val_chat.bin</code>) is inside the training stream: every held-out conversation sits about six times in the training text, and 0.987 of held-out places have a copy inside the 30x head-training windows. The numbers above are reads of seen text. On 250 freshly written exchanges the net alone reads 0.229, C 0.253, the mix of finding <a class="fref" href="/Corn-Jr-Public/finding/262.html">262</a> 0.269 and the 260M 0.360; C still leads the net alone and an equal head alone, at about half the size read here.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/257.html"><span class="fn">257</span>A small attention head adds nothing to the counted net on chat</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/259.html"><span class="fn">259</span>At thirty times the text the counted net still carries the head</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/262.html"><span class="fn">262</span>Mixing the two heads lifts chat to 0.575</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/263.html"><span class="fn">263</span>Held-out chat was training text; fresh chat reads the mix at 0.269</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/261.html"><span class="fn">261</span>Telling the head how sure the net is changes nothing</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/262.html"><span class="fn">262</span>Mixing the two heads lifts chat to 0.575</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/263.html"><span class="fn">263</span>Held-out chat was training text; fresh chat reads the mix at 0.269</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/264.html"><span class="fn">264</span>Chat kept once and reply weighting leave fresh chat unchanged</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/260-a-wider-or-deeper-head-does-not-lift-the-counted-net-and-head-on-chat-0-551-and-0-539-against-0-545-the-head-alone-gains-3-5.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/259.html">259 · At thirty times the text the counted net still carries the head</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/261.html">261 · Telling the head how sure the net is changes nothing</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/259.html">259</a> · <a href="/Corn-Jr-Public/finding/261.html">261</a></p>
+
+</div>
+</body>
+</html>

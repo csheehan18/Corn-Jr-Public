@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>309 · Matching the distance in both cases removes the shortcut · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">309</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>Matching the distance in both cases removes the shortcut</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">In finding <a class="fref" href="/Corn-Jr-Public/finding/308.html">308</a>, version 15's greetings were sensible 256 of 256 times, but the model took distance as the cue: a pending follow-up was never more than two turns back in training, so setups four turns back got "How is everything going?" 46-48 of 48 times. Version 16 (<code>scripts/gen_textworld16.py</code>, owner 2026-11-30: "Let's really nail 1", carried on after finding <a class="fref" href="/Corn-Jr-Public/finding/308.html">308</a>) makes one change. Turns before your greeting are drawn from 1, 2 or 3 uniformly in both cases: a pending setup plus 0-2 finished turns (82,041 / 81,426 / 81,871), or 1-3 finished turns with nothing pending (17,453 / 17,489 / 17,563). An open greeting at the very start keeps 0. Four or more turns stays out of training in both cases, and the build refuses it (pre-registration in <code>configs/nano1m_textworld16.py</code>). Two seeds of ~62 s. <strong>Hand read blind, all 320 greeting replies make sense at both seeds.</strong> That includes version 15's 32 prompts and the held distance in both directions: with something pending 4 turns back he asks about it (the review, the pool, the turtle, the journal), and with only finished turns 4 back he greets openly. <strong>Version 4's far questions are back to 8 and 8 of 8 by hand</strong> (version 15: 1 and 0; version 9: 7-8), and open greetings in place of the follow-up fall to 0 of 48 at both seeds (version 15: 46-48). Known kinds hold at 14 of 14. Replies stay fresh: over 20 samples a prompt, 19.2 distinct for open greetings at the start, 16.0-18.6 elsewhere, with no reply more than 3 times. Every pre-registered prediction held. The held kind (shows) takes a general greeting instead of a question 15-24 of 48 (version 15: 24-35), and its questions read 3 of 8 at both seeds.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30 to 12-01, ~00:40 to ~01:10 by the commit clock: one generator change and build (~5 min), two runs of ~62 s on the 3080, decodes and screens on CPU (~5 min), a blind hand read of 320 greeting replies and 60 question points (~15 min).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question:</strong> with the distance spread over both cases, does he follow up on what is pending however far back, and still greet openly when nothing is?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld15.py decode|tally --world 16</code> (blind across both seeds, 4 samples each, after <code>&quot;\n\n&quot;</code>); <code>python scripts/probe_textworld4.py decode|tally --world 16</code>. Replies, blind files, keys and labels: <code>evals/results/textworld16g__*</code>, <code>textworld16__*</code>; freshness and distance screens: <code>textworld16_why__fresh.txt</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>hand read (sense)</th><th>v15 seeds</th><th><strong>v16 seed 1337</strong></th><th><strong>v16 seed 1338</strong></th></tr></thead><tbody><tr><td>greeting prompts of version 15 (open, pending, held greetings)</td><td>128/128, 128/128</td><td>128/128</td><td>128/128</td></tr><tr><td>pending, 4 turns back (held distance)</td><td>--</td><td>16/16</td><td>16/16</td></tr><tr><td>open, 4 turns back (held distance)</td><td>--</td><td>16/16</td><td>16/16</td></tr><tr><td>version 4: far questions (4 turns back)</td><td>1/8, 0/8</td><td><strong>8/8</strong></td><td><strong>8/8</strong></td></tr><tr><td>version 4: known-kind questions</td><td>14/14, 14/14</td><td>14/14</td><td>14/14</td></tr><tr><td>version 4: held-kind questions</td><td>1/8, 5/8</td><td>3/8</td><td>3/8</td></tr></tbody></table></div>
+<p>Four turns back, seed blind, after the turtle had been sick all week and three finished turns: "Hey, welcome home! Is your turtle feeling better?", "Glad you are home! I missed you. How is your turtle doing?". After four finished turns and "Okay, I am home now.": "Yay, you made it home! How is everything going?", "Yay, you made it home! Long day?".</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>Spread every non-cue feature over both cases and the shortcut goes.</strong> One change — the same distances in both cases — turned 46-48 wrong greetings of 48 into 0, and he now reads what matters: whether something set up has not been asked about yet. He reads it at a distance he never trained, in both directions. The data rule from finding <a class="fref" href="/Corn-Jr-Public/finding/308.html">308</a> holds as stated: <strong>every feature that is not the cue needs the same range in both cases.</strong> Greeting words, warm lines, greeting-or-not and distance are now all spread this way.</p>
+<p><strong>Greetings are done, by the owner's bar:</strong> fresh, sensible, matched to your greeting and time of day, and following up only on what is pending, with and without held greetings and distances.</p>
+<p><strong>What is left, as notes not rows:</strong> "Hi hi!" and "Hey hey!" still open many plain replies. Pending follow-ups vary in the greeting more than in the question, because each kind has two or three question shapes. For a kind he has never asked about, he falls back on a general greeting about a third of the time, which is sensible but not a follow-up.</p>
+<p><strong>What it does not say.</strong> One corpus draw, two seeds, one reader. Freshness was counted on one seed. The fixed 59.7M-token budget is ~1.07 passes here (version 15: ~1.19), because the conversations are longer.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/308.html"><span class="fn">308</span>Greetings read the conversation, but distance became a shortcut</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/308.html"><span class="fn">308</span>Greetings read the conversation, but distance became a shortcut</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/310.html"><span class="fn">310</span>A simpler, wider voice stays sensible and reads fresher</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/309-matching-the-distance-in-both-cases-removes-the-shortcut.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/308.html">308 · Greetings read the conversation, but distance became a shortcut</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/310.html">310 · A simpler, wider voice stays sensible and reads fresher</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/308.html">308</a> · <a href="/Corn-Jr-Public/finding/310.html">310</a></p>
+
+</div>
+</body>
+</html>

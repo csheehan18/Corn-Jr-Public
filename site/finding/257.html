@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>257 · A small attention head adds nothing to the counted net on chat · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">257</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 20 November 2026</p>
+    <h1>A small attention head adds nothing to the counted net on chat</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The 400M counted net with its three class levels hands its 64 highest-scoring words and their scores to a small causal transformer over words — 2 layers, 256 wide, 256 words of view — that chooses among them (C), trained for under a minute on 1.1 million positions of chat-format text from cells the net never counted. On 10,000 held-out chat places (<code>val_chat.bin</code>) next word right reads: the net alone (A) <strong>0.493</strong>, the same transformer predicting from all 20,168 words (B) <strong>0.303</strong>, the net and the head (C) <strong>0.492</strong>, the 260M trained on the same text <strong>0.644</strong> and the 20M trained on other text 0.469 (both with their first piece a word start; 0.617 and 0.438 unrestricted). <strong>Row H fails</strong>: C against A is -0.1 points, paired 531 : 537, p 0.88 — predicted +5 to +10. Row G holds by a wide margin, +18.9 (2538 : 647). Row Z: C is 15.1 points under the 260M (646 : 2161), against a predicted 3 to 10. The shortlist has the room the head did not use: the right word is in the net's top 5 at 0.784 and its top 64 at 0.962. Read by hand, C's replies are fluent chat that ends its own turn and mostly ignores what was said ("do you like music" -&gt; "yeah i love music"; "what should i make for dinner tonight" -&gt; "yeah i guess i am"); B's are word salad ("the fall from the fall from the fall"); the 260M's mostly answer the opener. So the fluency is the net's and the listening is missing. The training log names the likeliest cause: both heads read best on the stopping windows at their earliest reads (C 0.552 at step 500, best 0.555; B 0.370) and fell after while their training loss kept dropping — 8,192 windows were memorised, not learned from. Text mismatch is a small part: 77 % of the training windows are social chat like the test and 23 % hold any tool-call word, the test none.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-20, 13:29 to 14:55, <strong>pre-registered</strong> in <code>scripts/booknet/head.py</code>'s docstring (committed 1ae6290, after row K and before any head was trained or chat place read). Card under the lock, from each run's print: row K 271 s; shortlists for 1,114,112 training positions 396 s; B trained in 122 s, C in 57 s; the test and replies 934 s on a rerun. The first full run kept the net's tables on the card while the 260M read, filled it to 9.8 of 10 GB and crawled; it was stopped at 1,971 s (on the owner's word) and the test rerun from the saved heads with the tables freed first.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-20: "I feel as though we should try attaching an attention head and see how well it does at normal back and forth chit chat", then "the head just has to choose"). Finding <a class="fref" href="/Corn-Jr-Public/finding/256.html">256</a>: the net is near the 260M on its own text by next word right, its shortlist holds the right word 0.90 / 0.85 of the time, and where it met no run the 260M leads.</p>
+<h3 id="the-instruments">The instruments</h3>
+<p>scripts/booknet/head.py   the net's shortlists, the two heads, the test, the replies; --stage check is row K probe_booknet_fast.model_read   the models' read, word_start=True</p>
+<p>Row K, the gate: the first guess from shortlists worked out here reads 0.389 / 0.281 on the confirm halves of val.bin and val_web.bin — finding <a class="fref" href="/Corn-Jr-Public/finding/256.html">256</a>'s number exactly. Held. None of this is a guard (rule 28): the numbers are bounds.</p>
+<h3 id="the-reads">The reads</h3>
+<p>held-out chat (val_chat.bin, eleven non-touching blocks), 10,000 places, next word right A  the net alone                                   0.493 B  the head alone                                  0.303 C  the net and the head                            0.492 corn_jr_260m_v4 (this text), word start            0.644    unrestricted 0.617 nano20m_v3_webblend (other text), word start       0.469    unrestricted 0.438</p>
+<p>against the pre-registration K  shortlists reproduce finding <a class="fref" href="/Corn-Jr-Public/finding/256.html">256</a>                holds H  C over A by 2.0 with a sign test                FAILS   -0.1, 531 : 537, p 0.88 (predicted +5 to +10) G  C over B by 2.0 with a sign test                holds   +18.9, 2538 : 647 (predicted +3 or more) Z  C against the 260M                              -15.1, 646 : 2161 (predicted -3 to -10) V  the right word on the shortlist                 top 1 0.493, 5 0.784, 16 0.900, 64 0.962 (predicted 0.85 to 0.92 for the top 64) T  shortlists 396 s; B 122 s; C 57 s               (predicted each head under 10 minutes) R  replies read by hand                            below</p>
+<p>training (the stopping windows, from the same chat cells) the net's first guess on all training targets      0.537; on its shortlist 0.941 B  step 500 0.316, 1000 0.367, best 0.370, step 2000 0.355; training loss 3.36 -&gt; 1.48 C  step 500 0.552, best 0.555, step 2000 0.490; training loss 1.33 -&gt; 0.43</p>
+<h3 id="the-replies-read-by-hand">The replies, read by hand</h3>
+<p>Ten openers as chat turns, greedy, no repeat penalty. Three of ten from each:</p>
+<blockquote><p>hey how's it going</p></blockquote>
+<p>C     hey i'm doing alright just getting ready for my next class end B     obs no rush or have a a a a a far long grand election say obs ok false ... 260M  It's going well, thanks for asking. How about you?</p>
+<blockquote><p>do you like music</p></blockquote>
+<p>C     yeah i love music end B     obs no matter there's just sits on the fall from the fall from the fall ... 260M  Yeah, I love music. What kind of music do you like?</p>
+<blockquote><p>can you tell me a joke</p></blockquote>
+<p>C     i don't appreciate being made to feel like i'm not good enough end B     of new shoes i just don't know how they're always play it in in new york ... 260M  It's about a guy who's trying to get a sense of humor.</p>
+<p>C ends every turn with the turn marker and writes in the register of the chat; two of ten answer the opener, and once it ran on into the other speaker's turn. The 260M answers seven of ten sensibly ("Why are you nervous? You've been studying hard, right?"); three are odd ("You got it, noted."; "Sorry, I haven't got anything to start a playlist."; "Rain is on, not raining.").</p>
+<h3 id="why-h-failed-and-the-probe">Why H failed, and the probe</h3>
+<ul><li><strong>Starved, most likely.</strong> Both heads peaked at their first reads on the stopping windows and fell as their training loss kept dropping: with 8,192 windows the head memorises before it learns when to overrule the net. C starts from the net's score with a weight of 1, so with little evidence the cheapest choice is to follow it — which is what it did.</li><li><strong>Not the text, mainly.</strong> Three quarters of the training windows are the same kind of social chat as the test.</li><li><strong>The probe</strong>: B and C at 1x, 4x and 10x the chat text, the same steps rule. If C's lead over A grows with the text, the head was starved; if it stays at zero, the design is the obstacle (how the head sees the net's score, or its size).</li></ul>
+<h3 id="speed-work-done-here">Speed work done here</h3>
+<p>The shortlists now add each pattern table's vote straight into a score on the card instead of packing parts through host memory, with the tables pinned: 20,000 positions in 4.1 s against 7.2 s, the same top 64 at every position (scores within 1.1e-05). The models' read stops once every first word is complete: the 260M's read of 2,000 places in 37.0 s against 70.7 s, the same word at every place. <code>model_read</code> now checks the card after its first batch and stops when it would spill; at 128 places a pass the 260M filled the card, so the read stays at 64.</p>
+<h3 id="what-it-licenses">What it licenses</h3>
+<ul><li><strong>The net carries the fluency.</strong> The same head is word salad alone and writes chat with the net's shortlist, from the same minute of training.</li><li><strong>A chooser trained on a million positions does not improve on the net.</strong> It learned to agree with it.</li><li><strong>On chat the 260M is far ahead</strong>: 15 points, much more than finding <a class="fref" href="/Corn-Jr-Public/finding/256.html">256</a>'s 4 on mixed text. Its own corpus is chat of this kind; the 400M net counted a seventh of it.</li></ul>
+<p><strong>What it does not settle.</strong> Whether more text teaches the head to listen (the probe above). The 1.2B net as the memory. Any head larger than 2 layers. Multi-turn conversation beyond one reply.</p>
+<p><strong>Corrected by finding <a class="fref" href="/Corn-Jr-Public/finding/263.html">263</a> (2026-11-20).</strong> The held-out chat here (<code>val_chat.bin</code>) is inside the training stream: every held-out conversation sits about six times in the training text, and 0.987 of held-out places have a copy inside the 30x head-training windows. The numbers above are reads of seen text. On 250 freshly written exchanges the net alone reads 0.229, C 0.253, the mix of finding <a class="fref" href="/Corn-Jr-Public/finding/262.html">262</a> 0.269 and the 260M 0.360; C still leads the net alone and an equal head alone, at about half the size read here.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/256.html"><span class="fn">256</span>Three sizes of word kinds bring the counted net near the 260M</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/262.html"><span class="fn">262</span>Mixing the two heads lifts chat to 0.575</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/263.html"><span class="fn">263</span>Held-out chat was training text; fresh chat reads the mix at 0.269</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/258.html"><span class="fn">258</span>Ten times the text lets a head lift the counted net</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/259.html"><span class="fn">259</span>At thirty times the text the counted net still carries the head</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/260.html"><span class="fn">260</span>A bigger head lifts the head alone, not the net and head</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/262.html"><span class="fn">262</span>Mixing the two heads lifts chat to 0.575</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/263.html"><span class="fn">263</span>Held-out chat was training text; fresh chat reads the mix at 0.269</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/264.html"><span class="fn">264</span>Chat kept once and reply weighting leave fresh chat unchanged</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/272.html"><span class="fn">272</span>Beyond copying, the message never moves the counted book&#39;s next word</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/257-a-small-attention-head-choosing-from-the-counted-nets-shortlist-reads-0-492-on-held-out-chat-the-net-alone-0-493-the-260m-0-644.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/256.html">256 · Three sizes of word kinds bring the counted net near the 260M</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/258.html">258 · Ten times the text lets a head lift the counted net</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/256.html">256</a> · <a href="/Corn-Jr-Public/finding/258.html">258</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>352 · The generator&#39;s own replies read clean, so the gap is his · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">352</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 6 December 2026</p>
+    <h1>The generator&#39;s own replies read clean, so the gap is his</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The gold read (owner 2026-12-06, "Sure", to a blind read of the generator's own held-back replies). Every word-first read since finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a> labels the model's replies and none since the generator's tightening passes of 2026-12-02 labels the generator's, so the model's ~100 of 150 clean (finding <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a>) could not say whether he sits far under his data or at it. On finding <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a>'s 75 held-back lines, the generator's own reply read blind among two model replies is 66 clean, 9 awkward and 0 wrong; the two 4 x 128s on the same sheet read 41 and 45 clean with 19 wrong each. The data is not what caps him. The call is <em>the ceiling is high</em>: about 21-25 of 75 lines — a third — are lost between what he is trained to copy and what he writes, and two thirds of his wrong replies are garbled runs, which the generator never writes.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-06, from the owner's "Sure" to the write-up ~40 min by the session's clock (estimate ~30): the sheet script and pre-registration ~10, reading and labelling 225 replies ~15, the tally and a check of what the line filter selects ~3, this write-up ~10. No card.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The sheet</strong> (pre-registration and instrument <code>scripts/wordfirst_gold_sheet.py</code>, committed before the sheet was read in f2e8bcdb). Finding <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a>'s 75 held-back lines (drawn there by <code>probe_wordfirst_ring.py</code>'s <code>clean_lines</code>: a user line whose word overlap with every trained line is under <code>P.NEAR</code> — novelty, not quality), three replies an item, shuffled per item with seed 5400 + item: the generator's held-back <code>reply</code> from <code>exchanges.jsonl</code> (held-back lines are never redrawn, so fresh677 and deckfresh677_p25 share it) and the seed-1337 reply of each of finding <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a>'s arms, same wording (<code>nano1m_wordfirst_fresh677p25_4x128</code>) and fresh wording (<code>nano1m_wordfirst_deckfresh677p25_4x128</code>), from <code>evals/results/wordfirst_deckfresh677__replies.json</code>. Labelled <code>c</code> / <code>a</code> / wrong-by-kind (<code>g s f m</code>, the kinds sheets' marks) with the key unread, then joined by <code>tally</code>. The bar is finding <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a>'s: a reply a friend could send that fits what the user said.</p>
+<h3 id="the-counts">The counts</h3>
+<div class="tablewrap"><table><thead><tr><th>writer</th><th>clean</th><th>awkward</th><th>wrong</th><th>garbled run</th><th>another thing</th><th>wrong fact said back</th><th>does not fit</th></tr></thead><tbody><tr><td><strong>generator (gold)</strong></td><td><strong>66</strong></td><td>9</td><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>same wording, seed 1337</td><td>41</td><td>15</td><td>19</td><td>13</td><td>1</td><td>0</td><td>5</td></tr><tr><td>fresh wording, seed 1337</td><td>45</td><td>11</td><td>19</td><td>8</td><td>1</td><td>1</td><td>9</td></tr><tr><td><em>finding <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a>'s labels of the same two runs</em></td><td><em>47 / 54</em></td><td><em>11 / 4</em></td><td><em>17 / 17</em></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>The gold's nine awkward replies are the template showing, never a misread: a bare generic remark that skips what was said ("My bananas are as good as everyone said." -&gt; "Yay, a banana is a great snack on the go."), a time echoed whole ("Ah, you studied geography for hours a few hours ago."), advice a notch off ("The padlock is old." -&gt; "take good care of it"), a question that does not follow ("I fixed my kitchen ceiling in ten minutes today." -&gt; "... So, what is above that room?").</p>
+<p>The model's wrong replies, by hand: garbled runs ("Ask their love to share while they are happy."; "ThoseThese pearl rolls are very cheap, nice."); a question carried in from another scene ("I ordered the spaghetti." -&gt; "And what color did you get?"); a vet read as a pet ("have a vet take a look at your pet"); advice from another thing ("I accidentally broke my phone" -&gt; "take the phone off the wall before you touch it"; "I forgot my tape at school." -&gt; "look it over for cracks"); a stated fact asked back ("I fixed my kitchen ceiling in ten minutes" -&gt; "How long did your kitchen ceiling take you?").</p>
+<h3 id="predictions-by-row">Predictions, by row</h3>
+<p>Written in <code>scripts/wordfirst_gold_sheet.py</code>'s header before the sheet was read.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>predicted</th><th>got</th><th></th></tr></thead><tbody><tr><td>1. gold clean 60+ of 75 (60%)</td><td>60+</td><td>66</td><td>as predicted</td></tr><tr><td>2. gold wrong 8 or fewer (70%)</td><td>8 or fewer</td><td>0</td><td>as predicted</td></tr><tr><td>3. gold clean above each model run's by 10+ (75%)</td><td>10+</td><td>+25 / +21</td><td>as predicted</td></tr><tr><td>4. each model run's clean within 6 of its finding-351 label (70%)</td><td>within 6</td><td>41 against 47 (-6); 45 against 54 (-9)</td><td>missed on the fresh run</td></tr><tr><td>5. gold's wrong replies mostly <code>m</code>, none <code>g</code> (80%)</td><td></td><td>no wrong replies at all</td><td>none <code>g</code> holds; the rest had nothing to count</td></tr><tr><td>call</td><td></td><td>66</td><td><em>The ceiling is high</em></td></tr></tbody></table></div>
+<p>Four of five, the fifth half-empty.</p>
+<h3 id="what-it-says">What it says</h3>
+<ol><li><strong>The gap is the model's.</strong> At 88% clean and none wrong, the generator's replies are what a clean model would write, and the 4 x 128 writes 55-60% clean on the same lines. Generator work that makes replies <em>cleaner</em> cannot close a gap the data is not causing; levers on the model — size, passes, decoding (finding <a class="fref" href="/Corn-Jr-Public/finding/341.html">341</a>: greedy fixes a fifth of his wrong replies), the fresh wording, whose garbled runs read 8 here against 13, one seed — are where it is.</li><li><strong>What the generator does lack is range, not sense.</strong> Its misses are all of one kind, the template showing. That fits finding <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a> (the generator's own floor 61% with fresh wording: it has run out of ways to say things) rather than a correctness problem.</li><li><strong>This reader is stricter than finding <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a>'s reading of the same replies,</strong> by 6 and 9 clean. Same reader, a day apart, the earlier labels unseen: a 150-reply blind sheet holds about a +/-5 swing in one reader's bar. The gap between arms read 7 there and 4 here; finding <a class="fref" href="/Corn-Jr-Public/finding/351.html">351</a>'s C = +8 was already inside its 10-of-150 line, and this does not change its call.</li></ol>
+<h3 id="what-it-does-not-say">What it does not say</h3>
+<p>Whether the <em>training</em> lines are as clean: these are held-back lines only. A non-blind read of 40 training exchanges from fresh677 earlier the same day found about 33 clean, 4 awkward and 3 wrong (a debt read as a forgetting, "I forgot my rent" -&gt; "ask if you can pay it in two parts"; a premise invented, "I am still waiting for my landlord" -&gt; "make a list of everything that needs fixing"; finished news met as a start), so the generator's wrong rate is a few percent, not zero — a bound, unblinded. Nothing about voice beyond fit: the deck has no contractions (1 reply in 43,794 holds an apostrophe; "let us" 1,002 times), and a reply in that voice was labelled clean here if it fit. One reader, one sample a run, seed 1337 only.</p>
+<h3 id="reproduce">Reproduce</h3>
+<p><code>python scripts/wordfirst_gold_sheet.py sheet</code> (refuses to replace a labelled sheet), then <code>tally</code>. The sheet, key, labels and tally are <code>evals/results/wordfirst_gold677__blind*</code>. CPU only, a second each.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/333.html"><span class="fn">333</span>Read blind, a hundred passes is enough and three hundred adds nothing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/341.html"><span class="fn">341</span>Taking the likeliest word fixes a fifth of his wrong replies</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/351.html"><span class="fn">351</span>Fresh replies every pass end his recall but expose the pools</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/359.html"><span class="fn">359</span>Most of his garble is the dice: greedy cuts it four fifths</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/362.html"><span class="fn">362</span>A cleaner deck reads the same at the model</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/352-the-generators-own-replies-read-clean-so-the-gap-is-his.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/351.html">351 · Fresh replies every pass end his recall but expose the pools</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/353.html">353 · The smaller model still carries 737 words; the larger reads cleaner</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/351.html">351</a> · <a href="/Corn-Jr-Public/finding/353.html">353</a></p>
+
+</div>
+</body>
+</html>

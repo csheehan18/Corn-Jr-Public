@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>293 · The long 1Ms&#39; single opener was greedy decoding, not lost variety · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">293</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>The long 1Ms&#39; single opener was greedy decoding, not lost variety</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/292.html">292</a>'s long text-world 1Ms, decoded greedily, opened 14 of 16 good-news replies with one phrase each. In this world the opening phrase is drawn at random from a pool, whatever the message says, so a model that has learned the pool gives its phrases near-even odds and greedy decoding takes the same one every time. Read directly, <strong>the long models' odds over the opening pool are as close to the training odds as the short models' or closer</strong> — KL(train || model) 0.013 and 0.020 against the short models' 0.018 and 0.052, the top phrase at 0.21-0.22 — and <strong>sampled, they vary</strong>: at temperature 1 their good-news openers spread over 16 and 18 distinct phrases (3.66 and 3.71 bits) against the short models' 17 and 17 (3.66, 3.62). At temperature 0.7 they keep 15 distinct openers (3.57 and 3.59 bits; the commonest 66 and 49 of 320), <strong>write 479 of 480 replies that the generator could have written for that message, at both seeds, and copy 200 and 199 of 200 never-seen names exactly.</strong> At temperature 1 the tail shows: 475 and 472 of 480 valid ("What an audiobook!", a smoothie for a cheesecake, "Zupe" for Dipe), names 196 and 182. At 0.5: 480 of 480 valid, names 200 and 199, openers 3.42 and 3.46 bits. The fix is decoding, not training. Every prediction in the probe's header held, with the name copy under sampling at temperature 1 a little weaker than "~certain" (182 at seed 1338).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 19:30 to 19:37 by the commit clock, ~2 min a probe pass on CPU and no training: four models at temperature 1, two at 0.7 and 0.5; ~5 minutes reading samples.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-30: "Yes", to keeping the copy and getting the variety back): did three times the training trade variety for the copy?</p>
+<h3 id="the-read">The read</h3>
+<p><code>scripts/probe_textworld_why.py variety3 &lt;arms&gt;</code> (<code>TW_T</code> sets the temperature), predictions in its header before the run; <code>evals/results/textworld3_why__variety293*.json</code> hold every sample.</p>
+<ul><li><strong>Odds</strong>: for each of the 24 seen messages, the model's probability of each phrase in that event's opening pool as its first sentence, normalised over the pool, against the pool's training share (a family's own reactions are drawn twice as often).</li><li><strong>Sampled</strong>: 20 replies a message; <em>valid</em> means the reply is exactly one the generator could compose for that message — a reaction, a comment and a follow-up from that event's pools, with its thing or name. Strict: a reply that fits but uses a follow-up from the wrong deciding word ("Did you call the vet?" for a pet that ran away) is not valid.</li><li><strong>Names</strong>: finding <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a>'s 200 never-seen three-syllable names, sampled after "Oh no, poor".</li></ul>
+<div class="tablewrap"><table><thead><tr><th></th><th>temperature</th><th>KL</th><th>valid (480)</th><th>good openers: distinct, bits</th><th>names exact (200)</th></tr></thead><tbody><tr><td>short, seed 1337</td><td>1.0</td><td>0.018</td><td>440</td><td>17, 3.66</td><td>34</td></tr><tr><td>short, seed 1338</td><td>1.0</td><td>0.052</td><td>434</td><td>17, 3.62</td><td>5</td></tr><tr><td>long, seed 1337</td><td>1.0</td><td>0.013</td><td>475</td><td>16, 3.66</td><td>196</td></tr><tr><td>long, seed 1338</td><td>1.0</td><td>0.020</td><td>472</td><td>18, 3.71</td><td>182</td></tr><tr><td>long, seed 1337</td><td>0.7</td><td></td><td>479</td><td>15, 3.57</td><td>200</td></tr><tr><td>long, seed 1338</td><td>0.7</td><td></td><td>479</td><td>15, 3.59</td><td>199</td></tr><tr><td>long, seed 1337</td><td>0.5</td><td></td><td>480</td><td>15, 3.42</td><td>200</td></tr><tr><td>long, seed 1338</td><td>0.5</td><td></td><td>480</td><td>15, 3.46</td><td>199</td></tr></tbody></table></div>
+<p>Hand-read at 0.7, one message's samples: "That is so good to hear! You are getting really good at this. Can I have the recipe?" / "Look at you! Now I am hungry. Will you make a pot of soup for me sometime?" / "That is wonderful! Can I have the recipe?". The two invalid replies at 0.7 are "Zupe" for Dipe and "Did you call the vet?" for a pet that ran away.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>Greedy reads measure a model's single top choice, not its range.</strong> Where the world draws a reply at random from a pool, a well-trained model's top choice is one arbitrary phrase, and a greedy read calls that a collapse. Finding <a class="fref" href="/Corn-Jr-Public/finding/292.html">292</a>'s "the speech flattened" was this, and is corrected here. The same caution applies to every greedy count of distinct replies on the record (findings <a class="fref" href="/Corn-Jr-Public/finding/288.html">288</a>'s "distinct openings", 214-219's loops): those counted what greedy picked, and a model's variety is in its odds.</p>
+<p><strong>For the text world, decode at about 0.7.</strong> It keeps the pool's variety, writes valid replies 479 of 480 times and keeps the name copy whole; temperature 1 lets the tail in, and 0.5 starts to narrow the openers.</p>
+<p><strong>What it does not say.</strong> Whether 0.7 is right outside this world, where a reply's choices are not an even pool; whether the shipped runtime's decoding hides or shows the same thing (not read here).</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/288.html"><span class="fn">288</span>A 5M trained only on a 1,000-word world chats no better</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/291.html"><span class="fn">291</span>A 1M copies never-seen spelt names; each seed learns half</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/292.html"><span class="fn">292</span>Three times the training gives one model the whole name copy</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/292.html"><span class="fn">292</span>Three times the training gives one model the whole name copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/294.html"><span class="fn">294</span>Read on sense, the long 1Ms get every new name right</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/293-the-long-1ms-one-phrase-opener-was-greedy-decoding-sampled-at-0-7-they-vary-and-still-copy-every-name.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/292.html">292 · Three times the training gives one model the whole name copy</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/294.html">294 · Read on sense, the long 1Ms get every new name right</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/292.html">292</a> · <a href="/Corn-Jr-Public/finding/294.html">294</a></p>
+
+</div>
+</body>
+</html>

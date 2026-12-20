@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>242 · Counting builds a net in a minute that trained ones still beat · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">242</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 16 November 2026</p>
+    <h1>Counting builds a net in a minute that trained ones still beat</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/221.html">221</a>'s count book, given counted word-order tables, exact runs of three and four words and a memory of recent words, becomes a next-word net with no training step: 25.1-25.3% of 5,000 held-out next words right (committed, <code>evals/results/booknet_bench__mix_v3_webblend.txt</code>), against 33.7% for the trained 5M and 36.6% for the trained 20M on the same text, and 77-79% on he/she and his/her against 92-93% (probe only — not on disk). Stored sparsely it is 36M numbers (53M with its correcting layer), 389 MB, and runs on the processor alone. About a dozen further one-pass additions — word groups, two counted attention heads, a mistake-driven correcting layer, punctuation, borrowing from nearest-neighbour words, a layer solved by least squares — each land within a point of 25%. Mixed into a trained model's scores it adds 0.9 points to the 5M and 0.2 to the 20M, all of it where the last three words had been met. The one addition that moved the benchmark clearly was the solved layer repeated over 60 passes: 25.1% to 26.7%, 203 places fixed for 125 broken, still climbing when stopped.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">00:07-11:11 on 2026-11-16, in sittings, as scratch reads the owner asked for one at a time ("since it's so quick to test"). Nothing was pre-registered after finding <a class="fref" href="/Corn-Jr-Public/finding/241.html">241</a> and no card total was kept. The whole net builds in 37 s (34 s to re-read the text, 3 s to count); the committed benchmark is 8.0 s under the lock, 1.7 s of it scoring. The slow reads were the trained-model comparisons: 290 s for five checkpoints, 8 min for the score mix, and 25 min for a five-way correcting-layer fit that was estimated at 7 and overflowed the card's memory.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>What is on disk and what is not.</strong> One table below is committed: the benchmark of our own nets, re-run from <code>scripts/booknet/punct_net.py</code> on 2026-11-16 after the scripts were moved into the repo. <strong>Every other number in this finding was read off a script's printed output during the session and not saved</strong> — probe only, not on disk. The scripts that printed them are in <code>scripts/booknet/</code> exactly as they ran (each opens "Scratch read, not registered"); the built nets are in <code>data/_book/</code>, which git ignores. Treat the unsaved numbers as bounds from unguarded instruments, and re-run the script before quoting one.</p>
+<p><strong>The question</strong> (owner, 2026-11-16: "what if there was a way to convert the book's results right into weights of a neural net? And we test how it works?"). The session began on finding <a class="fref" href="/Corn-Jr-Public/finding/241.html">241</a>'s book and its stock answers, moved through about thirty re-readings of the same tallies, and then turned the book into a net and kept adding counted parts to see how far lookups go.</p>
+<h3 id="the-committed-read">The committed read</h3>
+<p><code>python scripts/booknet/punct_net.py .</code> — our nets only, 5,000 held-out places.</p>
+<p>net                                              all places   opens a sentence (544)   inside (4,456) earlier net, no punctuation (36M numbers)        0.253        0.169                    0.263 earlier net with its correcting layer (53M)      0.250        0.171                    0.260 with punctuation, runs of 3 and 4 (40M)          0.248        0.167                    0.257 with punctuation, runs of 3, 4 and 5 (48M)       0.251        0.171                    0.261 the same, told the answer is a word              0.267        0.215                    0.274</p>
+<p>Paired, the punctuation net is right where the earlier one was wrong 176 times and wrong where it was right 185. Its first guess is a punctuation mark or a markup tag at 15.2% of word places.</p>
+<h3 id="against-trained-models-probe-only-not-on-disk">Against trained models (probe only — not on disk)</h3>
+<p><code>bench.py</code>, 5,000 held-out places; a trained model writes word pieces greedily until a whole word is out and that word is compared. Pronoun chance is 50%.</p>
+<p>model                                    stored numbers   next word   he/she   his/her counted net, compact                     53M              25.0%       76.6%    79.2% counted net without the correcting layer 36M              25.3%       74.0%    76.0% trained 5M, same text                    7M               33.7%       92.2%    92.5% trained 20M, same text                   30M              36.6%       93.3%    93.8% trained 20M, second seed                 30M              36.0%       93.0%    93.5% trained 100M, other text                 92M              39.6%       95.3%    95.2% 260M pretrain, other text                261M             48.7%       96.5%    97.0%</p>
+<p>The 100M and 260M are references only: other text, and they may have seen this file. Against the 20M on the same places, it was right where the net was wrong 835 times and the net right where it was wrong 256.</p>
+<p><strong>Where the gap is</strong> (<code>bench2.py</code>, counted net against the 20M):</p>
+<p>the last few words ...                     places   counted   trained 20M all four met before, 3+ times              960      42.4%     50.4% three met, four not                        1,760    30.2%     40.5% neither; two-word order only               2,280    13.8%     27.8% first word after a stop or line break      544      17.1%     37.5% the word is one of the 50 commonest        1,916    34.1%     48.5% the word is rarer than the 5,000th         349      3.2%      14.9%</p>
+<p>48% of the 835 places the 20M won sit in the "neither" line. The gap is 8 to 14 points everywhere, including where the net is at its best.</p>
+<h3 id="what-each-part-was-worth-probe-only-not-on-disk">What each part was worth (probe only — not on disk)</h3>
+<p>Next word out of 20,006, ordinary held-out text, 20,000 places unless said.</p>
+<p>step                                                    next word right topic pile only (the book as an exact net)              3.8%</p>
+<ul><li>order tables, one and two words back                  20.2%</li><li>exact runs of three and four words (met 3+ times)     25.7%</li><li>word groups (500, counted then clustered)             20.7% alone, +0.5 stacked</li><li>memory of recent words                                20.7% alone all three                                               26.3% topic pile and word groups removed                      26.2% counted attention head over the topic votes             26.3% (he/she 74.2%, no head 73.8%) six heads picking the latest word of one type           26.6% (he/she 73.8%) correcting layer, one pass over mistakes                26.6% (he/she 77.2%, his/her 78.8%) borrowing a run through a word's nearest neighbours     25.1% from 25.1% (5,000 places) one layer solved by least squares over word vectors     11.3% alone; changes nothing mixed in the solved layer as 60 passes on what is still wrong    26.7% from 25.1% (5,000 places)</li><li><strong>Order and exact runs are the whole net.</strong> Dropping the topic pile and the word groups costs nothing (26.2%), and more than halves its size.</li><li><strong>The correcting layer is the only part that found names.</strong> One pass over the net's own mistakes, ticking each earlier word's line to the right word and crossing its line to the wrong guess, wrote <code>amy</code>, <code>alice</code>, <code>girl</code>, <code>sarah</code>, <code>woman</code> toward <code>she</code> and <code>ben</code>, <code>timmy</code>, <code>farmer</code>, <code>boy</code> toward <code>he</code>, with no word types given. It lifts pronouns 1 to 4 points and next word half a point; four gentler fits did no better, and every fit scores below the counted net while it is fitting (22.2-25.5% against 26.1%).</li><li><strong>Borrowing found a run for 397 of the 1,698 places that needed one</strong>, and gained a point there (16.4% to 17.4%). The neighbour lists are good (<code>girl</code>: boy, dog, cat, lady; <code>tuesday</code>: thursday, monday, wednesday); when the recent words are new they are new as a whole, not one swap from something met.</li><li><strong>The solved layer aims at the wrong target in one pass and the right one in many.</strong> An exact solve makes the numbers close on average; repeated against what is still wrong it steers toward the right word on top. Tuning places read 25.8, 26.6, 27.2, 27.5, 27.8, 28.1% after 0, 5, 15, 30, 45, 60 passes. Pronouns did not move (he/she 72.1% before and after). This is training in the ordinary sense, with large exact steps on a frozen counted net.</li></ul>
+<h3 id="mixed-with-a-trained-model-probe-only-not-on-disk">Mixed with a trained model (probe only — not on disk)</h3>
+<p><code>combine.py</code>: the net proposes its 30 best words plus the word the trained model would write; the trained model gives each its own odds; the net's score is added at a strength tuned on 1,000 places and read on the other 4,000.</p>
+<p>with trained 5M   with trained 20M counted net alone                              26.0%             26.0% trained model writing its own word             33.9%             37.2% trained model choosing among candidates        37.1%             40.3% trained model plus the counted net             38.0%             40.5% net fixed a wrong answer / broke a right one   112 / 77          52 / 42</p>
+<p>All of the 5M's gain is where the last three words had been met (43.1% to 44.7%); where they had not it reads 30.1% to 30.2%. <strong>Unexplained:</strong> the candidate-choosing control beats the model writing on its own by about 3 points at both sizes. Two things changed at once in that line — whole words scored instead of pieces committed one at a time, and a shortlist the net supplied — and they were not separated. The word that came was on the shortlist at 70% of places.</p>
+<h3 id="the-book-itself-before-it-was-a-net-probe-only-not-on-disk">The book itself, before it was a net (probe only — not on disk)</h3>
+<ul><li><strong>Only the two strongest words voting</strong> is the reading rule that survived a large test. On held-out guessing (cover a word, pick it from 16; 157,556 places) the plain book reads 20.9%, half the usual pull off with two voters 47.8%, and nearer meetings counted more with the full pull off and two voters 49.4%. On the 333-item test about thirty variations all land between 98 and 108 of 166 held-out, inside its noise; the stock picks of <code>sad</code> and <code>long</code> fall from 34 to 14-20 and the margin AUC rises from 0.67 to about 0.75.</li><li><strong>The book takes a word's opposite for its closest friend, and a counted "set against" line fixes it.</strong> On 59 drafted opposites items, "which is more like it?" reads 14 by the heavier line and 50 with the word met as "X or Y", "X but Y", "X than Y" ruled out. The 50 was recounted by hand from per-row output after one inverted line printed 6; it was not re-run.</li><li><strong>On 60 drafted senses items the ambiguous word does the damage</strong>: 44 with it, 51 with it deleted. A word voting only from its meetings near another word of the sentence spoke on 24 items and was right on 21, and is silent on the rest.</li><li><strong>The exact net gives the book's own answers</strong> (49.4% on both). Squeezed to 1,024 numbers a word it keeps 35.6% of that and 88 of 141 fields against 93, finding <a class="fref" href="/Corn-Jr-Public/finding/227.html">227</a>'s pattern again.</li></ul>
+<h3 id="what-it-means">What it means</h3>
+<ol><li><strong>A net can be written by counting, and it is a lookup.</strong> It answers from the last few words; the trained models answer from the sentence. For "he had a mommy a daddy and a sister ____" every trained model said <code>they</code> and the net said <code>named</code>.</li><li><strong>One-pass methods land at 25-27% from every side tried.</strong> What the trained 5M has over it with a fifth of the storage is repeated adjustment toward the right word on top, sharing between similar words, and choosing which earlier word matters — the pronoun column is that last one, and no counted part moved it past 79%.</li><li><strong>The counted net adds little beside a trained model</strong>, and less as the model grows.</li><li><strong>What stands for the counted side:</strong> built in under a minute, every entry named by two words, text added by counting, 87 words a second on the processor.</li></ol>
+<p><strong>Not run:</strong> a small trained layer on the frozen counted net, proposed three times in the session. The 60-pass solved layer was stopped while still rising and has no level-off.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/221.html"><span class="fn">221</span>A book of tallies, no weights, beats the 20M on word meaning</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/227.html"><span class="fn">227</span>A short word vector holds field knowledge; frozen, he cannot read it</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/241.html"><span class="fn">241</span>A rule for common answers fixes the stock answers, not the score</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/243.html"><span class="fn">243</span>A trained layer on counted facts fixes pronouns, not depth</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/252.html"><span class="fn">252</span>Five billion tokens count into a net in 25 seconds, gaining little</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/274.html"><span class="fn">274</span>Turned down, the small wins let counted pages read the message</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/242-a-net-counted-in-under-a-minute-reads-25-percent-next-word-against-the-trained-5ms-34-and-a-dozen-one-pass-additions-land-within-a-point.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/241.html">241 · A rule for common answers fixes the stock answers, not the score</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/243.html">243 · A trained layer on counted facts fixes pronouns, not depth</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/241.html">241</a> · <a href="/Corn-Jr-Public/finding/243.html">243</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "releases": [
+    {
+      "id": "v0.01",
+      "title": "Pure synthetic reader",
+      "date": "2026-12-19",
+      "vocab": "wordfirst_parts3 (8,339 ids; ~2,000 taught everyday words in Stages A + B)",
+      "summary": "First versioned drop of the word-first Corn-Jr trained purely on generated data. He reads a short internal mood note before replying, handles everyday feelings and happenings across Stages A and B, and removes the operator-label collisions found in earlier runs.",
+      "highlights": [
+        "Writes an explicit mood note before every reply (shown inline in the demo, including a clean shrug note for mild bad news waved off as okay).",
+        "Reads Stage B deciding words at 66.3/72 (~92%) while holding Stage A, held combinations (95.0%), and right-kind follow-up questions (86.0%).",
+        "Zero arithmetic breaks on missed chains across 1,734 stranger chains and zero same-side but / even though / though collisions.",
+        "Per-operator accuracy on strangers: at least 90.0%, did not 84.2%, no one 81.8%, then 79.0%, is not 78.6%, thought 77.5%, even though 71.8%."
+      ],
+      "metrics": {
+        "strangers": "59.0% raw / 55.8 bal.",
+        "broken_chains": "0 of 608 misses"
+      },
+      "limits": "Single-turn only. Trained strictly on synthetic data, so open-ended stranger lines still hit ~26% opposite-side flips and occasional off-topic follow-up tails (open set 50.1 balanced)."
+    },
+    {
+      "id": "v0.00",
+      "title": "Level mood parts (previous demo)",
+      "date": "2026-12-09",
+      "vocab": "wordfirst_parts (3,113 words whole; spelt fallback)",
+      "summary": "The earlier live browser demo, kept here so you can compare it directly against v0.01. Trained with mood rows built from parts kept level across good and bad news, answering directly without writing a mood note first.",
+      "highlights": [
+        "Gave up on far fewer lines than the earlier chat2 baseline.",
+        "Runs entirely in the browser via the same plain-JS engine (corn-web.js)."
+      ],
+      "metrics": {
+        "strangers": "pre-ruler baseline",
+        "broken_chains": "n/a (no note)"
+      },
+      "limits": "No internal mood note, smaller vocabulary (no Stage A/B words), replies can read stiff, and answers without the first-word space rule."
+    }
+  ]
+}

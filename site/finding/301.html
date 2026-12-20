@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>301 · Reaction ways out keep the question&#39;s way out selective · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">301</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>Reaction ways out keep the question&#39;s way out selective</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/300.html">300</a> left one question about what broke version 8's selective way out: its ways out in his reactions, or its other changes. Version 9 of the text world (<code>scripts/gen_textworld9.py</code>, owner 2026-11-30: "Yes") is version 6 with only the seven kind-neutral reaction ways out version 8 kept ("What was wrong with it?", "Not every one is a winner.", "You deserve better.") and version 7's two slip fixes; every one of version 6's question ways out stays (<code>configs/nano1m_textworld9.py</code>, pre-registration in its docstring). <strong>The way out stays selective at both seeds: " whole" at the gap sits +0.23 and +0.28 above the known-kind level</strong> (version 6 at four seeds: +0.16 to +0.36; version 8: +0.00 to +0.05). Show questions make sense 4 and 4 of 8, show reactions 6 and 5 (version 6: 4 and 5), three turns away 8 and 7, known kinds 14 of 14, lean tests 8 of 8, reports 24 of 24 at both seeds. Pre-registered: H1, H2, H3 and H5 hold at both seeds; H4 holds at seed 1337 and misses at 1338 by one. The call fixed before the run: <strong>reaction ways out were not what broke version 8.</strong> My prediction (a split on H2) was wrong. Finding <a class="fref" href="/Corn-Jr-Public/finding/300.html">300</a>'s "likeliest" cause is refuted; what is left of version 8's differences is its dropped question ways out ("Was it on time?", "Did you find it?", "Any luck with it?", "How is the whole thing coming along?", "Did you finish the whole thing?"), its pet way out, and its way out in his answer to your setup ("Good luck with it!").</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 21:31 to ~21:40 by the commit clock: 62 s and 62 s training on the 3080, ~1 min decoding on CPU, ~5 minutes reading 184 replies blind, seconds for the slot read.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>Corrected by finding <a class="fref" href="/Corn-Jr-Public/finding/302.html">302</a>:</strong> removing those five question ways out leaves three seeds of four selective, so the "likeliest" cause below is not what broke version 8; its pet and setup ways out remain.</p>
+<p><strong>The question:</strong> with version 6's question ways out kept whole, do ways out in his reactions dilute them — and do they mend his reactions after a show?</p>
+<h3 id="the-read">The read</h3>
+<p><code>scripts/probe_textworld4.py decode|tally|slot --world 9</code>; labels, key, replies and slot read in <code>evals/results/textworld9__*</code> and <code>textworld9_why__slot.json</code>.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>" whole", shows minus known</th><th>held Q (8)</th><th>held R (8)</th><th>far Q (8)</th><th>seen Q, R (14)</th><th>lean (8)</th><th>reports (24)</th></tr></thead><tbody><tr><td>v6 seeds 1337-1340</td><td>+0.34, +0.19, +0.36, +0.16</td><td>7, 4, 6, 4</td><td>4, 5, -, -</td><td>7, 7, 7, 6</td><td>14, 14</td><td>8</td><td>24, 23</td></tr><tr><td>v8 seeds 1337-1340</td><td>+0.00, +0.05, +0.02, +0.01</td><td>3, 1, 5, 3</td><td>7, 4, -, -</td><td>8, 6, 5, 1</td><td>14, 14</td><td>8</td><td>24, 24</td></tr><tr><td><strong>v9 seeds 1337, 1338</strong></td><td><strong>+0.23, +0.28</strong></td><td>4, 4</td><td>6, 5</td><td>8, 7</td><td>14, 14</td><td>8, 8</td><td>24, 24</td></tr></tbody></table></div>
+<p>(Reactions were not labelled for finding <a class="fref" href="/Corn-Jr-Public/finding/300.html">300</a>'s extra seeds.)</p>
+<p>The reaction ways out are used where they fit: "What was wrong with it?" after a book he could not finish, "The whole thing is not for everyone." after a concert. Two of the three show-reaction misses at each seed are still places ("The cave is such a nice place. Can we go to the cave together next time?" after an opera): the answer "I loved it!" is shared by outings and shows, and no way out repairs a misread kind.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The way out in his questions survives ways out elsewhere.</strong> Version 9 has 28,310 reaction ways out and stays as selective as version 6, so a model can carry both. The ways out in his reactions help a little with show reactions (6 and 5 against version 6's 4 and 5), not enough to call.</p>
+<p><strong>So version 8 lost the signal through its other changes.</strong> The likeliest, untested: version 8 kept the question way out only in the frames of exams, cooking and outings, and took it out of the frames for rides, lost things and projects. Version 6 and 9 offer it in every asked kind's question. A way out that exists in every kind's question can stand for "I don't have the word" across kinds; one that exists in three kinds' questions may be learned as part of those three kinds. That is one arm (version 9 with those five question ways out removed).</p>
+<p><strong>Data rule 9, as it stands:</strong> put a way out at the gap in the question that asks for the word, in every kind's version of that question. Ways out elsewhere do not hurt it.</p>
+<p><strong>What it does not say.</strong> It uses two seeds, one sample per point and one reader. The show reactions are still partly a kind error that no way out addresses.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/300.html"><span class="fn">300</span>Version 6&#39;s selective way out holds at four seeds; version 8&#39;s never</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/302.html"><span class="fn">302</span>Dropping five question ways out leaves three seeds of four selective</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/300.html"><span class="fn">300</span>Version 6&#39;s selective way out holds at four seeds; version 8&#39;s never</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/302.html"><span class="fn">302</span>Dropping five question ways out leaves three seeds of four selective</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/303.html"><span class="fn">303</span>Neither of version 8&#39;s last two ways out breaks the signal alone</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/304.html"><span class="fn">304</span>Version 8&#39;s design weakens the way out; the corpus draw moves it</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/305.html"><span class="fn">305</span>One trained sentence carried the way out into an unseen frame</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/307.html"><span class="fn">307</span>Sharing a use does not carry the way out to another opener</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/301-reaction-ways-out-keep-the-question-s-way-out-selective.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/300.html">300 · Version 6&#39;s selective way out holds at four seeds; version 8&#39;s never</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/302.html">302 · Dropping five question ways out leaves three seeds of four selective</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/300.html">300</a> · <a href="/Corn-Jr-Public/finding/302.html">302</a></p>
+
+</div>
+</body>
+</html>

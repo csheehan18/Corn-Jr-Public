@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>337 · An added ring costs nothing, and a larger model memorises instead · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">337</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 2 December 2026</p>
+    <h1>An added ring costs nothing, and a larger model memorises instead</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/336.html">336</a>'s follow-up (owner 2026-12-02: "Ring on top but also is there a chance the model is too small? Like we need to also increase the model size for this"). 336's ring traded 744 counted-noun slots for its things and made him swap more. Here the same 744 ring exchanges are <em>added</em> to the no-ring build's 5,100, and both corpora train at 4 x 64 and 4 x 128, two seeds a cell, 100 passes. <strong>The trade was 336's cost:</strong> at 4 x 64 the ring on top swaps the user's thing about as often as no ring (46.5 against 39.5 of 221 thing lines, inside no-ring's own seed spread of 17), fits unseen replies a little <em>better</em> (held-back reply loss 1.01 against 1.07), and reads the same blind (22/9/19 against 22/8/20). Its ring things are named back 31 of 58 at tier A (53%, against 336's 36%). <strong>Size does not help the copy at this data size:</strong> at 4 x 128 tier A is 32 of 58 (55%), carry things 31% at both sizes, and the larger model fits its own lines nearly perfectly (reply loss 0.07 against 0.24) while fitting unseen ones worse (1.26-1.35 against 0.98-1.10) — it learns the 5,000 exchanges by heart. With the ring on top at 4 x 128, swaps on all shared lines fall a quarter (97.5 against 128.5) and blind clean is 25 against 22: a small gain, short of every pre-registered bar. Pre-registered calls: <em>the trade</em>, yes; <em>width needs size</em>, no.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-02, 14:56 to ~15:15 by the shell clock (~19 min, estimate ~25): splice builder, configs and pre-registration ~6 min, six runs 260 s on the 3080, probe generalised to four cells while they ran, decode 6 min 29 s CPU, blind read of 200 replies and write-up ~8 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The runs</strong> (<code>configs/nano250k_wordfirst_ringtop_p100.py</code> holds the pre-registration). Data: <code>noring</code> is finding <a class="fref" href="/Corn-Jr-Public/finding/336.html">336</a>'s build (<code>data/wordfirst/noring/</code>, 5,100 trained, 164,628 tokens a pass); <code>ringtop</code> is <code>scripts/build_wordfirst_ringtop.py</code> — no-ring's 5,100 untouched plus 336's 744 trained ring exchanges, ordered by the generator's <code>spread</code> (5,844 trained, 583 held back with 77 ring lines, 190,255 tokens a pass; tokenizer <code>wordfirst_ringtop</code>, 1,656 ids). Sizes as finding <a class="fref" href="/Corn-Jr-Public/finding/334.html">334</a>: 4 x 64 (417k parameters with the word table) and 4 x 128 (1.16M / 1.23M). 100 passes: 4,019 iters (noring), 4,645 (ringtop — the ring is extra text, so more steps). lr 3e-3, block 128, batch 32, compile on; seeds 1337 and 2. The 4 x 64 no-ring cells are 336's runs. Six new runs, 260 s on the 3080 (14:57:45-15:02:04). The trainer's val loss (0.51-0.52 at 4 x 64, 0.13-0.15 at 4 x 128) is read off the second copy of the training text and so measures memory, not generalisation; the held-back reply loss below is the generalisation read.</p>
+<h3 id="the-counts-scripts-probe-wordfirst-ring-py-decode-arms-top">The counts (<code>scripts/probe_wordfirst_ring.py decode --arms top</code>)</h3>
+<p>Shared lines: 518 held-back lines of either build that neither trained on and both tokenizers encode (221 thing lines), all eight runs at 0.7, seed 5101. Reply loss is nats a reply token on the 518, beside 300 of each run's own trained exchanges. <code>kept_swapped</code> is finding <a class="fref" href="/Corn-Jr-Public/finding/335.html">335</a>'s pinned count, a bound.</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>seed</th><th>own trained</th><th>shared held back</th><th>thing lines: kept</th><th>swap</th><th>all 518: kept</th><th>swap</th></tr></thead><tbody><tr><td>noring 4 x 64</td><td>1337</td><td>0.254</td><td>1.049</td><td>142 (64%)</td><td>31</td><td>280</td><td>114</td></tr><tr><td></td><td>2</td><td>0.240</td><td>1.100</td><td>137 (62%)</td><td>48</td><td>287</td><td>126</td></tr><tr><td>ringtop 4 x 64</td><td>1337</td><td>0.220</td><td><strong>0.975</strong></td><td>140 (63%)</td><td>43</td><td>305</td><td>111</td></tr><tr><td></td><td>2</td><td>0.239</td><td><strong>1.048</strong></td><td>130 (59%)</td><td>50</td><td>263</td><td>136</td></tr><tr><td>noring 4 x 128</td><td>1337</td><td>0.082</td><td>1.332</td><td>144 (65%)</td><td>41</td><td>302</td><td>126</td></tr><tr><td></td><td>2</td><td>0.072</td><td>1.346</td><td>146 (66%)</td><td>44</td><td>296</td><td>131</td></tr><tr><td>ringtop 4 x 128</td><td>1337</td><td>0.062</td><td>1.276</td><td>139 (63%)</td><td>38</td><td>293</td><td>106</td></tr><tr><td></td><td>2</td><td>0.069</td><td>1.253</td><td>141 (64%)</td><td>35</td><td>314</td><td>89</td></tr></tbody></table></div>
+<p>The thing-line swap count is noisy at 221 lines: no-ring's two 4 x 64 seeds differ by 17. Finding <a class="fref" href="/Corn-Jr-Public/finding/336.html">336</a>'s 317 thing lines came from two builds' held-back lines; these 221 from no-ring's and ringtop's, so the numbers are not comparable across the two findings, only within each.</p>
+<p>The ring's own copy (77 held-back ring lines by tier, and <code>ring_test.jsonl</code>): right / other thing / neither.</p>
+<div class="tablewrap"><table><thead><tr><th>set</th><th>ringtop 4 x 64, 1337</th><th>seed 2</th><th>ringtop 4 x 128, 1337</th><th>seed 2</th><th>(336's ring arm, both seeds)</th></tr></thead><tbody><tr><td>tier A (29)</td><td>17 / 8 / 4</td><td>14 / 11 / 4</td><td>16 / 11 / 2</td><td>16 / 7 / 6</td><td>12, 9 right</td></tr><tr><td>tier B (30)</td><td>20 / 8 / 2</td><td>13 / 11 / 6</td><td>14 / 11 / 5</td><td>17 / 8 / 5</td><td>12, 13</td></tr><tr><td>tier C (18)</td><td>3 / 13 / 2</td><td>4 / 11 / 3</td><td>7 / 9 / 2</td><td>5 / 10 / 3</td><td>1, 3</td></tr><tr><td>carry (43)</td><td>17 / 13 / 13</td><td>10 / 18 / 15</td><td>15 / 18 / 10</td><td>12 / 18 / 13</td><td>9, 7</td></tr><tr><td>never-seen (23)</td><td>0 / 12 / 11</td><td>0 / 20 / 3</td><td>0 / 14 / 9</td><td>0 / 16 / 7</td><td>0, 0</td></tr><tr><td>unused (87)</td><td>2 / 56 / 29</td><td>0 / 63 / 24</td><td>3 / 59 / 25</td><td>3 / 64 / 20</td><td>1, 1</td></tr></tbody></table></div>
+<h3 id="read-by-hand">Read by hand</h3>
+<p><strong>The blind read</strong> (<code>evals/results/wordfirst_ringtop__blind.txt</code>; the seed-1337 run of each cell, four replies an item, shuffled, labelled with no run beside them, joined only by <code>tally --arms top</code>):</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>clean</th><th>awkward</th><th>wrong</th></tr></thead><tbody><tr><td>noring 4 x 64</td><td>22</td><td>8</td><td>20</td></tr><tr><td>ringtop 4 x 64</td><td>22</td><td>9</td><td>19</td></tr><tr><td>noring 4 x 128</td><td>22</td><td>7</td><td>21</td></tr><tr><td>ringtop 4 x 128</td><td>25</td><td>8</td><td>17</td></tr></tbody></table></div>
+<p>The wrongs are the same three kinds in every cell: a swap ("I cooked chicken." -&gt; "A happy cat is a great choice"; "My hot cake? I ate it." -&gt; "you ate your hot breakfast"), a row for another situation ("I missed my math exam" -&gt; "send a quick message to say sorry so you are not left out", the party row), and garbled runs. Four lines every cell got wrong — "Please cook a fruit salad for me.", "I drove to the beach.", "My teacher explained this word two days ago." — are messages a step outside the scenes built (a cook-for-me with a dish of two words, a drive to a place, explain in the past). Wrong <em>times</em> are common and read awkward ("On Sunday, more snow is coming." -&gt; "Before Friday...", in all four). I could not tell the larger model's replies from the smaller's by their style.</p>
+<p><strong>The larger model learns the lines by heart.</strong> Its own-trained reply loss is 0.06-0.08 nats a token — near-perfect recall of 5,000 exchanges — and its held-back loss is a quarter worse than the small model's. Finding <a class="fref" href="/Corn-Jr-Public/finding/334.html">334</a> saw the same with no ring (held-back loss on the word 0.702 at 274k, 0.756 at 940k). At 100 passes over a corpus this size, the added capacity goes to memory: a larger model is not short of room to copy, it has room to avoid copying.</p>
+<h3 id="predictions-by-row">Predictions, by row</h3>
+<p>Written in <code>configs/nano250k_wordfirst_ringtop_p100.py</code> before any run.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>predicted</th><th>got</th><th></th></tr></thead><tbody><tr><td>4 x 64: ringtop swaps within 10 of noring (odds 55%)</td><td>within 10</td><td>46.5 vs 39.5 (+7)</td><td>as predicted</td></tr><tr><td>4 x 64 ringtop, tier A right</td><td>30-45%</td><td>31/58 (53%)</td><td>missed: higher</td></tr><tr><td>4 x 128 noring vs 4 x 64 noring swaps</td><td>within spread + 10</td><td>42.5 vs 39.5</td><td>as predicted</td></tr><tr><td>4 x 128 ringtop, tier A right (odds 35%)</td><td>60%+</td><td>32/58 (55%)</td><td>missed</td></tr><tr><td>4 x 128 ringtop swaps under 2/3 of noring (odds 25%)</td><td>under 28</td><td>36.5 vs 42.5 (86%); all lines 76%</td><td>missed</td></tr><tr><td>never-seen under 10%</td><td>under 10%</td><td>0 of 92</td><td>as predicted</td></tr><tr><td>carry rises with size (odds 50%)</td><td>rises</td><td>27/86 both sizes</td><td>missed</td></tr><tr><td>blind: ringtop clean no fewer than noring - 3</td><td>each size</td><td>22 vs 22; 25 vs 22</td><td>as predicted</td></tr><tr><td>calls</td><td></td><td><em>the trade</em>: yes. <em>Width needs size</em>: no</td><td></td></tr></tbody></table></div>
+<p><strong>The calls.</strong> <em>The trade</em>: finding <a class="fref" href="/Corn-Jr-Public/finding/336.html">336</a>'s cost was the slots the ring took, not the ring — added on top it costs nothing on any read and lifts its own copy from 36% to 53% at tier A. <em>Width needs size</em>: no; tier A moved two points with four times the width and carry not at all.</p>
+<p><strong>The owner's question: is the model too small?</strong> Not for this data. The 4 x 128 model already holds the training set nearly verbatim; what it lacks is not room but a reason to learn the general move over the particular line. A larger model would pay only with a larger corpus — more exchanges, not more passes — which is the next variable this points at, and the one the text world had: finding <a class="fref" href="/Corn-Jr-Public/finding/330.html">330</a>'s 1M model trained on a world of ~250M distinct tokens for about 2 passes, where this corpus is 190k tokens read 100 times — over a thousand times less distinct text. The ring's own ladder says the same in small: tier A and B (4 and 2 uses a build) copy about half the time, tier C (1 use) about a fifth, never-seen never.</p>
+<p><strong>What the generator keeps.</strong> The ring stays; <em>on top</em> is how it should be read. The generator still builds it as a trade (<code>--ring-scale</code> fills existing slots); making the build add ring exchanges rather than swap them is a generator change the next arm would need, rather than <code>build_wordfirst_ringtop.py</code>'s splice of two builds.</p>
+<p><strong>What it does not say.</strong> One corpus draw a cell; my own blind labels; the swap count is a bound with 335's holes; the thing-line count is noisy at 221 lines. 100 passes was not varied: a larger model at fewer passes might memorise less (finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a> read passes at 274k only).</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li>Finding <a class="fref" href="/Corn-Jr-Public/finding/336.html">336</a>'s two builds; then <code>python scripts/build_wordfirst_ringtop.py</code> (writes <code>data/wordfirst/ringtop/</code> and <code>tokenizers/wordfirst_ringtop.json</code>) and <code>python scripts/prepare_mix.py --mix configs/mix_wordfirst_ringtop.py --tokenizer wordfirst_ringtop</code>.</li><li><code>python scripts/gpu.py run --name wordfirst_ringtop python -u data/run_wordfirst_ringtop.py</code> (six configs in turn).</li><li><code>python scripts/probe_wordfirst_ring.py decode --arms top --per-line</code> (the flag is this finding's own sample; the batched default since finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a> draws another); fill <code>evals/results/wordfirst_ringtop__blind_labels.txt</code> blind; <code>tally --arms top</code>.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/330.html"><span class="fn">330</span>Words widened 2.5 times: copying holds, thin words fail, name memory slips</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/333.html"><span class="fn">333</span>Read blind, a hundred passes is enough and three hundred adds nothing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/334.html"><span class="fn">334</span>A model four times larger copies the user&#39;s thing no better</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/335.html"><span class="fn">335</span>Advice made for each thing does not make him copy the thing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/336.html"><span class="fn">336</span>A ring of uncounted things makes him swap more, not copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/340.html"><span class="fn">340</span>Wider pools at the same words read the same</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/338.html"><span class="fn">338</span>A deck twice as wide lets the larger model pay</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/339.html"><span class="fn">339</span>Two in three counted thing swaps were not swaps</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/340.html"><span class="fn">340</span>Wider pools at the same words read the same</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/341.html"><span class="fn">341</span>Taking the likeliest word fixes a fifth of his wrong replies</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/343.html"><span class="fn">343</span>His data recites a third; his own part is the opening line</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/344.html"><span class="fn">344</span>At one size, each extra layer reads a little cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/346.html"><span class="fn">346</span>Practice on invented words lets him copy a few never-seen words</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/354.html"><span class="fn">354</span>Two slots are a table at ten and compose at thirty</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/337-an-added-ring-costs-nothing-and-a-larger-model-memorises-instead.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/336.html">336 · A ring of uncounted things makes him swap more, not copy</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/338.html">338 · A deck twice as wide lets the larger model pay</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/336.html">336</a> · <a href="/Corn-Jr-Public/finding/338.html">338</a></p>
+
+</div>
+</body>
+</html>

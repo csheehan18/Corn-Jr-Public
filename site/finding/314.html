@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>314 · Small talk said alone installs, and real chats reach 80 · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">314</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>Small talk said alone installs, and real chats reach 80</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/313.html">313</a> left small talk as 16 of the 59 real-chat misses. In the world, "it is so sunny today" and "I want a quiche for lunch" only ever rode as a tail after news ("... Also, it is so sunny today."). So said alone they got a news reaction: "It is really windy out." → "Yay, I love that.". Version 21 (<code>scripts/gen_textworld21.py</code>, owner "Small talk") adds small-talk remarks said on their own, about 145,000 turns in thirteen kinds, each with five replies: - <strong>Weather:</strong> sun or warm; rain; gray; cold or snow; wind. - <strong>Food you want, something you need.</strong> - <strong>A place you walked past.</strong> - <strong>Someone working on a thing with you, someone telling you about something.</strong> - <strong>A test next week, a ride you almost missed.</strong> - <strong>Someone's new pet</strong>, named with the world's made-up names.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: generator and three build passes (two replies shared with news openers, version 2's pet names, held objects in remarks), two runs of ~62-74 s on the 3080, decodes on CPU (~8 min). One instrument hole fixed: the chat probe re-encoded his replies as text, and "no" + "thing" decoded to "nothing", which the closed vocabulary cannot encode. It now carries his ids forward; version 20 re-decodes identically, 40 of 40 chats. Blind hand read of 216 small-talk replies, 400 chat replies, 192 yes/no, 280 no-news, 176 reactions, 320 greetings and 60 question points (~50 min). Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>Every remark still rides as a news tail about 11,600 times. That is the twin: the same words get a news reaction after news and a small-talk reply said alone. Every reply fits every remark of its kind: rain lines fit a drizzle and a downpour, cold lines fit freezing and snow. Remarks sit after a reply that asks nothing, from your greeting on, one to three in a row. A sixth of the answers to an open "How are you?" are a remark.</p>
+<p>Held out: the wording "It is so nice out.", the shape "I really want {x} for lunch.", and two person-by-kind cells. The build caught two slips before training:</p>
+<ul><li>Two replies were also news openers.</li><li>Pet names came from version 2's real-name list, which put 273 whole names in the vocabulary. They were swapped for the world's made-up names.</li></ul>
+<p>Two seeds, read blind by hand (pre-registration in <code>configs/nano1m_textworld21.py</code>). <strong>Small talk installs: 174 of 176 replies make sense on trained remarks, 32 of 40 on held ones. Real chats reach 80 and 80 of 100 (version 20: 70, 71), and small-talk slips fall from 16 to 0. Both small-talk chats run clean at both seeds.</strong> World chats score 99 and 99; the two misses are new — a held object named as the wrong thing ("You can always start the kite again." after the quilt). Nothing else regresses:</p>
+<ul><li>Yes/no: 142 of 144 trained, 42 of 48 held (version 20: 139, 35). The bare yes reads 8 of 8 (4).</li><li>No-news: 269 of 280.</li><li>Reactions: 176 of 176.</li><li>Greetings: 318 of 320.</li><li>Version 4: known 14/14, far 7 and 8.</li></ul>
+<p>Clean real chats are 3 and 4 of 10 (version 20: 4, 5). Predictions:</p>
+<ul><li>Right: trained, held, real-chat replies, small-talk slips, world chats, no-regression.</li><li>Wrong: clean chats 4-6 (3 at seed 1337).</li></ul>
+<p><strong>The question:</strong> with small talk said alone, each kind with its own reply, does he answer a remark instead of reacting to it as news, and does a real chat hold longer?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld15.py decode|tally --world 21 --tests smalltalk_tests --tag textworld21s</code>; <code>python scripts/probe_textworld_chats.py decode|tally --world 21</code>; version 20's yes/no, no-news, reaction, greeting and version 4 probes with <code>--world 21</code>. Replies, blind files, keys and labels are in <code>evals/results/textworld21s__*</code>, <code>textworld21c__*</code>, <code>textworld21y__*</code>, <code>textworld21n__*</code>, <code>textworld21r__*</code>, <code>textworld21g__*</code> and <code>textworld21__*</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>hand read (blind, both seeds)</th><th>v19</th><th>v20</th><th><strong>v21</strong></th></tr></thead><tbody><tr><td>small-talk prompts, trained / held</td><td>--</td><td>--</td><td><strong>174/176</strong>, 32/40</td></tr><tr><td>real chats: replies; clean</td><td>65, 59; 3, 2</td><td>70, 71; 4, 5</td><td><strong>80, 80</strong>; 3, 4</td></tr><tr><td>world chats: replies; clean</td><td>95, 96; 7, 8</td><td>100, 100; 10, 10</td><td>99, 99; 9, 9</td></tr><tr><td>yes/no prompts, trained / held</td><td>--</td><td>139/144, 35/48</td><td>142/144, 42/48</td></tr><tr><td>no-news prompts</td><td>271/280</td><td>266/280</td><td>269/280</td></tr><tr><td>reactions / greetings</td><td>173, 320</td><td>172, 318</td><td>176, 318</td></tr><tr><td>version 4: known / far</td><td>14, 8</td><td>14, 7-8</td><td>14, 7-8</td></tr></tbody></table></div>
+<p>Real-chat misses by kind, both seeds:</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>v19</th><th>v20</th><th>v21</th></tr></thead><tbody><tr><td>questions to him</td><td>20</td><td>20</td><td>18</td></tr><tr><td>small talk</td><td>16</td><td>16</td><td><strong>0</strong></td></tr><tr><td>short answers / bare yes</td><td>27</td><td>12</td><td>12 (bare yes 2)</td></tr><tr><td>answering him with new detail</td><td>8</td><td>6</td><td>5</td></tr><tr><td>mixed moods, mismatches</td><td>4</td><td>5</td><td>5</td></tr></tbody></table></div>
+<p>The held reads: "I really want a quiche for lunch." 8 of 8, your cousin telling you about something 8 of 8, a friend working on a thing with you 8 of 8. "It is so nice out." is 8 of 16. It drew a shopping line, "Got it.", "Aw, you are welcome!", and three times the wind line "Wow, be careful out there." after the lead "Wow,".</p>
+<p>His replies, seed blind. In the small-talk chat: "It is so sunny today." → "Lucky you! Soak it up."; "It is raining a little." → "Rainy days are good for tea."; "The sky is so gray today." → "Aw, gray days are tough."; "I need a new thermos." → "Ooh, shopping! Have fun."; "Okay, I have to go." → "Bye for now!". After news: "Pretty good! I went to the beach today and loved it." / ... / "Yes, it was so warm out." → "Ooh, that sounds lovely.". "My neighbor has a puppy named Tobolu." → "I want to meet Tobolu!".</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The twin worked again: where a remark stands decides what it is.</strong> The same words ride after news 11,600 times and alone 12,000 times, with different replies, and he tells them apart. That covers a remark after news, alone, after your greeting, and in a run of eight. Reactions to news with a weather tail did not start answering the tail (176 of 176), which was the pre-registered risk.</p>
+<p><strong>A held wording fails where its words lean on another kind.</strong> "Nice out" is a new weather wording made of known words. Half its replies were right; the rest followed the nearest surface: "Wow," leads the wind remark as often as any other, "nice" is in a dozen of his lines, and "out" ends the wind remark. The cue the reply must follow, good weather, sits in a word ("nice") whose other uses are not about weather. Rule 13 again: the trained remarks named the weather with a word only weather uses.</p>
+<p><strong>What is left in real chat is mostly questions to him, and he is already reaching for an answer.</strong> Asked "What are you up to?", he said "Nothing much going on." That line is only ever yours in training, your answer to "How are you?" (2,365 times), never his. After a bare yes he once said "So, it is so sunny today.", a remark that is also only yours. With no lines of his own for being asked, he borrows yours. The next section gives him his own: questions about him, answered in his voice.</p>
+<p><strong>What it does not say.</strong> One corpus draw, one reader, chat scripts written before version 19. Clean chats moved down by one at each seed, inside the spread a fixed script allows: one early slip makes later lines mismatch.</p>
+<p><strong>Later:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/315.html">315</a> built questions about him (about-him slips 18 -&gt; 0, real chats 90 and 89), and found the <code>name:</code> header broke his copying.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/313.html"><span class="fn">313</span>A yes or no reads his question, and world chats run clean</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/315.html"><span class="fn">315</span>Questions about him install, but the name header breaks his copying</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/313.html"><span class="fn">313</span>A yes or no reads his question, and world chats run clean</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/315.html"><span class="fn">315</span>Questions about him install, but the name header breaks his copying</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/314-small-talk-said-alone-installs-and-real-chats-reach-80.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/313.html">313 · A yes or no reads his question, and world chats run clean</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/315.html">315 · Questions about him install, but the name header breaks his copying</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/313.html">313</a> · <a href="/Corn-Jr-Public/finding/315.html">315</a></p>
+
+</div>
+</body>
+</html>

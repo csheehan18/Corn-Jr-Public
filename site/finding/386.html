@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>386 · Counting words reads moods as well as he does · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">386</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 9 December 2026</p>
+    <h1>Counting words reads moods as well as he does</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/385.html">385</a> left two explanations for why the small chat friend reads a stranger's mood no better however his deck is widened: the deck lacks the words a stranger's mood is read from, or the words are there and he does not use them. <strong>Neither.</strong> A reader that only counts words (naive Bayes, no order, no model), trained on his own deck, reads glad against bad about as well as he does: on strangers' lines 66.7 against his 68.8 (voice2 deck; him among his signed picks), 68.3 against 68.2 (wide2 deck), and on his own held-out situations 68.5 against 75.4. A word-counter trained on 220 natural lines does only 3 points better than the deck-trained one (69.9 on O; 72.7 leaving a writer out). The words are there — the deck holds 87.6% of a stranger line's words, and only 3 of the reader's 130 misses are lines with no word the deck signs. <strong>What goes wrong is what the deck teaches about its words:</strong> in the deck a word lives in one kind of row, so it carries that row's mood wherever a stranger uses it — "about" signs bad at -9.3 over 12,432 uses, "there" glad at +8.0, "tomorrow" glad at +5.5, "late" bad at -9.8, and 42 function words of a fixed list of 149 carry a weight of 2 or more. He behaves like the word-counter: where both sign a line, they agree on 187 of 229. A second factor is how often he signs at all: about half the stranger lines on voice2, which finding <a class="fref" href="/Corn-Jr-Public/finding/385.html">385</a>'s arm B raised without making the sign more often right. The line-start pieces cost nothing here (words - pieces +0.2). All seven guesses were wrong. Nothing was trained; CPU only.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-09, asked 14:28, read committed about 14:45 — about 17 min to the read, CPU only, no card time; the write-up after.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="what-was-run">What was run</h3>
+<ul><li><strong>The reader</strong> (<code>wordcount</code> in <code>scripts/probe_wordfirst_voice.py</code>, pre-registered in <code>WORDCOUNT_DOC</code>, commit 55c247b4, before any test line was scored). Multinomial naive Bayes, add-one. Trained on every row's typed person line over all 25 passes of a deck (a line emitted k times weighs k); label from the row's kind: glad -&gt; G, sorry and sorry_other -&gt; B, mixed -&gt; M, every other kind -&gt; O; 13,750 talk rows with no kind (thanks, how_ask) left out. Two feature sets: <strong>words</strong> (lower-cased, position-blind) and <strong>pieces</strong> (his tokenizer's ids for the line as he is fed it). The <strong>sign</strong> of a line is G or B by the two-class score.</li><li><strong>Him:</strong> the committed arm caches (finding <a class="fref" href="/Corn-Jr-Public/finding/385.html">385</a>), three seeds an arm, each pick mapped by <code>CmpIndex</code> to glad side / sorry side / mixed / admission / other. A pick <strong>has a sign</strong> when it is glad side or sorry side.</li><li><strong>Measure:</strong> balanced right sign = the mean of (bad lines given B) and (good lines given G).</li><li><strong>Sets:</strong> wheld (300 held frames of arm B's own situations: glad 100, sorry 100, sorry_other 100); N + O lines both taggers tag bad (225) or good (123). <strong>Ceiling</strong>, an instrument only: the same reader trained on natural lines (set N, five writers, each left out in turn; and trained on N, tested on O). Nothing of it is written into any deck.</li><li><strong>Ruler first</strong> (<code>evals/results/wordfirst_wordcount__ruler.txt</code>): 5% of each deck's distinct lines held out of its own training, balanced right sign 99.3 (voice2 deck, words and pieces) and 94.6 / 94.5 (wide2 deck). PASS, bar 90.</li><li>Result: <code>evals/results/wordfirst_wordcount__read.txt</code> (commits 553d606e, a0193ac5).</li></ul>
+<h3 id="the-answer-the-counter-and-he-read-alike">The answer: the counter and he read alike</h3>
+<p>Balanced right sign (bad -&gt; B / good -&gt; G recalls):</p>
+<div class="tablewrap"><table><thead><tr><th>set</th><th>reader, words</th><th>reader, pieces</th><th>him, signed picks (seeds 1 / 2 / 3)</th><th>him, all picks</th></tr></thead><tbody><tr><td>wheld, wide2 deck / wide2 arm</td><td>68.5 (88.0 / 49.0)</td><td>69.0</td><td>78.6 / 68.8 / 78.7 (mean 75.4)</td><td>61.0 / 55.5 / 62.2</td></tr><tr><td>N + O, voice2 deck / voice2 arm</td><td>66.7 (52.9 / 80.5)</td><td>66.5</td><td>68.2 / 68.8 / 69.5 (mean 68.8)</td><td>38.3 / 35.0 / 32.8</td></tr><tr><td>N + O, wide2 deck / wide2 arm</td><td>68.3 (76.4 / 60.2)</td><td>70.3</td><td>69.1 / 66.6 / 69.0 (mean 68.2)</td><td>46.2 / 42.5 / 43.3</td></tr><tr><td>ceiling: natural lines, N leave-one-writer-out</td><td>72.7 (80.3 / 65.1)</td><td>--</td><td>--</td><td>--</td></tr><tr><td>ceiling C: trained on N, tested on O</td><td>69.9 (77.3 / 62.5)</td><td>--</td><td>--</td><td>--</td></tr></tbody></table></div>
+<p>On O alone, the voice2-deck reader reads 68.6, against C's 69.9. On wheld, arms that never saw the family sit at 53.7-60.6 among signed picks (voice2 and wide1).</p>
+<p><strong>The registered calls, as the rule gave them:</strong></p>
+<ul><li>In-world: R 68.5, H 75.4, R - H -6.9 -&gt; <strong>"he reads about as well as counting words can"</strong>.</li><li>Strangers: C 69.9, D 66.7, H 68.8; C - D +3.2 -&gt; <strong>mixed</strong>; table (5) says which way (below: the words are there, their signs are wrong).</li><li>Line-start and spelling: words - pieces +0.2 -&gt; under the 8-point bar.</li></ul>
+<h3 id="the-words-are-there">The words are there</h3>
+<div class="tablewrap"><table><thead><tr><th>deck</th><th>a line's words the deck holds</th><th>held at 190+ uses</th><th>lines with no signed word (of 348)</th></tr></thead><tbody><tr><td>voice2_p25</td><td>87.6%</td><td>86.1%</td><td>12</td></tr><tr><td>wide2_p25</td><td>92.2%</td><td>90.9%</td><td>21</td></tr></tbody></table></div>
+<p>A signed word has 50+ uses and a log-odds (G against B) of at least 1 in size. Of the reader's 130 misses on the voice2 deck, 3 are lines with no signed word.</p>
+<h3 id="what-the-misses-are-the-deck-s-own-lessons-about-its-words">What the misses are: the deck's own lessons about its words</h3>
+<p>The reader's misses on N + O (words):</p>
+<div class="tablewrap"><table><thead><tr><th>deck</th><th>misses</th><th>signed words split</th><th>signed words point the wrong way</th><th>no signed word</th><th>signed right, outweighed</th></tr></thead><tbody><tr><td>voice2_p25</td><td>130</td><td>78</td><td>46</td><td>3</td><td>3</td></tr><tr><td>wide2_p25</td><td>102</td><td>51</td><td>41</td><td>10</td><td>0</td></tr></tbody></table></div>
+<p>The deck's own weights (table 7 and 7b of the read file; deck words, not test lines). Of the words with 190+ uses:</p>
+<div class="tablewrap"><table><thead><tr><th>deck</th><th>words with 190+ uses</th><th>at log-odds of 2 or more in size</th><th>of those, function words (list of 149)</th></tr></thead><tbody><tr><td>voice2_p25</td><td>1,699</td><td>580</td><td>42</td></tr><tr><td>wide2_p25</td><td>2,087</td><td>739</td><td>21</td></tr></tbody></table></div>
+<p>Function words that sign, voice2 deck (weight, uses): about -9.3 (12,432), around -7.1 (1,781), that -6.7 (1,665), why -5.8 (6,924), no -3.8 (10,572), again -2.2 (32,830); some +2.2 (48,891), will +2.8 (18,296), already +3.4 (20,716), tomorrow +5.5 (20,226), you +6.8 (100,972), what +7.1 (6,125), myself +7.8 (4,859), there +8.0 (17,906). Content words with one sense and one sign, from the strongest 40 of each side: late -9.8, forgot -11.2, sick -9.5 (voice2, B); finally +8.0, took +7.3, tried +7.3 (voice2, G); fed +7.6 and finally +8.7 (wide2, G).</p>
+<p><strong>The reading:</strong> in the deck a word lives in one kind of row, so it carries that row's mood wherever a stranger uses it. A stranger who writes "about", "there" or "late" in a sense the deck never used gets the deck's sign for it. The wide2 deck halves the function words that sign (42 -&gt; 21) but adds new one-row words of its own.</p>
+<h3 id="he-behaves-like-the-word-counter">He behaves like the word-counter</h3>
+<p>Reader (words) against him, by majority of his three seeds, signed picks only:</p>
+<div class="tablewrap"><table><thead><tr><th>deck / arm</th><th>both right</th><th>both wrong</th><th>reader right, him wrong</th><th>him right, reader wrong</th><th>no signed pick</th><th>seeds tie</th></tr></thead><tbody><tr><td>voice2</td><td>123</td><td>64</td><td>19</td><td>23</td><td>108</td><td>11</td></tr><tr><td>wide2</td><td>153</td><td>39</td><td>40</td><td>42</td><td>40</td><td>34</td></tr></tbody></table></div>
+<p>On voice2 they agree on 187 of the 229 lines where both sign. A hand read (the coordinator's, probe only — not on disk): of 22 random stranger lines the reader got 17 right, about 5 of them on a word that should not decide; and his replies follow the same word — a line about a husband being late gets the deck's running-late reply, and a line saying the writer is fed up gets a reply about feeding.</p>
+<h3 id="the-second-factor-how-often-he-signs">The second factor: how often he signs</h3>
+<p>He gives a signed pick on about half the stranger lines on voice2 and on about two thirds on wide2 (of 348):</p>
+<div class="tablewrap"><table><thead><tr><th>arm</th><th>seed 1</th><th>seed 2</th><th>seed 3</th></tr></thead><tbody><tr><td>voice2</td><td>183</td><td>161</td><td>150</td></tr><tr><td>wide2</td><td>233</td><td>219</td><td>218</td></tr></tbody></table></div>
+<p>So right sign over all picks is 32.8-38.3% on voice2 and 42.5-46.2% on wide2, while right among signed picks is the same 66.6-69.5% in both. <strong>Finding <a class="fref" href="/Corn-Jr-Public/finding/385.html">385</a>'s arm B raised how often he signs, not how often the sign is right.</strong></p>
+<h3 id="the-line-start-pieces-do-not-cost-mood-reading">The line-start pieces do not cost mood reading</h3>
+<p>Words against pieces: +0.2 on the voice2 deck, -2.0 on the wide2 deck (pieces lead); on wheld -0.5 (pieces lead). This says nothing about admissions caused by spelt words, which a reader with no admission cannot see.</p>
+<h3 id="what-it-gives-the-next-deck">What it gives the next deck</h3>
+<ul><li><strong>An instrument.</strong> The deck-trained word-counter tracked him within about 2 points on strangers on both decks (66.7 against 68.8; 68.3 against 68.2), on the CPU in under a minute from a cached deck, with no training run. It is a proxy checked at two decks on one measure, and in-world he is 7 points above it.</li><li><strong>A design rule it points at, a reading not yet tested:</strong> a word that is not a mood word should sit level across moods, and a mood word should live in more than one kind of row.</li></ul>
+<h3 id="guesses-against-outcomes-registered-in-wordcount-doc">Guesses against outcomes (registered in <code>WORDCOUNT_DOC</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>guess</th><th>odds</th><th>outcome</th></tr></thead><tbody><tr><td>G1 reader on wheld &gt;= 80</td><td>70%</td><td>wrong (68.5)</td></tr><tr><td>G2 reader beats him on wheld by 15+</td><td>50%</td><td>wrong (-6.9)</td></tr><tr><td>G3 reader (voice2 deck) on N + O &lt;= 65</td><td>60%</td><td>wrong (66.7)</td></tr><tr><td>G4 wide2 deck's reader 5+ above voice2 deck's on N + O</td><td>50%</td><td>wrong (+1.6)</td></tr><tr><td>G5 ceiling &gt;= D + 10</td><td>55%</td><td>wrong (+3.2)</td></tr><tr><td>G6 words - pieces &gt;= 8 on N + O</td><td>35%</td><td>wrong (+0.2)</td></tr><tr><td>G7 "no signed word" the largest group of misses</td><td>45%</td><td>wrong (3 of 130)</td></tr></tbody></table></div>
+<p>0 of 7. The model behind them assumed the deck's lines carry mood in mood words; they carry it in whichever words a kind of row happens to use.</p>
+<h3 id="what-it-does-not-show">What it does not show</h3>
+<ul><li><strong>Signed picks are self-selected.</strong> He chooses which lines to answer with a glad or sorry pick (150-233 of 348); the reader signs every line. His "among signed picks" rate is on a subset he picked.</li><li><strong>The ruler is easy:</strong> held-out deck lines share frames with training lines, so it proves the plumbing, not reading.</li><li><strong>The ceiling is a floor on what words can carry</strong>, not a ceiling: it rests on 220 lines (N) and 128 (O).</li><li>Only the lines both taggers agree are bad or good — the easy end; mixed and flat lines are not scored.</li><li>Naive Bayes on single words: no pairs, no order, so "not good" is two signs added.</li><li><code>CmpIndex</code> families are a map, checked at 99.5% on deck rows, not on his picks. Until a later commit its family vote broke ties in hash order, so wide2 picks moved by up to 2 points between runs; the numbers here are from the fixed, deterministic run (<code>cmp_fam_of</code> iterates its cells sorted).</li><li>Nothing was trained; the design rule above is untested.</li></ul>
+<h3 id="reproduce">Reproduce</h3>
+<p>python scripts/probe_wordfirst_voice.py wordcount --ruler   # the ruler alone, before any test line python scripts/probe_wordfirst_voice.py wordcount           # the read, about 30 s from cached decks</p>
+<p>Files (committed): <code>evals/results/wordfirst_wordcount__ruler.txt</code>, <code>evals/results/wordfirst_wordcount__read.txt</code>; <code>scripts/probe_wordfirst_voice.py</code> (<code>WORDCOUNT_DOC</code>, <code>wordcount</code>, <code>WC_FUNCTION</code>); finding <a class="fref" href="/Corn-Jr-Public/finding/385.html">385</a>'s arm caches and the line tags <code>evals/results/wordfirst_compose__lines_tags_one.txt</code> / <code>_two.txt</code>.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/385.html"><span class="fn">385</span>Wider lines and more moods end giving up, not misreading</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/387.html"><span class="fn">387</span>Level parts: he answers far more strangers and composes a little</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/386-counting-words-reads-moods-as-well-as-he-does.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/385.html">385 · Wider lines and more moods end giving up, not misreading</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/387.html">387 · Level parts: he answers far more strangers and composes a little</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/385.html">385</a> · <a href="/Corn-Jr-Public/finding/387.html">387</a></p>
+
+</div>
+</body>
+</html>

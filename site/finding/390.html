@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390 · Reading first: he follows his read, and events are the weak step · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">390</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 10 December 2026</p>
+    <h1>Reading first: he follows his read, and events are the weak step</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/389.html">389</a>'s two-slot deck with one change: every reply is preceded by a read on <code>&lt;|obs|&gt;</code>. A line with an operator reads in two steps, the event's own mood, the operator, then the mood of the whole ("bad, did not, good"); a line without one reads just its mood, and a line with no mood reads "plain". Trained 44,815 iterations, three seeds, against 389's slots/1-3 at the same length (the reads cost 17% more tokens, so about 15% fewer passes).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-10, go-ahead about 09:35, registered 10:00, scores and the hand read about 10:32 — about an hour (estimate given: about 2.5 h): building reads on top of the finished deck instead of inside the generator removed the rebuild; 1,452 s of card time (through the lock, uncontended), 260 s of CPU decodes in three processes, scoring and the write-up.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>The rows:</p>
+<ul><li><strong>R1 fails.</strong> Held operator forms (H2) read 82.2 against slots' 82.5 and a bar of 86.</li><li><strong>R2 fails.</strong> Set Q right among signed picks reads 71.9 against 71.3 and a bar of 75.</li><li><strong>R3 holds, and more than holds.</strong> His reply takes his read's side on <strong>99.9%</strong> of 1,031 signed replies. <strong>169 of his 170 wrong-side replies come after a wrong read.</strong></li><li><strong>R4 holds.</strong> H1 signed 95.0 (slots 92.8); giving up on set Q 16.9 (20.1); never-trained pairs 21.4% of two-slot replies (23.1).</li></ul>
+<p>So the read is the decision, now written down where it can be scored, and its columns name the step that fails. On H2's operator lines:</p>
+<ul><li><strong>he names the operator right 93.9% of the time;</strong></li><li><strong>when he has the event and the operator right, he combines them right 95% of the time</strong> (226 of 238);</li><li><strong>the event's own mood is right only 80.1%.</strong></li></ul>
+<p>On stranger lines it is plainer still. His read gets the mood of only 51.5% of the agreed-mood lines. A quarter of the bad-news lines are read "plain", no mood at all, and those are the "Not sure what to make of that" replies. The rest are unfamiliar events read as good ("Boiler packed in", "Neighbor backed into our mailbox and just drove off"). The registered call is "he reads no better when he writes it": the columns put the failure in knowing which events are good or bad, not in operators or in combining. Nothing is adopted.</p>
+<p>Registered before any read run trained or any read row was scored: <code>READ_DOC</code> in <code>scripts/probe_wordfirst_voice.py</code> (commit 5e4f7bc3), with <code>scripts/wfgen/reads.py</code> (the reads, added to a built deck and checked byte for byte) and <code>best_of(reads=True)</code> in <code>scripts/wordfirst_talk.py</code>. Configs <code>configs/nano1m_wordfirst_partsread_8x128*.py</code>. Files: <code>evals/results/wordfirst_read__reads.txt</code> (<code>reads-score</code>) and <code>evals/results/wordfirst_read__score.txt</code> (387's <code>parts-score --slots</code>).</p>
+<h3 id="why">Why</h3>
+<p>Finding <a class="fref" href="/Corn-Jr-Public/finding/389.html">389</a> found that half the misses among his never-trained replies were the wrong side. The side was decided inside one opaque reply, so nobody could see whether a miss came from the event, from the operator or from joining them. Two lines of work support writing the middle step out:</p>
+<ul><li>Nye et al. 2021 found that scratchpads, written-out middle steps, make small transformers generalise further than the answer alone.</li><li>Socher et al. 2013 found that labelling inner phrases as well as whole sentences teaches how "not" turns a mood.</li></ul>
+<p>The read takes from both. It is also an instrument, and one this line of work never had: it can be scored apart from the reply.</p>
+<h3 id="the-registered-rows-three-seed-means-replies-read-with-slots">The registered rows (three-seed means; replies read with <code>--slots</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>measure</th><th>read</th><th>slots (389)</th><th>bar</th><th>odds</th><th>read</th></tr></thead><tbody><tr><td>R1</td><td>H2 right side, all picks</td><td>82.2 (spread 10.1)</td><td>82.5</td><td>86+</td><td>40%</td><td>fails</td></tr><tr><td>R2</td><td>set Q right, signed picks</td><td>71.9 (69.5 / 71.2 / 75.1)</td><td>71.3</td><td>75+</td><td>35%</td><td>fails</td></tr><tr><td>R3</td><td>reply takes his read's side</td><td>99.9% of 1,031</td><td>--</td><td>90%+</td><td>70%</td><td>holds</td></tr><tr><td>R4</td><td>H1 signed / Q giving up / never-trained pairs</td><td>95.0 / 16.9 / 21.4%</td><td>92.8 / 20.1 / 23.1%</td><td>88+ / 25- / 15+</td><td>60%</td><td>holds</td></tr></tbody></table></div>
+<p>Beside them: H2 right kind 64.3 (slots 67.7); by heart over N + O 31.9 (25.1); recited on pheld 74.1 (69.5).</p>
+<h3 id="the-read-s-columns-reads-score-pooled-over-three-seeds">The read's columns (<code>reads-score</code>, pooled over three seeds)</h3>
+<div class="tablewrap"><table><thead><tr><th>where</th><th>measure</th><th>read</th></tr></thead><tbody><tr><td>H1 (held lines of trained forms)</td><td>whole mood right</td><td>91.3%</td></tr><tr><td>H2 operator lines</td><td>read in two steps</td><td>93.9% of 297</td></tr><tr><td>H2 operator lines</td><td>event's own mood right</td><td>80.1%</td></tr><tr><td>H2 operator lines</td><td>operator named right</td><td>93.9%</td></tr><tr><td>H2 operator lines</td><td>whole right</td><td>82.5%</td></tr><tr><td>set Q agreed-mood lines</td><td>read's mood right</td><td>51.5% of 480</td></tr><tr><td>every wrong-side reply</td><td>read was wrong</td><td>169 of 170</td></tr></tbody></table></div>
+<p>On H2's two-step reads (279 over three seeds), cross-tabbed:</p>
+<ul><li>226 have every step right;</li><li>28 have the event wrong, so the whole comes out wrong;</li><li>13 have the event wrong and the whole right anyway;</li><li>12 have the event right and the whole wrong.</li></ul>
+<p>254 are consistent with their own steps and 25 are not, so the whole is mostly, not wholly, computed from the steps.</p>
+<p>On set Q (read/1, 160 agreed-mood lines), the read against the readers' mood:</p>
+<div class="tablewrap"><table><thead><tr><th>readers' mood</th><th>read good</th><th>read bad</th><th>read plain</th></tr></thead><tbody><tr><td>sorry (108)</td><td>31</td><td>47</td><td>30</td></tr><tr><td>glad (52)</td><td>32</td><td>9</td><td>11</td></tr></tbody></table></div>
+<p>Only 15 of 179 set Q lines get a two-step read.</p>
+<h3 id="read-by-hand-set-q-misses-read-1">Read by hand (set Q misses, read/1)</h3>
+<ul><li><strong>"plain" is "I don't know this event".</strong> Every "plain" read in the sample led to an admission: "Spent all morning hunting for my reading glasses." -&gt; plain -&gt; "Not sure what to make of that. Can you explain a bit more?" The same happens for "Feeling like a total fraud in my stats class.", "Not a single tip at work today." and "So homesick tonight it is kind of embarrassing."</li><li><strong>Unfamiliar bad events read as good.</strong> "My cousin is getting divorced and nobody saw it coming." -&gt; good -&gt; "That's great to hear"; "Neighbor backed into our mailbox and just drove off." -&gt; good.</li><li><strong>The operator is applied right to a wrong event.</strong> "The parcel did not come, again." -&gt; "bad, did not, good": he takes a parcel coming to be bad, then flips it correctly. "No one at choir noticed my new haircut." -&gt; "bad, no one, good" fails the same way.</li></ul>
+<h3 id="what-limits-it">What limits it</h3>
+<ul><li><strong>The reads train on fewer passes</strong> (about 15% fewer in the same steps), so R1 and R2 are read against a control that saw its deck more often. An arm matched for passes would answer whether that cost the gain.</li><li><strong>The read labels are the deck's own kinds.</strong> Where the deck calls a line "ack" or "plan", the read says "plain", and 2,758 line-and-reply pairs carry two labels. A read can only be as right as the deck's idea of the line.</li><li><strong>"Event's own mood" on H2 is scored against the plain form's side</strong>, or, for the 42 events with no plain form, the operator's usual direction. A few gold labels may be wrong in that way.</li><li><strong>One CPU draw</strong>, as registered; finding <a class="fref" href="/Corn-Jr-Public/finding/388.html">388</a> measured about 2 points of draw noise on H2.</li></ul>
+<h3 id="what-it-says">What it says</h3>
+<p>Writing the read out did not make him read better, but it showed what his reading is made of. He follows his read almost perfectly, so every wrong-side reply is a misread and never a slip at the reply. The operator machinery works: he recognises the operator and applies it right almost every time he has the event right. What fails is knowing whether an event is good or bad in the first place. That is strongest on strangers' events, which he reads as "plain" or guesses. That is a question of how many events the deck carries and how varied they are, not of structure. The read stays useful as an instrument: a deck that teaches more events can be scored on the event column directly.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/388.html"><span class="fn">388</span>Five times the steps: the operator flip arrives late</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/389.html"><span class="fn">389</span>Two-part replies: he builds new pairs, but they land less</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <p class="aside">No later finding yet.</p>
+      </div>
+    </div>
+    <p class="body source">docs/findings/390-reading-first-he-follows-his-read-and-events-are-the-weak-step.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/389.html">389 · Two-part replies: he builds new pairs, but they land less</a></div>
+  <div class="r"></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/389.html">389</a></p>
+
+</div>
+</body>
+</html>

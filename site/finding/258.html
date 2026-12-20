@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>258 · Ten times the text lets a head lift the counted net · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">258</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 20 November 2026</p>
+    <h1>Ten times the text lets a head lift the counted net</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>'s attention test failed because its head was starved. The same two heads — a small causal transformer choosing from the 400M counted net's 64 best words (C) and the same transformer predicting from all 20,168 words (B) — trained on 1x, 4x and 10x finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>'s 8,192 chat windows under one stopping rule, read on the same 10,000 held-out chat places: the net alone (A) <strong>0.493</strong>; C <strong>0.488 / 0.507 / 0.524</strong>; B <strong>0.306 / 0.423 / 0.464</strong>. <strong>Row S holds</strong>: C over A at 10x by +3.2 points, paired 853 : 536, p 2e-17 (predicted +1 to +3). <strong>Row D grows</strong>: C - A goes -0.5 (p 0.13), +1.4 (p 2e-05), +3.2 — +3.7 from 1x to 10x. <strong>Row W</strong>: no size of B reaches C at 1x (0.488) by 10x, so the net is worth more than ten times this text to this head — but B gains 15.8 points from 1x to 10x where C gains 3.6, and B's curve is the steeper. Every head now peaks later with more text (C at step 500, 2,500, 12,250; B at 1,250, 8,250, 16,750): the starvation finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a> named was real. The 260M trained on the same text reads 0.644 (finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>): C at 10x is 12 points under it. Read by hand, C at 10x answers about half of ten openers ("can you tell me a joke" -&gt; "why did the chicken cross the road"; "i'm nervous about my exam tomorrow" -&gt; "why what's wrong"; "i finally finished my project at work" -&gt; "that's fantastic i knew you could do it") against two at 1x; B at 10x writes short, grammatical, vague lines ("i think", "i don't know").</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-20, 15:01 to 16:10, <strong>pre-registered</strong> in <code>scripts/booknet/head.py</code>'s docstring (committed fe5fb56, before any larger head was trained). Card under the lock, 4,123 s in all, from the run's print: shortlists for 9,437,184 new positions 2,154 s; B 122 s, 315 s, 574 s and C 45 s, 80 s, 252 s at 1x, 4x, 10x; the replies with the net reloaded, the rest.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-20, on finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>'s failure: "So if it's starved of data that's easy to fix how long do you think it would take for it to be better?", then "Yes build these"). Finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>: C 0.492 against the net's 0.493, both heads at their best on the stopping windows at their first reads.</p>
+<h3 id="the-instruments">The instruments</h3>
+<p>scripts/booknet/head.py --stage scale   windows, shortlists in pieces, six heads, the test, the replies</p>
+<p>The windows rule is finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>'s with more draws: the first 8,704 windows and the 512 stopping windows are finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>'s, checked equal. The shortlists are <code>Book.shortlists_fast</code>, checked identical to the slow path at finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>. Each head: AdamW 1e-3, 64 windows a step, bf16, compiled, data on the card, read on the stopping windows every 250 steps, stopped 2,000 steps after its best read or at 30,000 (none reached it), kept at its best read. B at 1x reads 0.306 here against finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>'s 0.303, and C 0.488 against 0.492 (other training rule). None of this is a guard (rule 28): the numbers are bounds.</p>
+<h3 id="the-reads">The reads</h3>
+<p>held-out chat (val_chat.bin, eleven non-touching blocks), 10,000 places, next word right 1x        4x        10x A  the net alone      0.493     0.493     0.493 B  the head alone     0.306     0.423     0.464 C  net and head       0.488     0.507     0.524 C - A                 -0.5      +1.4      +3.2 paired              489:538   629:485   853:536 best step, B / C      1250/500  8250/2500 16750/12250 corn_jr_260m_v4 (finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>)                     0.644</p>
+<p>against the pre-registration S  C over A at 10x by 2.0 with a sign test       holds   +3.2, p 2e-17 (predicted +1 to +3) D  C - A grows by 1.0 or more, 1x to 10x         grows   +3.7 (predicted 0 / +0.5 to +1.5 / +1 to +3) W  the size at which B reaches C at 1x            none up to 10x (predicted the same) B by size                                         0.306 / 0.423 / 0.464 (predicted 0.30 / 0.36 / 0.42) R  C at 10x answers three or four of ten          about five of ten</p>
+<h3 id="the-replies-at-10x-read-by-hand">The replies at 10x, read by hand</h3>
+<blockquote><p>hey how's it going           C  not too bad i've been keeping busy do you like music            C  yeah i love music i play the guitar and sing i finally finished my project at work</p></blockquote>
+<p>C  that's fantastic i knew you could do it</p>
+<blockquote><p>can you tell me a joke       C  why did the chicken cross the road i'm nervous about my exam tomorrow</p></blockquote>
+<p>C  why what's wrong</p>
+<blockquote><p>what should i make for dinner tonight</p></blockquote>
+<p>C  yeah i've been keeping up with my exercises and eating healthy foods</p>
+<blockquote><p>my dog has been sick all week</p></blockquote>
+<p>C  i know son i miss her too</p>
+<blockquote><p>i can't sleep any ideas      C  well i think we need to focus on marketing our product better ... it's raining again today     C  i'm glad to hear that dear it's important to get a good night's sleep</p></blockquote>
+<p>C ends every reply with the turn marker. Five of ten answer the opener, two more touch its subject (food, sleep) without answering, three do not; at 1x two of ten answered (finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>). B at 10x: "the way", "i think" (twice), "i don't know", "well the moon", and one on its subject ("the water is so loud and there are so many people"); grammatical, mostly empty. The 260M answered seven of ten (finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>).</p>
+<h3 id="what-it-licenses">What it licenses</h3>
+<ul><li><strong>Finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>'s failure was starvation.</strong> With ten times the text the head both peaks later and lifts the net, and the lift grows with text.</li><li><strong>The net is worth more than ten times this text to a small head.</strong> B at 10x is under C at 1x. But B is climbing faster: +15.8 against +3.6. Extrapolated — not measured — B passes A somewhere past 10x and may catch C after, so the net is a large head start whose value at larger scale is not settled by this read.</li><li><strong>The listening began to come.</strong> About half the replies answer the opener at 10x, from two of ten.</li><li><strong>The 260M is still far ahead on chat</strong>, 12 points.</li></ul>
+<p><strong>What it does not settle.</strong> Any size past 10x; where B and C cross, if they do. A head that can overrule the net's list or see its score differently. The 1.2B net as the memory. Larger heads. Multi-turn conversation. Replies from ten openers are a hand read, not a measure.</p>
+<p><strong>Corrected by finding <a class="fref" href="/Corn-Jr-Public/finding/263.html">263</a> (2026-11-20).</strong> The held-out chat here (<code>val_chat.bin</code>) is inside the training stream: every held-out conversation sits about six times in the training text, and 0.987 of held-out places have a copy inside the 30x head-training windows. The numbers above are reads of seen text. On 250 freshly written exchanges the net alone reads 0.229, C 0.253, the mix of finding <a class="fref" href="/Corn-Jr-Public/finding/262.html">262</a> 0.269 and the 260M 0.360; C still leads the net alone and an equal head alone, at about half the size read here.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/257.html"><span class="fn">257</span>A small attention head adds nothing to the counted net on chat</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/262.html"><span class="fn">262</span>Mixing the two heads lifts chat to 0.575</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/263.html"><span class="fn">263</span>Held-out chat was training text; fresh chat reads the mix at 0.269</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/259.html"><span class="fn">259</span>At thirty times the text the counted net still carries the head</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/262.html"><span class="fn">262</span>Mixing the two heads lifts chat to 0.575</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/263.html"><span class="fn">263</span>Held-out chat was training text; fresh chat reads the mix at 0.269</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/265.html"><span class="fn">265</span>Book and head barely read the message; their training chat was recited</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/258-with-ten-times-the-chat-text-the-head-over-the-counted-nets-shortlist-reads-0-524-against-the-nets-0-493-and-the-head-alone-0-464.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/257.html">257 · A small attention head adds nothing to the counted net on chat</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/259.html">259 · At thirty times the text the counted net still carries the head</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/257.html">257</a> · <a href="/Corn-Jr-Public/finding/259.html">259</a></p>
+
+</div>
+</body>
+</html>

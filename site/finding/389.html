@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>389 · Two-part replies: he builds new pairs, but they land less · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">389</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 10 December 2026</p>
+    <h1>Two-part replies: he builds new pairs, but they land less</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/387.html">387</a>'s parts deck with one change: every family reply is "reaction, question", drawn from 27,735 pairs over 20 kinds. A quarter of the pairs never train, and each finished reply appears at most once a pass (its most used reply 46 times in the build against 250). Trained 44,815 iterations, three seeds, against finding <a class="fref" href="/Corn-Jr-Public/finding/388.html">388</a>'s long/1-3 at the same length. Results: - <strong>He composes.</strong> Among his two-slot replies to pheld + Q, <strong>23.1%</strong> are pairs he never trained on (208 of 899; 20.9 / 25.9 / 22.7 by seed). That is close to the quarter that building freely would give, and well past the bar of 10% (K1 holds). - <strong>He recites much less.</strong> Replies to N + O that are deck lines word for word: <strong>25.1%</strong> against long's 75.8 (K3 holds, against odds of 35%). Recited on pheld: 69.5 against 92.7 (K4 holds). - <strong>Reading is kept and slightly better.</strong> H2 82.5 against 78.1 (P3, right kind, 67.7 against 47.5); set Q right among signed picks 71.3 against 71.9 (K5 holds). - <strong>What fails is sense (K2).</strong> Read blind, never-trained-pair replies are on the page and sendable 22 of 40; trained-pair replies 31 of 40. That is 22.5 points apart against a bar of 10.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-10, go-ahead 08:06, registered about 08:13, deck built 08:14-08:33, three runs 08:35-08:59, scores and blind reads about 09:05 — about an hour (estimate given: 2.5-3 h): design and registration ~10 min after the earlier design work, 19 min of CPU build, 1,442 s of card time (through the lock, uncontended), 200 s of CPU decodes in three processes, two blind reads by fresh readers (~15 s each), then scoring and the write-up.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>Of the 18 failures, about 10 are the wrong side, which is a reading miss and not a join, and about 5 are a question that does not fit the event ("how long has it been like that?" after a ruined stew). The registered call is "he builds, but the joins do not hold up": the next fix is the questions, not the form. Nothing is adopted.</p>
+<p>Registered before the deck was built, any row read or any model trained: <code>SLOTS_DOC</code> in <code>scripts/probe_wordfirst_voice.py</code> (commit 269c88b5). The build facts were committed before any model row was read (57463e3a). Deck <code>partsslots_p25</code> = parts_p25's recipe plus <code>WF_PARTS_SLOTS=1</code>; configs <code>configs/nano1m_wordfirst_partsslots_8x128*.py</code>; tokenizer <code>wordfirst_parts</code> unchanged. Result files:</p>
+<ul><li><code>evals/results/wordfirst_slots__comp.txt</code> (K1, K4);</li><li><code>wordfirst_slots__score_slots.txt</code> and <code>wordfirst_slots__score_long.txt</code> (387's <code>parts-score --slots</code>, one per arm).</li></ul>
+<h3 id="why">Why</h3>
+<p>Finding <a class="fref" href="/Corn-Jr-Public/finding/388.html">388</a> left a reader that recites: 75.8% of his replies to N + O are deck lines. The cause was in the generator. The family's whole-reply cap (<code>Voice.finish</code>, ten a pass) resets every pass, so "Well, that's good." stands 250 times in the build, and storing such a line is cheaper than building it (Varma et al. 2023; Wang et al. 2024, the ratio of combinations to pieces). Finding <a class="fref" href="/Corn-Jr-Public/finding/354.html">354</a> found two slots compose at about 30 phrases each and store as a table at 3 or</p>
+<ol><li>Finding <a class="fref" href="/Corn-Jr-Public/finding/358.html">358</a> found clause, comma, clause composes best. So the family's replies were rebuilt as two clause slots:</li><li>the reaction slot draws from the kind's own reactions and acknowledgements plus 30 reactions shared by its side (<code>parts_records/shared_reactions.json</code>, every word whole for him);</li><li>the question slot draws from the kind's questions that hold no comma;</li><li>each kind has 22-68 reactions and 18-24 questions;</li><li>a seeded hash holds a quarter of every kind's pairs out of training, so a held pair in his output is one he built.</li></ol>
+<h3 id="the-deck-cpu-before-training">The deck (CPU, before training)</h3>
+<ul><li>Every non-family block of the deck is byte-identical to parts_p25's (1,322,365 against 1,322,365, differing 0), and the family's 250,000 person lines are identical in order. His replies are the one change.</li><li>Family replies: 65,921 distinct against 64,100. No reply is used 50+ times (against 24.3% of rows in parts_p25); 12.5% of rows carry a reply used 25+ times, against 27.3%. Held pairs in training: 0.</li><li>The once-a-pass cap binds loosely: up to 5 a pass where a line names no thing and few pieces fit.</li><li>G1 (spelling): 16.2% of slot replies hold a word he spells, against 17.7% for 387's forms. Holds. The first bar (1%) was amended before commit, because 387's own forms could not meet it.</li><li>G2 (blind, one fresh reader, 40 + 40 shuffled): could send 29 of 40 against 29 of 40; same page 39 against 38. Holds.</li><li>The mix is 1.2% more tokens (two pieces a reply), so in 44,815 iterations the slots deck gets slightly fewer passes.</li><li>Guard 57r found sealed owner line o016 to be a person line already in the base deck. That is not this arm's doing; it is marked in <code>situations_owner.jsonl</code>.</li></ul>
+<h3 id="the-registered-rows-three-seed-means-of-last-pt-read-with-sl">The registered rows (three-seed means of last.pt; read with <code>--slots</code> for both arms)</h3>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>measure</th><th>slots</th><th>long</th><th>bar</th><th>odds</th><th>read</th></tr></thead><tbody><tr><td>K1</td><td>never-trained pairs among two-slot replies, pheld + Q</td><td>23.1% (208 of 899)</td><td>--</td><td>10%+</td><td>50%</td><td>holds</td></tr><tr><td>K2</td><td>blind on page and sendable: never-trained against trained</td><td>22 / 40 against 31 / 40</td><td>--</td><td>within 10</td><td>55%</td><td><strong>fails</strong> (-22.5)</td></tr><tr><td>K3</td><td>by heart over N + O (P4)</td><td>25.1 (25.8 / 29.8 / 19.8)</td><td>75.8</td><td>5+ under</td><td>35%</td><td>holds (-50.7)</td></tr><tr><td>K4</td><td>recited on pheld</td><td>69.5</td><td>92.7</td><td>15+ under</td><td>60%</td><td>holds (-23.2)</td></tr><tr><td>K5</td><td>H2 all picks / set Q right among signed</td><td>82.5 / 71.3</td><td>78.1 / 71.9</td><td>74+ / 68+</td><td>55%</td><td>holds</td></tr></tbody></table></div>
+<p>Beside them, from 387's own scorer:</p>
+<ul><li>P1 (H1 signed): 92.8 against 92.6.</li><li>P3 (H2 right kind): 67.7 against 47.5. The bar of 50 now passes for the first time.</li><li>Q4 (admissions on set Q): 20.1 against 15.1. He gives up a little more.</li></ul>
+<p>Long read the same with and without <code>--slots</code> (H2 78.1; the committed long curve rewrites byte for byte without it).</p>
+<h3 id="read-by-hand">Read by hand</h3>
+<p>The two-slot replies to strangers read like a friend more often than long's did. They ask a question back where long's often stopped at a stock remark. A few examples:</p>
+<ul><li>"Kind of anxious about my review on Thursday." -&gt; "That's hard. How long's it been like that?" (long: "That's a lot to carry. How ready do you feel for your review?")</li><li>"Landlord still has not come to look at the heater." -&gt; "That's hard, how's the rest of your day?"</li><li>"Grateful I got the weekend off for once." -&gt; "That's the stuff. How long have you had the weekend?"</li></ul>
+<p>Two weaknesses show plainly:</p>
+<ul><li><strong>A few generic questions carry the slot.</strong> "How's the rest of your day?" (47), "how long has it been like that?" (45) and "want to tell me about it?" (38) are the most used question halves out of 899. The second fits only an ongoing state and lands on one-off events.</li><li><strong>Never-trained pairs land on harder lines.</strong> Most of K2's never-trained failures are the wrong side: "I keep failing the physics exam." -&gt; "Oh that's great news, how are you spending it?" The sheet does not match lines by difficulty. A model that is unsure of a line may drift off its trained pairs, so part of the 22.5 points is likely where the new pairs occur rather than how they join. That is a hypothesis; nothing here separates the two.</li></ul>
+<h3 id="what-limits-it">What limits it</h3>
+<ul><li><strong>K2 is one reader on 40 + 40 rows</strong>, unmatched for line difficulty. A paired read would tell join from reading: the same line, with a trained and a never-trained pair forced as candidates.</li><li><strong>"Cross" pairs</strong> (reaction and question from two different kinds, 33 of 899) count as never-trained. Some are a sensible join of two kinds and some are a misread.</li><li><strong>The family is a sixth of the deck</strong>, yet by heart fell by two thirds over N + O. Part of that is the old family lines no longer being there to recite. How much of the fall is building and how much is losing stock lines is not separated.</li><li><strong>Decoding is one CPU draw</strong>, the registered method. Finding <a class="fref" href="/Corn-Jr-Public/finding/388.html">388</a> measured about 2 points of draw noise on H2.</li></ul>
+<h3 id="what-it-says">What it says</h3>
+<p>Breaking the reply into two slots, wide enough and not repeated whole, turned a reciting model into one that builds about as many unseen pairs as free composition would. His reading did not suffer for it: it rose. What he builds is less often right than what he has seen, mainly because the question slot has a few catch-all questions that do not fit every event, and because new pairs show up on lines he reads wrongly. The next step the call names is the questions: kind-fitting question pools, with "how long has it been like that?" kept to ongoing states. A paired read would say how much of K2 is the join. Whether the two-slot form goes into the deck design is the owner's call.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/354.html"><span class="fn">354</span>Two slots are a table at ten and compose at thirty</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/358.html"><span class="fn">358</span>A comma between two clauses doubles the seam</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/387.html"><span class="fn">387</span>Level parts: he answers far more strangers and composes a little</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/388.html"><span class="fn">388</span>Five times the steps: the operator flip arrives late</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/390.html"><span class="fn">390</span>Reading first: he follows his read, and events are the weak step</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/389-two-part-replies-he-builds-new-pairs-but-they-land-less.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/388.html">388 · Five times the steps: the operator flip arrives late</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/390.html">390 · Reading first: he follows his read, and events are the weak step</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/388.html">388</a> · <a href="/Corn-Jr-Public/finding/390.html">390</a></p>
+
+</div>
+</body>
+</html>

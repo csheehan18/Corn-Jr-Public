@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>317 · Keeping his name near its header does not fix copying · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">317</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>Keeping his name near its header does not fix copying</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/316.html">316</a> traced version 22's broken copying to its name answers: in about 40% of them the <code>name:</code> header lay outside the training window. It proposed keeping every name answer near its header. Version 23 (<code>scripts/gen_textworld23.py</code>, owner "Yes") does that. A reply that says the header's name stands only within 40 tokens of the header; farther out, a name question is dropped and an AI or person line loses the name. A plain conversation now opens with a question about him 8% of the time. The build counted 20,155 name slots, at most 40 tokens back, with the header in a random window 94% of the time (version 22: about 60%). <strong>It did not fix copying.</strong> A new pet name's first syllable, read on 24 never-seen names: - <strong>Version 23:</strong> 0.81 at seed 1337, and 0.01, 0.01, 0.01 at seeds 1338-1340. Seeds 1339 and 1340 were added after the first two split. - <strong>For comparison:</strong> version 22 broke at four seeds of four, the header with no name answers at one of four (finding <a class="fref" href="/Corn-Jr-Public/finding/316.html">316</a>), and version 21 at none.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: generator (one wording fix; test names redrawn after one occurred in training), build with the distance count (~3.5 min), four runs of ~61 s on the 3080, the slot read (~4 min) and a hand read of 80 name replies (~5 min). Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>His own name, by hand on version 22's about-him prompts:</p>
+<ul><li><strong>"Corn-Jr" whole:</strong> 16 of 16 at both seeds (version 22: 10 of 16).</li><li><p><strong>A new header name whole:</strong> 0 of 24. The two seeds fail in opposite halves:</p>
+<ul><li>Seed 1337 copies the first syllable and invents the rest: "Zirage" → "Zivuze", "Ziteka"; "Bofofa" → "Bokabi".</li><li>Seed 1338 invents the first syllable and copies the rest: "Ferage", "Firage"; "Nufofa", "Bufofa".</li></ul></li></ul>
+<p>Prediction (0.85+ at both seeds; names whole 20+ of 24): wrong. Version 23's chats and other rows were decoded and are not read; this read settles the question it was built for.</p>
+<p><strong>The question:</strong> with every name he says close to its header, does he copy his name, and does copying everywhere come back?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld22_twins.py</code> (version 23's four seeds added); <code>python scripts/probe_textworld15.py decode --world 23 --tests about_tests --tag textworld23a</code> (copy rows under three header names never in version 23's training: Zirage, Beloto-Jr, Bofofa).</p>
+<div class="tablewrap"><table><thead><tr><th>P(first syllable of a new pet name), seeds 1337-1340</th><th></th></tr></thead><tbody><tr><td>version 21 (no header)</td><td>0.97, 0.98</td></tr><tr><td>22n (no header, no name answers)</td><td>0.96, 0.96</td></tr><tr><td>22p (header, never said)</td><td>0.85, 0.02, 0.96, 0.94</td></tr><tr><td>version 22 (header, name answers 40% out of view)</td><td>0.02, 0.09, 0.13, 0.02</td></tr><tr><td><strong>version 23 (header, name answers within 40 tokens)</strong></td><td><strong>0.81, 0.01, 0.01, 0.01</strong></td></tr></tbody></table></div>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>Copying his name from the header is the hard part, not seeing the header.</strong> "Corn-Jr" starts with one whole-word piece (" Corn"), seen 25,000 times, and he says it every time. A made-up header name is spelt in two or three syllable pieces, new every conversation, and he has to copy all of them from the header. Each seed learns half of that and guesses the other half: the first syllable in one seed, the continuation in the other. When a pet name comes up, the guessing half takes over there too. In version 21 every name he copied sat in your message one line up, and he learned both halves.</p>
+<p><strong>Out of view was a cause, not the whole cause.</strong> Version 22's 40% out of view made it worse (four seeds of four broken). With almost every slot in view, three of four still break. Finding <a class="fref" href="/Corn-Jr-Public/finding/316.html">316</a> read the twins correctly; it took the fix to be enough when it was only part.</p>
+<p><strong>What would separate it next.</strong> Header names of one whole-word piece, the way Corn-Jr's first piece is, so copying a name is one step from the header. If copying holds there, his name works through the header and the made-up spelt names were the load. The other way is to put the name where he already copies well, in a line near the question (a vocative, "Hi Corn-Jr!"). That is the owner's call: it changes how the name reaches him.</p>
+<p><strong>Later:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/318.html">318</a>: at 2x and 3x the budget, version 23 copies at both seeds (0.97-0.98) and says new header names whole (24 of 24 at 3x). The cause was passes.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/316.html"><span class="fn">316</span>Saying an unseen name breaks copying; a header alone rarely does</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/316.html"><span class="fn">316</span>Saying an unseen name breaks copying; a header alone rarely does</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/319.html"><span class="fn">319</span>Bait shows he copies the nearest name and answers the opener</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/317-keeping-his-name-near-its-header-does-not-fix-copying.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/316.html">316 · Saying an unseen name breaks copying; a header alone rarely does</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/318.html">318 · A budget grown with the world restores his name and his copying</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/316.html">316</a> · <a href="/Corn-Jr-Public/finding/318.html">318</a></p>
+
+</div>
+</body>
+</html>

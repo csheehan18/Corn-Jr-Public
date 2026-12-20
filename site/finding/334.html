@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>334 · A model four times larger copies the user&#39;s thing no better · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">334</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 2 December 2026</p>
+    <h1>A model four times larger copies the user&#39;s thing no better</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The word-first size step (owner 2026-12-02: "Yes" to "Should I run the size step?"). Finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a> left the copy of the user's thing as the commonest miss at ~274k and 100 passes; the same data and length at ~560k (4 x 96) and ~940k (4 x 128) do not fix it. Another book word put in place of the user's: 49, 46, 41 of 506 held-back replies; the user's word kept 89%, 88%, 91%; held-back loss on the word he says back 0.702, 0.804, 0.756 (no better with size). Blind hand read of the same 50 lines, the three sizes pooled and shuffled: 26/5/19, 29/7/14, 27/10/13 clean/awkward/wrong — larger models turn some wrong replies awkward but add no clean ones beyond noise. The pre-registered call is <em>not size</em>: the copy failure is not capacity at this scale, and the next read is the decode (greedy against sampling at 0.7) before any generator change. The 250k's replies, read blind a second time under a new shuffle, got the same 26/5/19 as in finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a>.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-02, 11:03 to 11:11 by the shell clock (~8 min, estimate ~20): two configs ~2 min, two runs 133 s on the 3080 (11:04-11:06), reads ~2 min CPU, blind read of 150 replies and write-up ~4 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The runs</strong> (<code>configs/nano1m_wordfirst_v2_p100.py</code> holds the pre-registration; <code>nano500k_wordfirst_v2_p100.py</code> differs only in width). Data <code>configs/mix_wordfirst_v2.py</code> (generator at 8b17117), 100 passes (4,509 iters), seed 1337, the settings of findings <a class="fref" href="/Corn-Jr-Public/finding/332.html">332</a>-<a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a>; the 250k row is finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a>'s <code>nano250k_wordfirst_v2_p100</code>, on disk. Run times 68 and 65 s on the 3080.</p>
+<h3 id="the-gap-in-two-columns-scripts-probe-wordfirst-pilot-py-gap-">The gap in two columns (<code>scripts/probe_wordfirst_pilot.py gap --set size</code>)</h3>
+<p>Mean loss a token, nats; clean = 340 held-back exchanges sharing under 80% of their user line's words with any trained line.</p>
+<div class="tablewrap"><table><thead><tr><th>size</th><th>reply: trained</th><th>clean</th><th>the word: trained</th><th>clean</th><th>the rest: trained</th><th>clean</th></tr></thead><tbody><tr><td>~274k</td><td>0.164</td><td>0.785</td><td>0.116</td><td>0.702</td><td>0.166</td><td>0.789</td></tr><tr><td>~560k</td><td>0.074</td><td>0.910</td><td>0.060</td><td>0.804</td><td>0.074</td><td>0.916</td></tr><tr><td>~940k</td><td>0.047</td><td>0.933</td><td>0.048</td><td>0.756</td><td>0.047</td><td>0.941</td></tr></tbody></table></div>
+<h3 id="decoded-decode-set-size-1-sample-at-0-7-506-held-back-lines">Decoded (<code>decode --set size</code>, 1 sample at 0.7, 506 held-back lines)</h3>
+<div class="tablewrap"><table><thead><tr><th>size</th><th>user's word kept</th><th>another book word in its place</th><th>ran on past `&lt;</th><th>end</th><th>&gt;`</th><th>his later sentences carrying a user word</th><th>physical offers</th></tr></thead><tbody><tr><td>~274k</td><td>451 (89%)</td><td>49</td><td>1</td><td>38%</td><td>0</td></tr><tr><td>~560k</td><td>446 (88%)</td><td>46</td><td>3</td><td>46%</td><td>0</td></tr><tr><td>~940k</td><td>458 (91%)</td><td>41</td><td>4</td><td>42%</td><td>0</td></tr></tbody></table></div>
+<p>Physical offers by the corrected pattern: the first count flagged 2 and 1 replies here (and 2 in finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a>'s 300-pass run), every one "I can walk you through a simple recipe" — help in words. The pattern now excludes "walk you through" (<code>PHYSICAL</code> in the probe); recounted, 0 in all six runs of findings <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a>-<a class="fref" href="/Corn-Jr-Public/finding/334.html">334</a> but for one garbled 300-pass line ("I can get a good night of sleep").</p>
+<h3 id="the-blind-hand-read-tally-set-size">The blind hand read (<code>tally --set size</code>)</h3>
+<p>The same 50 clean held-back lines as finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a> (same seed), the three sizes' replies pooled and shuffled (<code>evals/results/wordfirst_size__blind.txt</code>), labelled with no run beside them, joined to the key only by <code>tally</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>size</th><th>clean</th><th>awkward</th><th>wrong</th></tr></thead><tbody><tr><td>~274k</td><td>26</td><td>5</td><td>19</td></tr><tr><td>~560k</td><td>29</td><td>7</td><td>14</td></tr><tr><td>~940k</td><td>27</td><td>10</td><td>13</td></tr></tbody></table></div>
+<p>The 250k replies are byte for byte finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a>'s (same seed, CPU decode); relabelled blind among new neighbours they scored 26/5/19 again, the same totals — a check on the labels' steadiness, not on the model. Wrong at 1M, by kind: the user's thing swapped (the lake -&gt; the zoo, rice -&gt; boxes, drive in the snow -&gt; drive to the beach, a science exam -&gt; a history exam) and garbled runs ("Fixing your expensive car is a hard, and I am."); the same kinds as at 250k, fewer of them.</p>
+<h3 id="fill-the-blank-blank-set-size">Fill the blank (<code>blank --set size</code>)</h3>
+<p>Held-back top-1 at 274k / 560k / 940k: nouns 44% / 45% / 45% (chance 2%), adjectives 27% / 37% / 29% (6%), verbs 73% / 73% / 68% (4%). Flat with size.</p>
+<h3 id="predictions-by-row">Predictions, by row</h3>
+<p>Written in <code>configs/nano1m_wordfirst_v2_p100.py</code> before either run.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>predicted</th><th>got</th><th></th></tr></thead><tbody><tr><td>swaps at 1M</td><td>under 35 (250k: 49)</td><td>41</td><td>missed</td></tr><tr><td>word kept rises with size</td><td>rises</td><td>89%, 88%, 91%</td><td>missed: flat</td></tr><tr><td>word column at 1M</td><td>0.1+ under 0.702</td><td>0.756</td><td>missed: higher</td></tr><tr><td>rest column rises with size</td><td>rises</td><td>0.789, 0.916, 0.941</td><td>held</td></tr><tr><td>blind: 1M beats 250k</td><td>by 4+ clean</td><td>by 1</td><td>missed</td></tr><tr><td>blind: 500k between or level with one</td><td>between</td><td>29, above both</td><td>missed (within noise)</td></tr><tr><td>call</td><td>--</td><td><em>not size</em>: 1M within 2 clean of 250k and swaps 41+</td><td>as registered</td></tr></tbody></table></div>
+<p><strong>The call: not size.</strong> Four times the parameters leave the copy where it was: swaps 49 -&gt; 41, word kept flat, the word column no better, clean replies level within the read's noise. What size does buy is fewer wrong replies (19 -&gt; 13), most of them becoming awkward rather than clean — smoother wrong answers, not right ones. So the capacity to hold a copy is not what fails at this scale; what remains is the data or the decode. The registered next step is the decode: sampling at 0.7 lets a single unlikely token (one wrong noun) through, and a copied noun is exactly one token, so greedy decoding of the same checkpoints can say whether the swaps are the sampler or the weights.</p>
+<p><strong>Where this sits.</strong> Finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a> ("the copy is the bottleneck") narrowed: not a capacity bottleneck between 274k and 940k. The text worlds' copy findings (330; the one-copy-pointer question) were at 1M and copying held there when it was the only route; here a swapped neighbour scores well under a loss that rewards "a thing of the right kind", and the blank (nouns 44-45% top-1 at every size, sensible rivals first) says he has the kind and not always the item.</p>
+<p><strong>What it does not say.</strong> One seed a size, my own blind labels, generator-made items only; nothing here is the stranger set.</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li>Data as finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a> (<code>configs/mix_wordfirst_v2.py</code>).</li><li><code>python scripts/gpu.py run --name wordfirst_size --detach python -u data/run_wordfirst_size.py</code>.</li><li><code>python scripts/probe_wordfirst_pilot.py gap --set size</code>, <code>blank --set size</code>, <code>decode --set size</code>; fill <code>evals/results/wordfirst_size__blind_labels.txt</code> blind; <code>tally --set size</code>.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/332.html"><span class="fn">332</span>He copies the word better as his held-out loss gets worse</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/333.html"><span class="fn">333</span>Read blind, a hundred passes is enough and three hundred adds nothing</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/335.html"><span class="fn">335</span>Advice made for each thing does not make him copy the thing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/336.html"><span class="fn">336</span>A ring of uncounted things makes him swap more, not copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/337.html"><span class="fn">337</span>An added ring costs nothing, and a larger model memorises instead</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/339.html"><span class="fn">339</span>Two in three counted thing swaps were not swaps</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/340.html"><span class="fn">340</span>Wider pools at the same words read the same</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/341.html"><span class="fn">341</span>Taking the likeliest word fixes a fifth of his wrong replies</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/334-a-model-four-times-larger-copies-the-users-thing-no-better.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/333.html">333 · Read blind, a hundred passes is enough and three hundred adds nothing</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/335.html">335 · Advice made for each thing does not make him copy the thing</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/333.html">333</a> · <a href="/Corn-Jr-Public/finding/335.html">335</a></p>
+
+</div>
+</body>
+</html>

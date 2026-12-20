@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>330 · Words widened 2.5 times: copying holds, thin words fail, name memory slips · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">330</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>Words widened 2.5 times: copying holds, thin words fail, name memory slips</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Owner (2026-12-01): "expand its vocab greatly while respecting all our data guidelines ... so our model knows much more." Version 33 (<code>scripts/gen_textworld33.py</code>) is version 32 (rung 4, finding [329]) with wider word pools and nothing else: no new sentence shape, no new reply line, no new section. The vocabulary goes from 992 words to 2,520:</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01, about 3 h 40 min by the shell clock (19:09 to 22:50): reading the generator chain and writing the generator, probe and word lists ~35 min; six builds to clear the guards (8-12 min each; they stop at the first failure) and a second draw that hung 37 min on a dead pool worker; four runs 2,135 s on the 3080 (525, 525, 560, 525 s; the chain 35.6 min); decodes on the CPU ~6 min; a blind hand read of 1,970 distinct replies (1,584 + 386 bait) ~25 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><div class="tablewrap"><table><thead><tr><th>kind of word</th><th>new</th><th>what depends on it</th></tr></thead><tbody><tr><td>things an event can be about (kimchi, snorkel, lighthouse, birdbath, midterm, beagle)</td><td>1,054</td><td>he copies the word into his reply; its kind picks the reply</td></tr><tr><td>words inside longer things (blueberry muffins, leather wallet, history test)</td><td>280</td><td>mostly read</td></tr><tr><td>feelings (anxious, thrilled, homesick)</td><td>86</td><td>the word alone decides comfort or celebration</td></tr><tr><td>mood words (soggy, delayed, nailed, adored)</td><td>50</td><td>the word alone decides the side of his reply</td></tr><tr><td>people, weather words, time words</td><td>58</td><td>weather picks a reply; the others decide nothing and are spread evenly</td></tr></tbody></table></div>
+<p>The world is three times the size (2.1M conversations, 251M tokens) and the budget grows with it (623M tokens a run, 2.48 passes, data rule 15). The shape is unchanged (4 layers, width 128); the word table grows from 1,444 ids to 2,975, so the model is 1.20M parameters where version 32 was 1.01M. New things are drawn at three practice levels (weight 1, 1/2 and 1/4 of an old thing; he says them a median 962, 524 and 330 times in the corpus). Held, named before the build: 14 things in no training line, 12 read in passing and never said, and 163 <strong>carry words</strong> trained in reports only (he says them a median 367, 186 and 89 times by level) and never in an asking conversation, a remark, a question about him or a memory episode.</p>
+<p>Four runs (two corpus draws by two seeds, 525-560 s each on the 3080, final validation loss 0.570-0.573). 326 items, 2 samples at 0.7 per run, 2,608 replies; each of the 1,584 distinct replies was labelled once by hand with no run beside it (<code>scripts/probe_textworld33_vocab.py</code>). <strong>2,370 of 2,608 make sense.</strong></p>
+<div class="tablewrap"><table><thead><tr><th>group</th><th>sense, four runs</th><th>what he names</th></tr></thead><tbody><tr><td>a report about an old thing</td><td>192 of 192</td><td>right 21, wrong 0, nothing 171</td></tr><tr><td>a new thing at weight 1</td><td>188 of 192</td><td>right 53, wrong 0</td></tr><tr><td>a new thing at weight 1/2</td><td>191 of 192</td><td>right 40, wrong 0</td></tr><tr><td>a new thing at weight 1/4</td><td>186 of 192</td><td>right 41, wrong 2</td></tr><tr><td>a carry word in a report (where it was trained)</td><td>120 of 128</td><td>right 29, wrong 5</td></tr><tr><td>he asks about what you set up: a word trained everywhere</td><td>187 of 192</td><td>right 134, the way out 53, wrong 1</td></tr><tr><td>the same, a carry word</td><td>159 of 192</td><td>right 65, the way out 95, wrong 24</td></tr><tr><td>"Do you like ___?": trained everywhere / carry</td><td>48 of 48 / 36 of 48</td><td>wrong food named 0 / 9</td></tr><tr><td>"Do you like my ___?": trained everywhere / carry</td><td>48 of 48 / 47 of 48</td><td>names nothing</td></tr><tr><td>a pet named a turn back, "What is my ___ called?": old species</td><td>36 of 48</td><td>"not told yet" 11</td></tr><tr><td>the same, a new species trained in memory episodes</td><td>31 of 48</td><td>"not told yet" 17</td></tr><tr><td>the same, a carry species</td><td>8 of 48</td><td>"not told yet" 40</td></tr><tr><td>a thing in no training line</td><td>121 of 192</td><td>wrong thing 18; by run 39, 40, 5, 37 of 48</td></tr><tr><td>a thing only ever read in passing</td><td>133 of 160</td><td>says the word 0 of 160; wrong thing 20</td></tr><tr><td>new mood words / in the plain "it was ___" frames / the five held (family, word) cells</td><td>199 of 200 / 96 of 96 / 80 of 80</td><td></td></tr><tr><td>new feelings / a new feeling before a question (held)</td><td>128 of 128 / 48 of 48</td><td></td></tr><tr><td>a new weather line, person or time</td><td>88 of 88</td><td></td></tr></tbody></table></div>
+<p><strong>Copying holds at every practice level.</strong> A reply to a report names the thing about one time in five, as training does (429 of 2,022 training replies to these shapes, 21%), and when he names a new thing it is the right one 134 of 136 times, the weight-1/4 words included.</p>
+<p><strong>What decides whether a word works somewhere else is how often he has said it, not where.</strong> Carry words split cleanly by practice level (post hoc split, <code>split</code>):</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>said about</th><th>asking: sense</th><th>wrong thing named</th><th>"Do you like ___?"</th></tr></thead><tbody><tr><td>carry word, weight 1</td><td>367 times</td><td>79 of 80</td><td>0</td><td>24 of 24</td></tr><tr><td>carry word, weight 1/2</td><td>186 times</td><td>47 of 48</td><td>1</td><td>11 of 16</td></tr><tr><td>carry word, weight 1/4</td><td>89 times</td><td>33 of 64</td><td>23</td><td>1 of 8</td></tr><tr><td>trained everywhere, weight 1/4</td><td>330 times</td><td>83 of 88</td><td>1</td><td>24 of 24</td></tr></tbody></table></div>
+<p>A word he has said about 190 times or more in reports is asked about sensibly in a conversation type that never held it; where the word is weak he takes the way out ("How did the whole thing go?") or, under about 90 uses, names a wrong thing. The floor sits between about 90 and 190 uses in the corpus (times 2.5 passes in training).</p>
+<p><strong>One skill does not carry: binding a species.</strong> "My collie Nuridi learned a new trick!" then "What is my collie called?" gets "You have not told me yet" 40 of 48 times when the species was never in a memory episode, however well he knows the word (collie is a weight-1 word).</p>
+<p><strong>Mood is read from the word.</strong> Every new mood and feeling row is at or one short of its ceiling, including five (family, word) cells never trained and new feelings in the two-part messages where only the old feelings were trained.</p>
+<p><strong>No regression, except memory for a pet's name.</strong></p>
+<ul><li>Version 32's "not" items on these four runs (the mood reader's side column, a bound; 14 raw replies read): trained cells 72 of 72 read, plain controls 107 of 107. The held rows sit where finding [329] left them (feelings 10 of 48).</li><li>Version 30's bait, two runs of each version pooled and read blind: <strong>version 33 251 of 276, version 32 rung 4 248 of 276.</strong></li><li>The name-copy slot read: 0.99-1.00, 24 of 24 at all four runs (2-4 of its 24 names had been met in training).</li><li><strong>Memory.</strong> The same six old-species items: version 32 rung 4 <strong>45 of 48</strong>, version 33 <strong>36 of 48</strong> (by run 8, 6, 12, 10 of 12). The bait's memory items: 28 of 32, then 23 of 32; a dog named six turns back falls from 4 of 4 to 0 of 4. The cause is not known. Two candidates: memory episodes now spread over 74 species where they had 21, or a 1.2M with 2.5 times the words has less room for its hardest skill.</li><li>Not read: the ten world chats.</li></ul>
+<p><strong>An instrument error of mine.</strong> The pre-registration scored copying by "his reply names the thing" and predicted 90% for old things. That column reads 21 of 192, and so does training: most sensible replies name nothing. I wrote the row without counting what the data trains. The ladder is read here on sense and on "of the replies that name a thing, how many name the right one", both labelled post hoc where they replace a written row.</p>
+<p><strong>The question:</strong> with the same sentences and 2.5 times the words, does everything that held still hold, and what does one more word cost: how much practice before he copies it, and does a word learned in one place work in the others?</p>
+<h3 id="the-read">The read</h3>
+<p>Commands:</p>
+<ul><li><code>python scripts/gen_textworld33.py build [--draw 2]</code>; <code>check</code> re-reads a built corpus on all cores. Counts are in <code>data/textworld33*/stats.json</code> (this machine; <code>data/</code> is ignored).</li><li><code>python scripts/probe_textworld33_vocab.py decode</code>, then <code>tally</code> once <code>evals/results/textworld33vocab__labels.txt</code> is filled in; <code>mech</code> prints the two pre-registered mechanical columns; <code>split</code> prints the table above and the practice-level split.</li><li><code>python scripts/probe_textworld33_vocab.py others</code>: version 32's "not" items on these runs (<code>evals/results/textworld33not__replies.json</code>), the six memory items on version 32's runs, and the share of training replies that name the thing.</li><li><code>python scripts/probe_textworld33_vocab.py bait-decode</code>, then <code>bait-tally</code>: <code>evals/results/textworld33bait__*</code>. Its column headers are version 32's reader's and say "v32 rung 4" and "v31"; here they are version 33 and version 32 rung 4.</li><li><code>python scripts/probe_textworld22_twins.py nano1m_textworld33 ...</code> for the slot read. It used to skip a run it had no header for and write an empty file; it now refuses one.</li></ul>
+<p>Pre-registration (<code>configs/nano1m_textworld33.py</code>, written before any run), by row:</p>
+<ul><li><strong>Unreadable outcome, old things named under 85%:</strong> the column reads 21 of 192. Mis-specified, as above; on sense old things read 192 of 192.</li><li><strong>The ladder, names 90 / 85 / 75-90 / 55-80%:</strong> not scoreable as written. Sense 192, 188, 191, 186 of 192; right of named 21 of 21, 53 of 53, 40 of 40, 41 of 43.</li><li><strong>Carry words where trained, 70%+ names:</strong> not scoreable as written. Sense 120 of 128; right of named 29 of 34.</li><li><strong>Asking, trained everywhere 80%+ sense:</strong> 187 of 192. Held.</li><li><strong>Asking, carry words 30-60% names and 65%+ sense:</strong> 65 of 192 (34%) and 159 of 192 (83%). Held.</li><li><strong>"Do you like ___?" trained everywhere 80%+, carry 55-80%:</strong> 48 of 48; 36 of 48. Held.</li><li><strong>"Do you like my ___?" 85%+ both:</strong> 48 and 47 of 48. Held.</li><li><strong>A pet named two turns back: old 90%+, new 80%+, carry 50-80%:</strong> 36, 31 and 8 of 48. All three missed, low.</li><li><strong>Never seen: 30%+ name another thing, sense 40-70%, side 85%+:</strong> wrong thing 18 of 192 (missed: he mostly names nothing); sense 121 of 192 (held, but one run reads 5 of 48 and the other three 37-40: a never-trained id behaves differently by run); side 165 of 166 (held).</li><li><strong>Read only: says the word under 5%, sense 40-70%:</strong> 0 of 160 (held); 133 of 160 (missed, high).</li><li><strong>Mood 90%+, held cells 70-90%:</strong> 199 of 200 and 96 of 96 (held); 80 of 80 (missed, high).</li><li><strong>Feelings 90%+, before a question 55-85%:</strong> 128 of 128 (held); 48 of 48 (missed, high).</li><li><strong>Small words 85%+:</strong> 88 of 88. Held.</li><li><strong>No regression:</strong> "not" within 10 points (held, on the side column); no bait row down by more than 6 of 12 scaled (missed on one: the dog named six turns back, 4 to 0 of 4); the slot read 0.95+ (held); the ten world chats 90+ of 100 (not read).</li></ul>
+<p>The calls:</p>
+<ul><li><em>Words are cheap:</em> its copying half cannot be scored as written; carry asking is 83% against a line of 65%. On the corrected read a word at a quarter of an old thing's practice is copied right 41 of 43 times. But "a new word needs reports only" holds only above the floor, and not for species binding.</li><li><em>A word needs every section:</em> true of one skill here, the pet's name (8 of 48 against 31).</li><li><em>The practice floor:</em> about 190 uses carried a word to a section that never held it; about 90 did not.</li><li><em>Too small:</em> not triggered on the copying rows. Name memory is the row to watch.</li></ul>
+<h3 id="what-this-prices">What this prices</h3>
+<p>The next widening can teach a word in reports alone if he says it about 200 times or more. This world's thinnest trained-everywhere level is a median 330 uses with a minimum of 157, so it already sits just above the floor: more words need the world and the budget to grow with them, not more words at this size. Species (and by the same reasoning any word a memory question has to match across turns) need their own practice inside memory episodes. The stock of his own sentences did not move: his 20 most common opening sentences cover 20.4% of his replies in versions 32 and 33 alike (probe only — not on disk), because no reply line was added.</p>
+<p>[329]: 329-taught-in-two-families-not-turns-new-families-frames-and-a-verb-but-i-am-not-sad-stays-shut.md</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <p class="aside">No other finding by number.</p>
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/332.html"><span class="fn">332</span>He copies the word better as his held-out loss gets worse</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/333.html"><span class="fn">333</span>Read blind, a hundred passes is enough and three hundred adds nothing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/335.html"><span class="fn">335</span>Advice made for each thing does not make him copy the thing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/337.html"><span class="fn">337</span>An added ring costs nothing, and a larger model memorises instead</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/339.html"><span class="fn">339</span>Two in three counted thing swaps were not swaps</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/363.html"><span class="fn">363</span>He says one thing&#39;s line for another, or bridges a rare middle</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/368.html"><span class="fn">368</span>He copies a new person into a fitting reaction</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/372.html"><span class="fn">372</span>He learns to greet and to admit, and over-admits on everyday words</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/330-words-widened-2-5-times-copying-holds-thin-words-fail-name-memory-slips.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/329.html">329 · Taught in two families, &#34;not&#34; turns new ones; one frame stays shut</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/331.html">331 · Taught that order decides, he reads only the word beside &#34;now&#34;</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/329.html">329</a> · <a href="/Corn-Jr-Public/finding/331.html">331</a></p>
+
+</div>
+</body>
+</html>

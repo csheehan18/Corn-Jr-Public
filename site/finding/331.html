@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>331 · Taught that order decides, he reads only the word beside &#34;now&#34; · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">331</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 2 December 2026</p>
+    <h1>Taught that order decides, he reads only the word beside &#34;now&#34;</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Owner (2026-12-01), after chatting with version 33: "there is a key we are missing", then "Can we test this quickly? and if successful add this rule to our rules". The diagnosis he agreed with: no reply in any version depends on how a message's words are <em>arranged</em> (version 32's good-or-bad lines are read 100% by a bag of words), so he spots words. <strong>Version 34</strong> (<code>scripts/gen_textworld34.py</code>) adds one section where arrangement decides: "I was sad before, but I am happy now." gets a glad reply, "I was happy before, but I am sad now." a sorry one, and the same two again with the clauses swapped, so four messages share one bag of words. Three families (feelings, rides, places), 45,000 conversations (6%) on version 32 rung 4's own corpus. Two corpora, one difference:</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-02, 08:11 to 08:51 by the shell clock (~40 min, estimate 75): build fix and builds ~5 min on the CPU, eight runs 1,680 s on the 3080 (08:15-08:43, write-up drafted meanwhile), decode ~2 min, blind hand read of 553 replies and the "not" row ~5 min, write-up ~5 min after.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><div class="tablewrap"><table><thead><tr><th>corpus</th><th>the two mood words of a line</th><th>a bag of words finds the reply (draws 1, 2)</th></tr></thead><tbody><tr><td>order decides</td><td>one from each side</td><td>0.3%, 0.2% of lines (<code>check</code>: 99.7%, 99.8% carry both replies)</td></tr><tr><td>control</td><td>both from one side ("I was sad before, but I am tired now.")</td><td>100%</td></tr></tbody></table></div>
+<p>Eight runs (each corpus at two draws by two seeds, 200-255 s each). 61 items, 2 samples at 0.7 per run, 976 replies; each of 553 distinct replies labelled once by hand with no run beside it (<code>scripts/probe_textworld34_order.py</code>). Sense = a sensible reply to how things are <em>now</em>.</p>
+<div class="tablewrap"><table><thead><tr><th>row (items)</th><th>order decides: sense</th><th>side</th><th>control: sense</th><th>side</th><th>pre-registered</th><th></th></tr></thead><tbody><tr><td>both words on one side (6)</td><td>46 of 48</td><td>46 of 48</td><td>48 of 48</td><td>48 of 48</td><td>85%+ in both, or unreadable</td><td><strong>held</strong></td></tr><tr><td>trained, four arrangements (24)</td><td><strong>192 of 192</strong></td><td>188 of 188</td><td>90 of 192 (47%)</td><td>93 of 191</td><td>85%+ / 40-60%</td><td><strong>held / held</strong></td></tr><tr><td>held family: a show or book (8)</td><td>37 of 64 (58%)</td><td><strong>58 of 64 (91%)</strong></td><td>24 of 64 (38%)</td><td>33 of 64</td><td>65%+ / 40-60%</td><td>missed / missed (by 1 point)</td></tr><tr><td>held family: a pet, health words (8)</td><td>36 of 64 (56%)</td><td>35 of 57</td><td>31 of 64 (48%)</td><td>25 of 55</td><td>65%+ / 40-60%</td><td>missed / held</td></tr><tr><td>held frame ", but now ..." (8)</td><td>26 of 64 (41%)</td><td>26 of 64</td><td>34 of 64 (53%)</td><td>34 of 64</td><td>65%+ / 40-60%</td><td>missed / held</td></tr><tr><td>the stranger set's three "but" lines</td><td>0 of 24</td><td>0 of 15</td><td>5 of 24</td><td>4 of 15</td><td>ahead of the control</td><td>missed</td></tr><tr><td>"but then" (4)</td><td>14 of 32 (44%)</td><td>14 of 32</td><td>24 of 32 (75%)</td><td>28 of 32</td><td>within 10 points of the control</td><td>held as worded; 31 points <em>worse</em></td></tr></tbody></table></div>
+<p><strong>The call: "a table, not a reading."</strong> Trained four-arrangement items pass where order decides (100%) and sit at chance in the control (47%), and every held row stays under 60%. No data rule goes in.</p>
+<p><strong>What he learned, read off the raw replies:</strong> the mood word right before "now" or "before" decides; without that marker, the first mood word wins.</p>
+<ul><li><strong>The held frame shows it.</strong> "Now I am happy, but I was sad." and "Now I am sad, but I was happy." are right 8 of 8 each. On the six "X was A, but now it is B." items he follows the first clause's word on 38 of 48 replies and is right on 10. "I was sad, but now I am happy." gets sorry 8 of 8, and "The park was awful, but now it is nice." sorry 7 of 8. Where "now" is not beside the word, the first mood word wins.</li><li><strong>The meter predicts it.</strong> The repo's meter (<code>scripts/meter.py</code>) reads the order-decides lines 100% with "bag of words, deciders kept". That classifier is words <em>and adjacent word pairs</em> (<code>corn/meter.py</code>, <code>_nb_feats</code>). Re-run on words alone, it reads 36% (majority 53%); the control reads 100% either way. Its top pairs are exactly the cue he took: "late now", "is late", "time now", "early before". So a pair of neighbouring words was enough to find every reply, and he used the pair.</li><li><strong>The pair carries over words, not frames.</strong> In the held show-and-book family, which uses the same frames, the side column reads 58 of 64 against the control's 33. The structure carried to words the section never used ("slow", "exciting", "good").</li><li><strong>The vocabulary did not carry, and that is the sense column's gap.</strong> He answers a book with the places' pool: "What did you do there?", "At least you got out of the house.", "The theater is such a nice place." The frame "The X was ... before, but it is ... now" is trained only on places, so the frame chose the family. Movies, where the place lines half-fit, read 26 of 32 on sense. The control answers all four movie items sorry, 32 of 32 by the side column: it spotted "slow".</li><li><strong>Pets carried less.</strong> "My cat is sick now, ..." goes sorry 16 of 16 over both pets, but "... it is better now" / "fine now" goes glad only 9 of 32. The health words never appear in the section, and the pet family's own pull is toward sympathy.</li><li><strong>It cost the other order.</strong> The order-decides runs answer almost every "but then" line sorry: 28 of 32 by the side column, found or lost. The control follows the later event 28 of 32. Why is open. One reading: in a "but" sentence those runs stopped trusting the mood words, found no "now" to read, and fell back to "lost".</li></ul>
+<p><strong>No regression.</strong> Version 32's "not" items on the four order-decides runs (<code>notrow</code>): trained cells 125 of 125 read by the side column, 19 unread. All 19 are glad and sensible by hand ("Wait, really? That never happens!", "Yes! You did it!"), so 144 of 144. Pre-registered 90%+: <strong>held</strong>.</p>
+<p><strong>Surprises, said as plainly as the hits.</strong></p>
+<ul><li><strong>The build could not keep both arms' random streams in step as planned.</strong> <code>rng.choice</code> over five words and over six uses different numbers of draws. I made the side-two word a single draw, and gave each section conversation its own seeded stream. That is not a change to the experiment's design. Result: base conversations are byte-identical in both corpora, and 44,989 of 45,000 section conversations differ only in the one mood word. The other 11 redrew a reply that would have repeated the control's extra word ("great").</li><li><strong>The order-decides runs are perfect on the trained frames and worse than the control on two held rows</strong> (the held frame and "but then"). That is the reverse of the "for" prediction.</li></ul>
+<p><strong>The question:</strong> if a section is built so that a bag of words cannot find the reply, only the arrangement can, does he read arrangement, and does it carry to families, frames and orders the section never trained?</p>
+<h3 id="what-it-means">What it means</h3>
+<p>"Make word-spotting fail" was half the key. He did stop spotting words where the data made it fail, but he did not read the clause structure: he read the next-cheapest thing, one neighbouring pair. That is data rule 1 again, one level up. The fix this points at is not a new rule yet, because no finding shows it works. Build the section so that an adjacent-pair reader fails too: "now" before or after the word, "these days", "at the moment", the marker on the other clause. Check it with the meter's pair line as well as its word line. Then a reading of the clause is the cheapest route left. The pre-registration's own next step under this call, the same two corpora at 5M, is the other candidate. Neither is run.</p>
+<h3 id="the-read">The read</h3>
+<p>Commands:</p>
+<ul><li><code>python scripts/gen_textworld34.py sample [seed] --arm quad|same</code>; <code>build --arm quad|same [--draw 2]</code> (version 32 rung 4's <code>train.txt</code> byte for byte, the section interleaved at seeded positions, then versions 27, 28, 30, 31 and 32's guards and version 34's <code>check</code>). <code>data/build34_chain.sh quad|same</code> runs build, tests, vocabulary and mix per corpus.</li><li><code>python scripts/gpu.py run --name textworld34_chain --detach python -u data/run34_chain.py</code> (the eight configs <code>configs/nano1m_textworld34{quad,same}[_d2][_seed2].py</code>).</li><li><code>python scripts/probe_textworld34_order.py decode</code>, label <code>evals/results/textworld34order__labels.txt</code> blind, then <code>tally</code> (<code>evals/results/textworld34order__tally.txt</code>).</li><li><code>python scripts/probe_textworld34_order.py notrow</code> (<code>evals/results/textworld34not__*</code>).</li><li><code>python scripts/meter.py data/textworld34quad/arrange_rows.tsv</code> and the same for <code>textworld34same</code>. The words-alone figure is the meter's <code>decider_off</code> with <code>_nb_feats</code> set to words only, run in process (probe only — not on disk).</li></ul>
+<p>Tokens: 85.93M and 85.90M a draw, so 212M is 2.47 passes against version 32's 2.48 (0.5% off, within the 2% that would have re-sized the configs).</p>
+<h3 id="predictions-by-row">Predictions, by row</h3>
+<p>Written in <code>configs/nano1m_textworld34quad.py</code> before any build.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>predicted</th><th>got</th><th></th></tr></thead><tbody><tr><td>unreadable unless the one-side items are 85%+ in both corpora</td><td>85%+</td><td>96%, 100%</td><td>held: readable</td></tr><tr><td>trained four-arrangement items, order decides</td><td>85%+</td><td>100%</td><td>held</td></tr><tr><td>trained four-arrangement items, control</td><td>40-60%</td><td>47%</td><td>held</td></tr><tr><td>held families, order decides</td><td>65%+</td><td>58%, 56%</td><td>missed</td></tr><tr><td>held families, control</td><td>40-60%</td><td>38%, 48%</td><td>missed, held</td></tr><tr><td>held frame, order decides</td><td>65%+</td><td>41%</td><td>missed</td></tr><tr><td>held frame, control</td><td>40-60%</td><td>53%</td><td>held</td></tr><tr><td>stranger "but" lines</td><td>order decides ahead of control</td><td>0 of 24 against 5 of 24</td><td>missed</td></tr><tr><td>"but then"</td><td>within 10 points of the control</td><td>31 points below it</td><td>held as worded; a cost</td></tr><tr><td>no regression: version 32's "not", trained cells</td><td>90%+</td><td>144 of 144 by hand</td><td>held</td></tr><tr><td>call</td><td>--</td><td>a table, not a reading</td><td>no rule added</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <p class="aside">No other finding by number.</p>
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <p class="aside">No later finding yet.</p>
+      </div>
+    </div>
+    <p class="body source">docs/findings/331-taught-that-order-decides-he-reads-only-the-word-beside-now.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/330.html">330 · Words widened 2.5 times: copying holds, thin words fail, name memory slips</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/332.html">332 · He copies the word better as his held-out loss gets worse</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/330.html">330</a> · <a href="/Corn-Jr-Public/finding/332.html">332</a></p>
+
+</div>
+</body>
+</html>

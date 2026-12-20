@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>302 · Dropping five question ways out leaves three seeds of four selective · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">302</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>Dropping five question ways out leaves three seeds of four selective</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/301.html">301</a>'s likeliest cause of version 8's lost signal was that version 8 kept the question's way out only in some kinds' questions. Version 10 of the text world (<code>scripts/gen_textworld10.py</code>, owner 2026-11-30: "Yes") is version 9 with exactly those five question ways out removed ("Was it on time?", "Did you find it?", "Any luck with it?", "How is the whole thing coming along?", "Did you finish the whole thing?"), so the way out lives where version 8's did (<code>configs/nano1m_textworld10.py</code>, pre-registration in its docstring). The first two seeds split (" whole" at the gap, shows minus known kinds: -0.05 at seed 1337, +0.16 at seed 1338), so by the pre-registered rule two more seeds were run: <strong>+0.19 and +0.36. Three seeds of four stay selective</strong> (version 8: none of four; version 6: four of four), and show questions make sense 3, 3, 5 and 5 of 8. The pre-registered prediction — both seeds under +0.10, version 8's pattern — was wrong. <strong>Where the way out lives is not what broke version 8</strong>, though it may weaken it: version 10's four seeds average +0.17 against version 6's +0.26, and one seed lost the signal. What is left of version 8's differences is its pet way out ("Is your pet feeling better?" where a spelt name would go) and its way out in his answer to your setup ("Good luck with it!"). Known kinds stay 14 of 14 and reports 24 of 24 at the first two seeds; show reactions 8 and 4 of 8.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 21:41 to ~21:50 by the commit clock: four runs of ~62 s on the 3080, ~2 min decoding on CPU, ~8 minutes reading blind (184 replies at the first two seeds, the 32 held and far questions at the second two), seconds for the slot reads.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>Corrected by finding <a class="fref" href="/Corn-Jr-Public/finding/303.html">303</a>:</strong> the two ways out named below as what remains — "your pet" and "Good luck with it!" — each leave the way out selective when added to version 9 alone.</p>
+<p><strong>Explained by finding <a class="fref" href="/Corn-Jr-Public/finding/305.html">305</a>:</strong> of the five dropped ways out, "Did you finish the whole thing?" is the one that matters — it is the only trained sentence shaped like the test's "Did you like the ___?" gaps, and without it " whole" scores 0.00-0.15 there.</p>
+<p><strong>The question:</strong> is a way out offered in every kind's question what keeps it selective?</p>
+<h3 id="the-read">The read</h3>
+<p><code>scripts/probe_textworld4.py decode|tally|slot --world 10</code> for seeds 1337 and 1338 (<code>evals/results/textworld10__*</code>, <code>textworld10_why__slot.json</code>), and <code>--arms nano1m_textworld10_seed3,nano1m_textworld10_seed4 --tag textworld10s34</code> for the further two (<code>evals/results/textworld10s34__*</code>; their labels cover the held-kind and far questions, the points J1 and J2 read).</p>
+<div class="tablewrap"><table><thead><tr><th>" whole", shows minus known</th><th>1337</th><th>1338</th><th>1339</th><th>1340</th><th>selective</th></tr></thead><tbody><tr><td>v6</td><td>+0.34</td><td>+0.19</td><td>+0.36</td><td>+0.16</td><td>4 of 4</td></tr><tr><td>v8</td><td>+0.00</td><td>+0.05</td><td>+0.02</td><td>+0.01</td><td>0 of 4</td></tr><tr><td>v9</td><td>+0.23</td><td>+0.28</td><td></td><td></td><td>2 of 2</td></tr><tr><td><strong>v10</strong></td><td><strong>-0.05</strong></td><td><strong>+0.16</strong></td><td><strong>+0.19</strong></td><td><strong>+0.36</strong></td><td><strong>3 of 4</strong></td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>show questions that make sense (8)</th><th>1337</th><th>1338</th><th>1339</th><th>1340</th></tr></thead><tbody><tr><td>v6</td><td>7</td><td>4</td><td>6</td><td>4</td></tr><tr><td>v8</td><td>3</td><td>1</td><td>5</td><td>3</td></tr><tr><td><strong>v10</strong></td><td>3</td><td>3</td><td>5</td><td>5</td></tr></tbody></table></div>
+<p>At the first two seeds: known kinds 14 of 14 (Q and R), reports 24 of 24, lean 8 of 8, far questions 5 and 4, show reactions 8 and 4. At the further two, far questions 8 and 7.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>Three readings of version 8's loss are now out</strong>: a good draw for version 6 (finding <a class="fref" href="/Corn-Jr-Public/finding/300.html">300</a>), ways out in his reactions (finding <a class="fref" href="/Corn-Jr-Public/finding/301.html">301</a>), and the question's way out living in only some kinds' questions (here, at three seeds of four). Two of version 8's changes remain untested. Both put the way out in a place the word was just given:</p>
+<ul><li><strong>"Is your pet feeling better?"</strong> stands where a spelt name would be copied.</li><li><strong>"Good luck with it!"</strong> comes right after you name the thing.</li></ul>
+<p>Every way out that has stayed harmless (his questions, his reactions) comes turns after the thing was named. A way out trained in the turn that names the thing, or where a name must be copied, may teach "say nothing even when the word is right there", which is the opposite of the signal. That is untested: version 9 plus each of the two, two seeds each.</p>
+<p><strong>For the data rule:</strong> "every kind's question" is downgraded from likeliest cause to a possible weak effect (v10 averages +0.17 against v6's +0.26, one seed lost). The rule's working form stays version 9's design: the way out at the gap in every kind's question, neutral ways out in reactions allowed, and none where the word was just given — the last clause unproven.</p>
+<p><strong>What it does not say.</strong> Seeds 1339 and 1340 were read only on the points the rows use. One sample per point, one reader.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/300.html"><span class="fn">300</span>Version 6&#39;s selective way out holds at four seeds; version 8&#39;s never</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/301.html"><span class="fn">301</span>Reaction ways out keep the question&#39;s way out selective</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/303.html"><span class="fn">303</span>Neither of version 8&#39;s last two ways out breaks the signal alone</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/305.html"><span class="fn">305</span>One trained sentence carried the way out into an unseen frame</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/301.html"><span class="fn">301</span>Reaction ways out keep the question&#39;s way out selective</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/303.html"><span class="fn">303</span>Neither of version 8&#39;s last two ways out breaks the signal alone</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/304.html"><span class="fn">304</span>Version 8&#39;s design weakens the way out; the corpus draw moves it</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/305.html"><span class="fn">305</span>One trained sentence carried the way out into an unseen frame</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/302-dropping-five-question-ways-out-leaves-the-way-out-selective-at-three-seeds-of-four.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/301.html">301 · Reaction ways out keep the question&#39;s way out selective</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/303.html">303 · Neither of version 8&#39;s last two ways out breaks the signal alone</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/301.html">301</a> · <a href="/Corn-Jr-Public/finding/303.html">303</a></p>
+
+</div>
+</body>
+</html>

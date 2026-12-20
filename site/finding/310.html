@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>310 · A simpler, wider voice stays sensible and reads fresher · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">310</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>A simpler, wider voice stays sensible and reads fresher</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/309.html">309</a>'s greetings were right, but read for vibe they leaned on "Hi hi!" and "Hey hey!", and a follow-up varied more in its greeting than in its question. The owner (2026-12-01): "fix the voice, something like Hi, what's up or just a simple response like that. I think a lot of variety would help too". Version 17 (<code>scripts/gen_textworld17.py</code>) makes four changes. It adds a simple one-line form, a greeting joined to the question ("Hi there, what is up?", "Oh hey, any news on your chicken?"), in open and pending conversations alike (149,574 of 349,829 greeting replies). It drops "Hi hi!" and "Hey hey!" and widens every pool, giving 9,486 distinct open greetings (version 16: ~5,000). It gives each kind five or six question shapes (from two or three), each non-pet shape with its own way out at the gap. And it fixes an agreement slip trained since version 4 ("How is the curtains coming along?"). Contractions stay out ("what is up"), because the world has none. Two seeds, read blind by hand, 4 samples per prompt (pre-registration in <code>configs/nano1m_textworld17.py</code>). <strong>312 of 320 greeting replies make sense (157 and 155; version 16: 320 of 320), and the voice is simpler and more varied.</strong> Pending follow-ups give 18.3 distinct replies of 20 (version 16: 16.4) and open greetings 19.7, with no reply more than 4 times; across both seeds a prompt gives 6.55 distinct of 8 (version 16: 5.88). The eight misses: at seed 1338 an open greeting four turns back invents a follow-up 4 of 16 times ("Did your jacket turn up?", "How did the exam go?", "Did the whole thing turn out okay?"; version 16: 0). There is also one wrong place ("So, was the valley fun?" for the pool), one wrong class ("Hey, welcome home" after "Hi!"), one time slip ("good morning" after "I am home") and one garbled line ("Glad you are just made my day."). Version 4's questions hold: known kinds 14 of 14 and far 8 of 8 at both seeds. The held kind rose to 7 and 4 of 8 (version 16: 3 and 3), mostly through the new "Did you enjoy the whole thing?" shape. Predictions: freshness and no-regression right; sense 98%+ wrong by half a point (97.5%).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01, ~01:15 to ~02:00 by the commit clock: generator and three build passes (two slips found by reading, one guard false positive, one wrong stat), two runs of ~62-75 s on the 3080, decodes and freshness counts on CPU (~5 min), a blind hand read of 320 greeting replies and 60 question points (~15 min). Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question:</strong> with simple one-line greetings, wider pools and five or six question shapes per kind, does he sound simple, varied and natural while staying sensible?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld15.py decode|tally --world 17</code>; <code>python scripts/probe_textworld4.py decode|tally --world 17</code>. Replies, blind files, keys and labels: <code>evals/results/textworld17g__*</code>, <code>textworld17__*</code>. Version 17 rebuilds version 16's 40 greeting prompts with its own pools, so the prompts are of the same kinds but not the same text.</p>
+<div class="tablewrap"><table><thead><tr><th>hand read (sense)</th><th>v16 (both seeds)</th><th><strong>v17 seed 1337</strong></th><th><strong>v17 seed 1338</strong></th></tr></thead><tbody><tr><td>open at the start (+ held greetings)</td><td>64/64, 32/32</td><td>32/32, 16/16</td><td>31/32, 16/16</td></tr><tr><td>open after finished turns (+ held)</td><td>48/48, 16/16</td><td>23/24, 8/8</td><td>24/24, 8/8</td></tr><tr><td>pending (+ held greetings)</td><td>64/64, 32/32</td><td>32/32, 16/16</td><td>32/32, 16/16</td></tr><tr><td>open, 4 turns back</td><td>32/32</td><td>16/16</td><td><strong>12/16</strong></td></tr><tr><td>pending, 4 turns back</td><td>32/32</td><td><strong>14/16</strong></td><td>16/16</td></tr><tr><td>version 4: known / far / held kind</td><td>14, 8, 3 each</td><td>14/14, 8/8, 7/8</td><td>14/14, 8/8, 4/8</td></tr></tbody></table></div>
+<p>His replies, seed blind. To "Hi!": "Hello! How is it going?", "Hey you, what is up?", "Oh, hey! How are you today?", "Hi there, what is going on with you today?". To "Good morning!": "Morning, what is new with you?", "Oh hi! Up early today?", "Morning to you! How goes it?". Follow-ups: "Oh hey, did you make it?" (a streetcar), "Welcome home, is your ferret doing any better?", "Hey, welcome home, any news on your turtle?", "Hey there, so, did you track down your flashlight?".</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The voice change works.</strong> "Hi hi!" and "Hey hey!" are gone. The one-line form reads like a text ("Hi there, how are you?"), and replies are fresher than version 16's on every measure. More question shapes did not cost a question slip, and each shape kept its way out: "did you get the whole thing done?", "did it turn up?", "how was your ride?".</p>
+<p><strong>It cost a little sense at the held distance.</strong> At one seed, finished turns four back sometimes get a follow-up anyway. With five or six follow-up shapes each kind's questions are more varied, so a follow-up is a likelier guess when he is unsure. One seed of two, 4 of 16, so it is a bound, not a measured effect.</p>
+<p><strong>Vibe notes for the owner</strong> (read, not rows):</p>
+<ul><li>When the one-line form meets a question that starts with "So," or "Tell me everything,", the line gets clunky: "Hey, welcome back, so, how did the whole thing go?" (17 of 320). The fix is to drop "So, " when joining.</li><li>"Hey" opens a quarter of his greetings (79 of 320). That is natural for texting, but it is the most repeated word left.</li></ul>
+<p><strong>What it does not say.</strong> One corpus draw, two seeds, one reader. Freshness was counted on one seed. The prompts are not version 16's exact text. The held-kind rise mixes the new shape with seed spread.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/309.html"><span class="fn">309</span>Matching the distance in both cases removes the shortcut</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/311.html"><span class="fn">311</span>A wider reaction pool doubles freshness and stays sensible</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/310-a-simpler-wider-voice-stays-sensible-and-reads-fresher.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/309.html">309 · Matching the distance in both cases removes the shortcut</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/311.html">311 · A wider reaction pool doubles freshness and stays sensible</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/309.html">309</a> · <a href="/Corn-Jr-Public/finding/311.html">311</a></p>
+
+</div>
+</body>
+</html>

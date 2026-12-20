@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>245 · Fixing the follow-up label teaches the label, not the move · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c3)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/follow-ups.html" title="Follow-ups"><small>Part</small><span>III</span></a>
+    <p class="cn">245</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/follow-ups.html">Follow-ups</a> · 17 November 2026</p>
+    <h1>Fixing the follow-up label teaches the label, not the move</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">finding <a class="fref" href="/Corn-Jr-Public/finding/244.html">244</a> traced the follow-up failure to his label: he wrote <code>parts: ask</code> where the corpus means <code>follow</code>. The cause was the render pass. It wrote <code>follow</code> only where a turn matched the turn-2 slice's carrier words, so 63,805 of the 2048 conversation slice's 73,518 gold follow-ups went out as <code>ask</code>, <code>note</code> or <code>send</code>. Fixed: every gold follow-up now renders <code>follow</code> (0cc2b58). One aligned 2048 nano arm was trained on the fixed slice, against P1's <code>2048_al</code>, and both were run on a second seed after the first read surprised. <strong>On the corpus's own follow-up forms the fix works on both seeds</strong>: <code>turn2.chain_ellipsis</code> under his own label reads 47 and 43 of 50, against 5 and 15. <strong>On the held-out ruler "what about Spain?" it teaches the label and not the move.</strong> He labels it <code>follow</code> 345 and 143 of 360 times, against 0 and 0. Composed across depths 0-6 reads 56 and 0 of 252, against 19 and 41: no effect beside a seed spread that wide. Under <code>follow</code> he re-issues turn 1's query whole, or searches the literal words. <strong>The first seed's recall cost was noise.</strong> It came from one note decoded as the literal text <code>parts: note</code>, plus a routing habit the control's second seed shares. The follow arm's second seed recalls at or above the control's. <strong>One cost is real on both seeds</strong>: the label spreads to acknowledgements. "got it", "great" and "cheers" are labelled <code>follow</code> 1,125 and 643 times out of 2,376 chat-filler turns, against 0 on the control, and under it "got it" can get "It says fraying." (committed, <code>evals/results/nano20m_v5_pilot_2048_{al,alf}{,_s2}__*.json</code>; <code>scripts/read_p1.py</code>).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-17, 14:46-17:10 wall. Card: training 1,431 s (follow arm), then a seed-2 chain of 5,288 s (two trainings plus scoring both); scoring the first follow arm 1,187 s. CPU: the re-render and the old-render comparison ~3 min, one corpus build ~1 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="the-question">The question</h3>
+<p>Pre-registration: <code>configs/mix_v5_pilot_2048_c10f.py</code>'s docstring (0cc2b58), written before a byte trained. One variable: the conversation source is the re-rendered <code>conversation_v5_2048_c6.txt</code>. Checked before training (probe only — not on disk): rendering the slice with the old <code>corn/rendergen.py</code> and removing every <code>parts:</code> line from both renders gives identical files (798,511 lines each). 57,218 of the 204,188 <code>parts:</code> lines differ. The token budget, every share, the seed, alignment and the model are <code>nano20m_v5_pilot_2048_al</code>'s.</p>
+<h3 id="the-reads">The reads</h3>
+<p>staged, bound (his label) | gold, of n     2048_al  al_s2   2048_alf  alf_s2 turn2.chain_ellipsis (50)                    5|46   15|43     47|47   43|43 tool.copy (120, gold)                        104     118       120      88 temporal.route (400, gold)                   396     399       399     398</p>
+<p>memorygrid, cases of 36 a cell              2048_al  al_s2   2048_alf  alf_s2 follow-up composed, depths 0-6 summed (252)    19      41        56       0 at 10 / 15 / 20                            5/8/6   8/6/8     7/6/3   2/2/1 'what about X?' labelled follow (360)           0       0       345     143 note recalled, depths 0-6 summed (252)        206     144       123     167 at 10 / 15 / 20                         21/15/18 14/15/15  17/13/15  21/13/6 explicit question composed, all depths (360)  344     350       348     282 chat-filler turns labelled follow (2,376)       0       0     1,125     643</p>
+<p>The two controls' recall at depths 0-6 sums to 206 and 144: <strong>finding <a class="fref" href="/Corn-Jr-Public/finding/244.html">244</a>'s 28-30 of 36 for aligned 2048 is the high seed</strong>. Unaligned 2048's 81 sits below both, so its direction stands.</p>
+<h3 id="hand-read">Hand-read</h3>
+<p><strong>The held-out follow-up, labelled right, still misses</strong> (<code>--explain</code>, seed 1). "the capital of france", two chat turns, "what about spain?" -&gt; <code>parts: follow</code>, then <code>web_search {&quot;query&quot;: &quot;the capital of france&quot;}</code> -&gt; "It's Paris." He re-issues turn 1 and never substitutes the new entity. At depth 10: <code>web_search {&quot;query&quot;: &quot;what about spain?&quot;}</code>, the literal words. <strong>On the lookup filler</strong> he composes from the <em>nearest</em> lookup's frame: "the currency of peru", then "what about italy?" -&gt; <code>the currency of italy</code> -&gt; "italy's currency is the euro." That is a defensible reading, and the instrument scores it "composed off a filler" (40 cases on seed 1, 12 on the control). Seed 2 of the follow arm is a weaker model across the board. It sends "the population of japan" to <code>resolve_date</code> (the 60 turn-1 failures), and its explicit control reads 282 against 344-350. Under <code>ask</code> it sends "what about spain?" to <code>resolve_date {&quot;expression&quot;: &quot;the spainty&quot;}</code>.</p>
+<p><strong>The surprise that triggered seed 2 was two things, neither of them recall:</strong></p>
+<ul><li><strong>One note, seed 1 only.</strong> "note down fix the kitchen tap" saved its text as <code>parts: note</code>, copying the line above. That is 60 cases.</li><li><strong>A routing habit both arms show.</strong> "what did I write down <strong>first</strong>?" was routed to <code>resolve_date</code> 90 times on seed 1, and 77 times on the control's seed 2.</li></ul>
+<p><strong>The label on acknowledgements.</strong> The 1.0 conversation slice holds no "got it", "great" or "cheers" at all. Its <code>chat</code> turns are SODA lines, note read-backs and "Thank you." After the fix, <code>follow</code> is the slice's commonest label: 73,518 of 204,188, 36%. On a short turn he has never seen, after a question, he now reaches for <code>follow</code>. On seed 1, "got it" -&gt; <code>parts: follow</code> -&gt; "It says buy oat milk.", and in another case "It says fraying."</p>
+<p><strong><code>tool.copy</code> is item noise.</strong> The misses cluster on "the discoverer of penicillin", read as "Danandming" on the control's seed 1 and as "Orlosk" on the follow arm's seed 2. Runs range from 0 to 32 misses with no arm pattern.</p>
+<h3 id="against-the-pre-registration-as-written">Against the pre-registration, as written</h3>
+<p>target  composed 12+ of 36 at depths 0-6     no: seed 1 at depth 0 only (15); seed 2 0 everywhere above control at 10/15/20             no chain_ellipsis bound 25+               yes, both seeds (47, 43 against 5, 15) kill    composed within 4 everywhere AND       not met: chain_ellipsis is far above 15 chain_ellipsis under 15 cost    recall down &gt;5 at 3+ depths            seed 1 by the letter; seed 2 not. Traced to one note and a shared routing habit — not a cost copy    unchanged by outcome                   yes: item-clustered misses on both arms</p>
+<p><strong>The fix is right and keeps</strong>: the corpus now says what its generator meant, and he learns it, on the corpus's own forms. <strong>The prediction that a right label would carry an unseen wording to the composed call is wrong.</strong> The label generalises to "what about X?"; the substitution does not. The next lever is the one finding <a class="fref" href="/Corn-Jr-Public/finding/244.html">244</a> named, now with the label out of the way: variety of follow-up <em>wordings</em> ("what about X?", "and X?", "how about X?", a bare "X?") so the substitution is learned on more than the slice's few carriers. <strong>A second lever the fix opened</strong>: acknowledgement turns labelled <code>chat</code> mid-conversation, so the commonest label is not the default on a short unseen turn (memory: diversity denies shortcuts).</p>
+<h3 id="what-this-is-and-is-not">What this is, and is not</h3>
+<p>Two seeds an arm, nano, one fix. Both instruments (<code>probe_a2.py</code>'s staging and memorygrid through a v5 server) are hand-built, so these are bounds (rule 28). The seed spread is wide: the controls differ by 62 recalled notes and 22 composed follow-ups at depths 0-6. Any one-seed read in this family needs its partner (finding <a class="fref" href="/Corn-Jr-Public/finding/231.html">231</a>).</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/231.html"><span class="fn">231</span>A far lesson in training takes, costs reading, and lifts nothing clearly</a></li><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/244.html"><span class="fn">244</span>A wider window helps recall only when training keeps whole conversations</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/246.html"><span class="fn">246</span>Pre-freeze data check: acks fixed, follow-ups unmoved, small talk worse</a></li><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/247.html"><span class="fn">247</span>Hand-backs answered again; a chat turn between still blocks follow-ups</a></li><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/248.html"><span class="fn">248</span>The last: line triples follow-ups, but he copies it unswapped</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/245-labelling-every-c1-follow-up-follow-teaches-the-label-on-two-seeds-but-a-held-out-what-about-x-still-does-not-compose-and-acknowledgements-catch-the-label.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/244.html">244 · A wider window helps recall only when training keeps whole conversations</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/246.html">246 · Pre-freeze data check: acks fixed, follow-ups unmoved, small talk worse</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/follow-ups.html">Follow-ups</a>. By number:
+  <a href="/Corn-Jr-Public/finding/244.html">244</a> · <a href="/Corn-Jr-Public/finding/246.html">246</a></p>
+
+</div>
+</body>
+</html>

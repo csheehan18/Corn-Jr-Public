@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>362 · A cleaner deck reads the same at the model · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">362</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 7 December 2026</p>
+    <h1>A cleaner deck reads the same at the model</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The awkward cleanup's deck at the model (owner 2026-12-07, "Let's train this deck on the 8x128 two seeds and see how it does"). <code>joints1_p25</code> — seven cleanup rounds (~1,300 pieces) plus the fewer-joints switch (<code>WF_JOINTS=few</code>: no reason after advice, advice or a question but not both, no stock question from a row's pool) — read 69 clean / 6 awkward / 0 wrong of 75 at its gate (G5) against the current deck <code>w25c_p25</code>'s 53 / 22 / 0. Two 8 x 128 runs on it at finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>'s compute, beside the current deck's two, decoded at greedy on the 3,630 lines held back by either build and trained in neither, read blind on 50 lines never on a sheet, four replies an item, 100 a cell. <strong>The new deck's runs read 70 clean of 100 against 73. The pre-registered call is <em>no difference</em>.</strong> Awkward is 11 against 12 — the deck's own awkwardness, cut from 22 to 6 at the gate, does not show at the model — and garble is 12 against 7, at the edge of the noise. Clean replies holding no sentence of their run's training text are 29 against 27, and the runs say 36.6% of their sentences by heart against 34.2%: the fewer joints cost little composition. <strong>At greedy, neither model asks a question: 1-2% of replies end on one, on a deck where 13% or 46% do.</strong> Two of six predictions held.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-07, from the owner's "Let's train this deck" (~20:58) to the write-up (~21:25; estimate ~30 min): configs and probe ~8 min; mix 12 s; two runs 212 s on the 3080; decode 146 s on the CPU; blind label of 200 replies ~6 min; write-up ~6 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="the-sheet-evals-results-wordfirst-joints-blind">The sheet (<code>evals/results/wordfirst_joints__blind*</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>deck</th><th>clean</th><th>awkward</th><th>wrong</th><th>garbled</th><th>another thing</th><th>wrong fact</th><th>does not fit</th><th>clean, no training sentence</th></tr></thead><tbody><tr><td>new (<code>joints1_p25</code>)</td><td><strong>70</strong></td><td>11</td><td>19</td><td>12</td><td>2</td><td>0</td><td>5</td><td>29</td></tr><tr><td>old (<code>w25c_p25</code>)</td><td><strong>73</strong></td><td>12</td><td>15</td><td>7</td><td>0</td><td>0</td><td>8</td><td>27</td></tr></tbody></table></div>
+<p>By seed (s1337 / s2), clean: new 32 / 38, old 35 / 38; awkward new 9 / 2, old 9 / 3. The seed spread (6 and 3) is as large as the deck gap.</p>
+<h3 id="counted-on-all-3-630-lines-no-reader-evals-results-wordfirst">Counted on all 3,630 lines, no reader (<code>evals/results/wordfirst_joints__auto.json</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>run</th><th>whole reply trained</th><th>sentences trained</th><th>distinct replies</th><th>ends on a question</th><th>words</th></tr></thead><tbody><tr><td>new s1337</td><td>20.4%</td><td>36.5%</td><td>93.2%</td><td>1%</td><td>19.2</td></tr><tr><td>new s2</td><td>19.0%</td><td>36.8%</td><td>93.2%</td><td>1%</td><td>19.4</td></tr><tr><td>old s1337</td><td>17.7%</td><td>33.1%</td><td>93.3%</td><td>2%</td><td>19.5</td></tr><tr><td>old s2</td><td>17.3%</td><td>35.2%</td><td>93.3%</td><td>1%</td><td>19.7</td></tr></tbody></table></div>
+<p>The decks' own replies end on a question 13% (new) and 46% (old) of the time, and run ~18 and ~21 words. At greedy both models stop after the main part: a question is never the likeliest next sentence, so cutting them changed nothing he says.</p>
+<h3 id="predictions-by-row-pre-registration-in-configs-nano1m-wordfi">Predictions, by row (pre-registration in <code>configs/nano1m_wordfirst_joints1p25_8x128.py</code>, 9eb62de3)</h3>
+<div class="tablewrap"><table><thead><tr><th></th><th>prediction</th><th>odds</th><th>read</th><th>held</th></tr></thead><tbody><tr><td>1</td><td>new 10+ clean of 100 above old</td><td>55%</td><td>70 against 73</td><td>no</td></tr><tr><td>2</td><td>new at least 8 fewer awkward</td><td>60%</td><td>11 against 12</td><td>no</td></tr><tr><td>3</td><td>garbled within 5</td><td>60%</td><td>12 against 7</td><td>yes (at the edge)</td></tr><tr><td>4</td><td>by heart, new 5+ points above</td><td>55%</td><td>+2.4</td><td>no</td></tr><tr><td>5</td><td>clean and not in training, new under old</td><td>55%</td><td>29 against 27</td><td>no</td></tr><tr><td>6</td><td>no run diverges</td><td>90%</td><td>val 0.80 both</td><td>yes</td></tr></tbody></table></div>
+<h3 id="what-it-says">What it says</h3>
+<p>The gate and the model read different things. G5 reads the deck's replies as written, rare pieces and all; at greedy the 1M model says each kind of line's likeliest reply, which is built from the pieces the deck says most. The cleanup cut rare pieces (rounds 1-7 read every piece reaching five kinds of line or fewer) and the joints greedy never takes (questions, reasons), so most of what it removed was never on his likeliest path. Finding <a class="fref" href="/Corn-Jr-Public/finding/361.html">361</a>'s cost was different in kind: the widened frames were common — about a fifth of that deck's replies — so they <em>were</em> the likeliest path, and he said them. <strong>A deck's awkwardness reaches the 1M model at greedy when it is frequent, not when it is there.</strong> The model's own wrong replies — garbled splices, wrong things, advice that does not fit the scene (32 of 200 here, both decks) — are what holds him, as finding <a class="fref" href="/Corn-Jr-Public/finding/352.html">352</a> found: the generator's replies read clean and the gap is his.</p>
+<p>On composition: the fewer-joints deck took away the joints where findings <a class="fref" href="/Corn-Jr-Public/finding/354.html">354</a>-<a class="fref" href="/Corn-Jr-Public/finding/358.html">358</a> measured him composing, and he recites 2.4 points more and writes as many clean new replies. At greedy, at 1M, those joints were not where his new sentences came from.</p>
+<p><strong>Consequence, as pre-registered:</strong> <em>No difference</em> — the generator's awkwardness is not what limits him at 1M. The cleanup's gate (G5 at 73 / 2 / 0) does not predict the model at greedy beyond frequent frames; a deck change is worth a GPU read only where it moves what he says most.</p>
+<h3 id="what-it-does-not-settle">What it does not settle</h3>
+<p>One reader, who wrote the cleanup, and one sheet; cells of 100, where 10 is the line. Greedy only: at temperature 0.7 (finding <a class="fref" href="/Corn-Jr-Public/finding/359.html">359</a>) the rare pieces and the questions are drawn, and the cleanup may show there. The decks differ in seven rounds and the switch at once, so this says "the cleaned deck", not "fewer joints". 8 x 128 only; a larger model that carries more of the deck's tail may show the tail's cleaning.</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li><code>WF_JOINTS=few python scripts/gen_wordfirst.py build --invented 2000 --invented-fresh 100 --deck-fresh 25 --invented-block-openings --invented-avoid data/wordfirst/inv677/invented.json,data/wordfirst/inv677_s5/invented.json --provenance --out data/wordfirst/joints1_p25</code> at 857f2ebc; <code>python scripts/prepare_mix.py --mix configs/mix_wordfirst_joints1p25.py --tokenizer wordfirst_deckfresh737</code>.</li><li><code>cmd /c &quot;python scripts/gpu.py run --name wordfirst_joints --detach python -u data/run_wordfirst_joints.py&quot;</code>.</li><li><code>python scripts/probe_wordfirst_joints.py decode</code> (CPU) -&gt; <code>evals/results/wordfirst_joints__replies.json</code>; <code>auto</code>; <code>sheet</code> (seed 5900); label <code>_blind_labels.txt</code>; <code>tally</code>.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/352.html"><span class="fn">352</span>The generator&#39;s own replies read clean, so the gap is his</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/353.html"><span class="fn">353</span>The smaller model still carries 737 words; the larger reads cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/354.html"><span class="fn">354</span>Two slots are a table at ten and compose at thirty</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/355.html"><span class="fn">355</span>The widened deck recites less, but its narrow slots are tables</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/356.html"><span class="fn">356</span>Twenty-five phrases a slot lift the seam fivefold, not to composing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/357.html"><span class="fn">357</span>Wide seams hold like narrow ones, and the garble is elsewhere</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/358.html"><span class="fn">358</span>A comma between two clauses doubles the seam</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/359.html"><span class="fn">359</span>Most of his garble is the dice: greedy cuts it four fifths</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/361.html"><span class="fn">361</span>At greedy the widened deck reads worse: width costs</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/363.html"><span class="fn">363</span>He says one thing&#39;s line for another, or bridges a rare middle</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/364.html"><span class="fn">364</span>General lines cut his wrong replies on ten rules</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/362-a-cleaner-deck-reads-the-same-at-the-model.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/361.html">361 · At greedy the widened deck reads worse: width costs</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/363.html">363 · He says one thing&#39;s line for another, or bridges a rare middle</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/361.html">361</a> · <a href="/Corn-Jr-Public/finding/363.html">363</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>365 · On ten more rules, general lines cut wrongs, not awkward · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">365</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 8 December 2026</p>
+    <h1>On ten more rules, general lines cut wrongs, not awkward</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/364.html">364</a>'s follow-up (owner 2026-12-07, "Let's go straight to applying general lines"). <code>WF_GENERAL=2</code> adds the next ten rules by item-layer use — saw_animal, share_place_new, started_hobby, beautiful_place, ordered_meal, passed_subject, failed_subject, fun_hobby, spill_book, busy_building_new (<code>instead</code>, the heaviest, left out: its thing-specific part is the alternatives layer) — to finding <a class="fref" href="/Corn-Jr-Public/finding/364.html">364</a>'s ten, with general lines written where a list was thin (<code>GENERAL2_EXTRA</code> in <code>scripts/wfgen/reply.py</code>, 64 lines, plus 4 for the warm rules). Built as <code>general2_p25</code> (43,308 trained, 3,983 held back, 0 failures), trained at 8 x 128, seeds 1337 and 2 (200 s on the 3080, final val 0.793 and 0.797), against finding <a class="fref" href="/Corn-Jr-Public/finding/364.html">364</a>'s <code>general1_p25</code> runs, which keep the item layer on these ten. Greedy on 3,226 shared held-back lines; a blind sheet of 50 lines drawn only from the ten new rules' lines, four replies an item (<code>scripts/probe_wordfirst_general2.py</code>). <strong>New 92 clean / 7 awkward / 1 wrong of 100, old 88 / 3 / 9 (committed)</strong> — within the pre-registered 10, the call is <em>No difference</em> on clean. <strong>Wrong fell 9 to 1, and the awkward rose 3 to 7.</strong> Old's nine: three a line taught for one thing said for another (a sport's "A new sport is a great way to meet people." for wildlife photography, a hat's "A hat is such a nice treat." for popcorn, "Everyone must want a ticket." for a busy barn) and six garbled, two of them on failed literature, where the item layer's subject lines bridged badly ("a failed test there is usually two or three rules", a sentence the old deck trains once). New's one is a garble on the same photography line. <strong>He composes more and copies less on these rules</strong>: clean replies with no training sentence 27 against 17; sentences said by heart on the ten new rules' lines 45.3% against 55.3%. On the first ten rules (the same between the decks) by heart rose 47.4% to 52.0%. Three of six predictions held. New's seven awkward are the joints of composing from fewer, wider pieces: a general line not true of every thing it covers ("A good meal can turn the whole day around." for popcorn — ordered_meal covers snacks), a step for a deliberate act said to an accidental one ("It is fun to come across the owls when you are not looking." after "I watched the owls"), a doubled echo ("The countryside is so beautiful, that is so nice." twice), "How is the sports going", a comma splice.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-07 to 2026-12-08, from the owner's "Let's go straight to applying general lines" (~21:45) to the pause (~22:40; estimate ~45 min) and from "lets continue with the decode" (~07:25) to the write-up (~07:45; estimate ~25 min): lines and switch ~15 min; five builds of ~8 min each (bee short twice, rare words, one stopped at the 10-minute foreground cap); configs and probe ~5 min; two runs 200 s on the 3080; decode ~4 min on the CPU; blind label of 200 replies ~5 min; trace ~1 min; write-up ~6 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="what-was-read">What was read</h3>
+<div class="tablewrap"><table><thead><tr><th></th><th>clean</th><th>awkward</th><th>wrong</th><th>garbled</th><th>another thing's line</th><th>clean, no training sentence</th></tr></thead><tbody><tr><td>new (<code>general2_p25</code>) seed 1337</td><td>46</td><td>4</td><td>0</td><td>0</td><td>0</td><td>15</td></tr><tr><td>new seed 2</td><td>46</td><td>3</td><td>1</td><td>1</td><td>0</td><td>12</td></tr><tr><td>old (<code>general1_p25</code>) seed 1337</td><td>43</td><td>1</td><td>6</td><td>3</td><td>3</td><td>10</td></tr><tr><td>old seed 2</td><td>45</td><td>2</td><td>3</td><td>3</td><td>0</td><td>7</td></tr><tr><td><strong>new</strong></td><td><strong>92</strong></td><td><strong>7</strong></td><td><strong>1</strong></td><td>1</td><td>0</td><td>27</td></tr><tr><td><strong>old</strong></td><td><strong>88</strong></td><td><strong>3</strong></td><td><strong>9</strong></td><td>6</td><td>3</td><td>17</td></tr></tbody></table></div>
+<p>The seeds agree this time (old 43 and 45, new 46 and 46). Labels: <code>evals/results/wordfirst_general2__blind_labels.txt</code>; garbled replies traced in <code>wordfirst_general2__traced.txt</code>.</p>
+<h3 id="building-it-general-lines-cost-the-deck-variety">Building it: general lines cost the deck variety</h3>
+<p>Two of the build's own rules push back on general lines, and both have to be written around:</p>
+<ul><li><strong>A sentence is used at most ten times in the deck.</strong> A general line with no name in it ("I hope you got a good look.") is one sentence for every animal, so it is spent after ten replies.</li><li><strong>Each time the deck says a word, its two words either side must be new for that word.</strong> A line naming the thing ("I am glad you got to see {M}.") gives each thing one fresh context, once; two lines framing the name the same way ("... got to see the bee." twice) count as one. The item layer had supplied that variety: with it gone, "bee" fell to 27-38 trained exchanges of 50 until saw_animal had fifteen name-carrying lines, each framing the name differently.</li></ul>
+<p>So a general list is not a few safe sentences: it is many sentences, each built around the thing's name. Guard 1 now allows a word 30-50 trained exchanges (owner 2026-12-07, "a rule of 30-50 is alright"); this deck reached 50 for every word without it.</p>
+<h3 id="pre-registration-in-configs-nano1m-wordfirst-general2p25-8x1">Pre-registration (in <code>configs/nano1m_wordfirst_general2p25_8x128.py</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>prediction</th><th>odds</th><th>result</th></tr></thead><tbody><tr><td>clean on the ten new rules' lines, new 10+ above old</td><td>35%</td><td><strong>failed</strong>: 92 against 88</td></tr><tr><td>another thing's line on the sheet: new at most half of old's</td><td>55%</td><td><strong>held</strong>: 0 against 3</td></tr><tr><td>garbled within 5</td><td>60%</td><td><strong>held</strong>, at the line: 1 against 6</td></tr><tr><td>by heart on these rules' lines within 3 points</td><td>60%</td><td><strong>failed</strong>: 45.3% against 55.3% — down 10</td></tr><tr><td>by heart on the first ten rules' lines within 3 points</td><td>70%</td><td><strong>failed</strong>: 52.0% against 47.4% — up 4.6</td></tr><tr><td>no run diverges</td><td>90%</td><td><strong>held</strong></td></tr></tbody></table></div>
+<h3 id="what-it-means">What it means</h3>
+<p>Across both tests the same thing happens: taking the thing-specific lines off a rule takes away his wrong replies on it (findings <a class="fref" href="/Corn-Jr-Public/finding/364.html">364</a> and <a class="fref" href="/Corn-Jr-Public/finding/365.html">365</a>: 7 to 1, 9 to 1). What it does to clean depends on what the item layer was doing there. On finding <a class="fref" href="/Corn-Jr-Public/finding/364.html">364</a>'s rules it was saying one thing's line for another often enough that removing it bought 16 clean; here the item layer was mostly right (old read 88 clean), so removing it moved the wrongs into clean and some clean into awkward.</p>
+<p>The awkward that came in is a different kind from the wrong that went out. A wrong reply says something false of the thing ("A hat is such a nice treat." about popcorn); an awkward one says something true but loosely joined ("A good meal can turn the whole day around." about popcorn). The second is the generator's to fix line by line, and the lines are few and general, so a fix reaches every thing on the rule at once.</p>
+<p>He also composed more on these rules — ten more clean replies with no training sentence, by heart down ten points — which is the generalisation the word-first track is for (<code>docs/THESIS.md</code>), bought here with general lists his data could not copy whole.</p>
+<h3 id="open">Open</h3>
+<ul><li>The seven awkward: ordered_meal's "a good meal" lines fenced away from snacks; saw_animal's "come across ... when you are not looking" kept off <code>watch</code>; "How is the {o} going" with a plural thing.</li><li>Whether to switch the general lines on by default, and for how many rules: so far 20 of 676, the 20 with the most item-layer replies. <code>instead</code> (the alternatives layer) is untested.</li><li>Two more seeds of finding <a class="fref" href="/Corn-Jr-Public/finding/364.html">364</a>'s pair before its +16 is quoted.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/364.html"><span class="fn">364</span>General lines cut his wrong replies on ten rules</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/367.html"><span class="fn">367</span>He reacts to a detail the user said, on pairs never trained</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/365-on-ten-more-rules-general-lines-cut-wrongs-not-awkward.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/364.html">364 · General lines cut his wrong replies on ten rules</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/366.html">366 · Dice only at the forks: min-p gives variety back at greedy&#39;s garble</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/364.html">364</a> · <a href="/Corn-Jr-Public/finding/366.html">366</a></p>
+
+</div>
+</body>
+</html>

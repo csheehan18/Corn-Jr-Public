@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>338 · A deck twice as wide lets the larger model pay · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">338</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 2 December 2026</p>
+    <h1>A deck twice as wide lets the larger model pay</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The grown book's first read (owner 2026-12-02: "Yes let to train first", before growing the list further). Finding <a class="fref" href="/Corn-Jr-Public/finding/337.html">337</a>: at 4 x 128 the model learns finding <a class="fref" href="/Corn-Jr-Public/finding/337.html">337</a>'s 5,844 exchanges almost word for word and reads no better than 4 x 64. Batch 1 of the list growth (commit 1505557, PLAN-WORD-FIRST 3.8) doubled the deck — 196 words, 10,948 trained exchanges, 13,953 distinct reply sentences against 7,789, ring things practised twice as often. Trained at 4 x 64 and 4 x 128, two seeds each, 100 passes, against 337's ring-on-top cells. <strong>Blind hand read of 50 shared lines, the four cells pooled: grown 4 x 128 37/1/12 clean/awkward/wrong, 337's 4 x 128 21/3/26; grown 4 x 64 27/7/16, 337's 4 x 64 16/7/27.</strong> On the 24 blind lines drawn from 337's own build — home ground for the older runs — the grown 4 x 128 still reads 17 clean against 11, while the two 4 x 64 runs tie at 10. Ring things named back at tier A: 82/100 at 4 x 128 and 79/100 at 4 x 64 (337: 34/58, 33/58). The larger model memorises less (own-trained reply loss 0.094 against 0.066). Two counts did <em>not</em> move on neutral ground: on lines from 337's build the thing swaps are level (29.5 against 27.5 at 4 x 128), and held-back reply loss still favours 4 x 64 over 4 x 128 on every set. Pre-registered call, by its rows: <em>less memory, same copy</em>; the blind read says more than the counts, and it is the read this repository takes as the verdict.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-02, 18:17 to ~18:50 by the shell clock (~33 min, estimate ~45): tokenizer, configs and pre-registration ~2 min, four runs 295 s on the 3080, probe's third set written while they ran, decode 14 min 29 s CPU (eight runs, 1,115 lines each), origin split ~2 min, blind read of 200 replies and write-up ~10 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The runs</strong> (<code>configs/nano1m_wordfirst_grow1_p100.py</code> holds the pre-registration). Data <code>data/wordfirst/grow1/</code> (the generator at 1505557, default build; 10,948 trained, 1,069 held back; 348,234 tokens a pass; tokenizer <code>wordfirst_grow1</code>, 1,786 ids), mix <code>configs/mix_wordfirst_grow1.py</code>. 4 x 64 and 4 x 128, seeds 1337 and 2, 100 passes (8,502 iters — twice 337's steps, since passes are held), lr 3e-3, block 128, batch 32, compile on. 295 s on the 3080 for four (18:18:21-18:23:16). The other four cells are finding <a class="fref" href="/Corn-Jr-Public/finding/337.html">337</a>'s <code>ringtop</code> runs, on disk.</p>
+<p><strong>What the variable is.</strong> The deck as a whole: 94 more counted words, 40 reply rows widened, three slip classes fixed, and a ring whose quota grows with the words (tier A median 8 uses a build, 337's 4). Which piece carries the gain is not separable here.</p>
+<h3 id="the-counts-scripts-probe-wordfirst-ring-py-decode-arms-grow">The counts (<code>scripts/probe_wordfirst_ring.py decode --arms grow</code>)</h3>
+<p>Shared lines: 1,115 held-back lines of either build that neither trained on and both tokenizers encode — so only old words; the new ones are not in 337's tokenizer (629 from the grown build, 486 from 337's). All eight runs at 0.7, seed 5101. Reply loss in nats a reply token. Swaps are 335's pinned <code>kept_swapped</code>, a bound.</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>seed</th><th>own trained</th><th>shared held back</th><th>thing lines (516): kept</th><th>swap</th></tr></thead><tbody><tr><td>337 ringtop 4 x 64</td><td>1337 / 2</td><td>0.220 / 0.239</td><td>1.231 / 1.353</td><td>295 / 266</td><td>138 / 162</td></tr><tr><td>grown 4 x 64</td><td>1337 / 2</td><td>0.279 / 0.260</td><td><strong>0.853 / 0.803</strong></td><td>321 / 316</td><td>105 / 96</td></tr><tr><td>337 ringtop 4 x 128</td><td>1337 / 2</td><td>0.062 / 0.069</td><td>1.558 / 1.551</td><td>269 / 318</td><td>149 / 125</td></tr><tr><td>grown 4 x 128</td><td>1337 / 2</td><td><strong>0.095 / 0.093</strong></td><td>1.163 / 1.212</td><td>333 / 340</td><td>94 / 92</td></tr></tbody></table></div>
+<p><strong>Home ground.</strong> The grown build's held-back lines carry its new wording — user lines with its draws and phrasings — which the 337 runs never trained on; a split by where the line came from (a scratch read, probe only — not on disk):</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>lines from 337's build: loss</th><th>thing swaps (of 177)</th><th>lines from the grown build: loss</th><th>thing swaps (of 339)</th></tr></thead><tbody><tr><td>337 ringtop 4 x 64</td><td>0.994 / 1.076</td><td>31 / 53</td><td>1.441 / 1.599</td><td>107 / 109</td></tr><tr><td>grown 4 x 64</td><td>0.908 / 0.864</td><td>35 / 28</td><td>0.805 / 0.749</td><td>70 / 68</td></tr><tr><td>337 ringtop 4 x 128</td><td>1.296 / 1.273</td><td>31 / 24</td><td>1.790 / 1.799</td><td>118 / 101</td></tr><tr><td>grown 4 x 128</td><td>1.234 / 1.272</td><td>30 / 29</td><td>1.099 / 1.159</td><td>64 / 63</td></tr></tbody></table></div>
+<p>On the older runs' own ground the grown runs fit unseen replies a little better (4 x 64 0.89 against 1.04) or level (4 x 128 1.25 against 1.28), and swap the thing as often. Most of the third fewer swaps on all shared lines is the grown build's lines, where the older runs read messages phrased in ways they never saw. So the copy of the thing, counted mechanically, has not moved.</p>
+<p><strong>The ring's own copy</strong> (each build's held-back ring lines and ring test: right / other thing / neither; the grown build drew its own, 50/40/26 by tier):</p>
+<div class="tablewrap"><table><thead><tr><th>set</th><th>grown 4 x 64</th><th>grown 4 x 128</th><th>337 ringtop 4 x 64</th><th>337 ringtop 4 x 128</th></tr></thead><tbody><tr><td>tier A</td><td>37, 42 of 50</td><td>43, 39 of 50</td><td>17, 16 of 29</td><td>15, 19 of 29</td></tr><tr><td>tier B</td><td>29, 34 of 40</td><td>29, 33 of 40</td><td>17, 11 of 30</td><td>15, 18 of 30</td></tr><tr><td>tier C</td><td>14, 15 of 26</td><td>19, 16 of 26</td><td>4, 4 of 18</td><td>6, 8 of 18</td></tr><tr><td>carry</td><td>14, 20 of 42</td><td>23, 12 of 42</td><td>14, 10 of 43</td><td>15, 13 of 43</td></tr><tr><td>never-seen</td><td>0 of 23</td><td>0 of 23</td><td>0 of 23</td><td>0 of 23</td></tr></tbody></table></div>
+<p>Practice moves the copy of a ring thing: tier A 79-82% here at a median of 8 uses, 53-59% in 337 at 4; tier C 56-67% against 22-39%. Never-seen things are still never named.</p>
+<h3 id="read-by-hand">Read by hand</h3>
+<p><strong>The blind read</strong> (<code>evals/results/wordfirst_grow1__blind.txt</code>, four replies an item, seed 1337 of each cell, shuffled, labelled with no run beside them and joined only by <code>tally --arms grow</code>):</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>clean</th><th>awkward</th><th>wrong</th><th>on 337's lines (24)</th><th>on the grown build's (26)</th></tr></thead><tbody><tr><td>337 ringtop 4 x 64</td><td>16</td><td>7</td><td>27</td><td>10 / 3 / 11</td><td>6 / 4 / 16</td></tr><tr><td>grown 4 x 64</td><td>27</td><td>7</td><td>16</td><td>10 / 5 / 9</td><td>17 / 2 / 7</td></tr><tr><td>337 ringtop 4 x 128</td><td>21</td><td>3</td><td>26</td><td>11 / 2 / 11</td><td>10 / 1 / 15</td></tr><tr><td>grown 4 x 128</td><td><strong>37</strong></td><td>1</td><td>12</td><td><strong>17 / 1 / 6</strong></td><td>20 / 0 / 6</td></tr></tbody></table></div>
+<p>The grown 4 x 128's wrongs are fewer garbled runs: 337's 4 x 128 wrote "Nice, you drove your family car. car. car very new car a new car." and "Sadly, buying a cup my tights is not something I can do from a chat. For the phone, ..."; the grown 4 x 128 gave "Nice, you drove your family car. Also, how old is the family car?" and "Finding your hat is one thing I cannot do myself. But I can help you think about where the hat might be." Lines every run got wrong are outside the scenes built: "Why is my pavlova really cold?", "This sorbet is hot.", "My silver ring is new." (ring things in describing-word scenes), and "I forgot my lunch." (lunch money, school book, the next bus). <strong>Caveat, said plainly:</strong> the widened rows' new sentences ("Good choice.", "That sounds really good.") can be recognised as the grown deck's, so this read is less blind than 337's.</p>
+<p><strong>Loss and the read disagree about size, and the read is the verdict.</strong> Held-back reply loss puts 4 x 64 ahead of 4 x 128 on every set; the blind read puts 4 x 128 ahead on both decks (37 against 27 grown, 21 against 16 for 337's). Loss scores the gold reply's exact wording; a larger model commits to one good wording and is charged for every other. Read as a bound on wording, not on whether the reply is right.</p>
+<h3 id="predictions-by-row">Predictions, by row</h3>
+<p>Written in <code>configs/nano1m_wordfirst_grow1_p100.py</code> before any run.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>predicted</th><th>got</th><th></th></tr></thead><tbody><tr><td>4 x 128 own-trained loss 0.10+ (odds 60%)</td><td>0.10+</td><td>0.095 / 0.093 (337: 0.066)</td><td>missed, narrowly; rose</td></tr><tr><td>4 x 128 shared held-back loss under 337's 1.26 (odds 60%)</td><td>under</td><td>1.19 on all; 1.25 vs 1.28 on 337's own lines</td><td>as predicted on all; level away</td></tr><tr><td>4 x 128 held-back loss at or below 4 x 64's (odds 35%)</td><td>at or below</td><td>1.19 vs 0.83</td><td>missed</td></tr><tr><td>thing swaps under 2/3 of 337's 4 x 128 (odds 30%)</td><td>under 91</td><td>93 vs 137 (68%); away 29.5 vs 27.5</td><td>missed</td></tr><tr><td>ring tier A at 4 x 128 60%+ (odds 40%)</td><td>60%+</td><td>82/100</td><td>as predicted</td></tr><tr><td>blind clean 3+ above 337's 4 x 128 (odds 40%)</td><td>+3</td><td>+16 (37 vs 21); away +6</td><td>as predicted</td></tr><tr><td>call</td><td></td><td><em>less memory, same copy</em> by the rows; the blind read is better than any row asked</td><td></td></tr></tbody></table></div>
+<p><strong>What it says.</strong> A deck twice as wide makes the 1M usable: it memorises less, writes far fewer garbled runs, and reads cleanest of the four cells — the first time in this line that the larger model reads better than the smaller one by enough to matter. What it does not do is fix the thing swap on old lines, counted mechanically. Practice per ring thing is the cleanest lever found for the copy of a thing (tier ladder in both findings); width of the deck is the lever for fluency.</p>
+<p><strong>What it does not say.</strong> Which part of the deck carries it (words, rows, ring practice); twice the steps came with twice the deck; one draw a build; my own labels, less blind than before; the swap count's holes from 335.</p>
+<p><strong>Next.</strong> Batch 2 of the list (places, the foods that fell short), then the same two sizes again; the copy question wants its own arm — practice per thing for counted nouns, as the ring's tiers did for ring things.</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li><code>python scripts/gen_wordfirst.py build --out data/wordfirst/grow1</code> at 1505557; <code>vocab --out data/wordfirst/grow1 --tok wordfirst_grow1</code>; <code>python scripts/prepare_mix.py --mix configs/mix_wordfirst_grow1.py --tokenizer wordfirst_grow1</code>.</li><li><code>python scripts/gpu.py run --name wordfirst_grow1 python -u data/run_wordfirst_grow1.py</code>.</li><li><code>python scripts/probe_wordfirst_ring.py decode --arms grow --per-line</code> (the flag is this finding's own sample; the batched default since finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a> draws another); fill <code>evals/results/wordfirst_grow1__blind_labels.txt</code> blind; <code>tally --arms grow</code>.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/337.html"><span class="fn">337</span>An added ring costs nothing, and a larger model memorises instead</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/340.html"><span class="fn">340</span>Wider pools at the same words read the same</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/339.html"><span class="fn">339</span>Two in three counted thing swaps were not swaps</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/340.html"><span class="fn">340</span>Wider pools at the same words read the same</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/341.html"><span class="fn">341</span>Taking the likeliest word fixes a fifth of his wrong replies</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/342.html"><span class="fn">342</span>The larger model carries three times the words at no cost</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/343.html"><span class="fn">343</span>His data recites a third; his own part is the opening line</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/344.html"><span class="fn">344</span>At one size, each extra layer reads a little cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/346.html"><span class="fn">346</span>Practice on invented words lets him copy a few never-seen words</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/338-a-deck-twice-as-wide-lets-the-larger-model-pay.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/337.html">337 · An added ring costs nothing, and a larger model memorises instead</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/339.html">339 · Two in three counted thing swaps were not swaps</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/337.html">337</a> · <a href="/Corn-Jr-Public/finding/339.html">339</a></p>
+
+</div>
+</body>
+</html>

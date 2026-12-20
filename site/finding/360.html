@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>360 · At greedy the larger model still garbles less: size holds · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">360</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 7 December 2026</p>
+    <h1>At greedy the larger model still garbles less: size holds</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>'s size read again at greedy (owner 2026-12-07, "Yes" to re-running the size comparison at greedy after finding <a class="fref" href="/Corn-Jr-Public/finding/359.html">359</a>). Finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>'s four runs on the 737-word deck — 4 x 128 and 8 x 128, two seeds each — decoded at temperature 0.7 top 50 and at greedy on all 3,997 held-back lines, and read blind on one sheet of 75 lines never on a word-first sheet, eight replies an item, 150 a cell. <strong>At greedy the 8 x 128 reads 131 clean against the 4 x 128's 117, garbled 3 against 14. The pre-registered call is <em>size holds</em>:</strong> the lead is 14 clean, over the line of 10, and greedy widens it rather than closing it (at 0.7 on this sheet: 105 against 98, garbled 15 against 30). Greedy is the larger lever of the two — the 4 x 128 at greedy (117) reads cleaner than the 8 x 128 with the dice (105) — and size adds on top of it: at greedy the 8 x 128 garbles one reply in fifty. <strong>Four of seven predictions held.</strong> Finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>'s 19-point clean gap at 0.7 did not reproduce on a fresh sheet (7 here); its garble gap did (24 against 11 there, 30 against 15 here).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-07, from the owner's "Yes" (~15:00) to the write-up (~15:30; estimate ~45 min): probe and pre-registration ~10 min; decode 281 s on the CPU; blind label of 600 replies ~10 min; kinds and write-up ~10 min. No GPU.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="the-sheet-evals-results-wordfirst-sizegreedy-blind">The sheet (<code>evals/results/wordfirst_sizegreedy__blind*</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>setting</th><th>size</th><th>clean</th><th>awkward</th><th>wrong</th><th>garbled</th><th>another thing</th><th>wrong fact</th><th>does not fit</th></tr></thead><tbody><tr><td>t07 (0.7, top 50)</td><td>4 x 128</td><td>98</td><td>10</td><td>42</td><td><strong>30</strong></td><td>2</td><td>3</td><td>7</td></tr><tr><td>t07</td><td>8 x 128</td><td>105</td><td>21</td><td>24</td><td><strong>15</strong></td><td>0</td><td>4</td><td>5</td></tr><tr><td>greedy</td><td>4 x 128</td><td><strong>117</strong></td><td>12</td><td>21</td><td><strong>14</strong></td><td>1</td><td>3</td><td>3</td></tr><tr><td>greedy</td><td>8 x 128</td><td><strong>131</strong></td><td>10</td><td>9</td><td><strong>3</strong></td><td>0</td><td>4</td><td>2</td></tr></tbody></table></div>
+<p>By seed (s1337 / s2), clean: t07 4 x 128 45 / 53, 8 x 128 53 / 52; greedy 4 x 128 59 / 58, 8 x 128 65 / 66. Garbled: t07 15 / 15 and 10 / 5; greedy 5 / 9 and 2 / 1. Every greedy seed of the 8 x 128 is above every greedy seed of the 4 x 128, and both seeds of each size gain at greedy.</p>
+<h3 id="what-the-garble-is-made-of">What the garble is made of</h3>
+<p>Sorted by read D's kinds after the tally (<code>evals/results/wordfirst_sizegreedy__garble_kinds.json</code>):</p>
+<div class="tablewrap"><table><thead><tr><th>setting</th><th>size</th><th>splice</th><th>intrusion</th><th>broken word</th><th>copy error</th><th>repeat</th><th>all</th></tr></thead><tbody><tr><td>t07</td><td>4 x 128</td><td>16</td><td>8</td><td>1</td><td>3</td><td>2</td><td>30</td></tr><tr><td>t07</td><td>8 x 128</td><td>11</td><td>0</td><td>4</td><td>0</td><td>0</td><td>15</td></tr><tr><td>greedy</td><td>4 x 128</td><td>12</td><td>0</td><td>1</td><td>1</td><td>0</td><td>14</td></tr><tr><td>greedy</td><td>8 x 128</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr></tbody></table></div>
+<p>As in finding <a class="fref" href="/Corn-Jr-Public/finding/359.html">359</a>, greedy takes out the intrusions (another scene's word: "you really need to water a wrap", "soccer is a great way to meet the math") and the repeats. What greedy leaves in the 4 x 128 is splices — a sentence that starts on one trained phrase and ends on another: "A short invitation will not keep you done if you do not send it", "Now the fun is fun", "check if the bow and the strings". The 8 x 128 at greedy leaves three, all splices, one of them on a line every reply found hard ("I only slept a few hours this week" -&gt; "Oh no, you cannot go to a friend."). <strong>The splice is the garble the dice do not explain, and it is the one size moves: 12 against 3 at greedy.</strong> Copy errors, which finding <a class="fref" href="/Corn-Jr-Public/finding/359.html">359</a> found the dice leave alone, are few on this deck at either setting (3 / 0 / 1 / 0).</p>
+<h3 id="counted-on-all-3-997-lines-no-reader-evals-results-wordfirst">Counted on all 3,997 lines, no reader (<code>evals/results/wordfirst_sizegreedy__auto.json</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>run</th><th>whole reply in training, t07 / greedy</th><th>sentences in training</th><th>distinct replies</th><th>a sentence twice</th></tr></thead><tbody><tr><td>4 x 128</td><td>21.6% / 23.7%</td><td>45.6% / 50.5%</td><td>99.3% / 94.7%</td><td>0 / 0</td></tr><tr><td>4 x 128 s2</td><td>22.3% / 25.7%</td><td>45.4% / 49.4%</td><td>99.2% / 94.2%</td><td>0 / 0</td></tr><tr><td>8 x 128</td><td>25.9% / 27.3%</td><td>51.7% / 55.2%</td><td>99.2% / 93.7%</td><td>0 / 0</td></tr><tr><td>8 x 128 s2</td><td>23.6% / 23.6%</td><td>51.2% / 53.5%</td><td>99.4% / 95.1%</td><td>0 / 0</td></tr></tbody></table></div>
+<p>The t07 rows match finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>'s counts (21.5 / 22.2 / 25.7 / 23.5% whole replies). Greedy recites 0-3 points more and gives the same reply to 5-6 lines in a hundred that the dice told apart; it never loops.</p>
+<h3 id="predictions-by-row-pre-registration-in-f1ed6e57">Predictions, by row (pre-registration in f1ed6e57)</h3>
+<div class="tablewrap"><table><thead><tr><th>prediction (odds)</th><th>read</th><th></th></tr></thead><tbody><tr><td>1. t07, this sheet: 8 x 128 clean 10+ above 4 x 128 (60%)</td><td>+7</td><td>missed</td></tr><tr><td>2. greedy garbles at most half of t07 at each size (65%)</td><td>14 of 30, 3 of 15</td><td>held</td></tr><tr><td>3. the clean gap between sizes smaller at greedy than at t07 (65%)</td><td>14 against 7: larger</td><td>missed</td></tr><tr><td>4. greedy 8 x 128 garbled at most 6 (50%)</td><td>3</td><td>held</td></tr><tr><td>5. greedy 4 x 128 garbled at most 10 (45%)</td><td>14</td><td>missed</td></tr><tr><td>6. greedy 4 x 128 clean at least t07 8 x 128 minus 5 (50%)</td><td>117 against 105</td><td>held</td></tr><tr><td>7. no greedy reply says a sentence twice (70%)</td><td>0 of 15,988</td><td>held</td></tr><tr><td>call</td><td></td><td><em>Size holds</em></td></tr></tbody></table></div>
+<p>The pre-registration asked that a missed prediction 1 be said first: <strong>on a fresh sheet at 0.7, finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>'s 19-point clean gap reads 7</strong> — inside the noise line — while its garble gap reproduces (half, both times). At 0.7 the 8 x 128's extra clean replies partly turn into awkward ones (21 against 10), which is how the gap shrank. At greedy that does not happen, and the gap is 14.</p>
+<h3 id="what-it-says">What it says</h3>
+<ol><li><strong>Size is real, and it was half hidden by the dice.</strong> Plainly: with the dice, both models stumble often enough that the bigger one's advantage is partly drowned out. Read each at its best, the bigger one is clearly cleaner — 131 against 117 — and garbles almost never.</li><li><strong>Decoding is the bigger lever, and it is free.</strong> Greedy lifts the 4 x 128 by 19 clean and the 8 x 128 by 26; size lifts greedy by 14. The small model at greedy reads cleaner than the large one with the dice.</li><li><strong>What size buys is splices.</strong> The dice make intrusions, broken words and repeats; greedy removes them at both sizes. What is left is a sentence stitched from two trained phrases that do not fit, and the larger model makes a quarter as many. That is the fault findings <a class="fref" href="/Corn-Jr-Public/finding/355.html">355</a>-<a class="fref" href="/Corn-Jr-Public/finding/358.html">358</a> traced to the joins between slots, now seen to shrink with the model — the room a model has to carry which phrase may follow which.</li><li><strong>Blind-sheet levels drift.</strong> Finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>'s 0.7 cells read 100 / 119; the same replies' cells here read 98 / 105. Finding <a class="fref" href="/Corn-Jr-Public/finding/359.html">359</a> said a level does not carry between sheets; this is a second case, on the clean column rather than the garbled one.</li></ol>
+<p><strong>Consequence, as pre-registered:</strong> <em>Size holds</em> — size stays a lever on garble, read at greedy from here. The owner's choice between wider and size (findings <a class="fref" href="/Corn-Jr-Public/finding/355.html">355</a>-<a class="fref" href="/Corn-Jr-Public/finding/358.html">358</a>) stands, with size's case stronger at greedy than it was at 0.7.</p>
+<h3 id="what-it-does-not-settle">What it does not settle</h3>
+<p>One deck (737 words), two shapes, two seeds a shape, one reader who has read this deck's replies before (none of these 75 lines). Whether 8 x 128's lead grows or closes at a third size, or on a wider deck, is not read. The splice count at greedy is 12 against 3 on 150 replies each — a large ratio on small counts. Greedy's same-reply-to-similar-lines cost (5-6% fewer distinct replies) is counted, not read in a conversation.</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li><code>python scripts/probe_wordfirst_size_greedy.py decode</code> (CPU, 4 runs x 2 settings, 281 s) -&gt; <code>evals/results/wordfirst_sizegreedy__replies.json</code> (kept local: over the 2 MiB cap).</li><li><code>auto</code> -&gt; <code>_auto.json</code>; <code>sheet</code> (seed 5700) -&gt; <code>_blind.txt</code>, <code>_blind_key.json</code>; label <code>_blind_labels.txt</code>; <code>tally</code> -&gt; <code>_blind_tally.json</code>, <code>_blind_garbled.json</code>; kinds by hand -&gt; <code>_garble_kinds.json</code>.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/353.html"><span class="fn">353</span>The smaller model still carries 737 words; the larger reads cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/355.html"><span class="fn">355</span>The widened deck recites less, but its narrow slots are tables</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/356.html"><span class="fn">356</span>Twenty-five phrases a slot lift the seam fivefold, not to composing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/357.html"><span class="fn">357</span>Wide seams hold like narrow ones, and the garble is elsewhere</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/358.html"><span class="fn">358</span>A comma between two clauses doubles the seam</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/359.html"><span class="fn">359</span>Most of his garble is the dice: greedy cuts it four fifths</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/361.html"><span class="fn">361</span>At greedy the widened deck reads worse: width costs</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/363.html"><span class="fn">363</span>He says one thing&#39;s line for another, or bridges a rare middle</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/364.html"><span class="fn">364</span>General lines cut his wrong replies on ten rules</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/360-at-greedy-the-larger-model-still-garbles-less-size-holds.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/359.html">359 · Most of his garble is the dice: greedy cuts it four fifths</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/361.html">361 · At greedy the widened deck reads worse: width costs</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/359.html">359</a> · <a href="/Corn-Jr-Public/finding/361.html">361</a></p>
+
+</div>
+</body>
+</html>

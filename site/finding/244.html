@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>244 · A wider window helps recall only when training keeps whole conversations · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c3)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/follow-ups.html" title="Follow-ups"><small>Part</small><span>III</span></a>
+    <p class="cn">244</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/follow-ups.html">Follow-ups</a> · 17 November 2026</p>
+    <h1>A wider window helps recall only when training keeps whole conversations</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">ROADMAP P1, the block pilot: six 20M runs on the 1.0 corpus rendered in the v5 format, at matched tokens — 512, 1024 and 2048 as registered, and the same three with training windows snapped to a conversation's start and the conversation share raised from 3.5% to 10% (the amendment, registered before they trained). <strong>Recall of a note through intervening turns is where the wider window pays, and only aligned</strong>: the aligned 2048 run recalls 28-30 of 36 notes from 0 to 6 turns back and 21, 15 and 18 of 36 at 10, 15 and 20 turns back, against 4, 3 and 4 for the same block unaligned and 10 of 36 for aligned 1024 at its deepest (committed, <code>evals/results/nano20m_v5_pilot_*__memorygrid.json</code>). <strong>Composing a follow-up ("what about Spain?") fails at every block and depth (0-12 of 36)</strong>, and the cause is his label, not his reach: he writes <code>parts: ask</code> where the corpus writes <code>follow</code>, and with the corpus's label in place the same model composes the turn-2 follow-up 46 of 50 where his own label gets 5 (committed, <code>__p1.json</code>). The runtime never lost the earlier turn from his window on any of 3,456 memory cases but one. The rows a wider block must not cost hold by outcome; by the registered rule's letter <code>temporal.route</code> falls on every wider run, and every such miss but two is a call the corpus taught that resolves to the right date.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-17, 09:49-14:15 wall. Card: training 64 min (registered three, 1,145 / 1,248 / 1,428 s) + 64 min (aligned three, 1,138 / 1,236 / 1,434 s) + 35 s lost to a crash at the first eval of all three aligned runs (fixed, guarded); scoring 86 min (staged rows ~6.5 min an arm, memorygrid 3-14 min an arm, <code>run_all</code> on one); a no-seed cause probe 20 min; the tools suite re-run 4 min. CPU: two corpus builds and four tokenisations, ~10 min.</p></div>
+  </section>
+
+  <div class="grid"><figure class="specimen">
+  <div class="slip">
+    <span class="k">to him</span><span class="m">what did I write down?</span>
+    <span class="k">he wrote</span><span class="a">It says buy oat milk.</span>
+  </div>
+  <figcaption><a href="/Corn-Jr-Public/finding/244.html">Finding 244.</a> The note made fifteen chat turns earlier, recalled whole at a 2048-token block when training kept conversations whole.</figcaption>
+</figure></div>
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="the-question-and-the-record-of-it">The question and the record of it</h3>
+<p>PLAN-1-0 §4: the block cannot be separated from the corpus inside the one 5B run, so it is separated before it, at nano, on the rows the block can touch (the turn-2 follow-ups, the memory probe at depths 1-6, and 10/15/20 on the 2048 run) and the rows it must not (<code>tool.copy</code>, <code>temporal.route</code>). Pre-registration: <code>configs/mix_v5_pilot.py</code>'s docstring (343cd6c); amendment before any aligned run trained (529b45b), after the owner was shown that the registered runs barely train depth.</p>
+<p><strong>Why the amendment.</strong> Read off the slices' own tokens before anything was scored (probe only — not on disk): the 1024-built conversation slice the 512 and 1024 runs read holds 608 follow-ups reaching 3-5 turns back and none past 6; the 2048 slice's 5,258 conversations hold 660 reaching 6-9 back and 370 reaching 10+, and because a training window starts at a random offset, a follow-up lands uniformly inside it and its antecedent is in view 65% and 44% of the time. <code>align_parse_blocks</code> was built for an earlier experiment and anchored on the <code>tools:</code> line, which the 1.0 real-tool documents do not carry; on this stream it would have snapped a conversation to the nearest coined-tool document before it. <code>Config.align_anchor=&quot;v5&quot;</code> anchors on the <code>name:</code> line followed by the atomic <code>&lt;|day|&gt;</code> token, and snaps only a document the block holds whole (99.4% at 512, all at 1024 and 2048); 40-43% of draws snap (probe only — not on disk). <code>scripts/check_layers.py</code> section 7 holds it.</p>
+<h3 id="the-memory-probe">The memory probe</h3>
+<p><code>harness/memorygrid.py</code> through a v5 server on each checkpoint (<code>scripts/score_p1.py</code>), 36 cases a cell, summed over the three filler kinds; <code>scripts/read_p1.py</code> prints all of it.</p>
+<p>note recalled whole (grid R) depth    512   1024   2048  | 512_al 1024_al 2048_al 0       30     24     15  |   27     30      30 3       10      9      9  |   22     20      29 6        6      6      9  |   21     10      28 10                     4  |                  21 15                     3  |                  15 20                     4  |                  18</p>
+<p>follow-up composed (grid L)                   explicit question (control) 0       12     12      0  |    6     12       3     33-36 of 36 on every run, every depth 3        7      2      1  |    6      4       3 6        5      1      1  |    8      5       4 10                     2  |                   5 15                     3  |                   8 20                     0  |                   6</p>
+<p>antecedent gone from the window: 1 case of 3,456</p>
+<p><strong>Unaligned, a wider block is worse</strong>: recall at depth 0 falls 30 -&gt; 24 -&gt; 15 with the block, and nothing at 2048 reads above 512. <strong>Aligned, it inverts</strong>: 2048 holds 28-30 to depth 6 where 512 holds 21-22 and 1024 falls to 10. Hand read (<code>--explain</code>, depth 15, aligned 2048): "note down buy oat milk", fifteen chat turns, "what did I write down?" -&gt; "It says buy oat milk.", his own words, the note whole in the window. The misses there are mostly "what did I write down <strong>first</strong>?", which he labels <code>ask</code> and routes to <code>resolve_date</code>.</p>
+<p><strong>Why the follow-up fails.</strong> Hand read on all six runs: "the capital of france", then "what about spain?" is labelled <code>parts: ask</code> on every run — the corpus labels such a turn <code>follow</code> — and under <code>ask</code> the 2048 runs call <code>resolve_date</code> ("Nothing written down for Tuesday") and the 512 run re-issues France's query. The probe's carrier "what about {e}?" is held out of the corpus by construction (it is a ruler), so he has never seen it labelled. The staged rows say the same with the label fixed:</p>
+<p>turn2.chain_ellipsis   bound (his label) | gold (the corpus's label), of 50 512 16|48   1024 28|47   2048 1|42   512_al 20|49   1024_al 6|48   2048_al 5|46</p>
+<p><strong>Cause probe — the seed turn, killed.</strong> The server opens every session on "what day is it" -&gt; <code>resolve_date</code>, a v4 runtime habit; the v5 corpus opens on the day line. With <code>--seed-turn &#x27;&#x27;</code> (<code>__memorygrid_noseed.json</code>) both 2048 runs read within a few cases of their seeded read at every depth (aligned 2048 recall 30/30/28/25/17/20 at 0/3/6/10/15/20) and "what about spain?" still goes to <code>resolve_date</code>. Not the cause.</p>
+<h3 id="the-rows-a-wider-block-must-not-cost">The rows a wider block must not cost</h3>
+<p>gold-staged, pass of n    512   1024   2048  | 512_al 1024_al 2048_al tool.copy (120)           100    120    119  |  107    120     104 temporal.route (400)      399    398    390  |  400    398     396</p>
+<p><strong>By the registered rule's letter</strong> (a fall: below the group's 512 by more than the 95% binomial half-width at its rate) <code>temporal.route</code> falls on registered 2048 (9 below, half-width 1.96) and on aligned 1024 and 2048 (2 and 4 below a 400/400 base, half-width 0) — so the letter reads "512 stays". <strong>By outcome it does not fall</strong>: hand read of every miss, each resolved against its own anchor — aligned 1024 2 of 2 and aligned 2048 4 of 4 resolve to the gold date, registered 2048 8 of 10. They are "day after tomorrow" for "the day after tomorrow", and "this morning" or "tonight" for "what day is it?", which is the corpus's own canonical answer to that question (<code>corn/door.py</code>: the temporal slice writes it; no span of the request). Two real misses in 400, on registered 2048 only: "what's the day after tomorrow going to be?" -&gt; <code>this morning</code>. The rule was written without a ceiling case; it is reported at its letter and the outcome reading beside it, and D2 is the owner's.</p>
+<p><code>tool.copy</code> does not fall anywhere and rises with the block unaligned (100 -&gt; 120).</p>
+<h3 id="the-pre-registered-verdict-as-written">The pre-registered verdict, as written</h3>
+<p>2048 costs no must-not-touch row        letter: no (temporal.route); outcome: holds aligned 10-20 turns rides if 2048_al reads      recall: 21 / 15 / 18 against 1024_al's 10 — above depth 10+ above 1024_al at depth 6    compose: 5 / 8 / 6 against 1024_al's 5 — not clearly kill: depth 10+ same as depth 6         not met on recall (15-21 against 28, and far above zero); on compose both sit near the floor for a label reason unreadable                              no: copy rows 100-120 of 120 on the 512 runs</p>
+<p>The prediction held on direction for alignment and missed on the registered runs: 1024 did not beat 512 at depths 3-6 unaligned (it read lower).</p>
+<h3 id="staged-rows-the-rest-bound-gold-of-n">Staged rows, the rest (bound | gold, of n)</h3>
+<p>row                     512      1024     2048   | 512_al   1024_al  2048_al compound.pipe (48)     47|48    34|48    25|48   | 19|48    17|48    17|48 compound.items (48)     2|27     3|26     2|28   | 14|33    10|30     0|28 turn2.reask (96)       27|36    49|51    24|25   | 12|47    33|50    28|31 turn2.reask_yn (40)    11|11    20|20    11|11   |  9|11     4|4     21|21 turn2.react (120)     116|120  116|120  120|120  | 111|120  119|120  120|120 turn2.chain_pronoun     0 everywhere, both protocols turn2.chain_result     48-50 everywhere</p>
+<p>The gold column is flat across blocks; what moves is his own parse (bound), which is one seed's label choices and not a block effect anyone should read yet.</p>
+<h3 id="h3-on-a-v5-checkpoint">H3 on a v5 checkpoint</h3>
+<p><code>tests/run_all.py --turn-format v5 --reader generate</code> on aligned 2048 (<code>__boot.json</code>): 70 of 76 first. Two of the six were the runtime: under v5 he answers "call Ophelia Vance" with <code>decline</code>, as the 1.0 corpus trained him, and the runtime's decline returned its generic sentence where the corpus's carries the owner-only refusal naming the person. Fixed (269ecc0, <code>corn.tools.third_party_request</code>, exact on all 19,575 owner-only refusals in the 1.0 slices and firing on none of 186,757 owner calls, texts and other declines); the tools suite re-run reads 10 of 11. <strong>72 of 76</strong>; the four left are him at 20M: "order me a taxi" -&gt; <code>place_call()</code>, two pack questions routed to <code>resolve_date</code>, one pack lookup ambiguous. H3 is not green and does not close on a nano checkpoint.</p>
+<h3 id="what-this-is-and-is-not">What this is, and is not</h3>
+<p>One seed a run. The aligned runs move two things together, alignment and the conversation share, by design; they cannot say which did it. Every number is one checkpoint through <code>probe_a2.py</code>'s staging and a v5 server, both hand-built instruments (rule 28: bounds). Not a 260M read: nano has flipped sign at 260M before (finding <a class="fref" href="/Corn-Jr-Public/finding/51.html">51</a>), which is D11's case for the ~1B-token pilot.</p>
+<p><strong>For D2 and D1:</strong> the room is used when training windows start at the conversation — so if 2048 rides, <code>align_anchor=&quot;v5&quot;</code> rides with it, and the 5B conversation slice is thin (~19M tokens against a 3.5% share's ~175M). <strong>For the corpus:</strong> the follow-up failure is a label he has not seen on that carrier; "what about X?" turns labelled <code>follow</code> in more surface forms is the C1 lever, not more depth.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c1)"><a href="/Corn-Jr-Public/finding/51.html"><span class="fn">51</span>At 260M the date header helps where at 30M it hurt</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/245.html"><span class="fn">245</span>Fixing the follow-up label teaches the label, not the move</a></li><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/246.html"><span class="fn">246</span>Pre-freeze data check: acks fixed, follow-ups unmoved, small talk worse</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/244-the-block-pilot-a-2048-window-recalls-a-note-20-turns-back-only-when-training-windows-start-at-the-conversation-and-follow-ups-fail-on-the-label-not-the-reach.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/155.html">155 · A new fine-tune recipe keeps follow-ups but &#39;what about X?&#39; still fails</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/245.html">245 · Fixing the follow-up label teaches the label, not the move</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/follow-ups.html">Follow-ups</a>. By number:
+  <a href="/Corn-Jr-Public/finding/243.html">243</a> · <a href="/Corn-Jr-Public/finding/245.html">245</a></p>
+
+</div>
+</body>
+</html>

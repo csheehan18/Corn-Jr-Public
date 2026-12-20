@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>251 · Thirty-eight times the text leaves the count book&#39;s choosing flat · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">251</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 19 November 2026</p>
+    <h1>Thirty-eight times the text leaves the count book&#39;s choosing flat</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/221.html">221</a>'s book rebuilt on the 260M's own training text — <code>data/mix_v4_5b/train.bin</code>, 4,975,011,715 tokens against 130,279,713, 97,592,788,527 meetings filed — and read at finding <a class="fref" href="/Corn-Jr-Public/finding/250.html">250</a>'s cell, unchanged, picks the answering place on 128 of 232 read-half batches (0.55) where the small book picked 117 and the 260M 145: row T is <strong>flat</strong> (129 or fewer), one batch under its line and two under the prediction, paired 42 : 31 over the small book (p 0.24) and 49 : 66 under the 260M (p 0.14). On the settings half it reads 105 of 204 where the small book read 121, so over all 436 it is 233 against 238 and the 260M's 273. The stop is still dead (AUC 0.51). On the understanding ruler at finding <a class="fref" href="/Corn-Jr-Public/finding/221.html">221</a>'s cell it reads 44 of the second 96 wishes against the small book's 51 and the 260M's 50 — row R <strong>worse</strong> by its line — with the first 96 up nine (62 against 53), all 192 level (106 against 104), and the fields 94 against 97 and 101. What the text did buy is not in those rows: the lines stopped being thin (dropping every line met under ten times moves the pick 128 to 126, where it took the small book to chance), and with only the cue left to vote the book reads 146 and 119 on the two halves, 265 of 436 (0.61) against the small book's 244 (0.56) and the 260M's 273 (0.63). The knowledge of the cue is in the big book at about the 260M's level; the rule that every word votes throws it away, and no rule for who votes that needs no label recovers it on both halves.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">20:57-21:15 on 2026-11-19, pre-registered at 2e478cb before the first pass ran. Two CPU passes over 9.95 GB on 16 processes, 244 s and 247 s (495 s); card under the lock 74.1 s (the tally 47 s, and every read) and 77.3 s (the same with the hand read and two more cause reads). ETA said about ten minutes of CPU, a minute of card and 30 min in all; it took 8.3 min, 2.5 min and 18 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-19: "The book that benchmarked understanding wasn't our best book in my opinion either showing it could be even higher", then, to rebuilding it on more text, "Yes, more text"). Finding <a class="fref" href="/Corn-Jr-Public/finding/250.html">250</a> named two repairs for the book's pick: more text, since its cues stood on single meetings and halving a book costs it (finding <a class="fref" href="/Corn-Jr-Public/finding/233.html">233</a>), and a page keyed on a word and its neighbour. This is the first. It also puts the book and the 260M on the same tokens for the first time, which is finding <a class="fref" href="/Corn-Jr-Public/finding/221.html">221</a>'s own question at the 260M's size. The pre-registration is <code>scripts/probe_book_text.py</code>'s docstring.</p>
+<p><strong>Nothing read here is fresh.</strong> The batches' read half was read in finding <a class="fref" href="/Corn-Jr-Public/finding/250.html">250</a> and the ruler's second 96 wishes and fields by every book since finding <a class="fref" href="/Corn-Jr-Public/finding/221.html">221</a>, so every number is a bound and a first look. <strong>And two things moved together</strong>: 38 times the tokens, and another recipe — <code>mix_v4_5b</code>'s web is 46% of it and all FineWeb-Edu, where the small book's text was the half-Edu, half-everyday blend that finding <a class="fref" href="/Corn-Jr-Public/finding/189.html">189</a> chose because it teaches word meanings.</p>
+<h3 id="the-book">The book</h3>
+<p>stream   4,975,011,715 tokens, 2,812,008,659 words, 2,225,397 distinct passes   244 s to count every word, 247 s to write the id stream (16 processes) tally    5,430 pages x 20,168 possible lines, 97,592,788,527 meetings in 47 s</p>
+<p><code>probe_book.selfcheck</code> passed on the first 200,000 words, and the second pass counted every kept word exactly as the first did (asserted).</p>
+<h3 id="the-reads">The reads</h3>
+<p>finding <a class="fref" href="/Corn-Jr-Public/finding/250.html">250</a>'s batches, its cell (window 10, mean, pull off) read half (232)     settings half (204)   all 436 this book (5B tokens)      128 (0.55)  S 0.51  105 (0.51)  S 0.56     233 (0.53) finding <a class="fref" href="/Corn-Jr-Public/finding/250.html">250</a>'s book (130M)  117 (0.50)  S 0.51  121 (0.59)  S 0.54     238 (0.55) the 260M's lift            145 (0.62)  S 0.57  128 (0.63)  S 0.56     273 (0.63)</p>
+<p>the understanding ruler, finding <a class="fref" href="/Corn-Jr-Public/finding/221.html">221</a>'s cell (window 10, ppmi, direct) wishes 2nd 96   1st 96   all 192   fields (141)   margin AUC   stock pull this book (5B tokens)      44              62       106        94            0.65         0.36 finding <a class="fref" href="/Corn-Jr-Public/finding/221.html">221</a>'s book (130M)  51              53       104        97            0.67         0.27 the 260M                   50              54       104       101            0.70         0.20</p>
+<p><strong>T is flat and S is dead.</strong> The two halves moved opposite ways — eleven up on the read half, sixteen down on the settings half — and that swing is the width of the instrument for a change of book: 117 against 128 is inside it. <strong>R is worse by its line</strong> and level over all 192, by the same kind of swing between the two halves of the wishes. The bigger book has <em>more</em> of a stock answer than the small one (0.36 of its misses on two labels against 0.27), which is finding <a class="fref" href="/Corn-Jr-Public/finding/221.html">221</a>'s own cause — a common label has a line to everything — growing with the text.</p>
+<p>On the read half the window-5 cells read 140 to 145, the 260M's count. That is a cell picked after the fact on a half already read twice, and the settings half at those cells is not in the record; it is named, not quoted.</p>
+<h3 id="the-pages-and-the-hand-read">The pages, and the hand read</h3>
+<p>buzz       met 23,447      hive, bee, armstrong, neil, bees, honey, apollo, buzzing date       met 10,704,528  spoken, resolve, weekday, recall, expression, call, arguments, obs romantic   met 27,001      comedy, poets, composers, getaway, baroque, attraction, poetry, movie lively     met 20,203      upbeat, upon, named, loved, once, spot, vibrant, discussions, debate candlelit  met 81          floats, ceremonies, laughter, decorated, drinks, feast outdoors   met 52,048      hiking, biking, indoors, camping, hikes, kayaking, hobbies historic   met 64,080      preservation, landmark, register, landmarks, monuments, designated</p>
+<p>More text sharpened each page's commonest sense and added no second one. <code>date</code> is the date tool's on ten million meetings. <code>buzz</code> is the bee's and now also the astronaut's. <code>candlelit</code> has a real page.</p>
+<p>The same twelve batches finding <a class="fref" href="/Corn-Jr-Public/finding/250.html">250</a> read, with the heaviest voters:</p>
+<p>MISS wish [lively]   (the 260M: ok)</p>
+<ul><li><p>+0.03  a busy wine bar that serves till late, cash only        a +0.3 (24,991), busy +0.0 (60), wine +0.0 (13)</p>
+<blockquote><p>+0.11  a pub in a medieval hall                                a +0.3 (24,991), pub +0.2 (3)</p></blockquote>
+<p>MISS wish [historic]   (the 260M: ok)</p></li><li><p>+0.35  a hostel in a medieval building, a short walk from the bridge   building +1.6 (1,320), bridge +1.5 (344), medieval +1.1 (137)</p>
+<blockquote><p>+0.51  an inn with tables for two                              inn +3.1 (60)</p></blockquote>
+<p>MISS wish [good for a date]   (the 260M: miss)</p>
+<blockquote><p>+2.86  a hotel that hands out crayons                          a +3.3 (47,594,196), out +3.2 (3,280,747), that +3.2 (18,707,836)</p></blockquote></li><li>+2.65  a candlelit boarding house with velvet booths           a +3.3 (47,594,196), house +3.1 (1,091,176), with +2.8 (11,743,343)</li></ul>
+<p>Three different losses, none of them thin evidence. <code>busy</code> was met near <code>lively</code> 60 times in 2.8 billion words and the line is nothing: a busy bar <em>is</em> lively, and people do not write the two words side by side — what a description implies is not what it sits near. <code>medieval</code> now has its line to <code>historic</code> (+1.1 on 137 meetings) and is outvoted by <code>inn</code>, whose line is true ("historic inn") and beside the point. And a phrase wish is voted for through its own function words: 47 million meetings of <code>a</code> with <code>a</code>.</p>
+<h3 id="cause-reads-after-the-registered-reads-not-gated">Cause reads (after the registered reads; not gated)</h3>
+<p>right picks, settings half of 204 / read half of 232        this book      finding <a class="fref" href="/Corn-Jr-Public/finding/250.html">250</a>'s book as registered                                               105 / 128      121 / 117 costume silent — the cue and the rest vote                 119 / 146      115 / 129 cue silent — the costume and the rest vote                  87 / 100       91 / 109 costume and the 200 commonest words silent                  116 / 150       96 / 129 the 200 commonest words silent, wish and place              108 / 135      108 / 120 lines met under 10 times dropped                            107 / 126      105 /  97 voters weighed by their page's pickiness (241's rule B)     103 / 126          — voters weighed by rarity among the places on offer          102 / 137          — both weights                                                101 / 132          --</p>
+<ul><li><strong>The text went into the cue.</strong> Cue-only, the big book reads 265 of 436 (0.61); the small book 244 (0.56); the 260M, reading whole descriptions, 273 (0.63). The heaviest voter of a place stands on under ten meetings in 49 of 591 places where it was 146.</li><li><strong>And the stop appears there.</strong> With the costume and the commonest words silent the best score tells a batch with the answer from one without at 0.64 and 0.65 on the two halves — at the line row S needed — where the registered read is 0.51 to 0.56.</li><li><strong>But the costume list was read off the items' own labels</strong> (a word in the answering descriptions of five or more concepts), so it is a cause and not a rule. The two rules that need no label — how picky a voter's page is, how rare a word is among the places on offer — lift the read half a little (to 137) and the settings half not at all.</li></ul>
+<h3 id="what-it-licenses">What it licenses</h3>
+<ul><li><strong>More text is closed for this book.</strong> By the consequence registered before the build: the book's shape, not its size, is what choosing needs. 38 times the tokens is worth nothing at the registered cells on either instrument, and on the ruler's gated half it costs seven.</li><li><strong>What the big book lacks is which words to weigh, not what they mean.</strong> Given the cue it reads the wish about as well as the 260M reads the whole description. Choosing the words that matter for a question is what a model's attention does and a tally of neighbours cannot.</li><li><strong>That hands the join a different cut.</strong> Not "the book reads the description and he picks", but <strong>he marks the span that answers and the book weighs it</strong> — cutting and copying a span is his reliable skill (findings <a class="fref" href="/Corn-Jr-Public/finding/138.html">138</a>, <a class="fref" href="/Corn-Jr-Public/finding/147.html">147</a>), and weighing its meaning is the book's. Untested: the cue-only reads here took the span from the labels.</li><li><strong>The second repair of finding <a class="fref" href="/Corn-Jr-Public/finding/250.html">250</a> stands</strong>, and this finding sharpens why it is needed: <code>date</code> and <code>buzz</code> did not gain a second sense from 38 times the text.</li></ul>
+<p><strong>What it does not settle.</strong> Amount against recipe — a 130M sample of this stream would say whether the settings half's fall of sixteen is the all-Edu web (finding <a class="fref" href="/Corn-Jr-Public/finding/189.html">189</a>) or noise; that half holds the British wishes (<code>cosy</code>, <code>snug</code>, <code>homely</code>). Whether a 20M can mark the answering span, and whether the book then holds on batches generated fresh. Window 5. The instrument is unguarded (rule 28): its checks are the tally's selfcheck, the pass-1 against pass-2 counts, and the committed per-item files it pairs against, so these numbers are bounds through <code>scripts/probe_book_text.py</code>. Per-item results: <code>evals/results/book_text__mix_v4_5b.json</code>.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c4)"><a href="/Corn-Jr-Public/finding/138.html"><span class="fn">138</span>He knows where the next request part starts, 80 to 93 percent</a></li><li style="--c:var(--c4)"><a href="/Corn-Jr-Public/finding/147.html"><span class="fn">147</span>When the runtime holds the structure, invented words vanish; grouping stays his</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/189.html"><span class="fn">189</span>Half textbook, half everyday web keeps the word gain at lower cost</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/221.html"><span class="fn">221</span>A book of tallies, no weights, beats the 20M on word meaning</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/233.html"><span class="fn">233</span>A left-to-right count still beats him, so order is not it</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/250.html"><span class="fn">250</span>Choosing among places, the count book is no clear win; nothing stops</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/252.html"><span class="fn">252</span>Five billion tokens count into a net in 25 seconds, gaining little</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/253.html"><span class="fn">253</span>Tokens become the book&#39;s word stream in a minute, identical</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/251-a-book-of-the-260ms-own-5b-tokens-picks-128-of-232-flat-by-its-rule-and-reads-the-wishes-44-of-96-while-the-cue-alone-reads-146.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/250.html">250 · Choosing among places, the count book is no clear win; nothing stops</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/252.html">252 · Five billion tokens count into a net in 25 seconds, gaining little</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/250.html">250</a> · <a href="/Corn-Jr-Public/finding/252.html">252</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>343 · His data recites a third; his own part is the opening line · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">343</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 4 December 2026</p>
+    <h1>His data recites a third; his own part is the opening line</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Said by heart — the share of a run's reply sentences, on lines it never trained, that are word for word in its own training text — has been reported without a floor since finding <a class="fref" href="/Corn-Jr-Public/finding/336.html">336</a>, and finding <a class="fref" href="/Corn-Jr-Public/finding/342.html">342</a> called it level at 39% in all four 4 x 128 runs and its prediction missed. The floor is the same count on the <strong>gold</strong> replies of the same lines: what the generator itself wrote for lines it held back. Read from the saved replies, nothing decoded (<code>scripts/probe_wordfirst_ring.py heart</code>). <strong>Gold recites 23% of its sentences against the base deck's text and 30% against the larger deck's; the 4 x 128 runs recite 39% on both — 16 points over their data on the base deck and 9 on the larger one</strong> (committed replies; counts probe only — not on disk). So most of the 39% is the data, and finding <a class="fref" href="/Corn-Jr-Public/finding/342.html">342</a>'s larger deck halved the part that is the model's own: its prediction (fewer by heart) held once the count is read against its floor. What is the model's own sits in <strong>the opening sentence</strong>: gold opens with a sentence from training 10-13% of the time, the 4 x 128 runs 30-31%; past the first sentence they recite 52-55% and gold 55% on the larger deck — level. And in <strong>whole replies</strong>: 434-463 of 2,514 against gold's 64. The 4 x 64 on the larger deck recites <em>under</em> its gold (24% and 26% against 30%), and finding <a class="fref" href="/Corn-Jr-Public/finding/342.html">342</a> read that same model as falling apart: under the floor is not better.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-04, ~35 min: the rough check 5, the probe's <code>heart</code> and helpers 10, the run 1, this write-up 15. No card.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>Why.</strong> A count with no floor cannot say whether the model or the data moved it. The word-first replies are built from pools: an opening tied to the user's thing, then advice or a question drawn from the row (PLAN-WORD-FIRST 3.5). A generator that draws its later sentences from pools will reproduce trained sentences on any line, so a model that wrote exactly as the generator writes would show a large said-by-heart count and be composing perfectly. Asked by the owner on 2026-12-04 ("Yes" to running the check); a rough version over both held-back pools without the tokenizer filter gave 19% and 30% (scratch, not on disk) before this exact one.</p>
+<p><strong>The rule.</strong> The probe's own: <code>sentences</code> splits on <code>.</code>, <code>!</code> or <code>?</code> followed by a space; a sentence counts if it is, as a string, a sentence of a trained reply of the run's own build; a whole reply counts if it is a trained reply. Gold is each shared line's <code>reply</code> from <code>exchanges.jsonl</code>, read against the same text. A line's gold is its own build's held-back reply, so gold against its own build's text has 0 whole replies by construction; against the other build's text it can have some.</p>
+<h3 id="the-counts">The counts</h3>
+<p>Set <code>things</code> (finding <a class="fref" href="/Corn-Jr-Public/finding/342.html">342</a>'s eight runs, 2,514 shared lines, the replies at 0.7 seed 5101 in <code>evals/results/wordfirst_deck634__replies.json</code>). Sentences said by heart, against the run's own training text:</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>seed 1337 / 2</th><th>gold, same lines and text</th><th>over gold</th><th>first sentence, run / gold</th><th>later sentences, run / gold</th><th>whole replies, run / gold</th></tr></thead><tbody><tr><td>base deck 4 x 64</td><td>29% / 29%</td><td>23%</td><td>+6</td><td>20% / 10%</td><td>43-44% / 41%</td><td>258, 277 / 45</td></tr><tr><td>larger deck 4 x 64</td><td>24% / 26%</td><td>30%</td><td><strong>-6 / -4</strong></td><td>17-19% / 13%</td><td>36-40% / 55%</td><td>223, 263 / 64</td></tr><tr><td>base deck 4 x 128</td><td>39% / 39%</td><td>23%</td><td><strong>+16</strong></td><td>30% / 10%</td><td>53-54% / 41%</td><td>494, 513 / 45</td></tr><tr><td>larger deck 4 x 128</td><td>39% / 39%</td><td>30%</td><td><strong>+9</strong></td><td>30-31% / 13%</td><td>52-55% / 55%</td><td>434, 463 / 64</td></tr></tbody></table></div>
+<p>By origin, the 4 x 128 runs read the same on both halves: the base deck's runs 41% / 41% on its own lines against gold 25%, 38% / 38% on the larger deck's lines against 22%; the larger deck's 39-40% on both against gold 34% and 28%.</p>
+<p><strong>New ground</strong> (finding <a class="fref" href="/Corn-Jr-Public/finding/342.html">342</a>'s sheet 2 pool: 1,485 lines the base deck cannot encode, <code>..._blind2_replies.json</code>, the larger deck's runs, its own text): gold 29% (first 10%, later 58%); 4 x 128 40% and 41% (first 30% and 32%, later 54-56%), <strong>+11 and +12</strong>; 4 x 64 24% and 24%, -5. The new words carry the same pattern as the old ground.</p>
+<p>Set <code>wide</code> (finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a>'s four 4 x 128 runs, 1,913 shared lines): gold 27% against either build's text; the pools before widening (go226) 48% / 48%, +21; after (wide226) 45% / 45%, +18; first sentence 34-38% against gold 13%, later 59-65% against 46-47%.</p>
+<h3 id="what-it-says">What it says</h3>
+<ol><li><strong>Most of what was called reciting is the data.</strong> Between a quarter and a third of what the generator itself writes for an unseen line is a sentence it wrote elsewhere — the later sentences, drawn from pools, 41-58% of them. Every said-by-heart number in findings <a class="fref" href="/Corn-Jr-Public/finding/336.html">336</a>-<a class="fref" href="/Corn-Jr-Public/finding/342.html">342</a> carries that floor.</li><li><strong>The model's excess falls as the deck grows.</strong> 4 x 128: +21 on the 226-word decks of finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a>, +16 on the base deck here, +9 on the larger deck, +11-12 on its new ground. Finding <a class="fref" href="/Corn-Jr-Public/finding/342.html">342</a>'s row "fewer by heart for the larger deck" missed on the raw rate (39% both) and holds against the floor; the raw rate stayed flat because the floor rose (23% -&gt; 30%: three times the text holds more of any sentence).</li><li><strong>The excess is in the opening.</strong> On later sentences the 4 x 128 on the larger deck is at its gold (52-55% against 55%); on the first sentence it is at 30% against 13%. The opening is the sentence written for the user's thing and time, and there he reaches for a whole trained opening two and a half times as often as the generator would. Whole replies say the same: about 17-18% of his replies are a trained reply entire, gold 2.5%.</li><li><strong>Under the floor is not better.</strong> The 4 x 64 on the larger deck recites less than its data and was read in finding <a class="fref" href="/Corn-Jr-Public/finding/342.html">342</a> as unable to fit its own deck, its extra wrong replies garbled runs. A model that cannot hold its pools writes fewer of their sentences whole. So said by heart is read as a distance from the floor in both directions, beside the blind read.</li></ol>
+<h3 id="what-it-does-not-say">What it does not say</h3>
+<p>Whether a recited opening is wrong: a trained opening can fit the line exactly ("Oh no, I am so sorry."), and this count does not read sense — the blind sheets do. Whether recited and composed replies read differently clean — the column that would say whether he composes well, and the next sheet's to add. Exact string match is a bound from below on reciting for run and gold alike, so the gaps are closer to right than either rate. One sample at 0.7 per run.</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li><code>python scripts/probe_wordfirst_ring.py heart --arms things</code> and <code>heart --arms wide</code> (reads the committed replies and <code>data/wordfirst/&lt;build&gt;/exchanges.jsonl</code>; decodes nothing, about 10 s on the CPU).</li><li><code>decode</code> and <code>new</code> now print the gold count beside every run's (<code>heart</code>, <code>by_heart_of</code> in the probe).</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/336.html"><span class="fn">336</span>A ring of uncounted things makes him swap more, not copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/337.html"><span class="fn">337</span>An added ring costs nothing, and a larger model memorises instead</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/338.html"><span class="fn">338</span>A deck twice as wide lets the larger model pay</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/339.html"><span class="fn">339</span>Two in three counted thing swaps were not swaps</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/340.html"><span class="fn">340</span>Wider pools at the same words read the same</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/341.html"><span class="fn">341</span>Taking the likeliest word fixes a fifth of his wrong replies</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/342.html"><span class="fn">342</span>The larger model carries three times the words at no cost</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/344.html"><span class="fn">344</span>At one size, each extra layer reads a little cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/346.html"><span class="fn">346</span>Practice on invented words lets him copy a few never-seen words</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/348.html"><span class="fn">348</span>Running his layers twice adds steps, not storage, and no cleaner replies</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/349.html"><span class="fn">349</span>Four in five of his extra openers are recall, not the pools</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/343-his-data-recites-a-third-and-what-is-his-is-the-opening-line.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/342.html">342 · The larger model carries three times the words at no cost</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/344.html">344 · At one size, each extra layer reads a little cleaner</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/342.html">342</a> · <a href="/Corn-Jr-Public/finding/344.html">344</a></p>
+
+</div>
+</body>
+</html>

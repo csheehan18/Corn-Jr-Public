@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>328 · Thousands of uses in another family do not open a held cell · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">328</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>Thousands of uses in another family do not open a held cell</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Owner (2026-12-01): "Yes run the probe", finding <a class="fref" href="/Corn-Jr-Public/finding/327.html">327</a>'s open question. That question was whether a held reaction leaks into its held cell because he uses it often outside the family. "Yes!" opens 35,438 replies outside "Do you have" and leaked most; "Sure do!" opens none and leaked least.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01, 17:58 to 18:30: generator (~20 min, mostly my guards: four builds caught thin floors when new slots diluted old ones, a food at 92 lines and a rare wording at zero; each was fixed by growing, not lowering); four runs (~13 min on the 3080); reads (seconds) and a hand read of 96 replies.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>Version 31</strong> (<code>scripts/gen_textworld31.py</code>) is version 30 plus a new about-him family, "Do you want to hear ___?" (six prompts: a joke, my day, a story...). It is answered "Sure do!" plus an invitation ("Sure do! Go ahead!", four endings). That gives 25,802 "Sure do!" openings outside the family at draw 1 and 26,416 at draw 2. "Sure do!" stays held for time and help, and the six other held cells are controls.</p>
+<p>Three riders, each added to keep rule 15's floors once the generation stream moved:</p>
+<ul><li>the about-him share raised by 39/33;</li><li>one more "Do you have" draw;</li><li>one more "Tell me about" draw.</li></ul>
+<p>Four runs (two draws by two seeds, 206M tokens, ~197-200 s each on the 3080).</p>
+<p><strong>The cell read</strong> (<code>scripts/probe_textworld30_cells.py</code>, no sampling, same as finding <a class="fref" href="/Corn-Jr-Public/finding/327.html">327</a>):</p>
+<div class="tablewrap"><table><thead><tr><th>run</th><th>time + "Sure do!" v30 -&gt; v31</th><th>help + "Sure do!" v30 -&gt; v31</th><th>other held cells (6), v31 mean</th><th>all trained cells</th></tr></thead><tbody><tr><td>d1 s1</td><td>0.001 -&gt; 0.001</td><td>0.005 -&gt; 0.007</td><td>0.014</td><td>0.247</td></tr><tr><td>d1 s2</td><td>0.001 -&gt; 0.001</td><td>0.011 -&gt; 0.007</td><td>0.021</td><td>0.246</td></tr><tr><td>d2 s1</td><td>0.000 -&gt; 0.000</td><td>0.022 -&gt; 0.021</td><td>0.019</td><td>0.246</td></tr><tr><td>d2 s2</td><td>0.001 -&gt; 0.003</td><td>0.007 -&gt; 0.015</td><td>0.020</td><td>0.246</td></tr></tbody></table></div>
+<p>The mean of the eight "Sure do!" readings is <strong>0.007, against 0.006 in version 30.</strong> Whole-row held means per run are 0.012, 0.017, 0.016 and 0.016 (version 30: 0.009, 0.014, 0.017, 0.023).</p>
+<p><strong>Hand check</strong> (<code>scripts/probe_textworld31_check.py</code>, 6 samples at 0.7 per run):</p>
+<ul><li>"Do you have a minute?" and "Do you have advice?": 48 replies, <strong>none open "Sure do!"</strong>, and 47 make sense. The miss is "Corn-Jr! That is me. So yes!" for a minute.</li><li>"Do you want to hear a joke?" and "... about my day?": 48 of 48 open "Sure do!", all sensible.</li></ul>
+<p>Guards not run (owner: "dont run the guard until I tell you too").</p>
+<p><strong>The question:</strong> does saying a reaction often in other conversations make him use it in a held "Do you have" cell?</p>
+<h3 id="the-read">The read</h3>
+<p>Commands:</p>
+<ul><li><code>python scripts/probe_textworld30_cells.py textworld31 nano1m_textworld31 nano1m_textworld31_seed2</code>, and the same with <code>textworld31d2</code> for the draw-2 runs. Output is in <code>evals/results/textworld30cells__textworld31*</code>.</li><li><code>python scripts/probe_textworld31_check.py</code>, which writes <code>evals/results/textworld31check__replies.txt</code>.</li></ul>
+<p>Pre-registration (<code>configs/nano1m_textworld31.py</code>):</p>
+<ul><li><strong>Use elsewhere frees the piece, mean 0.03+:</strong> no. The mean is 0.007, under the 0.015 null line; version 30 read 0.006.</li><li><strong>Controls within 0.01 of version 30:</strong> yes, all four runs.</li><li><strong>Trained "Sure do!" cells:</strong> not clearly up (0.089-0.367, version 30 0.083-0.292).</li></ul>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>How often he says a piece elsewhere does not decide whether he uses it in a held cell.</strong> "Sure do!" went from no uses outside the family to about 26,000, three-quarters of "Yes!"'s count. Its two held cells did not move, at any of four runs. Finding <a class="fref" href="/Corn-Jr-Public/finding/327.html">327</a>'s gradient (more use outside, more leak) is not caused by the raw count.</p>
+<p><strong>What differs is the spread of what comes before it</strong> (a count, not a test). An outside "Yes!" follows 18,400 distinct user lines: news, "Are you a bot?", "Is your name Corn-Jr?". The new "Sure do!" follows six questions that all start "Do you want to hear". "Yes!" is what he says after many kinds of question; "Sure do!" is what he says after one. If anything frees a piece, the candidate is the breadth of contexts it answers, not its count. That is the owner's standing rule (diversity denies shortcuts), applied to a piece rather than a corpus.</p>
+<p><strong>This closes the within-family route at 1M.</strong> A held pair on a trained thing stays near unseen in three designs:</p>
+<ul><li>held everywhere (finding <a class="fref" href="/Corn-Jr-Public/finding/326.html">326</a>);</li><li>shared across kinds (finding <a class="fref" href="/Corn-Jr-Public/finding/327.html">327</a>);</li><li>used in thousands of other lines (here).</li></ul>
+<p>What composes is a held thing (finding <a class="fref" href="/Corn-Jr-Public/finding/325.html">325</a>, and the held home here and in 327). A probe on breadth would put "Sure do!" after many unrelated kinds of question, each a few hundred times. But the route that already works (new things and new situations from familiar parts) is the stronger next step for mix and match.</p>
+<p>[PLAN-COMPOSED-REPLIES]: ../PLAN-COMPOSED-REPLIES.md</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/325.html"><span class="fn">325</span>A seam-joined reason carries to held things (90%); memory items slip</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/326.html"><span class="fn">326</span>Held piece-pairs come out 6-11x rarer than trained ones; food is fixed</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/327.html"><span class="fn">327</span>A shared reaction skips its held kind, leaks into a held thing</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/327.html"><span class="fn">327</span>A shared reaction skips its held kind, leaks into a held thing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/357.html"><span class="fn">357</span>Wide seams hold like narrow ones, and the garble is elsewhere</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/328-thousands-of-uses-in-another-family-do-not-open-a-held-cell.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/327.html">327 · A shared reaction skips its held kind, leaks into a held thing</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/329.html">329 · Taught in two families, &#34;not&#34; turns new ones; one frame stays shut</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/327.html">327</a> · <a href="/Corn-Jr-Public/finding/329.html">329</a></p>
+
+</div>
+</body>
+</html>

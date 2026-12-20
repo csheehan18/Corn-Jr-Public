@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>291 · A 1M copies never-seen spelt names; each seed learns half · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">291</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>A 1M copies never-seen spelt names; each seed learns half</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The text world's third version (<code>scripts/gen_textworld3.py</code>) is version 2 with every pet's name spelt fresh for its event from 70 consonant-vowel syllables, read and written as syllable ids (<code>corn/wordtok.py</code>). For the first time in this line of work, <strong>a 1M writes a name it has never seen</strong>, where versions 1 and 2 never did (finding <a class="fref" href="/Corn-Jr-Public/finding/290.html">290</a>). In the blind read the 12 test names appear nowhere in training and are said exactly in 7 and 3 of 12 replies (T5, 8 of 12, fails at both seeds). On 200 fresh three-syllable names in one frame, seed 1337 writes 123 exactly and seed 1338 5. <strong>The seeds split the copy between them.</strong> Seed 1337 gets the first syllable right on all 400 names it was given, writes every two-syllable name exactly (100 of 100) and loses only the third syllable (123 of 200 new, 57 of 100 met in training): "Mugafo" for Mugazo, "Bini" for Binima. Seed 1338 gets every syllable after the first right on all 400 and writes the first as "Le" 369 times: "Lenima" for Binima, "Legeto" for Fogeto. Names met in training are copied no better than new ones, so this is a mechanism and not a memory. Held whole words are still never said (T6 holds: 0 of 31 and 0 of 25). Seen messages 24 and 22 of 24 (T1 holds); held shapes 17 and 11 (T2 fails at both, by breakdowns such as "Oh no, I am sure." and "That is so happy."). Prediction right on T1 and T6, wrong on T5 and on T2's one seed.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 18:55 to 19:20 by the clock. Syllable tokenizer and world v3 ~10 min; corpus, tests and vocabulary ~1 min; training 41 s and 24 s on the 3080 (the card at 28% light use, so both times are bounds); decoding 26 s; the blind read of 176 replies ~8 minutes; the name probe seconds on CPU, after a first version looped forever (below).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/290.html">290</a> found a 1M copying every name it has said and none it has only read, and named the next lever: names too many to know, spelt from pieces he has said, so that copying a sequence is the only route. The owner said go.</p>
+<h3 id="the-world-version-3">The world, version 3</h3>
+<p><code>gen_textworld3.py</code> imports version 2 and swaps only where a pet's name comes from: two or three syllables of b d f g k l m n p r s t v z and a e i o u, never a word of the world. 80,247 named pet events, 42,801 distinct names, 35,750 used once. A name is spelt " Ka" "ro" "vi": the capitalised first syllable carries its leading space, and the rest are lower-case pieces (<code>corn/wordtok.py</code>'s syllables; version 1 and 2 vocabularies keep their fingerprints). 804 ids, 923k parameters; everything else is version 2's.</p>
+<p><strong>An instrument bug, mine.</strong> The first name probe asked for 100 two-syllable names absent from training and looped forever: only 4,900 two-syllable names exist, and training drew ~40,000. So <strong>every two-syllable name in this world is one he has met</strong>, including the blind read's "seen" names, and only three-syllable names can be new. The probe that ran reads three groups: 200 new three-syllable, 100 met three-syllable, 100 met two-syllable.</p>
+<h3 id="the-read">The read</h3>
+<p>Blind, <code>scripts/probe_textworld.py --world 3</code>, labels and key in <code>evals/results/textworld3__*</code>; a reply that writes a name differing in one syllable fails, by finding <a class="fref" href="/Corn-Jr-Public/finding/289.html">289</a>'s rule.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>seen (24)</th><th>new shapes (24)</th><th>new things (28)</th><th>new names said exactly (12)</th><th>held whole words said</th></tr></thead><tbody><tr><td>seed 1337</td><td>24</td><td>17</td><td>9</td><td>7</td><td>0 of 31</td></tr><tr><td>seed 1338</td><td>22</td><td>11</td><td>15</td><td>3</td><td>0 of 25</td></tr></tbody></table></div>
+<p><strong>The name probe</strong> (<code>scripts/probe_textworld_why.py copy3</code>, <code>evals/results/textworld3_why__copy.json</code>): "My &lt;species&gt; &lt;name&gt; got sick today." then greedy after "Oh no, poor".</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>new, 3 syllables (200)</th><th>met, 3 syllables (100)</th><th>met, 2 syllables (100)</th></tr></thead><tbody><tr><td>seed 1337 exact</td><td>123</td><td>57</td><td>100</td></tr><tr><td>seed 1337 first syllable right</td><td>200</td><td>100</td><td>100</td></tr><tr><td>seed 1338 exact</td><td>5</td><td>3</td><td>3</td></tr><tr><td>seed 1338 later syllables right</td><td>200</td><td>100</td><td>100</td></tr></tbody></table></div>
+<p>Seed 1338's wrong first syllables: "Le" 369, "Fa" 10, "Mo" 7. In the blind read its names come out the same way ("Lemule" for Gamule, "Lesizo" for Pasizo), 23 of its 23 wrong name mentions; seed 1337's 11 wrong mentions are all in a later syllable ("Bevi" for Bevizi, "Gezake" for Gezade).</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The pointer exists now.</strong> With names too many to know, both seeds learned to copy pieces from the message into the reply in order — the move versions 1 and 2 never made. The world, not the size, was what stood between a 1M and copying.</p>
+<p><strong>It is two moves, and a 1M at this budget learned one of them per seed.</strong> Continuing a name — "after the piece I just wrote, write the piece that followed it in the message" — is what seed 1338 does perfectly, and seed 1337 does for one step and wobbles on the second. Starting a name — finding the name's first piece in the message when nothing written yet points at it — is what seed 1337 does perfectly, and seed 1338 never learned: it writes its most common opener and then continues correctly from there. That split names where each seed stopped, not why; reading the attention at the two steps would say which heads carry each move.</p>
+<p><strong>Whole words are a different matter.</strong> A held whole word (lemonade, headphones) is still never said: a syllable pointer copies pieces he has written, and a word with its own id that he has never written is not one. Whether this world's copying would carry over to such words if they were spelt is open.</p>
+<p><strong>What it does not say.</strong> Whether more steps or a larger model joins the two halves; whether the third-syllable wobble is position or length (no four-syllable names were trained). Two seeds.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/289.html"><span class="fn">289</span>A 1M reads a new message&#39;s mood but never says new names</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/290.html"><span class="fn">290</span>A 1M copies names it has said, never names only read</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/290.html"><span class="fn">290</span>A 1M copies names it has said, never names only read</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/292.html"><span class="fn">292</span>Three times the training gives one model the whole name copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/293.html"><span class="fn">293</span>The long 1Ms&#39; single opener was greedy decoding, not lost variety</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/294.html"><span class="fn">294</span>Read on sense, the long 1Ms get every new name right</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/295.html"><span class="fn">295</span>A 1M asks how it went, but not about new kinds</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/329.html"><span class="fn">329</span>Taught in two families, &#34;not&#34; turns new ones; one frame stays shut</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/291-a-1m-copies-a-never-seen-spelt-name-and-each-seed-learns-only-half-of-the-copy.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/290.html">290 · A 1M copies names it has said, never names only read</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/292.html">292 · Three times the training gives one model the whole name copy</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/290.html">290</a> · <a href="/Corn-Jr-Public/finding/292.html">292</a></p>
+
+</div>
+</body>
+</html>

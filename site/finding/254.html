@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>254 · Voting rules and rare runs lift the counted net eleven points · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">254</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 19 November 2026</p>
+    <h1>Voting rules and rare runs lift the counted net eleven points</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/252.html">252</a>'s counted net, read on 10,000 held-out places of val.bin and 10,000 of val_web.bin (bench.py's rule), each split into a tune half and a confirm half, names the next word on the confirm halves 0.297 (mix) and 0.185 (web) as it shipped; a sequence of changes to how its counts vote, what it counts and how much text it counts, each read on confirm, ends at <strong>0.414 / 0.297</strong> on a 1.2-billion-word slice — 11.7 and 11.2 points. In order of what each bought: a probability chain in place of equal votes, with the skip tables voting only where no run of three or four was met (+4.3 / +3.0 on the full net, paired 622 : 256); keeping runs met 3 times in place of 80 and 20, which finding <a class="fref" href="/Corn-Jr-Public/finding/252.html">252</a>'s memory cap had forced (an even 400M-word slice reads 0.337 / 0.226 under that rule, against the full net's 0.340 / 0.215, at two thirds of its size); copy — what followed the last word earlier in the passage, reading up to 500 words back (+0.6 to +1.0); a run of two and two gap tables summed out of the runs of three; sixteen conversion values learned by gradient descent, one set for each length of match (0.347 / 0.229 -&gt; 0.350 / 0.243 at 50 words of copy, paired 399 : 316); runs of five and six words (+0.9 to +2.2 on mix, web flat); and more text, which keeps paying once rare runs are kept — tuned, 400M 0.356 / 0.249, 800M 0.380 / 0.259, 1.2B 0.392 / 0.291, 1.6B 0.404 / 0.308. <strong>That revises finding <a class="fref" href="/Corn-Jr-Public/finding/252.html">252</a>'s licence</strong>: "more text is not what the counted net is short of" held only because its runs were thresholded at 80; at a threshold of 3, 4x the text is worth 4.8 points on mix. What did nothing: swapping a similar word into a run (the neighbours are good — dog: cat, frog, duck; paris: berlin, vienna), low-rank vectors of the tables, copy on three-word matches, and twenty finer match states, which fit the tune half and not confirm; a whole-passage topic pull cost 1.5 to 4.8 points. <strong>The web gain carries recall</strong>: where a run of four met under ten times names the word, it is right 0.32 at 400M and 800M, 0.44 at 1.2B and 0.50 at 1.6B, and those places read by hand are copied pages, so val_web holds text near the training text; by that excess about 2 of 1.6B's web points are recall. Writing, the tuned recipe stays on its subject longer and looped until copy was made to read the prompt only and a repeat penalty added (three-word phrases repeated 8.9% -&gt; 2.0%, the shipped recipe 3.4%); it still leaves its subject within about twenty words.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">one sitting on 2026-11-19, after finding <a class="fref" href="/Corn-Jr-Public/finding/253.html">253</a>, on the owner's say-so step by step and <strong>not pre-registered</strong>: the rows below were chosen as the session went, and only the confirm/tune split (fixed before the first rule was scored, <code>np.random.default_rng(11)</code>) stands between them and selection. Card under the lock, from each run's own print: rule sets 6 to 17 s each on the slice nets and 247 s for set 4 on the full net; a tuning 30 to 45 s on the 400M and 800M slices, 174 s on 1.6B, 540 s for 1.2B with its runs of five and six built (180 s of it); slice builds 1.4 s (74M words) to 21.2 s (1.6B). Wall clock was not recorded.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-19, in turn: "Are we able to try a bunch of rules before we convert it to a neural net to see if we can improve it?"; "Try 25 new rules ... stack ones that were close"; "test 25 more rules and get creative ... just about connect patterns"; "I think our conversion values could be tuned with an algo"; "Continue to connect patterns yourself"). Finding <a class="fref" href="/Corn-Jr-Public/finding/252.html">252</a> built the net by counting and scored it with a recipe nobody had tuned: every table added a clamped log ratio of seen to expected, equally weighted, with a hand-set 0.1, -3 and 0.25.</p>
+<h3 id="the-instruments">The instruments</h3>
+<p>scripts/booknet/compress.py   token file -&gt; word stream (cached) -&gt; net -&gt; one file; <code>try</code> writes with it scripts/booknet/rules.py      many guessing rules over a saved net, one pass, tune and confirm halves scripts/booknet/tune.py       the conversion values by gradient descent on the tune halves</p>
+<p><code>rules.py</code> rebuilds the shipped recipe from the parts it hands every rule and stops unless it equals <code>Net.score</code> (largest difference 3.8e-06 on the full net, 1.9e-06 on the slices). <code>tune.py</code> starts from the hand-set values and checks they give <code>rules.py</code>'s number for that recipe exactly (0.347 / 0.229 on the 400M slice, every time). The runs of five and six (<code>rules.build_long</code>, 48-bit hashed keys) equal a plain loop's on 300,000 words in three pieces. The chunked build of the derived tables gives the 400M numbers unchanged. None of these is a guard (rule 28): every number below is a bound through these files.</p>
+<h3 id="the-reads-on-confirm-mix-web-next-word-right">The reads, on confirm (mix / web, next word right)</h3>
+<p>the full net (2.81B words, runs kept at 80 / 20) the shipped recipe                                         0.297 / 0.185 only the longest met run votes                             0.328 / 0.201 a probability chain (Witten-Bell) + skip tables            0.328 / 0.212   paired 495 : 205 ... the skip tables only where no run met (the gate)       0.340 / 0.215   paired 622 : 256 gate + further words at 0.4 (best of ten stacks)           0.342 / 0.216   within chance of the gate gate + copy at 1.0                                         0.346 / 0.217</p>
+<p>an even 400M-word slice, runs kept at 3 the shipped recipe                                         0.305 / 0.199 the gate                                                   0.337 / 0.226</p>
+<ul><li>copy, run of two as a level, gaps                        0.347 / 0.229 sixteen values tuned, shared                               0.347 / 0.236   paired 273 : 239 sixty-four values tuned, a set a match length              0.350 / 0.243   paired 399 : 316 ... copy reading 200 / 500 / 1,500 words back              0.353 / 0.246, 0.356 / 0.249, 0.357 / 0.249 ... + copy on three-word matches                           0.356 / 0.250 ... twenty finer states (tune 0.362)                       0.357 / 0.249 ... + runs of five and six                                 0.365 / 0.251</li></ul>
+<p>tuned by match length, copy 500 back: more text 74M  (0.30 GB)  gate only                                  0.310 / 0.190 400M (1.41 GB)                                             0.356 / 0.249 800M (2.58 GB)                                             0.380 / 0.259 1.2B (3.88 GB)                                             0.392 / 0.291 1.2B + runs of five and six                                0.414 / 0.297 1.6B, runs kept at 6 (the default memory cap)              0.378 / 0.276 1.6B (5.01 GB), runs kept at 3 (cap raised to 950M)        0.404 / 0.308</p>
+<p><strong>What did nothing or hurt</strong> (400M slice unless named): similar-word runs of three and four, 0.337 / 0.225 against the gate's 0.337 / 0.226; low-rank votes at 1-6 back, 0.334 to 0.337; the -3 floor (1 place in 10,000); trust, discount size and skip smoothing; a Kneser-Ney base, decaying further weights and every stack holding either; two back as a chain level (-1.3 on web, full net); memory at 1.0 (-1.4); a whole-passage topic pull, -1.6 to -4.8 at 0.5 and worse at 1.0. The neighbours that fed the swaps read well by hand (river: valley, lake, creek; three: four, two, six; quickly: slowly, rapidly); the net already holds the exact run wherever a swap would find one.</p>
+<p><strong>What the tuning learned.</strong> Copy's weight climbs as the match shortens — copy one word 1.36 where a run of four was met, 2.4 to 2.6 where none was — and with a run of three met the far skip tables still earn 0.23 to 0.43, so the gate was too strict there; with four met the near ones go to zero. Matches more than fifty words back earn their own copy weight (0.8 to 3.3). Cross-entropy falls 7 to 9 % with every tuning while the top guess moves a point or less: the counts were close to their best first guess already, and the tuning mostly fixes how sure the net is.</p>
+<h3 id="the-recall-in-the-web-number">The recall in the web number</h3>
+<p>where a run of four met under ten times names the word (web, confirm) 400M   7.4% of places, right 0.32      1.2B  10.5%, right 0.44 800M   9.3%,           right 0.32      1.6B  11.5%, right 0.50</p>
+<p>Runs met ten or more times stay at 0.29 to 0.30 across all four. Twelve of the 1.6B places, read by hand, are passages a page would carry verbatim: a rights declaration ("whether of ____" himself), a quote, a textbook's "divergent thinking involves creative generation of multiple answers to a ____", a form's "fill in the non binding form at the top and we will ____". So val_web holds pages near pages the slice holds, the larger slices meet more of them, and the excess over 0.32 — about 1.3 points at 1.2B and 2.1 at 1.6B — is recall, not reading. The mix gains do not show the jump. This is one indirect read; a direct one would look up val_web's long runs in the training text.</p>
+<h3 id="the-writing">The writing</h3>
+<p>On six prompts, by hand: the tuned recipe stays on its subject where the shipped one leaves it within ten words ("the best way to cook rice is" -&gt; "cooked perfectly" against "the first stage of labour force"; photosynthesis -&gt; "use energy from the sun ... chloroplasts" against "the battle of gettysburg"), and it loops, because copy read its own output ("km mi mph miles km mi mph"). Copy now reads the prompt only and a word loses 1.0 x log(1 + times written). On twenty prompts of forty words:</p>
+<p>three-word phrases repeated / distinct words the shipped recipe                         3.4% / 82.1% tuned, copy reading its own words          8.9% / 70.4% tuned, copy reading the prompt only        2.9% / 72.1% ... + the repeat penalty at 1.0            2.0% / 80.7%</p>
+<p>Every way of writing still leaves its subject within about twenty words, often for the story and chat register a slice of this mix is full of.</p>
+<h3 id="what-it-licenses">What it licenses</h3>
+<ul><li><strong>How counts vote was worth as much as the text.</strong> One rule — a weak table may not outvote an exact match — bought four points for nothing.</li><li><strong>Finding <a class="fref" href="/Corn-Jr-Public/finding/252.html">252</a>'s licence is revised.</strong> More text pays as long as rare runs survive: the threshold, not the text, made 252 flat. At 1.6B the default cap takes runs to 6 meetings and costs more than the 400M words buy.</li><li><strong>Counting does not generalise across similar words; copy does carry.</strong> Every rule that moved a pattern to a word it was never met with added nothing; reading what this passage already said added a point, and matters most where the net has least.</li><li><strong>The ceiling is the places with no run</strong>, 11 to 23 % of them, which read 0.13 to 0.21 under every recipe.</li></ul>
+<p><strong>What it does not settle.</strong> How far under the trained 260M any of this is on these places (the owner chose the nets alone). The 1.6B net with runs of five and six (not run). How much of the mix number is recital of the generated slices, which the mix gains suggest less of than web but no read separated. The writing beyond eleven prompts read by hand. Every row was chosen in the session, without a pre-registration, and read through unguarded instruments: the numbers are bounds.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/252.html"><span class="fn">252</span>Five billion tokens count into a net in 25 seconds, gaining little</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/255.html"><span class="fn">255</span>Counting runs of word kinds lifts the counted net where runs fail</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/256.html"><span class="fn">256</span>Three sizes of word kinds bring the counted net near the 260M</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/254-how-the-counts-vote-copy-and-rare-runs-lift-the-counted-net-from-0-297-to-0-414-and-its-web-gain-carries-recall.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/253.html">253 · Tokens become the book&#39;s word stream in a minute, identical</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/255.html">255 · Counting runs of word kinds lifts the counted net where runs fail</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/253.html">253</a> · <a href="/Corn-Jr-Public/finding/255.html">255</a></p>
+
+</div>
+</body>
+</html>

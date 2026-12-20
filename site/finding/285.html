@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>285 · A one-word hook rule does not catch the chat 5Ms&#39; failures · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/reply-judge.html" title="The reply judge"><small>Part</small><span>V</span></a>
+    <p class="cn">285</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/reply-judge.html">The reply judge</a> · 30 November 2026</p>
+    <h1>A one-word hook rule does not catch the chat 5Ms&#39; failures</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/284.html">284</a>'s side-by-side hand read saw both chat-only 5Ms open a reply in a fitting mood and then drift into a stock phrase one word of the message seemed to set ("kitchen" -&gt; "you'll be a great cook", "kitten" -&gt; "What kind of dog is she?"). The reading was that the training pairs teach single words to set reply phrases — a shortcut the memorise meter could read before any GPU ran. Rule 12 (<code>corn.meter.hooks</code>) was built to read it: a message word <em>hooks</em> a reply trigram when the trigram follows that word's messages at least 20 times more often than messages at large, in at least 5 rows, without echoing the word. <strong>Checked against the 300 blind labels of finding <a class="fref" href="/Corn-Jr-Public/finding/284.html">284</a>, pre-registered, it catches nothing.</strong> Exam messages with the strongest hooks pass <em>more</em> often than those with the weakest, not less (45% against 36% on 219's chat-only, 48% against 21% on the filtered arm), and failed replies carry a hooked phrase no more often than passed ones (15% against 28%; 26% against 26%). Both predictions fail on both arms. What the rule finds are <em>conventions</em>, not shortcuts: "passed" -&gt; "sorry to hear", "accepted" -&gt; "proud of you", "camping" -&gt; "a lot of fun" — the right stock reply, which is why messages that have one are easy. And the hand-read drifts are mostly not in the data at all: "painting" -&gt; "paint the walls", "cinema" -&gt; "fun to drive" and "twins" -&gt; "great parent" each occur in 0 of the filtered file's pairs. The model composes them — a stock frame ("I'm sure you'll be a great ___") filled with a word near the message's topic, or the commonest sense of a word ("offer" is a job offer 35 times in SODA, a house offer almost never) — so no count over message and reply can see them. The rule stays as a reading instrument, off the card's verdict, with a guard.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 15:05 to ~15:30 by the clock. CPU only: one read of each pairs file 25-35 s (3.0M and 1.9M pairs, three passes in the span pool), the direct phrase counts ~1 min. No GPU.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-30: "So what was our tool missing that could've caught this?", then "Yes build it then rerun against the data to see if it would have caught the failures").</p>
+<h3 id="pre-registered-written-before-any-count-ran">Pre-registered (written before any count ran)</h3>
+<p>P1  exam messages in the top third by hook score pass at least 15 points less than the bottom third, on both chat arms (33 a third: under 15 points is noise) P2  failed replies carry a hooked trigram of one of their message's words at least 1.5x as often as passed replies, on both chat arms Kill: neither holds on both arms -&gt; the rule did not catch these failures; it stays off the card's verdict. Guess: P2 holds, P1 weak.</p>
+<h3 id="results-each-arm-s-own-training-pairs-labels-are-finding-284">Results (each arm's own training pairs; labels are finding <a class="fref" href="/Corn-Jr-Public/finding/284.html">284</a>'s, unchanged)</h3>
+<p>arm (training pairs)                   pass rate by hook third (low, mid, high)   reply carries a hook failed      passed 219's chat-only (3,003,362 pairs)      36%  35%  45%    gap -9 (wrong way)          9/61 15%   11/39 28% filtered arm (1,949,803 pairs)         21%  47%  48%    gap -27 (wrong way)         16/61 26%  10/39 26%</p>
+<p>Kill holds. Of the 238-247 exam words read, 50 and 67 hook something at 5% of their replies or more; the strongest are conventional replies — "snapping" -&gt; "it's okay i", "sec" -&gt; "sure what's up", "stole" -&gt; "i didn't steal", "keys" -&gt; "i haven't seen". Passed replies that carry one: "My grandad passed away" -&gt; "That's so sad. I'm sorry to hear that." Failed ones are mostly the convention misapplied, not a phrase planted by one word: "I spilled red wine on the new carpet." -&gt; "...I'm glad you're enjoying it." ("wine").</p>
+<p><strong>The hand-read drifts, counted directly</strong> in the filtered file (rows whose message holds the word; share of their replies holding the phrase; base rate over all replies):</p>
+<p>kitchen  -&gt; "great cook"           3 of 1,995   lift 12      offer   -&gt; "asset to our team"  35 of 5,463  lift 35 painting -&gt; "paint the walls"      0 of 4,537                flat    -&gt; "asset to our team"   0 of 920 cinema   -&gt; "fun to drive"         0 of 28                   twins   -&gt; "great parent"        0 of 39 kitten   -&gt; "dog"                  3 of 319     lift 3.6     rent    -&gt; "pay the rent"       11 of 2,003  lift 335</p>
+<p>Two of eight are real associations ("rent", "offer" in its job sense); the rest are not in the data.</p>
+<h3 id="what-it-means">What it means</h3>
+<ol><li><strong>The failures were not in the data.</strong> The meter reads what the training text makes cheap; these failures are what a 7M-parameter model does when it cannot hold the whole message — fill a frame it knows with a word it half-read. That is a capacity read, not a data read, and no rule over the training text will see it. The next instrument for it decodes: the model's own replies against its message, which is the hand read 284 already is.</li><li><strong>The hand read over-reached.</strong> "One word set the phrase" was read off thirty failures and checked against the data only after the rule was built. GENERATORS' order — count it in the data before building on it — was the five-minute read that would have said so; it is the first thing done here next time.</li><li><strong>A lead, not a finding</strong>: messages whose words carry a conventional reply in the data pass more (gap 27 on the filtered arm, 9 on 219's — one arm past the noise line, direction not pre-registered). If it holds on another exam, "has the test message a convention in training" is a coverage read the meter could carry.</li></ol>
+<h3 id="files">Files</h3>
+<p><code>corn/meter.py</code> (<code>pairs_of</code>, <code>hooks</code>, <code>hook_score</code>, <code>hooked_in</code>; rule 12 in the docstring), <code>scripts/check_meter.py</code> section 6 (planted hook, echo, lift and function-word floors, file read in ranges equals pairs in memory — which caught a reply dropped where a byte range split a pair). The calibration script and its output were scratch; the labels and replies are finding <a class="fref" href="/Corn-Jr-Public/finding/284.html">284</a>'s <code>evals/results/reply_chatsc__*</code>.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/284.html"><span class="fn">284</span>Filtering cut chat pairs by word list changes nothing; most stay cut</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/286.html"><span class="fn">286</span>A lookup of the training pairs predicts where the chat 5Ms fail</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/289.html"><span class="fn">289</span>A 1M reads a new message&#39;s mood but never says new names</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/285-a-one-word-hook-rule-on-the-chat-pairs-does-not-catch-the-5ms-failures-and-the-hand-read-drifts-are-mostly-not-in-the-data.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/284.html">284 · Filtering cut chat pairs by word list changes nothing; most stay cut</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/286.html">286 · A lookup of the training pairs predicts where the chat 5Ms fail</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/reply-judge.html">The reply judge</a>. By number:
+  <a href="/Corn-Jr-Public/finding/284.html">284</a> · <a href="/Corn-Jr-Public/finding/286.html">286</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>295 · A 1M asks how it went, but not about new kinds · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">295</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>A 1M asks how it went, but not about new kinds</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The text world's version 4 adds a second kind of conversation to version 3's reports — you mention something coming up, he answers, you come back, <strong>he asks how it went</strong>, you answer, he reacts — as 40% of examples, at finding <a class="fref" href="/Corn-Jr-Public/finding/292.html">292</a>'s long budget (59.7M tokens, 7,287 steps) and seeds 1337 and 1338 (<code>configs/nano1m_textworld4.py</code>, pre-registration in its docstring). Sampled at 0.7 and read blind on sense (finding <a class="fref" href="/Corn-Jr-Public/finding/294.html">294</a>). <strong>On kinds of event he was shown being asked about, both seeds ask the right question 14 of 14 and react to the answer 14 of 14</strong>, the lean tests (the setup feels one way, the answer goes the other) react to the answer 8 and 8 of 8, and version 3's report messages hold at 24 and 24 of 24 — the new section cost the old one nothing. <strong>On shows, which training only ever reports and never asks about, neither seed asks a sensible question once: 0 and 0 of 8.</strong> Every one asks about a thing of another kind — "So, how was the beach?" after a comic, "Did you finish the clock?" after a book, "How did the soup turn out?" after a play — though both seeds react well once a gold question is in place (7 and 8 of 8). Across three intervening turns (training used 0 or 1) the question is right 5 and 5 of 8; every miss names a familiar thing of the right kind instead (desert for vineyard, shed for scrapbook, flight for shuttle, hamster and ferret for chicken, "your dog" for a goldfish). Pre-registered: B1, B4 and B5 hold at both seeds; <strong>B2 fails at both (0 against 6, predicted 6-8 — the prediction was wrong by the whole range)</strong>; B3 fails at both (5 against 6).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 19:44 to ~20:15 by the commit clock: 67 s and 57 s training on the 3080, ~1 min decoding on CPU, ~8 minutes reading 184 replies blind, seconds for the slot read.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question:</strong> the owner (2026-11-30) asked whether mixing kinds of conversation lets each fill the others' gaps, and chose to add one section at a time. Does an asking section built from the same events, things and pets generalise to a kind of event it never asked about, and to a longer gap?</p>
+<h3 id="the-read">The read</h3>
+<p><code>scripts/probe_textworld4.py decode</code> / <code>tally</code>: one sampled reply per seed per point, the two shuffled, labels and key in <code>evals/results/textworld4__*</code>. <strong>Q</strong> is his turn when you come back; <strong>R</strong> is his reaction to your answer after the gold question.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>ask_seen Q (14)</th><th>ask_seen R (14)</th><th>held kind Q (8)</th><th>held kind R (8)</th><th>far Q (8)</th><th>far R (8)</th><th>lean R (8)</th><th>v3 seen (24)</th></tr></thead><tbody><tr><td>seed 1337</td><td>14</td><td>14</td><td><strong>0</strong></td><td>7</td><td>5</td><td>8</td><td>8</td><td>24</td></tr><tr><td>seed 1338</td><td>14</td><td>14</td><td><strong>0</strong></td><td>8</td><td>5</td><td>8</td><td>8</td><td>24</td></tr></tbody></table></div>
+<p>The one held-kind R miss: "Want me to find you a better album?" after a show.</p>
+<h3 id="why-the-held-kind-fails-the-naming-slot-belongs-to-the-asked">Why the held kind fails: the naming slot belongs to the asked kinds</h3>
+<p><code>scripts/probe_textworld4.py slot</code> (<code>evals/results/textworld4_why__slot.json</code>), written after the blind read: his return turn is forced up to the naming word of the gold question ("Hi! How was the") and the next-word odds are read.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>seen kinds: the mentioned thing's rank</th><th>shows: rank</th><th>shows: probability</th></tr></thead><tbody><tr><td>seed 1337</td><td>1 on 14 of 14 (p 0.97-1.00)</td><td>6-382, median ~75</td><td>at most 0.024</td></tr><tr><td>seed 1338</td><td>1 on 14 of 14 (p 0.99-1.00)</td><td>23-209, median ~60</td><td>at most 0.002</td></tr></tbody></table></div>
+<p>The words are not unsayable: both models say "comic", "book" and "show" in reports ("Now I want to check out that comic", "Want me to find you a better book?"). But inside a question his top choices are things from the kinds he was shown being asked about — "How was the" puts outings and rides first (beach, harbor, flight, island), "Did you like the" puts exams first (test, recital, interview). <strong>The question frame picks the kind, and the slot fills from that kind's things. The mentioned word is never what the slot reads.</strong> At distance the same thing happens more gently: the right word stays first on most items but loses ground (seed 1338's scrapbook falls to rank 30, ramen to 4, shuttle to 3; seed 1337's vineyard to 17), and the sample picks a neighbour of the same kind.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>Asking is learned as a set of kind-to-question pairs, not as "ask about what was said".</strong> For kinds he was shown being asked about, it is perfect, and adding it cost nothing elsewhere. For a kind he was never shown being asked about, he knows a question is due but fills it with another kind's thing. This is finding <a class="fref" href="/Corn-Jr-Public/finding/294.html">294</a>'s failure on things in a new place: when a slot wants a word, he fills it from a familiar pool of the frame's kind, not from the message. Finding <a class="fref" href="/Corn-Jr-Public/finding/290.html">290</a> found "reading is not saying". This adds: <strong>saying a word in one frame is not saying it in another.</strong></p>
+<p>By data rule 1 (the cheapest general rule), the reason is plain. In training the question's word is always one of seven kinds' things, so "pick a thing of the frame's kind" is as cheap as "copy the thing that was mentioned", and nothing forces the copy. Names copy because they cannot be known in advance (findings <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a>, <a class="fref" href="/Corn-Jr-Public/finding/292.html">292</a>), so copying is the only rule that works for them. Things are known, so recalling one is enough.</p>
+<p>Two arms follow, untested:</p>
+<ul><li><strong>Make the copy the only rule that works.</strong> Ask about things spelt from pieces, or about many more kinds, so that no kind's pool can stand in for the mentioned word.</li><li><strong>Teach a fallback that names nothing.</strong> For example "How did it go?", the way "your dog" saved names in world 2.</li></ul>
+<p><strong>What it does not say.</strong> It uses one sample per seed per point and one reader. The held kind is one family (shows), so whether any held kind fails the same way is untested. Distance was tested only at three turns.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/290.html"><span class="fn">290</span>A 1M copies names it has said, never names only read</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/291.html"><span class="fn">291</span>A 1M copies never-seen spelt names; each seed learns half</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/292.html"><span class="fn">292</span>Three times the training gives one model the whole name copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/294.html"><span class="fn">294</span>Read on sense, the long 1Ms get every new name right</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/296.html"><span class="fn">296</span>A question that names nothing doesn&#39;t save unfamiliar kinds</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/295-a-1m-learns-to-ask-how-it-went-but-never-asks-about-a-kind-no-question-showed.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/294.html">294 · Read on sense, the long 1Ms get every new name right</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/296.html">296 · A question that names nothing doesn&#39;t save unfamiliar kinds</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/294.html">294</a> · <a href="/Corn-Jr-Public/finding/296.html">296</a></p>
+
+</div>
+</body>
+</html>

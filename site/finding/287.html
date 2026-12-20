@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>287 · All-new words around a made-up word do not teach it better · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">287</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>All-new words around a made-up word do not teach it better</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The owner's teaching rule — every sentence of a word's lesson uses meaning words no other sentence uses, with the word in a new place each time — was tested on one made-up word, "blick", standing in for "cold" in 32 real web sentences the models never read. The control lesson is 32 sentences chosen to repeat each other ("hot and blick water" in 26 of them). <strong>The question can only be asked of the 260M.</strong> With real words in blick's place on the untouched models, "chilly" lands nearest "cold" on 24 of 24 frames at 260M and on 0 to 2 at 5M and 20M; the base's own "cold" fits 22 of 24 test pairs at 260M and 10 to 16 at the small sizes. So the 5M rounds (1 and 2) read nothing, and the read is the 260M's. <strong>At ten sightings on the 260M, the rule does not win.</strong> The repeated lesson leads on both scores (fit +0.52 against +0.10 to +0.12; blick reading closer to cold than to six other adjectives, margin +0.06 against -0.08), but most of its fit lead sits on the 4 of 24 test pairs that share its words (drink, water, milk, heater). A blind hand-read of 240 free continuations, labelled before unblinding, finds <strong>the repeated lesson writes blick as cold more often (46 of 120 against 34) and as something else more often (17 against 10)</strong>; the rule's copy says nothing about the word more often (76 against 57). When either copy commits, it is right about three times in four (77% and 73%). Neither recites a lesson line at ten sightings; both do at twenty-five. Pre-registered guess: the rule ahead in what he writes. Wrong. One base, so the two "seeds" are two teaching orders, and 172 of the 240 lines are identical across them: this is one replicate.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 16:32 to 17:05 by the clock. GPU 600 s in six jobs through <code>gpu.py</code> (5M rounds 46 s and 68 s, instrument checks 47 s and 65 s, the 260M curve 280 s, the blind decodes 95 s); mining 7 s a draw, eight draws while the sense filter was fixed by hand; the blind read of 240 lines ~10 minutes.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-30): "each new word we try to teach has to have completely new words and different positions of that word". If the taught word is the only thing a lesson's sentences share, memorising the sentences should cost more than learning the word, and the word should be what he keeps. GENERATORS.md D11 is the same idea at five forms a meaning; this pushes it to its limit, on a word with no prior at all. Jean Berko's 1958 "wug" test is the same move with children.</p>
+<h3 id="what-was-built">What was built</h3>
+<p><code>scripts/probe_blick.py</code>, its docstring the design and every round's pre-registration.</p>
+<ul><li><strong>The word.</strong> "blick" is two pieces in bpe8k (" bl" + "ick"), both known only inside other words. "cold" is one piece.</li><li><p><strong>The lessons</strong> (<code>evals/results/blick__lessons.json</code>). Sentences with "cold" in its temperature sense, from the web_plain file past 2.0 GB (the blend read about the first 130 MB), "cold" swapped for "blick". Four rounds of hand-reading kept finding a new idiom ("the trail goes cold", "cold selling", "a bad cold"), so a sentence must also carry a temperature cue of its own; under the rule each cue is a meaning word and may appear once, so the idea recurs while no word does. No sentence holds "colder" or "coldness".</p>
+<ul><li>spread: 32 sentences, 206 meaning words, <strong>0 repeated</strong>, the word evenly first, early, late and last (8 each), 14.9 words a sentence.</li><li>clustered: each sentence the one sharing most with those already chosen; 274 meaning words, 180 distinct (water in 32 sentences, hot in 26), the word mostly late (6 / 6 / 14 / 6), 17.8 words a sentence.</li></ul></li><li><strong>The teaching.</strong> A copy of the base per lesson; each step 8 ordinary 512-token windows from the 5M blend plus the whole lesson in a fresh order, AdamW at the base's own end-of-run rate (3e-4 at 5M, 3e-5 at 260M), equal weight. A no-lesson copy beside them from round 2.</li><li><p><strong>The reads</strong>, hand-written before anything trained, everyday words:</p>
+<ul><li>fit: 24 minimal pairs, a frame where cold belongs and its twin where it does not; log P(blick | fits) minus log P(blick | not), both pieces summed.</li><li>after: 24 frames with a slot; the next-word distribution after blick against after cold and six other adjectives (hot, loud, bright, empty, heavy, sweet). Hits: frames where cold is nearest (chance 1 in 7); margin: mean distance to the six minus distance to cold.</li><li>recite: loss on the lesson's own sentences. damage: validation loss, arm minus the no-lesson copy.</li><li>The test words touch the lessons unevenly: 32 of 126 appear in spread once each, 21 in clustered 68 times.</li></ul></li></ul>
+<h3 id="round-1-2-the-5m-reads-nothing">Round 1-2: the 5M reads nothing</h3>
+<p>Round 1 (100 sightings, both 5M seeds) fired its own unreadable clause: validation loss up 0.065-0.070 on all four copies, and both lessons recited at 0.02 nats by 25 sightings. The hand-read showed lesson lines pasted into new prompts ("I took the hood off my coat and wore it") and a base that does not know the real word ("The water was cold, so the water was very hot"). Round 2 found the three causes:</p>
+<div class="tablewrap"><table><thead><tr><th>hole</th><th>probe</th><th>read</th></tr></thead><tbody><tr><td>damage</td><td>no-lesson copy</td><td>+0.023 and +0.026 by step 10 against +0.061 to +0.076 with a lesson: two thirds of it is the lesson at equal weight</td></tr><tr><td>dose</td><td>reads at 1, 2, 3, 5, 10</td><td>recite 5.0 to 1.1-1.4 nats by 10: the memorise line is inside the first ten sightings</td></tr><tr><td>instrument</td><td>real words in blick's place, untouched base</td><td>freezing 5 and 1 of 24 nearest cold, chilly 1 and 0; the base's cold fits 16 and 10 of 24 pairs. Under the registered 8 and 16: <strong>the reads cannot see meaning at 5M</strong></td></tr></tbody></table></div>
+<h3 id="round-3-only-the-260m-passes-the-instrument">Round 3: only the 260M passes the instrument</h3>
+<div class="tablewrap"><table><thead><tr><th>trunk</th><th>cold fits (of 24)</th><th>chilly</th><th>freezing</th><th>icy</th><th>warm (the opposite)</th></tr></thead><tbody><tr><td>5M, two seeds</td><td>16, 10</td><td>1, 0</td><td>5, 1</td><td>16, 13</td><td>10, 8</td></tr><tr><td>20M, two seeds</td><td>15, 11</td><td>2, 2</td><td>9, 2</td><td>13, 13</td><td>14, 11</td></tr><tr><td>260M</td><td><strong>22</strong> (+1.57 nats)</td><td><strong>24</strong></td><td><strong>17</strong></td><td><strong>19</strong></td><td>11</td></tr></tbody></table></div>
+<p>"after" hits shown for the four words: frames of 24 where the word lands nearest cold. At the small sizes "warm" scores like the synonyms, so the read finds "a temperature word" and not "cold"; at 260M it separates them (warm 11 at margin +0.17, the synonyms 17-24 at +0.50 to +0.63).</p>
+<p>The 260M, two teaching orders (1337, 1338):</p>
+<div class="tablewrap"><table><thead><tr><th>sightings</th><th>spread fit</th><th>clustered fit</th><th>spread margin</th><th>clustered margin</th><th>damage spread / clustered (order 1337)</th></tr></thead><tbody><tr><td>0</td><td>-0.035</td><td>-0.035</td><td>-0.234</td><td>-0.234</td><td>--</td></tr><tr><td>3</td><td>+0.094 / +0.099</td><td>+0.332 / +0.329</td><td>-0.175 / -0.181</td><td>-0.118 / -0.118</td><td>0.000 / 0.001</td></tr><tr><td>10</td><td>+0.115 / +0.097</td><td><strong>+0.521 / +0.521</strong></td><td>-0.084 / -0.084</td><td><strong>+0.060 / +0.068</strong></td><td>0.015 / 0.015</td></tr><tr><td>25</td><td>+0.054 / +0.040</td><td>+0.553 / +0.585</td><td>-0.012 / -0.019</td><td>+0.068 / +0.065</td><td>0.027 / 0.023</td></tr></tbody></table></div>
+<p>Damage stays under 0.05 against the no-lesson copy, so the round is readable. It lands on the registered row "clustered above on both", against my guess. The repeated lesson also moved the trunk's own word: cold's fit went from +1.57 to +2.02 under it and stayed at +1.52 under spread.</p>
+<p><strong>The fit lead is mostly four pairs.</strong> On the 4 pairs whose frames share 3 or more uses of clustered's words (ice in a drink, milk in the fridge, the heater, a glass of something), clustered gains +1.9 to +2.3 over the no-lesson copy and spread +0.7 to +1.0. On the other 20, clustered +0.26 to +0.35 and spread about 0, with item wins 8-9 to 11-12: a mean lead, not a broad one.</p>
+<h3 id="round-4-the-blind-read">Round 4: the blind read</h3>
+<p>The twelve decodes after round 3 disagreed with the scores. In spread's: "It was so blick outside that I didn't want to go out", "When it is blick, people are more likely to stay inside", "In winter, it is very blick and snow is very deep". In clustered's: "The opposite of hot is blick", but also "I felt blick, so I decided to drink some water". So the text was read properly. Thirty new prompts, each copy at ten sightings, two samples a prompt at 0.8; 240 lines shuffled with the arm hidden, each labelled before unblinding: C (blick as cold, in words not copied from a lesson), W (as anything else), R (recites a lesson line), N (says nothing about it). Labels and key in <code>evals/results/blick__blind*</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>copy</th><th>C</th><th>W</th><th>N</th><th>R</th><th>C / (C + W)</th></tr></thead><tbody><tr><td>spread, order 1337</td><td>18</td><td>5</td><td>37</td><td>0</td><td>0.78</td></tr><tr><td>spread, order 1338</td><td>16</td><td>5</td><td>39</td><td>0</td><td>0.76</td></tr><tr><td>clustered, order 1337</td><td>24</td><td>9</td><td>27</td><td>0</td><td>0.73</td></tr><tr><td>clustered, order 1338</td><td>22</td><td>8</td><td>30</td><td>0</td><td>0.73</td></tr><tr><td><strong>spread</strong></td><td><strong>34</strong></td><td><strong>10</strong></td><td><strong>76</strong></td><td>0</td><td><strong>0.77</strong></td></tr><tr><td><strong>clustered</strong></td><td><strong>46</strong></td><td><strong>17</strong></td><td><strong>57</strong></td><td>0</td><td><strong>0.73</strong></td></tr></tbody></table></div>
+<p>What the W lines are differs by lesson. Clustered's wrong ones lean on its words: "everyone was blick and sweaty", "too blick to swim, so we asked Dad to bring us some ice-cream", "blick and hot". Spread's are fewer and scattered ("turn the blicker off", "her hands were blick, so she had to keep wiping them"). The registered read named "C share" without saying of what: of all lines, clustered leads (38% against 28%); of committed lines, the two are level. Neither is the rule winning.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The rule took away the repeated frame and did not put a stronger signal in its place.</strong> "hot and ___ water" twenty-six times is a definition by contrast: a 260M that knows "hot and cold water" can only fill it one way, so the repeated lesson pins the word fast (fit at 3 sightings already +0.33). Spread's sentences each carry a weaker, different hint, and a hint that is never repeated is never confirmed; its copy commits less often and is no more accurate when it does. What varied between the arms was the overlap, but what decided the read looks like <strong>how strongly each context forces the meaning</strong> — which the selection did not hold equal. That is D13's warning in a new place: a feature already in the network (here, the trunk's own "hot and cold" pair) fits the teaching, and the lesson that offers it wins.</p>
+<p><strong>What it does not say.</strong> Not that variety is useless: the scores are one word, one base, one replicate, and ten sightings. Not that repetition teaches meaning in general: clustered's mistakes are its own words, the memorised-feature signature GENERATORS §5 names. And not that the small models cannot learn a word: they cannot be <em>read</em> on one by these instruments.</p>
+<p><strong>The instrument result stands on its own.</strong> Synonym substitution on an untouched base is a minute-long check of whether a meaning read can see meaning at all; at 5M and 20M it cannot (a synonym scores no closer to cold than "warm" does). Any word-meaning probe at nano owes this check first.</p>
+<p><strong>Next, if the owner wants it:</strong> the same two lessons with the strength of each context held equal — each sentence scored by how much the untouched 260M expects "cold" in its slot, both lessons drawn to the same spread of that score — so overlap is the only thing that differs. Mining reuses this script's pool; about five minutes of GPU.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <p class="aside">No other finding by number.</p>
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/289.html"><span class="fn">289</span>A 1M reads a new message&#39;s mood but never says new names</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/287-teaching-a-made-up-word-with-all-new-words-around-it-does-not-beat-repeated-contexts-and-only-the-260m-can-be-read.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/237.html">237 · Decay and end noise both cleared: the small-step run just learned less</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/288.html">288 · A 5M trained only on a 1,000-word world chats no better</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/286.html">286</a> · <a href="/Corn-Jr-Public/finding/288.html">288</a></p>
+
+</div>
+</body>
+</html>

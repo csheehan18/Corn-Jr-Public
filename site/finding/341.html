@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>341 · Taking the likeliest word fixes a fifth of his wrong replies · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">341</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 3 December 2026</p>
+    <h1>Taking the likeliest word fixes a fifth of his wrong replies</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Is a garbled reply the model's, or the dice's (owner 2026-12-03, asked whether to run the greedy re-read now: "Yes")? Finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a> sorted its wrong replies and more than half were garbled runs — a sentence that falls apart — and every read in this line since finding <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a> drew each word at temperature 0.7 from the top 50. Here finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a>'s four checkpoints answer its 100 read lines twice: once taking the likeliest word every time (greedy), once with a fresh draw at 0.7. Nothing is trained. Each line shows every distinct reply once, greedy and sampled shuffled together, so I marked 633 replies not knowing which was which. <strong>Greedy: 268 clean, 56 awkward, 76 wrong of 400. Sampled: 246, 57, 97.</strong> Greedy is cleaner on 31 lines and worse on 16; resampling lines, the gap of 22 runs from 5 to 40. <strong>Garbled runs: 36 greedy against 47 sampled</strong> — not halved, which is what I gave 65% odds. Of the 47 sampled garbles 21 are garbled greedy as well, and greedy brings 15 of its own where the draw came out clean. So about a fifth of what he gets wrong is the dice and four fifths is what he would say first; garbling belongs to the line he is on, not to how the word is picked. The other kinds barely move: another thing than the user's 16 against 19, a wrong fact said back 13 against 18, advice that does not fit 11 against 13. Greedy costs him three points more recited (sentences said by heart 50% against 47% on all 1,913 shared lines).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-03, 14:46 to 14:56 by the shell clock (~10 min, estimate ~25): the pre-registration and the <code>sampler</code> subcommand written by 14:47, decode 10 s for the sheet and 64 s for the greedy pass over all lines, both on the CPU with no card; 633 replies read and marked by 14:51; the tally, the pairing, the by-line resampling and the write-up after.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question, and its one variable</strong> (the pre-registration is the <code>sampler</code> section of <code>scripts/probe_wordfirst_ring.py</code>'s docstring, written before anything was decoded). How the next word is picked: <code>top_k</code> 1 against a draw at 0.7 from the top 50. Same runs (<code>nano1m_wordfirst_go226_p100</code>, <code>nano1m_wordfirst_wide226_p100</code>, each at seeds 1337 and 2 — finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a>'s arms A and B), same 100 lines (340's two sheets: 50 from the whole build, 30 from the widened rows, 20 from the describing-word rows). The sampled replies are a new draw (the batched path, seed 5104), not the ones 340 marked.</p>
+<h3 id="the-read-sampler-arms-wide-then-tally-arms-wide-sheet3">The read (<code>sampler --arms wide</code>, then <code>tally --arms wide --sheet3</code>)</h3>
+<p><code>evals/results/wordfirst_wide226__blind3.txt</code>: 800 replies, 633 distinct within their line. One mark a distinct reply — clean, awkward, or a wrong reply by its kind, as 340 sorted them after the fact.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>clean</th><th>awkward</th><th>wrong</th><th>a garbled run</th><th>another thing</th><th>a wrong fact said back</th><th>advice that does not fit</th></tr></thead><tbody><tr><td>greedy (400)</td><td><strong>268</strong></td><td>56</td><td>76</td><td>36</td><td>16</td><td>13</td><td>11</td></tr><tr><td>sampled at 0.7 (400)</td><td>246</td><td>57</td><td>97</td><td>47</td><td>19</td><td>18</td><td>13</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>run</th><th>clean, greedy / sampled (of 100)</th><th>garbled, greedy / sampled</th></tr></thead><tbody><tr><td>A go226, 1337</td><td>65 / 59</td><td>10 / 10</td></tr><tr><td>A go226, 2</td><td>66 / 55</td><td>7 / 12</td></tr><tr><td>B wide226, 1337</td><td>69 / 65</td><td>9 / 16</td></tr><tr><td>B wide226, 2</td><td>68 / 67</td><td>10 / 9</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>lines</th><th>clean, greedy / sampled</th><th>garbled, greedy / sampled</th></tr></thead><tbody><tr><td>the whole build (50 lines, 200 replies)</td><td>142 / 129</td><td>11 / 18</td></tr><tr><td>the widened rows (30, 120)</td><td>79 / 74</td><td>11 / 13</td></tr><tr><td>the describing-word rows (20, 80)</td><td>47 / 43</td><td>14 / 16</td></tr></tbody></table></div>
+<p><strong>The same line and run, two ways</strong> (400 pairs): the reply is word for word the same in 148. Clean both ways 218, greedy only 50, sampled only 28, neither 104. Garbled both ways 21, sampled only 26, greedy only 15.</p>
+<p>What each way does, on one line:</p>
+<ul><li><em>The draw breaks a reply greedy gets right.</em> "Can you fix my tv?" — greedy: "I would love to help with fixing your tv. For the tv, let us start with what is not working." Sampled: "I would love to help with fixing your tv. bags the tvBefore the shop where you got it is so new."</li><li><em>Greedy walks into a garble the draw steps around.</em> "Look at my new truck." — greedy: "Yay, take some time to pick a good spot to keep the bag the bag the night before." Sampled: "Yay, look at your new truck. Enjoy the truck!"</li><li><em>Neither helps.</em> "I lost the final round." — "Losing the final round the final round the final round?" and "Losing the final round the final round?". "We got new books." — "Nice, you are so glad you are so happy. around that must be so nice to see you." and "Nice, you are so glad the belt again."</li></ul>
+<p>Greedy garbles on 25 of the 100 lines, and on 7 of them in two runs or more. A garble marks a line the model has no reply for; picking the likeliest word does not give it one.</p>
+<p><strong>The describing-word rows stay worst either way</strong> — 47 clean of 80 greedy, 43 sampled, and 14 and 16 garbled, a third of all garbling on a fifth of the lines. "This restaurant is very cheap." is answered with a book, a drink or "that qualifier one" in four of its eight replies and called expensive in a fifth.</p>
+<p><strong>All 1,913 shared lines, greedy</strong> (<code>decode --arms wide --greedy --no-write</code>, <code>evals/results/wordfirst_wide226__decode_greedy.txt</code>; beside finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a>'s sampled draw):</p>
+<div class="tablewrap"><table><thead><tr><th>run</th><th>sentences said by heart, greedy / sampled</th><th>thing lines kept (1,181)</th><th>thing swaps (same_kind + near)</th></tr></thead><tbody><tr><td>A, 1337</td><td>50.5% / 48.1%</td><td>847 / 826</td><td>47 / 49</td></tr><tr><td>A, 2</td><td>51.4% / 48.2%</td><td>819 / 816</td><td>24 / 33</td></tr><tr><td>B, 1337</td><td>48.4% / 44.9%</td><td>840 / 823</td><td>27 / 33</td></tr><tr><td>B, 2</td><td>47.7% / 45.1%</td><td>849 / 828</td><td>28 / 37</td></tr></tbody></table></div>
+<p>He recites more greedy in every run, keeps the user's thing a little more often, and swaps it about as often. B still recites three points less than A, greedy as sampled.</p>
+<h3 id="two-things-the-read-turned-up">Two things the read turned up</h3>
+<p><strong>The two builds, read a third and a fourth time.</strong> These are finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a>'s arms, so each sheet is another read of them: sampled A 114 clean of 200, B 132; greedy A 131, B 137; finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a>'s own draw was 122 and 126. B is ahead every time, by 2, 9 and 3 points. Pooled, 367 against 395 of 600, a gap of 28 that resampling lines puts between -14 and +69. So 340's call stands — <em>flat</em> by the rule written before its runs, the arms' seeds overlapping — and its bound is tighter than it said: somewhere between a loss of two points and a gain of eleven. It is a post-hoc pool over reads that share their lines and runs, and it changes nothing 340 decided.</p>
+<p><strong>A line the data teaches wrongly.</strong> "This car is very old." got "back up anything important" in 6 of its 8 replies, greedy and sampled alike, and I marked each as advice that does not fit. It is not the model's slip: <code>old_device</code> holds cars, and the training text says it of an old car in 2 of 5 exchanges in A's build and 3 of 5 in B's (a scratch count, probe only — not on disk). The fix rounds of PLAN-WORD-FIRST 3.8 did not reach it. He learns what the data says, false lines included — the same thing finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a> saw from the other side.</p>
+<h3 id="predictions-by-row">Predictions, by row</h3>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>predicted</th><th>got</th><th></th></tr></thead><tbody><tr><td>garbled, greedy at most half of sampled (odds 65%)</td><td>23 or fewer</td><td>36 against 47</td><td>missed</td></tr><tr><td>clean, greedy 20 or more of 400 above sampled (odds 60%)</td><td>+20</td><td>+22 (268 against 246), 5 to 40 by line</td><td>as predicted, barely</td></tr><tr><td>greedy at or above sampled in each of the four runs (odds 50%)</td><td>all four</td><td>65/59, 66/55, 69/65, 68/67</td><td>as predicted</td></tr><tr><td>another thing level, within 5 of 400 (odds 60%)</td><td>level</td><td>16 against 19</td><td>as predicted</td></tr><tr><td>sentences by heart higher greedy in every run (odds 85%)</td><td>higher</td><td>+2.4, +3.1, +3.5, +2.6 points</td><td>as predicted</td></tr><tr><td>the arms level greedy, pooled clean within 8 of 200 (odds 80%)</td><td>within 8</td><td>131 against 137</td><td>as predicted</td></tr></tbody></table></div>
+<p><strong>Could it be read.</strong> The condition was this sheet's sampled replies landing within 32 of finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a>'s 248 clean on the same lines and runs: 246. And 166 replies on this sheet are word for word ones I had marked on 340's sheets; all 166 got the same mark again. That second number is consistency and also memory — I recognised many of them — so it bounds how much my marks drift, not how right they are.</p>
+<p><strong>What it says.</strong> Most of his garbling is his own. On a message worded in a way he has no reply for, the likeliest word and a drawn word both lead somewhere broken, often the same place. The dice add to it: taking the likeliest word turns about one wrong reply in five into a usable one and is never worse in a run. So the wrong counts of findings <a class="fref" href="/Corn-Jr-Public/finding/333.html">333</a> to <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a> overstate what he does not know by about a fifth, and by the same fifth in every arm — no comparison in them changes.</p>
+<p><strong>What it does not say.</strong> Which temperature between the two is best: only the two ends were read. That greedy is how he should be served: every repeat of a message would get the same reply, he recites more, and varied speech is a goal of its own. Whether a larger model garbles less (338 says a wider deck does). One hand, which knew the hypothesis; the pairing and the shuffle are the defence, and a greedy reply can still read as "the usual one". 100 lines, 60 of them cut toward rows that read worse than the build.</p>
+<p><strong>Next, as decided before the decode.</strong> Greedy did not halve the garbling, so the garbling is the model's and goes back to the deck's size and the model's (338), not to a decode setting. Two things follow from what it did do. Later reads in this line report greedy beside 0.7 — it costs a minute now, and it separates what he does not know from what the draw broke. And the old-car line is a generator fix of its own: <code>old_device</code>'s back-up advice kept to things that hold data.</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li>Finding <a class="fref" href="/Corn-Jr-Public/finding/340.html">340</a>'s four runs and its two sheets on disk.</li><li><code>python scripts/probe_wordfirst_ring.py sampler --arms wide</code> (10 s on the CPU); fill <code>evals/results/wordfirst_wide226__blind3_labels.txt</code> not knowing which reply is which; <code>tally --arms wide --sheet3</code>.</li><li><code>python scripts/probe_wordfirst_ring.py decode --arms wide --greedy --no-write</code> (64 s).</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/333.html"><span class="fn">333</span>Read blind, a hundred passes is enough and three hundred adds nothing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/334.html"><span class="fn">334</span>A model four times larger copies the user&#39;s thing no better</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/335.html"><span class="fn">335</span>Advice made for each thing does not make him copy the thing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/336.html"><span class="fn">336</span>A ring of uncounted things makes him swap more, not copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/337.html"><span class="fn">337</span>An added ring costs nothing, and a larger model memorises instead</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/338.html"><span class="fn">338</span>A deck twice as wide lets the larger model pay</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/339.html"><span class="fn">339</span>Two in three counted thing swaps were not swaps</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/340.html"><span class="fn">340</span>Wider pools at the same words read the same</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/342.html"><span class="fn">342</span>The larger model carries three times the words at no cost</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/343.html"><span class="fn">343</span>His data recites a third; his own part is the opening line</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/344.html"><span class="fn">344</span>At one size, each extra layer reads a little cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/346.html"><span class="fn">346</span>Practice on invented words lets him copy a few never-seen words</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/352.html"><span class="fn">352</span>The generator&#39;s own replies read clean, so the gap is his</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/359.html"><span class="fn">359</span>Most of his garble is the dice: greedy cuts it four fifths</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/341-taking-the-likeliest-word-fixes-a-fifth-of-his-wrong-replies.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/340.html">340 · Wider pools at the same words read the same</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/342.html">342 · The larger model carries three times the words at no cost</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/340.html">340</a> · <a href="/Corn-Jr-Public/finding/342.html">342</a></p>
+
+</div>
+</body>
+</html>

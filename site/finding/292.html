@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>292 · Three times the training gives one model the whole name copy · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">292</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>Three times the training gives one model the whole name copy</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a>'s two text-world 1Ms each learned half of copying a spelt name: seed 1337 started names right and lost the third syllable, seed 1338 continued them right and wrote "Le" for the first. Trained three times as long (7,287 steps, 59.7M tokens, ~1.37 passes over the same generated file), <strong>both seeds write all 200 never-seen three-syllable names exactly</strong>, and all 100 met three-syllable and 100 met two-syllable names: first syllable and later syllables right 200 of 200 at both (J1 and J2 hold at both). The halves were a budget, not a fork. A third seed at finding <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a>'s budget (1339) has neither half settled: first syllable right 6 of 200 ("Gugeto" for Fogeto, "Biminu" for Naminu, its wrong openers spread over Gu, Bi, Do, Zu, Ra), later syllables 154 (J3, one half complete, fails). The attention says what joined. <strong>At the short budget the missing half is a missing look</strong>: seed 1338 has no head attending to the name's first syllable at the step that writes it (strongest 0.34), nor does seed 1339 (0.41), while the heads that continue a name attend 0.92-0.96. Seed 1337's third-step head attends 0.94 to the right piece and still writes it wrong 38% of the time. <strong>In both long models one head points at the next piece of the name at every step</strong> — layer 1 head 0 at 0.89, 0.98 and 0.92 for the three syllables at seed 1337, layer 1 head 3 at 0.82 and 0.96 with layer 3 head 0 at 0.97 for the third at 1338. The long models still answer the world: 24 of 24 seen messages at both seeds, read by hand. They have lost variety in their first sentence: every good-news reply but the pets' opens "That is so good to hear!" (14 of 16) at one seed and "That is wonderful!" (14 of 16) at the other. Prediction right on seed 1337, wrong on seed 1338 (I expected it to keep "Le") and on J3.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 19:21 to 19:30 by the commit clock. Training 25 s (seed 1339), 57 s and 58 s (the long seeds) on the 3080, uncontended; the name probe and the attention read seconds on CPU across five models; the 48 seen replies read by hand in ~3 minutes. Registered ETA ~2 minutes a long seed and ~20 minutes of reading: inside both.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (finding <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a>): is the split — one seed starts names, the other continues them — a budget, each half learned and the other on its way, or a fork, whichever move a seed finds first it keeps? The owner said go on a third seed and a longer run.</p>
+<h3 id="the-arms">The arms</h3>
+<p><code>configs/nano1m_textworld3_long.py</code> (its docstring is the pre-registration for all three) and <code>nano1m_textworld3_long_seed2.py</code>: finding <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a>'s shape, lr, data and tokenizer, 3x the steps on <code>configs/mix_textworld3_long.py</code>, which reads the generated file to 59.7M tokens with <code>repeat=True</code>, so a three-syllable name is met about twice. Their validation tail is inside the repeated file and the val loss is not read. <code>nano1m_textworld3_seed3.py</code>: seed 1339 at finding <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a>'s budget. The probes read each run's best checkpoint as findings <a class="fref" href="/Corn-Jr-Public/finding/289.html">289</a>-<a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a> did; seed 1338's long run kept step 5,500 of 7,287.</p>
+<h3 id="the-read">The read</h3>
+<p><code>scripts/probe_textworld_why.py copy3 &lt;arms&gt;</code> (finding <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a>'s name probe; <code>evals/results/textworld3_why__copy292.json</code>):</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>new 3-syllable exact (200)</th><th>first syllable right</th><th>later syllables right</th><th>met 3 (100)</th><th>met 2 (100)</th></tr></thead><tbody><tr><td>291, seed 1337</td><td>123</td><td>200</td><td>123</td><td>57</td><td>100</td></tr><tr><td>291, seed 1338</td><td>5</td><td>5</td><td>200</td><td>3</td><td>3</td></tr><tr><td>seed 1339</td><td>6</td><td>6</td><td>154</td><td>6</td><td>2</td></tr><tr><td>long, seed 1337</td><td>200</td><td>200</td><td>200</td><td>100</td><td>100</td></tr><tr><td>long, seed 1338</td><td>200</td><td>200</td><td>200</td><td>100</td><td>100</td></tr></tbody></table></div>
+<p><code>look3 &lt;arms&gt;</code> (<code>textworld3_why__look292.json</code>): the same 200 new names, the reply forced through the name, and at the step that writes each syllable the mean attention to that syllable's place in the message, the strongest head and, beside it, how often the step's top choice is right.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>start: right / strongest head</th><th>2nd: right / head</th><th>3rd: right / head</th></tr></thead><tbody><tr><td>291, seed 1337</td><td>200 / L0H2 0.92</td><td>199 / L2H3 0.93</td><td>124 / L3H2 0.94</td></tr><tr><td>291, seed 1338</td><td>5 / L3H0 0.34</td><td>200 / L1H2 0.93</td><td>200 / L3H0 0.92</td></tr><tr><td>seed 1339</td><td>6 / L1H3 0.41</td><td>197 / L3H2 0.94</td><td>170 / L3H2 0.96</td></tr><tr><td>long, seed 1337</td><td>200 / L1H0 0.89</td><td>200 / L1H0 0.98</td><td>200 / L1H0 0.92</td></tr><tr><td>long, seed 1338</td><td>200 / L1H3 0.82</td><td>200 / L1H3 0.96</td><td>200 / L3H0 0.97</td></tr></tbody></table></div>
+<p>Raw greedy names were read before the counts: the long seeds write "Binima", "Fogeto", "Naminu" back as given; seed 1339 writes "Lenige", "Gugeto", "Biminu".</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>Copying a never-seen name is learnable by a 1M in about 60M tokens of a world built for it, at two seeds of two.</strong> The short budget left each seed partway, on different sides; both finish.</p>
+<p><strong>Starting a name is the late move.</strong> Two of three short seeds have no head that finds a name's first piece: nothing written yet points at it, so it must be found by what it is (the capitalised piece after the species) rather than by what came before. The continuing move — look at the piece after the one just written — appears in all three short seeds. The long models do both with one head, which suggests the start became a case of the same pointer once that head learned where a name begins.</p>
+<p><strong>The cost was variety.</strong> Each long seed collapsed its good-news opener onto one of the seven it was taught. That is a second budget effect running the other way, and it matters for what the owner wants of the voice: longer training sharpened the copy and flattened the speech.</p>
+<p><strong>What it does not say.</strong> Whether the joining needs the repeats (the long runs met each name about twice; finding <a class="fref" href="/Corn-Jr-Public/finding/291.html">291</a> found met names copied no better than new ones, at the short budget). Whether one head truly does both moves or a second carries part (the second-strongest heads read 0.22-0.91). Two long seeds.</p>
+<p><strong>Corrected by finding <a class="fref" href="/Corn-Jr-Public/finding/293.html">293</a> (same day):</strong> the single opener is greedy decoding, not lost variety. The long models' odds over the opening pool are as even as the short models', and sampled at 0.7 they open with 15 distinct phrases while copying 200 and 199 of 200 new names.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/289.html"><span class="fn">289</span>A 1M reads a new message&#39;s mood but never says new names</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/290.html"><span class="fn">290</span>A 1M copies names it has said, never names only read</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/291.html"><span class="fn">291</span>A 1M copies never-seen spelt names; each seed learns half</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/293.html"><span class="fn">293</span>The long 1Ms&#39; single opener was greedy decoding, not lost variety</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/293.html"><span class="fn">293</span>The long 1Ms&#39; single opener was greedy decoding, not lost variety</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/294.html"><span class="fn">294</span>Read on sense, the long 1Ms get every new name right</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/295.html"><span class="fn">295</span>A 1M asks how it went, but not about new kinds</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/322.html"><span class="fn">322</span>He remembers past other names, binds no species; start windows change nothing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/329.html"><span class="fn">329</span>Taught in two families, &#34;not&#34; turns new ones; one frame stays shut</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/292-three-times-the-training-joins-the-two-halves-of-the-name-copy-at-both-seeds-200-of-200-new-names.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/291.html">291 · A 1M copies never-seen spelt names; each seed learns half</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/293.html">293 · The long 1Ms&#39; single opener was greedy decoding, not lost variety</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/291.html">291</a> · <a href="/Corn-Jr-Public/finding/293.html">293</a></p>
+
+</div>
+</body>
+</html>

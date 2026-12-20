@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>361 · At greedy the widened deck reads worse: width costs · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">361</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 7 December 2026</p>
+    <h1>At greedy the widened deck reads worse: width costs</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/355.html">355</a>'s mid read again at greedy (owner 2026-12-07, "Yes" to re-reading the widening results without the dice, with "we don't need a bigger model just more data"). Finding <a class="fref" href="/Corn-Jr-Public/finding/355.html">355</a>'s four 8 x 128 runs — the 737 deck (old, <code>deckfresh737_p25</code>) and the widened deck after batches A and B (new, <code>batchB_p25</code>), two seeds each — decoded at temperature 0.7 top 50 and at greedy on finding <a class="fref" href="/Corn-Jr-Public/finding/355.html">355</a>'s 3,907 shared held-back lines, read blind on one sheet of 75 lines never on a sheet, eight replies an item, 150 a cell. <strong>At greedy the old deck reads 129 clean against the new deck's 109; at 0.7, 107 against 89. The pre-registered call is <em>width costs</em>.</strong> Greedy lifts both decks by about 20 and leaves the gap where it was (18 -&gt; 20). The new deck's deficit is awkward replies more than garble (awkward 21 against 9, garbled 13 against 7), and the awkward ones are the widened frames themselves, said as written ("Buying a curtain is lovely to hear, I am glad."). What width buys holds at greedy too: <strong>47 of the new deck's clean replies hold no sentence of its training text, against 24</strong>, and it recites 35% of its sentences against 55%. <strong>Three of six predictions held.</strong> Finding <a class="fref" href="/Corn-Jr-Public/finding/355.html">355</a>'s "width moved nothing" (66 against 71 of 100, inside the line) reads as a cost on this sheet at both settings.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-07, from the owner's "Yes ... just more data" (~15:27) to the write-up (~15:45; no separate estimate — the same ~30-45 min as finding <a class="fref" href="/Corn-Jr-Public/finding/360.html">360</a>): probe and pre-registration ~6 min; decode ~5 min on the CPU; blind label of 600 replies ~8 min; frame counts, kinds and write-up ~8 min. No GPU.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="the-sheet-evals-results-wordfirst-widthgreedy-blind">The sheet (<code>evals/results/wordfirst_widthgreedy__blind*</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>setting</th><th>deck</th><th>clean</th><th>awkward</th><th>wrong</th><th>garbled</th><th>another thing</th><th>wrong fact</th><th>does not fit</th><th>clean, no training sentence</th></tr></thead><tbody><tr><td>t07 (0.7, top 50)</td><td>old</td><td><strong>107</strong></td><td>11</td><td>32</td><td>25</td><td>1</td><td>3</td><td>3</td><td>33</td></tr><tr><td>t07</td><td>new</td><td><strong>89</strong></td><td>17</td><td>44</td><td>34</td><td>5</td><td>0</td><td>5</td><td>32</td></tr><tr><td>greedy</td><td>old</td><td><strong>129</strong></td><td>9</td><td>12</td><td>7</td><td>2</td><td>0</td><td>3</td><td>24</td></tr><tr><td>greedy</td><td>new</td><td><strong>109</strong></td><td>21</td><td>20</td><td>13</td><td>2</td><td>1</td><td>4</td><td><strong>47</strong></td></tr></tbody></table></div>
+<p>By seed (s1337 / s2), clean: t07 old 53 / 54, new 44 / 45; greedy old 65 / 64, new 57 / 52. Every seed of the old deck is above every seed of the new at both settings.</p>
+<p><strong>One label moved after the key was opened.</strong> Item 64's two new-deck greedy replies had their labels swapped in transcription ("A big garage can be really cozy" was meant awkward, "A big garage has room for the car and your tools" clean); both are the same deck and setting, so no cell changes — only the seed split (57 / 52 rather than 56 / 53). Fixed before any number here was written.</p>
+<h3 id="what-the-new-deck-s-extra-wrong-replies-are">What the new deck's extra wrong replies are</h3>
+<p><strong>Awkward (21 against 9) — the widened frames, said back as trained.</strong> The new deck's greedy awkward replies are mostly batch A and B's acknowledgement frames on lines they do not fit: "Planning the conference is good to hear, how nice." / "Buying a curtain is lovely to hear, I am glad." / "Buying a curtain is such a nice thing, love that." / "Oh wow, it is a great time to make sure no parts are missing" (to "The screen is very cheap") / "The local restaurant is pretty big, good to hear." Counted in each build's training replies:</p>
+<div class="tablewrap"><table><thead><tr><th>frame</th><th>old deck</th><th>new deck</th></tr></thead><tbody><tr><td>"... is lovely to hear, I am glad"</td><td>0</td><td>10</td></tr><tr><td>"... is good to hear, how nice"</td><td>0</td><td>10</td></tr><tr><td>"... is such a nice thing, love that"</td><td>0</td><td>9</td></tr><tr><td>"it is a great time to make sure ..."</td><td>0</td><td>3</td></tr><tr><td>"..., good to hear" after a plain state</td><td>0</td><td>2+</td></tr></tbody></table></div>
+<p>He is not inventing these: they are the new data's own phrasings, reaching lines where they read oddly. Batch B's own generator replies read 61 clean / 14 awkward / 0 wrong of 75 at its gate (G5) — the awkward was in the data before any model saw it, and the gate let it through at 60+ clean.</p>
+<p><strong>Garbled (13 against 7) — the same kinds, a few more of them.</strong> Sorted by read D's kinds after the tally (<code>evals/results/wordfirst_widthgreedy__garble_kinds.json</code>):</p>
+<div class="tablewrap"><table><thead><tr><th>setting</th><th>deck</th><th>splice</th><th>intrusion</th><th>broken word</th><th>repeat</th><th>all</th></tr></thead><tbody><tr><td>t07</td><td>old</td><td>15</td><td>6</td><td>2</td><td>2</td><td>25</td></tr><tr><td>t07</td><td>new</td><td>21</td><td>8</td><td>5</td><td>0</td><td>34</td></tr><tr><td>greedy</td><td>old</td><td>5</td><td>1</td><td>1</td><td>0</td><td>7</td></tr><tr><td>greedy</td><td>new</td><td>10</td><td>2</td><td>1</td><td>0</td><td>13</td></tr></tbody></table></div>
+<p>At greedy the new deck splices twice as often (10 against 5): "Ah, okay, a long document can last you more.", "A quiet orchestra needs a whole day." Small counts, inside the line of 10 on their own; with the awkward column they make the 20.</p>
+<h3 id="counted-on-all-3-907-lines-no-reader-evals-results-wordfirst">Counted on all 3,907 lines, no reader (<code>evals/results/wordfirst_widthgreedy__auto.json</code>)</h3>
+<div class="tablewrap"><table><thead><tr><th>run</th><th>whole reply in training, t07 / greedy</th><th>sentences in training</th><th>distinct replies</th><th>a sentence twice</th></tr></thead><tbody><tr><td>old 8 x 128</td><td>26.1% / 27.2%</td><td>50.7% / 55.2%</td><td>99.4% / 93.9%</td><td>0 / 0</td></tr><tr><td>old 8 x 128 s2</td><td>23.1% / 23.4%</td><td>51.5% / 54.9%</td><td>99.4% / 94.7%</td><td>0 / 0</td></tr><tr><td>new 8 x 128</td><td>13.9% / 18.0%</td><td>33.1% / 35.2%</td><td>99.7% / 92.9%</td><td>0 / 0</td></tr><tr><td>new 8 x 128 s2</td><td>13.8% / 17.9%</td><td>32.0% / 35.9%</td><td>99.6% / 92.3%</td><td>0 / 0</td></tr></tbody></table></div>
+<p>Each run is counted against its own build's training text. The t07 rows match finding <a class="fref" href="/Corn-Jr-Public/finding/355.html">355</a>'s (50.4 / 51.3 / 32.9 / 31.8% sentences).</p>
+<h3 id="predictions-by-row-pre-registration-in-310e44fc">Predictions, by row (pre-registration in 310e44fc)</h3>
+<div class="tablewrap"><table><thead><tr><th>prediction (odds)</th><th>read</th><th></th></tr></thead><tbody><tr><td>1. t07, this sheet: new within 10 clean of old (65%)</td><td>18 under</td><td>missed</td></tr><tr><td>2. greedy garbles at most half of t07, each deck (70%)</td><td>7 of 25, 13 of 34</td><td>held</td></tr><tr><td>3. greedy: new clean 10+ above old (30%)</td><td>20 under</td><td>missed</td></tr><tr><td>4. greedy: new garbled within 5 of old (55%)</td><td>6 over</td><td>missed</td></tr><tr><td>5. greedy, all lines: new's training sentences 10+ points under old's (85%)</td><td>35.6% against 55.1%</td><td>held</td></tr><tr><td>6. greedy, the sheet: clean with no training sentence, new above old (70%)</td><td>47 against 24</td><td>held</td></tr><tr><td>call</td><td></td><td><em>Width costs</em></td></tr></tbody></table></div>
+<h3 id="what-it-says">What it says</h3>
+<ol><li><strong>More data is only as good as its sentences.</strong> Plainly: the widened deck taught him more ways to say things, and he uses them — twice as many of his good replies are his own sentences. But some of the new ways were clumsy ("is lovely to hear, I am glad" after "I bought a curtain"), and a model copies the clumsy ones as faithfully as the good ones. Taking the dice away does not fix that, because it is not a slip: it is what he was taught.</li><li><strong>The dice were not hiding a width gain.</strong> Greedy lifts both decks by about 20 clean and moves the gap by two. Unlike size (finding <a class="fref" href="/Corn-Jr-Public/finding/360.html">360</a>), where the dice blurred a real gap, here the gap is the same with and without them.</li><li><strong>The gate let the cost in.</strong> Batch B passed its generator read at 61 clean / 14 awkward of 75 — a fifth of the data's own replies awkward. This read says the model passes that fifth on.</li><li><strong>Width still buys what it was for.</strong> Novel clean replies double (47 against 24) and recitation falls by a third. The trade is twenty clean replies in 150 for twenty-three more of his own — a poor one while the new sentences carry awkward frames.</li></ol>
+<p><strong>Consequence, as pre-registered:</strong> <em>Width costs</em> — what it cost is read from the kinds before any batch is added: <strong>the cost is awkward frames in the data, then a few more splices.</strong> For the owner's "more data" road: new data is read at its gate with an awkward ceiling, not only a clean floor, and frames that fit only some lines are fenced to those lines before they are trained.</p>
+<h3 id="what-it-does-not-settle">What it does not settle</h3>
+<p>The decks differ in more than width (finding <a class="fref" href="/Corn-Jr-Public/finding/355.html">355</a>: wave 3's fixes, batch A's frames and leads, batch B's lists), so "width" here is "the M2 deck". The new runs saw 89% of their larger file at finding <a class="fref" href="/Corn-Jr-Public/finding/353.html">353</a>'s compute; whether more steps close part of the gap is not read. One reader, who wrote parts of batches A and B a day earlier. The frame counts are exact strings; the frames' looser variants are not counted.</p>
+<h3 id="reproduce">Reproduce</h3>
+<ul><li><code>python scripts/probe_wordfirst_width_greedy.py decode</code> (CPU, 4 runs x 2 settings) -&gt; <code>evals/results/wordfirst_widthgreedy__replies.json</code> (kept local: over the 2 MiB cap).</li><li><code>auto</code> -&gt; <code>_auto.json</code>; <code>sheet</code> (seed 5800) -&gt; <code>_blind.txt</code>, <code>_blind_key.json</code>; label <code>_blind_labels.txt</code>; <code>tally</code> -&gt; <code>_blind_tally.json</code>, <code>_blind_garbled.json</code>; kinds by hand -&gt; <code>_garble_kinds.json</code>.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/353.html"><span class="fn">353</span>The smaller model still carries 737 words; the larger reads cleaner</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/355.html"><span class="fn">355</span>The widened deck recites less, but its narrow slots are tables</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/360.html"><span class="fn">360</span>At greedy the larger model still garbles less: size holds</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/362.html"><span class="fn">362</span>A cleaner deck reads the same at the model</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/361-at-greedy-the-widened-deck-reads-worse-width-costs.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/360.html">360 · At greedy the larger model still garbles less: size holds</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/362.html">362 · A cleaner deck reads the same at the model</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/360.html">360</a> · <a href="/Corn-Jr-Public/finding/362.html">362</a></p>
+
+</div>
+</body>
+</html>

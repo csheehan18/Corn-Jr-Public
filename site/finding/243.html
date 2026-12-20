@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>243 · A trained layer on counted facts fixes pronouns, not depth · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">243</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 17 November 2026</p>
+    <h1>A trained layer on counted facts fixes pronouns, not depth</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">On finding <a class="fref" href="/Corn-Jr-Public/finding/242.html">242</a>'s frozen counted net, a trained chooser over 28 earlier words lifts he/she from 72.1% to 80.9-82.5% when what it fetches is still counted (85,637 trained numbers), and to 86.8-87.1% with a trained value (2.65M), against the trained 5M's 92.2%; next word moves only from 25.1% to 26.7-27.6%, all of it where a run of three had been met. Rebuilt so layers can stack — a running note at every place, a new layer starting at exactly the scores below it (asserted, 0.0 apart), the layer below frozen — one layer reads 27.5-27.9% next word, a second reads 28.0-28.3%, and a joint pass 28.8-28.9%. That is level with the same two layers fitted together (28.8-28.9%) and with one layer given the same 11,500 steps (28.3-28.8%). Stacking one at a time costs nothing; the second layer has not bought more than the extra steps did. Two seeds throughout (committed).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-16, about 11:20-12:32 in three sittings. Card under the lock: chooser 23 s smoke + 100 s at 3,000 steps; 2 x 7 min at 15,000 steps; stack 35 s smoke + 2 x 10.5 min. The stack was estimated at 15 min of card and took 21: three nets per step on 80-token windows ran at 18 steps/s, half the chooser's rate.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-16: "Rebuilding layer after layer improving?" and "design it in a way where it will stack our gains"). Finding <a class="fref" href="/Corn-Jr-Public/finding/242.html">242</a> ended with one idea proposed three times and never run: keep the counted net frozen and readable, and train only a small part on top that chooses which earlier word to listen to. Every counted attempt at choosing had left he/she at 72-79%.</p>
+<h3 id="the-chooser-what-the-facts-are-and-who-picks-them">The chooser: what the facts are and who picks them</h3>
+<p><code>scripts/booknet/chooser.py</code>. The counted net is frozen, and one more counted table is added: for a word 3 to 30 places back, how much likelier each next word is than its usual rate (one pass, 2.27 billion pairs, 1 s). Four ways to hear those 28 words, fitted by gradient on the tenth of the text the tables never saw, same batches:</p>
+<p>who is heard                       trained      next word (s0 / s1)   no run of 3 met   he/she (s0 / s1)   his/her nobody (counted net alone)         1            25.1%                 12.9%             72.1%              75.4% everybody equally                  2            26.0 / 25.9           14.1              77.6 / 77.5        81.1 by distance only                   30           26.0 / 26.1           14.1-14.4         78.1 / 78.0        81.2 chooser, counted facts             85,637       26.9 / 26.7           14.4 / 14.0       82.5 / 80.9        85.5 / 84.1 chooser + trained value            2,649,733    27.6 / 27.5           13.0 / 12.9       86.8 / 87.1        88.0 / 88.5 trained 5M (finding <a class="fref" href="/Corn-Jr-Public/finding/242.html">242</a>, not rerun)  7M         33.7                  —                92.2               92.5</p>
+<p>Read at 15,000 steps (<code>evals/results/booknet_chooser_15k_seed{0,1}__mix_v3_webblend.txt</code>); the 3,000-step read is <code>booknet_chooser__mix_v3_webblend.txt</code>. On the watch places he/she was flat within a point from step 5,000 on both seeds.</p>
+<ul><li><strong>The counted long-range table alone is worth five points on he/she</strong>, with nothing chosen: hearing every word equally already reads 77.6%.</li><li><strong>Choosing by content adds three to five more</strong> and keeps every fetched number readable by name. Predicted 80-86% and at least four points over equal hearing: the first held at its low edge, the second on one seed of two.</li><li><strong>The trained value takes it to 87%</strong> and gains nothing where the recent words are new (12.9-13.0% against 12.9%).</li><li><strong>The hand read is thinner than the scores.</strong> After 100 steps the chooser's loudest picks were names (<code>anna</code>, <code>tom</code>, <code>ben</code>, <code>prince</code>); at 15,000 its loudest was usually a line break, with the name second. It changed one of 16 hand-read answers, rightly, and the distance-only reader got that one too.</li></ul>
+<h3 id="stacking-built-so-a-gain-can-stand-on-the-one-below">Stacking: built so a gain can stand on the one below</h3>
+<p><code>scripts/booknet/stack.py</code>. Three changes, because the chooser's only output was word scores at the last place and left a second layer nothing to read:</p>
+<ol><li><strong>A running note per place.</strong> Every token carries 128 numbers; each layer reads the notes 3 to 30 back and adds to the note at its own place, at every place in the last 80 tokens with the same weights.</li><li><strong>A new layer starts at exactly the score below it.</strong> Its counted loudness and its readout start at zero; on adding layer 2 the scores differed by 0.0 on 250 places and the 3,000 watch places gave identical picks, asserted, both seeds. Layer 1's numbers were asserted unmoved while layer 2 was fitted.</li><li><strong>Both kinds of fetch per layer</strong>, counted (its picks' long-range lines, readable) and trained (its note, read out to word scores).</li></ol>
+<p>Order: layer 1 for 5,000 steps, frozen; layer 2 for 5,000; a joint pass of 1,500 at a quarter of the step size. Two controls on the same batches for the same 11,500 steps.</p>
+<p>net                                    next word (s0 / s1)   no run of 3 met   he/she (s0 / s1)   fixed/broke vs layer 1 (s0 / s1) counted net alone                      25.1                  12.9              72.1               — layer 1                                27.5 / 27.9           13.4 / 14.3       86.2 / 85.1        --</p>
+<ul><li>layer 2, layer 1 frozen              28.3 / 28.0           14.3 / 13.4       86.2 / 86.3        113/71 / 110/104</li><li>joint pass                           28.8 / 28.9           14.2 / 14.6       87.0 / 86.6        152/87 / 153/103 control: both layers together          28.9 / 28.8           14.9 / 14.4       87.4 / 87.4        182/109 / 170/121 control: one layer, same steps         28.8 / 28.3           14.8 / 13.9       87.5 / 87.5        169/104 / 148/124</li></ul>
+<p><code>evals/results/booknet_stack_seed{0,1}__mix_v3_webblend.txt</code>. Trained numbers: 2.8M a layer, 2.56M of it the readout to 20,000 words; two layers 5.6M.</p>
+<ul><li><strong>Stacking one at a time costs nothing.</strong> It ends level with fitting both layers together. Predicted 0.5 to 1 point behind; it was not.</li><li><strong>The second layer bought no more than the extra steps did.</strong> One layer for all 11,500 steps reads 28.8% and 28.3%, inside the seed spread of the stacked 28.8% and 28.9%. Predicted at four in ten that layer 2 adds under 0.3 on next word; against the same-steps control, it did.</li><li><strong>Layer 2 changed none of 16 hand-read he/she places on either seed.</strong> It mostly hears stops and line breaks with small negative weights; where it hears a name (<code>anna</code>, <code>tom</code>) it is one layer 1 already heard.</li><li><strong>The running note is the gain, not the depth.</strong> With it one layer reaches about 28.5% next word and 14.4% where the recent words are new; the chooser without it stopped at 27.5% and 13.0%. One layer was still improving at the end, so the chooser's "levelled off" does not carry to this design.</li><li><strong>Layer 1 hears names in the hand read:</strong> <code>anna</code>, <code>tom</code>, <code>tim</code>, <code>jack&#x27;s</code>, <code>elizabeth</code>.</li></ul>
+<h3 id="what-it-means">What it means</h3>
+<ol><li><strong>Counted facts with a small trained chooser on top is a working shape.</strong> The counts build in under a minute and stay frozen and readable; the trained part adds what they miss. Two seeds agree.</li><li><strong>Layers can be added one at a time without loss</strong> against fitting them together, on this base at this size.</li><li><strong>Depth has not shown it helps yet.</strong> A second layer reads level with one layer given its steps. Until a second layer beats that control, "rebuild a net layer by layer" is one good layer.</li><li><strong>The readable share is shrinking.</strong> The counted-fetch chooser stops near 82% on he/she; the step to 87% came from trained numbers nobody can read.</li></ol>
+<p><strong>A likely cause, not tested:</strong> each training step teaches from one place per 80-token window, so the run saw about 2.9M examples where the trained 5M learns from every place in its window. The layers may be short of examples, not of depth.</p>
+<p><strong>Not run:</strong> counting a new batch of text into the tables with the trained layer untouched, to see whether the net improves on that text. That is the test of whether the split between counted facts and trained skill is real, or whether the trained layer has memorised the facts itself.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/242.html"><span class="fn">242</span>Counting builds a net in a minute that trained ones still beat</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <p class="aside">No later finding yet.</p>
+      </div>
+    </div>
+    <p class="body source">docs/findings/243-a-trained-chooser-on-the-frozen-counted-net-lifts-he-she-from-72-to-87-and-a-second-layer-stacked-on-it-costs-nothing-and-buys-nothing-over-the-extra-steps.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/242.html">242 · Counting builds a net in a minute that trained ones still beat</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/250.html">250 · Choosing among places, the count book is no clear win; nothing stops</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/242.html">242</a> · <a href="/Corn-Jr-Public/finding/244.html">244</a></p>
+
+</div>
+</body>
+</html>

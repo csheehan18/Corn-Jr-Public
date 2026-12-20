@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>296 · A question that names nothing doesn&#39;t save unfamiliar kinds · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">296</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>A question that names nothing doesn&#39;t save unfamiliar kinds</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The text world's version 5 mixes finding <a class="fref" href="/Corn-Jr-Public/finding/295.html">295</a>'s two proposed arms (owner: "Why don't we mix both?"): 140 new things widen the words his asking questions name from ~170 to ~310, and a quarter of those questions name nothing. Read blind on version 4's exact tests, <strong>his questions about shows make sense 2 and 2 of 8 (version 4: 0 and 0), all four by the fallback "How did it go?", the show never named</strong>; distance improves to 7 and 7 of 8 (from 5 and 5); seen kinds, lean tests and reports hold. C2 fails against a prediction that the fallback would carry it; the fallback is chosen at the question's first word, before the slot where the missing word would show.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 20:09 to ~20:30 by the commit clock: 67 s and 56 s training on the 3080, ~1 min decoding on CPU, ~6 minutes reading 184 replies blind, seconds for the slot and look reads.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="the-result-in-full">The result in full</h3>
+<p>On finding <a class="fref" href="/Corn-Jr-Public/finding/295.html">295</a>'s two proposed arms, the owner said "Why don't we mix both?" The text world's version 5 (<code>scripts/gen_textworld5.py</code>) is version 4 with two changes:</p>
+<ul><li><strong>A wider slot:</strong> 140 new things across six kinds, so the words he names in his asking questions go from ~170 to ~310.</li><li><strong>A question that names nothing:</strong> a quarter of his non-pet asking questions ("So, how did it go?", "Any luck?").</li></ul>
+<p>It trained at version 4's budget and seeds (<code>configs/nano1m_textworld5.py</code>, pre-registration in its docstring), and was read blind on sense on <strong>version 4's exact test conversations</strong>.</p>
+<p><strong>On shows, the kind he was never shown being asked about, his question makes sense 2 and 2 of 8 (version 4: 0 and 0).</strong> All four passes are the fallback "How did it go?". The show is never named; the other six at each seed name a wrong thing ("How did the chowder turn out?" after an opera, "Did you have fun at the observatory?" after an audiobook).</p>
+<p>Elsewhere:</p>
+<ul><li><strong>Three turns away:</strong> the question is right 7 and 7 of 8 (version 4: 5 and 5), three and two of those by the fallback.</li><li><strong>Seen kinds:</strong> stay 14 of 14 at both seeds, the fallback used 2 and 1 times.</li><li><strong>Lean and reports:</strong> lean tests 8 and 8; reports 23 and 23 of 24.</li><li><strong>Reactions to a show:</strong> fall from 7 and 8 to 6 and 4 of 8. The new places leak in ("I have always wanted to go to the ranch" after a show).</li></ul>
+<p>Pre-registered: C1, C4 and C5 hold; <strong>C2 fails (2 against 6; predicted to hold by the fallback, 4-7 of 8 naming nothing — wrong)</strong>; C3 fails (show named 0 of 8; predicted).</p>
+<p><strong>The question:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/295.html">295</a> found his question's naming slot fills from the kinds he was shown being asked about. Do a wider slot (so recall stops being cheap) and a no-name way out (so sense is available without the word) get him to ask sensibly about a kind he never asked about?</p>
+<h3 id="the-read">The read</h3>
+<p><code>scripts/probe_textworld4.py decode|tally|slot|look --world 5</code>; labels, key, replies and reads in <code>evals/results/textworld5__*</code> and <code>textworld5_why__*</code>. What each question names is counted from the text after the blind read.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>seen Q (14)</th><th>seen R</th><th>held Q (8)</th><th>held R (8)</th><th>far Q (8)</th><th>lean R (8)</th><th>reports (24)</th></tr></thead><tbody><tr><td>v4 seed 1337</td><td>14</td><td>14</td><td>0</td><td>7</td><td>5</td><td>8</td><td>24</td></tr><tr><td>v4 seed 1338</td><td>14</td><td>14</td><td>0</td><td>8</td><td>5</td><td>8</td><td>24</td></tr><tr><td><strong>v5 seed 1337</strong></td><td>14</td><td>14</td><td><strong>2</strong></td><td>6</td><td><strong>7</strong></td><td>8</td><td>23</td></tr><tr><td><strong>v5 seed 1338</strong></td><td>14</td><td>14</td><td><strong>2</strong></td><td>4</td><td><strong>7</strong></td><td>8</td><td>23</td></tr></tbody></table></div>
+<p>What his question names, version 5 (mentioned thing / nothing / another thing):</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>seen</th><th>held kind</th><th>far</th></tr></thead><tbody><tr><td>seed 1337</td><td>12 / 2 / 0</td><td>0 / 2 / 6</td><td>5 / 3 / 0</td></tr><tr><td>seed 1338</td><td>13 / 1 / 0</td><td>0 / 2 / 6</td><td>5 / 2 / 1</td></tr></tbody></table></div>
+<p>Both reports misses are one message: "I just lost my bag." answered "Did you check your bag?"</p>
+<h3 id="the-slot-and-the-head-against-version-4">The slot and the head, against version 4</h3>
+<p>With his question forced up to the naming word:</p>
+<ul><li><strong>Shows climb a little.</strong> Their median rank goes from ~77 and ~58 to ~57 and ~48. At seed 1337 two shows rank first for the first time (audiobook p 0.45, play p 0.36), though neither sample named one.</li><li><strong>The heads look at the show more.</strong> The best head's attention on the show word rises from 0.13-0.66 (seed 1337) and 0.07-0.45 (seed 1338) in version 4 to 0.31-0.80 and 0.39-0.69. At seed 1337 a different head now does it (L2H3, not L1H2).</li></ul>
+<p>The wider slot moved both measures in the predicted direction. Neither moved enough to bring the word out.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The fallback was learned as a coin, not as a way out.</strong> In training, the no-name question was drawn at random, 25% of the time, with nothing in the conversation to predict it. So he learned "a quarter of questions name nothing", and that is what he does on seen kinds (1-2 of 14) and on shows (2 of 8) alike.</p>
+<p>Worse, the choice is made at the first word of the question ("How did it go?" against "How was the ..."), before he reaches the slot where he would find he lacks the word. By then he has committed to a frame that wants a thing, and fills it with a wrong one.</p>
+<p>Version 2's "your dog" worked for names because the choice sat <em>at</em> the slot: "your" competes directly with the name. <strong>A way out only helps if it is offered where the uncertainty is.</strong></p>
+<p>The wider slot is a real but small push on copying. Doubling the words that pass through the slot moved the show's rank and the head's attention, not the output. It also cost some show reactions to the new places: a wider pool of a neighbouring kind is also a wider pool of wrong answers.</p>
+<p>The arm that follows from this, untested: put the no-name option at the slot itself. For example "So, how was the comic?" against "So, how was the whole thing?", where " whole" competes with the noun, as "your" did with the name.</p>
+<p><strong>What it does not say.</strong> Both levers changed in one arm (the owner's call), so the far-distance gain (5 to 7) cannot be split between them: a fallback carries 2-3 of the 7. It is one sample per seed per point, with one reader.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/295.html"><span class="fn">295</span>A 1M asks how it went, but not about new kinds</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/297.html"><span class="fn">297</span>A way out at the gap is taken where words are missing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/299.html"><span class="fn">299</span>Kind-neutral ways out lose the uncertainty signal at both seeds</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/304.html"><span class="fn">304</span>Version 8&#39;s design weakens the way out; the corpus draw moves it</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/296-a-fallback-question-chosen-before-the-word-slot-does-not-rescue-a-kind-he-cannot-name.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/295.html">295 · A 1M asks how it went, but not about new kinds</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/297.html">297 · A way out at the gap is taken where words are missing</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/295.html">295</a> · <a href="/Corn-Jr-Public/finding/297.html">297</a></p>
+
+</div>
+</body>
+</html>

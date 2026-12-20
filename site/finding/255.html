@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>255 · Counting runs of word kinds lifts the counted net where runs fail · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">255</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 20 November 2026</p>
+    <h1>Counting runs of word kinds lifts the counted net where runs fail</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/254.html">254</a> left the counted net reading 0.13 to 0.21 where none of the last two to four words were ever met together, and every rule that moved an exact run to a similar word added nothing. Counting runs over <strong>classes</strong> does what those could not. The 256 commonest words keep a class of their own, the other 19,912 kept words go into 768 classes by k-means on the one-back table's vectors, and six tables count what exact word followed the last two, three or four words as classes (c2-c4), or the last word exact and the one to three before as classes (h2-h4); each votes with one learned weight a match state, from zero. On finding <a class="fref" href="/Corn-Jr-Public/finding/254.html">254</a>'s best recipe for the 400M-word slice, tuned the same way with the six weights held at zero (control) and free (arm), the confirm halves read <strong>0.365 / 0.251 -&gt; 0.375 / 0.265</strong> (mix / web): web +1.4 (paired 198 : 127, sign test p 9.7e-05), mix +1.0 (143 : 91), and +3.1 where no run was met (0.180 -&gt; 0.212), with nothing where a run of four was met. On the 1.2B slice with its runs of five and six: <strong>0.414 / 0.297 -&gt; 0.435 / 0.338</strong>, web +4.0 (318 : 116, p 8e-23), mix +2.1 (218 : 114), +7.2 where no run was met. Both pre-registered gates hold (web +1.0 with a sign test; no-run places +2.0); the web gain sat under its predicted +1.5 to +3.0 on 400M and over it on 1.2B. The gain is in the rarer words (+1.6 against +0.9 for the 256 commonest, 400M), as the pre-registration claimed. The tuning gave almost all the new weight to the all-class runs, largest for c3 and c4 and smallest where a run of four was met; the exact-word-plus-classes tables (h2-h4) took weights near zero or below. Two things went wrong on the way and are recorded below: the classes were first built on the card, where two builds of one net differ, and the first 400M read was on classes that no longer exist; and the 1.2B build ran 926 s because the card was full, which led to tuning from cached parts (<code>tune.py</code>, 634 s -&gt; 65 s for the 400M comparison, identical to the paired count).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-20, one sitting, on the owner's go ("okay lets build the patterns for the book"), <strong>pre-registered</strong> in <code>scripts/booknet/patterns.py</code>'s docstring (committed 9243275 before any pattern table was counted). Card under the lock, from each run's print: classes and six tables 15 s on 400M on the card, 80 s rebuilt on the CPU; 926 s on 1.2B with the card full, 103 s for the tables once the build ran with the net off the card; the 400M comparison 634 s, then 65 s from cached parts; the 1.2B comparison 227 s.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-19 to 20: "My first instinct is asking what is the books net bad at?"; "Is there a world we figure out how to tune these weights to also pick up the pattern of words"; "okay lets build the patterns for the book"). Finding <a class="fref" href="/Corn-Jr-Public/finding/254.html">254</a>: the places where no run of two, three or four was met are 11 to 23 % of all places and the ceiling of every recipe.</p>
+<h3 id="the-instruments">The instruments</h3>
+<p>scripts/booknet/patterns.py   classes, the six tables, their parts at a batch of places; --check is row X scripts/booknet/tune.py       --patterns: control (six weights held at zero) and arm (free), same batches</p>
+<p>Row X, the gate: on the first 300,000 words in three pieces every pattern run met 3 times and every follower count equals a plain Python loop's, for every table, and two builds of the classes from one net are identical. Both held. The tuning is finding <a class="fref" href="/Corn-Jr-Public/finding/254.html">254</a>'s (Adam on the tune halves, 12 passes, the same seed and batch order for both); the control is checked against 254's number for its recipe. None of this is a guard (rule 28): the numbers are bounds through these files.</p>
+<h3 id="the-reads-on-confirm-mix-web-next-word-right">The reads, on confirm (mix / web, next word right)</h3>
+<p>400M slice, re-run of record (classes on the CPU) control, pattern weights held at zero                0.365 / 0.251   = finding <a class="fref" href="/Corn-Jr-Public/finding/254.html">254</a> on this recipe arm, six pattern weights free                        0.375 / 0.265   paired web 198 : 127, mix 143 : 91 no run met (19 % of places)                        0.180 -&gt; 0.212 a run of four met (32 %)                           0.453 -&gt; 0.452 the 256 commonest words as targets (54 %)          +0.9 the rest (46 %)                                    +1.6</p>
+<p>1.2B slice, runs of five and six (classes on the CPU) control                                              0.414 / 0.297   = finding <a class="fref" href="/Corn-Jr-Public/finding/254.html">254</a>'s best arm                                                  0.435 / 0.338   paired web 318 : 116, mix 218 : 114 no run met (14 %)                                  0.166 -&gt; 0.238</p>
+<p>against the pre-registration X  builder against a plain loop, every spec          holds P  web +1.0 or more with a sign test                 holds   (+1.4, p 9.7e-05; predicted +1.5 to +3.0) N  no run met +2.0 or more                           holds   (+3.1; predicted +3 to +6) W  the gain in the rest, the commonest within a point  as claimed (+1.6 / +0.9) M  mix                                               +1.0    (predicted +0.5 to +1.5) S  classes and six tables on 400M                    80 s on the CPU (predicted 30-90 s) L  1.2B                                              web +4.0, mix +2.1</p>
+<p>Classes read by hand before a number was quoted: they are what they should be, so one 1,024-class sample reads "used, known, done, covered, seen, given, available, developed". Ten changed guesses were read in each run, and the wins are mostly grammar (a verb form, a preposition after a verb).</p>
+<h3 id="what-went-wrong-and-what-was-done-about-it">What went wrong, and what was done about it</h3>
+<ul><li><strong>The first classes were not reproducible.</strong> Built on the card, the sums behind the vectors are atomic adds in no fixed order, and two builds of one net gave different classes. That was found after the first 400M read (web +1.04, mix +0.9, no-run +3.1), and the first 400M classes had already been deleted, so that read was on classes that no longer exist — a deletion made before looking. The classes are now built on the CPU in double precision, <code>patterns.py --check</code> asserts two builds equal, and the re-run of record above replaces the first read. The first 1.2B read (0.438 / 0.332) was also on card-built classes; the CPU rebuild reads 0.435 / 0.338 and is the one to quote.</li><li><strong>A faster tuning did not reproduce the slow one.</strong> Training on each place's candidate words (<code>tune.py --fast</code>) read control 0.363 / 0.246 and arm 0.371 / 0.255 against 0.365 / 0.251 and 0.375 / 0.265; it is labelled screening-only and nothing here uses it.</li><li><strong>The card was full.</strong> With every table resident the 400M tuning peaked at 9.66 of 10 GB, where Windows spills into system memory without an error: a batch's score took 164 ms with the tables resident and 34 ms with them freed. <code>tune.py</code> now works out every batch's parts once, a table group at a time, keeps them in host memory and tunes with no table on the card, and stops early when the card or host memory is near full (commit 90d3675). The 400M comparison reads identically to the paired count in 65 s.</li></ul>
+<h3 id="what-it-licenses">What it licenses</h3>
+<ul><li><strong>Counting can generalise when what it counts is a kind, not a word.</strong> Finding <a class="fref" href="/Corn-Jr-Public/finding/254.html">254</a>'s "counting does not generalise across similar words" was about swapping words into exact runs; classes pool the evidence instead, and the gain sits where exact runs have none.</li><li><strong>It grows with the text.</strong> +1.4 web on 400M words, +4.0 on 1.2B.</li><li><strong>The class side carries it.</strong> The tables keyed on the last word exact barely voted; the all-class runs did, the longest most.</li></ul>
+<p><strong>What it does not settle.</strong> Whether better classes pay more — one size, one k-means, vectors from one side of a word (finding <a class="fref" href="/Corn-Jr-Public/finding/256.html">256</a> tries sizes). Where the net stands against a trained model on these places (finding <a class="fref" href="/Corn-Jr-Public/finding/256.html">256</a>). Anything about writing: no text was generated with the pattern tables.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/254.html"><span class="fn">254</span>Voting rules and rare runs lift the counted net eleven points</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/256.html"><span class="fn">256</span>Three sizes of word kinds bring the counted net near the 260M</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/256.html"><span class="fn">256</span>Three sizes of word kinds bring the counted net near the 260M</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/255-counting-runs-of-word-classes-lifts-the-counted-net-1-4-web-points-on-400m-words-and-4-0-on-1-2b-most-where-no-run-was-met.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/254.html">254 · Voting rules and rare runs lift the counted net eleven points</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/256.html">256 · Three sizes of word kinds bring the counted net near the 260M</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/254.html">254</a> · <a href="/Corn-Jr-Public/finding/256.html">256</a></p>
+
+</div>
+</body>
+</html>

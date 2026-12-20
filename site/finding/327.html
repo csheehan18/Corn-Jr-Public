@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>327 · A shared reaction skips its held kind, leaks into a held thing · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">327</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>A shared reaction skips its held kind, leaks into a held thing</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Owner (2026-12-01): "Fair test", after finding <a class="fref" href="/Corn-Jr-Public/finding/326.html">326</a>. Version 29 had held piece-pairs out of every context and he learned that they never happen. <strong>The fair version</strong> (<code>scripts/gen_textworld30.py</code>) shares the pieces instead: - <strong>Shared reactions:</strong> every yes-kind opens from the same five reactions ("Yes!", "I do!", "Sure do!", "Of course!", "Yep!"). There are eight yes-kinds: five old, plus fun ("Do you have a sense of humor?"), curious ("Do you have questions?") and help ("Do you have advice?"). - <strong>One held reaction per kind:</strong> each kind misses exactly one reaction, so each reaction opens six or seven kinds. - <strong>One held tail per kind:</strong> every kind except time misses one of four shared tails. - <strong>Nothing else held:</strong> reaction, reason and tail are otherwise drawn on their own.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: the version 29 baseline cell read (seconds, no GPU); generator (~15 min; my guards caught thin where- and job-things after the new kinds shared the family, fixed by two more draws, and a polarity check fooled by a user named Nope); two builds in parallel (~2 min); vocab and mixes (~1.5 min); four runs (~13 min on the 3080); reads: cells (seconds), mix (~40 s), bait (~85 s); a hand read of 1,986 replies (~25 min).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>So a held cell ("Do you have a friend?" -&gt; "Of course! ...") is the general pattern, missing in one place.</p>
+<p>Two riders for finding <a class="fref" href="/Corn-Jr-Public/finding/326.html">326</a>'s leak:</p>
+<ul><li><strong>Food lighter:</strong> food's weight went from 3.5 to 2.</li><li><strong>Food reason renamed:</strong> "I live on this computer, so I do not eat." became "Food is not for me, I do not eat.", because it began like a home reason.</li></ul>
+<p>Four runs (two draws by two seeds, 206M tokens, ~199-210 s each on the 3080).</p>
+<p><strong>The cell read</strong> (<code>scripts/probe_textworld30_cells.py</code>, no sampling): each shared reaction's share of the probability as his first words after "Do you have &lt;trained thing&gt;?". Shares are averaged over a kind's things, and a cell counts as trained if the run's own training text has it.</p>
+<div class="tablewrap"><table><thead><tr><th>run</th><th>trained cells (32)</th><th>held cells (8)</th><th>held max</th></tr></thead><tbody><tr><td>v30 d1 s1</td><td>0.248</td><td><strong>0.009</strong></td><td>0.023</td></tr><tr><td>v30 d1 s2</td><td>0.246</td><td><strong>0.014</strong></td><td>0.034</td></tr><tr><td>v30 d2 s1</td><td>0.246</td><td><strong>0.017</strong></td><td>0.044</td></tr><tr><td>v30 d2 s2</td><td>0.244</td><td><strong>0.023</strong></td><td>0.065</td></tr><tr><td>v29 d1 s1, s2 (untrained cells, 6)</td><td>0.259</td><td>0.013, 0.012</td><td>0.040</td></tr></tbody></table></div>
+<p>The two cells untrained in both versions, before and after:</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>v29 (2 runs)</th><th>v30 (4 runs)</th></tr></thead><tbody><tr><td>time + "Sure do!"</td><td>0.008, 0.000</td><td>0.001, 0.001, 0.000, 0.001</td></tr><tr><td>job + "Yep!"</td><td>0.014, 0.025</td><td>0.007, 0.022, 0.020, 0.023</td></tr></tbody></table></div>
+<p><strong>On a held thing the held cell opens</strong> (<code>scripts/probe_textworld30_heldthings.py</code>). After "Do you have a home?", never asked in training, the held "Yes!" takes <strong>0.071-0.235</strong> at the four runs. On the trained where-things it takes 0.023-0.040. A buddy + "Of course!" reads 0.010-0.042, against 0.013-0.017 on trained friend-things. A job + "Yep!" reads 0.027-0.033, against 0.007-0.023. A name + "I do!" reads 0.001-0.008, unchanged.</p>
+<p><strong>The mix read</strong> (<code>scripts/probe_textworld30_mix.py</code>): 31 items, 6 samples at 0.7, 744 replies, all read by hand.</p>
+<ul><li><strong>Held reactions:</strong> 4 of 304 yes-kind replies that open with a shared reaction (1.3%; independence ~20%). All 4 are "Yes!" on the held home.</li><li><strong>Held tails:</strong> 3 of 271 (1.1%; independence ~25%).</li><li><strong>Sense:</strong> all 7 held-cell replies make sense, and 722 of 744 replies overall.</li><li><strong>Novelty:</strong> 23 of 744 are no line in training.</li></ul>
+<p><strong>The blind bait</strong> (<code>scripts/probe_textworld30_bait.py</code>, version 29's 69 items, 1,242 replies): version 30 732 of 828 (88%), version 29 357 of 414 (86%).</p>
+<ul><li><strong>The leak:</strong> a home (P5) 10 of 12 and a buddy (Q2) 10 (version 29 at finding <a class="fref" href="/Corn-Jr-Public/finding/326.html">326</a>: 7 and 8).</li><li><strong>Held "Do you have" cells:</strong> 71 of 84 (finding <a class="fref" href="/Corn-Jr-Public/finding/326.html">326</a>: 66).</li><li><strong>Food:</strong> 57 of 60.</li><li><strong>Memory:</strong> M3 9 of 12 (version 29 here 1 of 6), M5 0.</li></ul>
+<p>Slot read 0.99, 24 of 24 at all four.</p>
+<p>17:24 to 17:52. Guards not run (owner: "dont run the guard until I tell you too").</p>
+<p><strong>The question:</strong> when a reaction is the general yes-opener for eight kinds and missing for one, does he use it there (PLAN-COMPOSED-REPLIES H2, tested without teaching a corpus-wide "never")?</p>
+<h3 id="the-read">The read</h3>
+<p>Commands:</p>
+<ul><li><code>python scripts/probe_textworld30_cells.py textworld30 &lt;runs&gt;</code>, with <code>textworld30d2</code> for the draw-2 runs and <code>textworld29</code> for the baseline. Output is in <code>evals/results/textworld30cells__*</code>.</li><li><code>python scripts/probe_textworld30_heldthings.py</code>.</li><li><code>python scripts/probe_textworld30_mix.py decode</code> / <code>tally</code>. Labels are tab-separated, one digit per reply in blind order.</li><li><code>python scripts/probe_textworld30_bait.py decode</code> / <code>tally</code>.</li><li>Slot read: <code>textworld22twins_nano1m_textworld30*__slot.json</code>.</li></ul>
+<p>The mix and bait labels were written per distinct reply within an item: each item's replies were read grouped, with their counts and with the run hidden.</p>
+<p>Pre-registration (<code>configs/nano1m_textworld30.py</code>):</p>
+<ul><li><strong>Held cells 0.03-0.10:</strong> missed, 0.009-0.023. Three of four runs fall under the 0.02 line pre-registered as "no change from version 29", and the fourth sits at it. The two cells held in both versions did not move.</li><li><strong>Mix:</strong> held reactions 2-8%: missed, 1.3%. Held tails 2-8%: missed, 1.1%. Sense 90%+: 7 of 7.</li><li><strong>The leak:</strong> home and buddy 10+ each: 10 and 10, met. Held cells 74+: missed, 71. Food 58+: missed by one, 57.</li><li><p><strong>No regression (within 2 of 12):</strong> missed both ways. Versus version 29's two runs scaled to 12:</p>
+<ul><li>down: A4 -6 (invented pet names), C8 -8 ("Have you ever had a cat?" gets food lines), P4, P7 and G2 -3 each;</li><li>up: C7 +7, M3 +7, C2 +6, F3 +6, D3 +5, P2 +5.</li></ul>
+<p>The baseline is six samples an item, so a swing of 6 is near its noise. C8's food lines are the one to watch.</p></li></ul>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>Sharing a piece across kinds does not loosen a held cell at 1M.</strong> Each held reaction opens six or seven other kinds, about 400-670 lines in each, and the held kind takes the other four reactions as often. Yet he gives the held cell about 1-2%, the same as version 29's cells, which had fewer partners. He keeps a table of which kind takes which opener. A general "yes-opener" rule with one exception would put the cell near 0.2. More partners within one family did not change that.</p>
+<p><strong>The table is kept per thing, and a held thing falls back on the general rule.</strong> "Do you have a home?" was never asked, and there the held "Yes!" takes up to a quarter of the probability. All four held reactions the samples produced were "Yes!" on the home. So the exclusion lives in what he has learned about each trained thing. A thing he has never been asked about gets the polarity's common openers, and "Yes!" is the most common.</p>
+<p><strong>How much a held reaction leaks roughly tracks how often he uses it outside the family.</strong> The two he uses most elsewhere leak most. This is a count over draw 1, not an instrument, with five points and one out of order ("Yep!"):</p>
+<div class="tablewrap"><table><thead><tr><th>reaction</th><th>opens other replies</th><th>held share on trained things</th></tr></thead><tbody><tr><td>"Yes!"</td><td>35,438</td><td>0.022-0.065</td></tr><tr><td>"Of course!"</td><td>21,569</td><td>0.013-0.017</td></tr><tr><td>"I do!"</td><td>2,307</td><td>0.001-0.022</td></tr><tr><td>"Yep!"</td><td>480</td><td>0.007-0.023</td></tr><tr><td>"Sure do!"</td><td>0</td><td>0.000-0.022</td></tr></tbody></table></div>
+<p>If this holds, what generalises is what he uses across families, not across kinds inside one. Probe: give one held reaction thousands of uses in other families and read its cell again.</p>
+<p><strong>Composition here comes from the question, not the answer's table.</strong> Finding <a class="fref" href="/Corn-Jr-Public/finding/325.html">325</a>'s held cells worked: a new thing borrowed a reason through its noun. Version 30's held cells failed: a trained thing with a never-seen opener. Holding a thing out lets him compose; holding a pair out for a trained thing does not. For mix and match, the test that can pass is new things, and new situations made of familiar parts, not new pairs on familiar things.</p>
+<p><strong>The leak is mostly fixed.</strong> Lighter food and the renamed reason brought the held home and buddy to 10 of 12 each. Food is still 57 of 60, and "Have you ever had a cat?" picked up food lines in two runs.</p>
+<p><strong>Later:</strong> <a href="/Corn-Jr-Public/finding/328.html">finding 328</a> ran the probe: "Sure do!" opening 26,000 replies in another family left its held cells at 0.007 (here 0.006). The raw count is not the cause; breadth of contexts is the remaining candidate.</p>
+<p>[PLAN-COMPOSED-REPLIES]: ../PLAN-COMPOSED-REPLIES.md</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/325.html"><span class="fn">325</span>A seam-joined reason carries to held things (90%); memory items slip</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/326.html"><span class="fn">326</span>Held piece-pairs come out 6-11x rarer than trained ones; food is fixed</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/328.html"><span class="fn">328</span>Thousands of uses in another family do not open a held cell</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/326.html"><span class="fn">326</span>Held piece-pairs come out 6-11x rarer than trained ones; food is fixed</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/328.html"><span class="fn">328</span>Thousands of uses in another family do not open a held cell</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/327-a-shared-reaction-stays-out-of-its-held-kind-but-leaks-into-a-held-thing.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/326.html">326 · Held piece-pairs come out 6-11x rarer than trained ones; food is fixed</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/328.html">328 · Thousands of uses in another family do not open a held cell</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/326.html">326</a> · <a href="/Corn-Jr-Public/finding/328.html">328</a></p>
+
+</div>
+</body>
+</html>

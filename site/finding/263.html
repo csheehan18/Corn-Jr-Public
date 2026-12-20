@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>263 · Held-out chat was training text; fresh chat reads the mix at 0.269 · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c6)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/book-lab.html" title="The book lab"><small>Part</small><span>VI</span></a>
+    <p class="cn">263</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a> · 20 November 2026</p>
+    <h1>Held-out chat was training text; fresh chat reads the mix at 0.269</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead"><code>data/mix_v4_5b/val_chat.bin</code> — the held-out chat of findings <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a> to <a class="fref" href="/Corn-Jr-Public/finding/262.html">262</a> — is <strong>inside the training stream</strong>. Of 150 random held-out places, the twelve words ending at the place are in the stream at <strong>1.000</strong> (median six copies, up to 339); a copy lies in the 400M net's counted text at 0.220, in the 1.2B net's at <strong>1.000</strong>, and inside the 30x head-training windows at <strong>0.987</strong>. The cause is the mix builder: the chat source was too small for its share and was read <strong>seven times</strong>, and its held-out tail was cut from the seventh pass with no tail reserved before repeating (<code>meta.json</code>: <code>passes 7</code>, <code>reserve_tail 0</code>), so every held-out conversation is a copy of training text. <code>val_conversational.bin</code>, whose source reserved a tail, is in the stream too (1.000, median three copies; 400M 0.100, 1.2B 0.667, head windows 0.050): its source repeats conversations itself. <strong>On 250 exchanges written fresh</strong> (<code>scripts/booknet/fresh_chat.py</code>, 4,436 places; one of 229 checked twelve-word runs found in the stream, a common phrase) every model falls: the net alone <strong>0.229</strong> (0.493 on the leaked set), C at width 256 <strong>0.253</strong>, the mix of finding <a class="fref" href="/Corn-Jr-Public/finding/262.html">262</a> <strong>0.269</strong>, the 260M <strong>0.360</strong> (0.644), the 20M 0.223. <strong>What holds on fresh text</strong>: C over the net alone +2.4 (236 : 131, p 5e-08); C over the equal head alone at width 512 +2.7 (418 : 300, p 1e-05); the mix over C +1.6 (136 : 67, p 1e-06). <strong>What was memory</strong>: the head alone's +3.1 for width (finding <a class="fref" href="/Corn-Jr-Public/finding/260.html">260</a>) is +0.4 (p 0.49); the share of places where the net met a run of four is 0.477, not 0.746; the mix is <strong>9.1 points</strong> under the 260M (267 : 672, p 6e-41), not 6.9; the 400M net alone ties the 20M (0.229 against 0.223, p 0.36).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-20, 21:30 to 22:25. Found while forecasting the 1.2B net (pre-registered ad4f90d): the 1.2B net's run of four held the right follower at 1.000 of matched held-out places, which a structural check (row lengths, counts against totals, dtypes — all normal) could not explain. CPU: the stream searches 309 s (chat), 125 s (conversational), about 8 minutes (fresh). Card under the lock: the forecast 57 s, the table check 10 s, the fresh scoring 134 s. No pre-registration for the fresh read: it was built after the leak to replace the instrument.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question</strong> (owner, 2026-11-20, on the leak: "we for sure need questions that have never been inside the training data", then "Can you create 250 random tests and we quickly score the models against it?").</p>
+<h3 id="the-instruments">The instruments</h3>
+<p>scratchpad leak_check2.py      150 held-out places: every copy of the twelve words ending there, located scratchpad leak_check_conv.py  the same on val_conversational.bin (60 places) scratchpad leak_fresh.py       the last twelve words of each fresh exchange searched for in the stream scripts/booknet/fresh_chat.py  250 two-turn exchanges, the corpus's chat format, every third under a day line scratchpad fresh_score.py      every saved head, the mix, the 260M and the 20M on every usable fresh place</p>
+<p>The fresh exchanges were written by hand after the leak was found, in the corpus's format (<code>&lt;|day|&gt;</code>, <code>&lt;|user|&gt;</code>, <code>&lt;|say|&gt;</code>, <code>&lt;|end|&gt;</code>); the bpe8k encoding of a real held-out segment re-encodes identically, so the markers tokenize as in the corpus. Scoring is finding <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a>'s (<code>places_view</code>, the same shortlists, the 260M and 20M read with word starts, stopping at the first word) on one block holding the whole file; the first 50 words have no places. The text is in one hand and plainer than the corpus's generated chat, so every model's level is lower than it would be on corpus-like text; the comparisons are on the same places. The scratch scripts are not committed. None of this is a guard (rule 28).</p>
+<h3 id="the-reads">The reads</h3>
+<p>the leak: share of held-out places whose twelve words have a copy in ... the stream   400M text   1.2B text   30x head windows   copies (median) val_chat (150)            1.000        0.220       1.000          0.987               6 val_conversational (60)   1.000        0.100       0.667          0.050               3 fresh (229 exchanges)     0.004 (one common phrase)</p>
+<p>250 fresh exchanges, 4,436 places, next word right (+-0.7) A  the net alone           0.229        in its top 64   0.812 B  head alone 2x256        0.223        B 2x512         0.227 C  2x256                   0.253        C 2x512         0.253      C 4x256   0.257     C with state 0.252 the mix (finding <a class="fref" href="/Corn-Jr-Public/finding/262.html">262</a>)      0.269 corn_jr_260m_v4            0.360 nano20m_v3_webblend        0.223</p>
+<p>C 2x256 over A            +2.4   236 : 131   p 5e-08 C 2x512 over B 2x512      +2.7   418 : 300   p 1e-05 mix over C 2x512          +1.6   136 :  67   p 1e-06 mix against the 260M      -9.1   267 : 672   p 6e-41 A against the 260M       -13.1   239 : 819   p 8e-75 A against the 20M         +0.6   409 : 382   p 0.36 B 2x512 over B 2x256      +0.4   274 : 257   p 0.49</p>
+<p>split by the net's match state, fresh share     A       B 2x512   C 2x512   mix     260M run of four met     0.477   0.265    0.243     0.292    0.301   0.358 run of three        0.294   0.208    0.214     0.234    0.249   0.359 two only            0.182   0.188    0.221     0.208    0.239   0.382 no run met          0.046   0.161    0.171     0.161    0.185   0.307</p>
+<h3 id="what-it-licenses">What it licenses</h3>
+<ul><li><strong>Every chat number in findings <a class="fref" href="/Corn-Jr-Public/finding/257.html">257</a> to <a class="fref" href="/Corn-Jr-Public/finding/262.html">262</a> was read on text the models had seen</strong> — the heads in their training windows at 0.987, the 260M in its training about six times. They stand as reads of seen text and are corrected in place.</li><li><strong>The net still helps a head on unseen chat.</strong> C over the net alone, C over an equal head alone, and the mix over C all hold on fresh text, at roughly half their leaked size.</li><li><strong>The 260M generalises far better than the net and heads.</strong> Its lead grows from 6.9 to 9.1 points on fresh text, and it leads in every match state, most where the net met no run of four.</li><li><strong>A bigger head's gain was memory.</strong> Width bought the head alone +3.1 on the leaked set and +0.4 on fresh.</li><li><strong>Any test cut from a repeated source is suspect.</strong> <code>val_chat</code> and <code>val_conversational</code> both carry training copies; every <code>val_*.bin</code> read in the repository is worth the same search before it is trusted.</li></ul>
+<h3 id="what-it-does-not-license">What it does not license</h3>
+<ul><li>A level for corpus-style chat: 250 exchanges in one hand are not the corpus's distribution.</li><li>Anything about the 1.2B net: its forecast (ad4f90d) was read on the leaked set and is void.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/257.html"><span class="fn">257</span>A small attention head adds nothing to the counted net on chat</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/258.html"><span class="fn">258</span>Ten times the text lets a head lift the counted net</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/259.html"><span class="fn">259</span>At thirty times the text the counted net still carries the head</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/260.html"><span class="fn">260</span>A bigger head lifts the head alone, not the net and head</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/261.html"><span class="fn">261</span>Telling the head how sure the net is changes nothing</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/262.html"><span class="fn">262</span>Mixing the two heads lifts chat to 0.575</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/257.html"><span class="fn">257</span>A small attention head adds nothing to the counted net on chat</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/258.html"><span class="fn">258</span>Ten times the text lets a head lift the counted net</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/259.html"><span class="fn">259</span>At thirty times the text the counted net still carries the head</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/260.html"><span class="fn">260</span>A bigger head lifts the head alone, not the net and head</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/261.html"><span class="fn">261</span>Telling the head how sure the net is changes nothing</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/262.html"><span class="fn">262</span>Mixing the two heads lifts chat to 0.575</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/264.html"><span class="fn">264</span>Chat kept once and reply weighting leave fresh chat unchanged</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/265.html"><span class="fn">265</span>Book and head barely read the message; their training chat was recited</a></li><li style="--c:var(--c6)"><a href="/Corn-Jr-Public/finding/268.html"><span class="fn">268</span>Two fresh sets: word head ties the 20M; book costs matching</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/263-held-out-chat-sits-six-times-in-the-training-stream-on-250-fresh-exchanges-the-mix-reads-0-269-and-the-260m-0-360.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/262.html">262 · Mixing the two heads lifts chat to 0.575</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/264.html">264 · Chat kept once and reply weighting leave fresh chat unchanged</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/book-lab.html">The book lab</a>. By number:
+  <a href="/Corn-Jr-Public/finding/262.html">262</a> · <a href="/Corn-Jr-Public/finding/264.html">264</a></p>
+
+</div>
+</body>
+</html>

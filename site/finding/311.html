@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>311 · A wider reaction pool doubles freshness and stays sensible · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">311</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>A wider reaction pool doubles freshness and stays sensible</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The black-box read after finding <a class="fref" href="/Corn-Jr-Public/finding/310.html">310</a> found greetings fresh and reactions repetitive: twenty replies to "I feel sad today." used 8 distinct sentences, and 9 of the 20 were "I am here if you want to talk." The owner (2026-12-01): "Let's widen the reaction pool. If we follow our generation rules then I think we will have a spectacular little assistant on our hands". Version 18 (<code>scripts/gen_textworld18.py</code>) widens every reaction pool. The shared openers gain 10 good and 8 bad lines, the feeling replies 9 and 10, the feeling follow-ups 7 and 7, and every family and side gets new openers, comments and follow-ups. Each new line has to make sense for every event of its family and side. Rule 10 now covers his whole speech: a reaction that says a content word twice is redrawn, unless the word copies something you said (32,623 reactions and 2,359 feeling replies redrawn). The build checks every reply against your lines so far and refuses a repeat. In the corpus, "I feel sad" goes from 8 distinct sentences (the top one 26% of replies) to 25 (8%), and a failed test from 20 (38%) to 38 (15%). Two seeds, read blind by hand (pre-registration in <code>configs/nano1m_textworld18.py</code>). <strong>Reactions are twice as fresh: 20.4 distinct sentences in 20 samples per prompt, against version 17's 10.9, at both seeds. 174 of 176 reaction replies make sense.</strong> Greetings read 318 of 320 (version 17: 312); version 4's known questions are 14 of 14 and far 8 of 8 at both seeds. The held kind is 6 and 3 of 8 (version 17: 7 and 4). Every pre-registered prediction held: sense 98.9% against 95%+, freshness 1.87x against 1.5x+, and the top sentence's share on "I feel sad today." went from 7/20 to 4-5/20.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: generator and four build passes (two sense slips found by the new check, one false alarm from names copied across turns), two runs of ~70-81 s on the 3080, decodes and a freshness count on CPU (~8 min), a blind hand read of 176 reaction replies, 320 greeting replies and 60 question points (~20 min). Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The question:</strong> with every reaction pool widened under the data rules, does he react with more variety while staying sensible?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld15.py decode|tally --world 18 --tests react_tests --tag textworld18r</code> (the 22 reaction prompts: 16 reports, one per family and side, and 6 feelings); <code>probe_textworld15.py decode|tally --world 18</code> (version 17's 40 greeting prompts); <code>python scripts/probe_textworld4.py decode|tally --world 18</code>. Replies, blind files, keys and labels are in <code>evals/results/textworld18r__*</code>, <code>textworld18g__*</code> and <code>textworld18__*</code>. Freshness is 20 samples per reaction prompt at temperature 0.7 from all four checkpoints, in <code>evals/results/textworld18_why__fresh.json</code>.</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>v17 seed 1337</th><th>v17 seed 1338</th><th><strong>v18 seed 1337</strong></th><th><strong>v18 seed 1338</strong></th></tr></thead><tbody><tr><td>reaction sense (hand, blind)</td><td>--</td><td>--</td><td>87/88</td><td>87/88</td></tr><tr><td>distinct sentences per reaction prompt (of 20 samples)</td><td>10.9</td><td>10.9</td><td><strong>20.5</strong></td><td><strong>20.3</strong></td></tr><tr><td>distinct replies per reaction prompt (of 20)</td><td>14.1</td><td>14.4</td><td>18.2</td><td>18.4</td></tr><tr><td>"I feel sad today.": distinct sentences / top sentence's count</td><td>8 / 7</td><td>8 / 6</td><td>19 / 4</td><td>21 / 5</td></tr><tr><td>greetings sense</td><td>157/160</td><td>155/160</td><td>158/160</td><td>160/160</td></tr><tr><td>version 4: known / far / held kind</td><td>14, 8, 7</td><td>14, 8, 4</td><td>14, 8, 6</td><td>14, 8, 3</td></tr></tbody></table></div>
+<p>Reactions improved at every prompt but one. The exception is "My cat has been sick all week." at 3 distinct sentences in both versions. That message is version 4's setup, not a report, and its reply ("I hope your cat is okay!") comes from a two-line pool that version 18 did not touch.</p>
+<p>His replies, seed blind. To "I feel sad today.": "Thank you for telling me. Do you know what is causing it?", "I wish I could give you a hug. Want to take a walk together?", "Thank you for telling me. Want to get dinner later? My treat.", "I hear you.". To "I aced my test!": "I knew you could do it! All your hard work was worth it. Who else have you told?", "Look at you! What is next for you?". To "I lost my wallet on the way home.": "Oh, that stinks. We can figure this out together. Did you try retracing your steps?". To "My bus was cancelled this morning.": "Oh no, not again. You deserve a better bus. Did you still make it on time?".</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>Widening the pool widened his voice one for one.</strong> The corpus roughly doubled each reaction's sentences and the model's sampled sentences doubled with it. A 1M does not collapse onto a favourite when the pool grows: the top sentence's share fell with the corpus share. Freshness at this size is set by the data, not the model.</p>
+<p><strong>The no-repeat check paid for itself during the build.</strong> Run over the whole corpus with your lines as context, it caught two sense slips the hand-read sample had missed. My new pet lines ("Does your puppy do that often?") were also drawn after "Much better, thank you." about a sick pet, because good pet news includes a recovery. Trick-only lines now go after a trick only. It also caught a version-15 slip that had trained for three versions: "Good, I am glad to hear it. Did you eat anything good today?" (239 lines). A pool line must fit every event that can draw it, and the corpus-wide check is how that gets enforced.</p>
+<p><strong>The two misses are one pairing:</strong> "Want to celebrate together?" after "I am feeling calm right now." Calm sits in the good feeling class, and that follow-up only fits excitement. That is rule 1 (data rules) at the class level: the good feelings need a calm group and an excited group, each with its own follow-ups.</p>
+<p><strong>Vibe notes for the owner</strong> (read, not rows):</p>
+<ul><li>"I am so tired today." gets sad-style comfort ("Sending you a big hug.", "I am here if you want to talk."). It is sensible, but tired is not sad: a tired group would want "Can you get an early night?".</li><li>"Way to go!" opens one pet-recovery reply ("Way to go! Can I come say hello to Dilafa?"). It is a shared good opener, and praise for a pet getting better reads oddly. It belongs in the same calm/excited split.</li><li>The "so," joins in greetings are unchanged (deferred).</li><li>Answering a held-kind question ("Did you like the opera?" / "I loved it!"), he says "I have always wanted to go to the dunes", naming a place. That reaction is not in any row; the held kind is untrained by design.</li></ul>
+<p><strong>What it does not say.</strong> One corpus draw, one reader. The reaction prompts are new, so their sense has no version 17 baseline (freshness does). The held-kind dip (9 against 11 of 16) is inside the spread seen before.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/310.html"><span class="fn">310</span>A simpler, wider voice stays sensible and reads fresher</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <p class="aside">No later finding yet.</p>
+      </div>
+    </div>
+    <p class="body source">docs/findings/311-a-wider-reaction-pool-doubles-freshness-and-stays-sensible.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/310.html">310 · A simpler, wider voice stays sensible and reads fresher</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/312.html">312 · Thanks, goodbyes and offer answers install; a bare yes becomes an acceptance</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/310.html">310</a> · <a href="/Corn-Jr-Public/finding/312.html">312</a></p>
+
+</div>
+</body>
+</html>

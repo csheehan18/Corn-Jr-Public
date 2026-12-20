@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>304 · Version 8&#39;s design weakens the way out; the corpus draw moves it · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">304</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>Version 8&#39;s design weakens the way out; the corpus draw moves it</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/303.html">303</a> left version 8's lost signal unexplained by any single change, and the owner said to run the check (2026-11-30: "Okay let's do it"). Version 12 (<code>scripts/gen_textworld12.py</code>) rebuilds version 8's design on version 9's code. Before any training, its corpus was counted against version 8's: ways out, frames, name copies and distinct lines all match within 2%, no question frame differs by over 30%, and the two tokenizers are identical piece for piece. Trained, <strong>version 12 stays selective at both seeds (+0.22, +0.11)</strong>, against the pre-registered prediction (both under +0.10) and against version 8's 0 of 4. With nothing left to differ but the random draw of the corpus, version 8's own code was run again at a new build seed (<code>gen_textworld8.py build --draw 2</code>, pre-registration in <code>configs/nano1m_textworld8d2.py</code>): <strong>+0.01 and +0.12, a split.</strong> Across all eight runs of version 8's design (two corpus draws of its code, one of version 9's code) selectivity averages +0.07 (range +0.00 to +0.22), against +0.26 for version 6 and +0.26 for version 9 (range +0.16 to +0.37). Each single change of findings <a class="fref" href="/Corn-Jr-Public/finding/301.html">301</a>-<a class="fref" href="/Corn-Jr-Public/finding/303.html">303</a> alone averages +0.17 to +0.34. <strong>Version 8's design weakens the selective way out — the changes add up — and does not switch it off. How far it falls in one run depends on the corpus draw as well as the seed.</strong> Version 8's first draw read +0.00 to +0.05 at four seeds; its second draw and version 12's read +0.01 to +0.22. Every version comparison since finding <a class="fref" href="/Corn-Jr-Public/finding/296.html">296</a> trained one corpus draw per version, so its "two more seeds" sampled training variance and not draw variance. The yes/no line at +0.10 sits inside the spread for effects of this size, which is why findings <a class="fref" href="/Corn-Jr-Public/finding/299.html">299</a>, <a class="fref" href="/Corn-Jr-Public/finding/301.html">301</a>, <a class="fref" href="/Corn-Jr-Public/finding/302.html">302</a> and <a class="fref" href="/Corn-Jr-Public/finding/303.html">303</a> each read a different cause.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, 22:02 to ~22:15 by the commit clock: two corpus builds and counts on CPU (~3 min), four runs of ~62 s on the 3080, the slot reads in seconds, a blind read of version 12's 32 held and far questions (~3 min).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>Corrected by finding <a class="fref" href="/Corn-Jr-Public/finding/305.html">305</a>:</strong> version 8's design does not weaken the way out; it drops "Did you finish the whole thing?", the only trained sentence shaped like three of the test's eight show frames ("Did you like the ___?"). Read by frame, the trained "How was" frame shows no design difference, and "the changes add up" is withdrawn.</p>
+<p><strong>The question:</strong> with version 8's design rebuilt on version 9's code, and version 8's own code redrawn, what made version 8 lose the signal?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/gen_textworld12.py compare</code> (<code>evals/results/textworld12__compare.txt</code>) counts what each corpus trains. Slot reads: <code>probe_textworld4.py slot --world 12</code> and <code>--world 8d2</code> (<code>evals/results/textworld12_why__slot.json</code>, <code>textworld8d2_why__slot.json</code>). Version 12's held and far questions were read blind (<code>evals/results/textworld12__*</code>): show questions 3 and 4 of 8, far questions 7 and 8.</p>
+<div class="tablewrap"><table><thead><tr><th>" whole", shows minus known kinds</th><th>runs</th><th>each run</th><th>mean</th></tr></thead><tbody><tr><td>v6 (way out in every kind's question)</td><td>4</td><td>+0.34, +0.19, +0.36, +0.16</td><td>+0.26</td></tr><tr><td>v9 (v6 + reaction ways out)</td><td>2</td><td>+0.23, +0.28</td><td>+0.26</td></tr><tr><td>v11 setup (v9 + "Good luck with it!")</td><td>2</td><td>+0.31, +0.37</td><td>+0.34</td></tr><tr><td>v11 pet (v9 + "your pet")</td><td>2</td><td>+0.31, +0.19</td><td>+0.25</td></tr><tr><td>v10 (v9 - five question ways out)</td><td>4</td><td>-0.05, +0.16, +0.19, +0.36</td><td>+0.17</td></tr><tr><td><strong>v8, draw 1</strong></td><td>4</td><td>+0.00, +0.05, +0.02, +0.01</td><td>+0.02</td></tr><tr><td><strong>v8, draw 2</strong></td><td>2</td><td>+0.01, +0.12</td><td>+0.07</td></tr><tr><td><strong>v12 (v8's design, v9's code)</strong></td><td>2</td><td>+0.22, +0.11</td><td>+0.17</td></tr><tr><td><strong>v8's design, all three</strong></td><td>8</td><td>+0.00 to +0.22</td><td><strong>+0.07</strong></td></tr></tbody></table></div>
+<p>The two corpora of version 8's own code match within 3% on every count ("your pet" 58,129 / 58,604; question "whole thing" 31,842 / 31,613); draw 1's four runs all sit at +0.05 or under, draw 2's two at +0.01 and +0.12.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The way out's selectivity is graded, and version 8's design costs most of it.</strong> Each of version 8's changes alone costs little or nothing. Together they cut it from about +0.26 to about +0.07. No one of them is the cause; the readings in findings <a class="fref" href="/Corn-Jr-Public/finding/299.html">299</a> and <a class="fref" href="/Corn-Jr-Public/finding/301.html">301</a>-<a class="fref" href="/Corn-Jr-Public/finding/303.html">303</a> were each reaching for a single switch that does not exist.</p>
+<p><strong>The corpus draw is a source of variance this series never sampled.</strong> The same design and code gave four runs at +0.05 or under on one draw and +0.12 on another. Two runs per version on one draw cannot settle a difference of about 0.1. Findings <a class="fref" href="/Corn-Jr-Public/finding/296.html">296</a>-<a class="fref" href="/Corn-Jr-Public/finding/303.html">303</a> stand as measured, but their causal calls between nearby versions are weaker than they read. The large contrasts hold: version 5's first-word fallback against version 6's at the gap, and version 6/9 against version 8's design over eight runs.</p>
+<p><strong>For method (a new data rule):</strong> compare versions by their mean over at least four runs spanning at least two corpus draws, and pre-register a difference in means, not a yes/no line at one value. A single-number threshold is only safe when the effect is several times the spread.</p>
+<p><strong>For the build:</strong> version 9 stays the design to use. Its way out is as selective as version 6's, it carries the reaction ways out, and it gets the slip fixes.</p>
+<p><strong>What it does not say.</strong> Version 9 itself has been read on one corpus draw, so its mean carries the same caveat. Version 8's second draw is a split, and by its pre-registered rule it gets two more seeds before a call of its own. That was not run, because the eight-run mean answers the question this finding asks.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/296.html"><span class="fn">296</span>A question that names nothing doesn&#39;t save unfamiliar kinds</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/297.html"><span class="fn">297</span>A way out at the gap is taken where words are missing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/298.html"><span class="fn">298</span>Way outs at every noun mend reactions but blur asking</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/299.html"><span class="fn">299</span>Kind-neutral ways out lose the uncertainty signal at both seeds</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/300.html"><span class="fn">300</span>Version 6&#39;s selective way out holds at four seeds; version 8&#39;s never</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/301.html"><span class="fn">301</span>Reaction ways out keep the question&#39;s way out selective</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/302.html"><span class="fn">302</span>Dropping five question ways out leaves three seeds of four selective</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/303.html"><span class="fn">303</span>Neither of version 8&#39;s last two ways out breaks the signal alone</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/305.html"><span class="fn">305</span>One trained sentence carried the way out into an unseen frame</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/303.html"><span class="fn">303</span>Neither of version 8&#39;s last two ways out breaks the signal alone</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/305.html"><span class="fn">305</span>One trained sentence carried the way out into an unseen frame</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/304-version-8-s-design-weakens-the-way-out-and-the-corpus-draw-moves-it.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/303.html">303 · Neither of version 8&#39;s last two ways out breaks the signal alone</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/305.html">305 · One trained sentence carried the way out into an unseen frame</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/303.html">303</a> · <a href="/Corn-Jr-Public/finding/305.html">305</a></p>
+
+</div>
+</body>
+</html>

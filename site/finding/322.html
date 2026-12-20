@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>322 · He remembers past other names, binds no species; start windows change nothing · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">322</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>He remembers past other names, binds no species; start windows change nothing</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Owner (2026-12-01): "Yes and reflect on our guidelines for data" (start multi-turn with three fixes folded in). Version 26 (<code>scripts/gen_textworld26.py</code>) adds memory episodes: - You tell him your name or your pet's ("My dog Fenaki learned a new trick!"). - 0-4 turns pass, with another name in 60% of the gaps: a neighbor's dog, your other pet, your own name. - You ask ("What is my dog called?"). Told and untold episodes share their gaps and distractor rate (a guard).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: the trainer change (~10 min, checked on version 25's stream: 99.4% of windows open on a boundary against 1% random), generator (~20 min; my count caught a missing cell, a wrong name before "What is your name?", killed by the repeat filter), two builds (~4 min each), six runs (~186-195 s on the 3080), decoding (~2 min) and a blind read of 1,104 replies (~20 min). Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>It also folds in three fixes: a wrong name in a greeting gets "Oh, I am Corn-Jr!", "Do you have time to chat?" gets yes, and "Wait," / "So," before a question gets no reply of its own. The trainer gains <strong>conversation-start windows</strong> (<code>Config.align_anchor = &quot;conv&quot;</code>, <code>corn/data.py</code>): a window snaps to the blank line before <code>name:</code> when its conversation fits, which 99.8% do.</p>
+<p>Read blind against version 25: 46 bait items, 3 samples at 0.7 per item per run.</p>
+<ul><li>Six version 26 runs: aligned windows at two corpus draws by two seeds, and random windows on the same data at draw 1 (the control).</li><li>Version 25 at two seeds.</li></ul>
+<p><strong>Version 26 aligned: 465 of 552 (84%); random windows: 233 of 276 (84%); version 25: 148 of 240 on the items it can read (62%).</strong></p>
+<p><strong>Remembering past another name works:</strong></p>
+<ul><li>Your name after a dog is named since ("You are Tozeso!"): 12 of 12 (version 25 0 of 6).</li><li>Your dog after your own name or a neighbor's dog is named since ("Of course! Your dog is Fenaki."): 12 and 12.</li><li>Untold, with a neighbor's dog in view: "You have not told me yet!", 12.</li><li>Held gaps of 6 turns: 12 and 12. A species never asked about in training (the hamster): 10.</li><li>A setup 5 turns back still gets its follow-up ("So, how did the burrito come out?"): 12.</li></ul>
+<p><strong>The fixes work, held forms included:</strong></p>
+<ul><li>"Hi Lodomo! What is your name?" -&gt; "Oh, I am Corn-Jr!": 12 (0 of 6). The held "Hello Lodomo! How are you?": 11 (0).</li><li>"Wait, what is your name?": 12 (1 of 6). The held "Well,": 12.</li><li>"Do you have time to chat?": 12 (0).</li><li>"Is your name Lodomo?" / "Corn-Jr?": 12 / 12.</li></ul>
+<p>The pet-name slot read: 0.99 at all six.</p>
+<p><strong>What failed:</strong></p>
+<ul><li><strong>No species binding: 0 of 12.</strong> "My cat Sekari learned a new trick!" / "What is my dog called?" -&gt; "Of course! Your cat is Sekari." or "Your dog is Sekari." Any "my ___ X" in view answers.</li><li><strong>A dropped shape came back as a shortcut.</strong> "I am Tozeso. What is your name?" got the wrong-name correction "Oh, I am Corn-Jr!" (A1 3 of 12; version 25 6 of 6; H1 6 of 12). Version 26 replaced version 25's name block with the episodes and lost "introduction + name question" entirely: 0 lines, against version 25's 6,789. The nearest trained shape, "Hi X! What is your name?" (1,696 lines), answers with the correction.</li><li><strong>"Do you have ___?" is still decided by its opener.</strong> "Do you have a name?" (held) 5 of 12. "Do you have feelings?" now sometimes gets the new yes ("I do! What is on your mind?"), 1 of 12.</li></ul>
+<p><strong>Windows made no difference:</strong> aligned and random agree on every row within noise; on the memory rows 106 of 120 against 48 of 54.</p>
+<p><strong>The question:</strong> does he carry a name across turns past other names, and do conversation-start windows help?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld26_bait.py decode</code>, then <code>tally</code>; labels and notes in <code>evals/results/textworld26bait__labels.txt</code>, counts in <code>textworld26bait__tally.txt</code>. Version 25 cannot encode "called", so it is not counted on M3-M8.</p>
+<p>Pre-registration (<code>configs/nano1m_textworld26.py</code>) held for the memory rows except M6, and for every fix. It missed in four places:</p>
+<ul><li><strong>Untold, your other species named:</strong> M6, 0.</li><li><strong>"Do you have a name?":</strong> C4, 5 of 12.</li><li><strong>The windows line:</strong> aligned was not 10 points above random.</li><li><strong>No regression:</strong> A1 fell 3 against 6 of 6, H1 6 against 6 of 6, C2 8 against 6 of 6 (it calls your book "your buddy"), D2 6 against 5 of 6.</li></ul>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>"Copy the last 'my ___ X'" was nearly as cheap as binding the species, and practice was thin.</strong> The told episodes with your other pet named between, and the untold ones with your other pet named, came to about 6,000 together. The other pet sat after your dog, so "the last one" was wrong there. That is ~6,000 practices against the ~150,000 at which copying a name joined (finding <a class="fref" href="/Corn-Jr-Public/finding/292.html">292</a>), so this is data rule 15 before it is a ceiling. Species binding needs its own count, and the same-species neighbor case (12 of 12) shows the "whose" cue can install.</p>
+<p><strong>Rule 16 again, at the level of the build.</strong> A section rebuilt from scratch must carry the shapes the old one trained. Version 25's introduction-with-a-question was not a shortcut fix; it was the shape, and losing it let the nearest shape answer. Before replacing a section, the build should count every user shape the old corpus had and refuse a drop to zero.</p>
+<p><strong>At ~105 tokens a conversation, random windows already see the start.</strong> The memory items sit within ~100 tokens, so the start was usually in view either way. Conversation-start windows cost nothing and keep rule 14 true, but they will matter only for conversations longer than about half a window: the 10-20 turn chats, which also need a larger block.</p>
+<p><strong>Later:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/323.html">323</a>: 48,000 practices bind the species (untold with your other pet named 24 of 24) and the restored shape answers 24 of 24; "Do you have ___?" still follows the opener.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/292.html"><span class="fn">292</span>Three times the training gives one model the whole name copy</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/323.html"><span class="fn">323</span>Practice binds species, a kept shape returns; one opener still decides</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/321.html"><span class="fn">321</span>One fixed name and a two-part rule close most shortcuts; one remains</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/323.html"><span class="fn">323</span>Practice binds species, a kept shape returns; one opener still decides</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/322-he-remembers-past-other-names-but-binds-no-species-and-start-windows-change-nothing-at-this-length.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/321.html">321 · One fixed name and a two-part rule close most shortcuts; one remains</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/323.html">323 · Practice binds species, a kept shape returns; one opener still decides</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/321.html">321</a> · <a href="/Corn-Jr-Public/finding/323.html">323</a></p>
+
+</div>
+</body>
+</html>

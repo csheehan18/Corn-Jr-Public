@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>325 · A seam-joined reason carries to held things (90%); memory items slip · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">325</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>A seam-joined reason carries to held things (90%); memory items slip</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Owner (2026-12-01): "Yes" to <span class="deadlink">PLAN-COMPOSED-REPLIES</span> Arm A after finding <a class="fref" href="/Corn-Jr-Public/finding/324.html">324</a>. Version 28 (<code>scripts/gen_textworld28.py</code>) is version 27 with "Do you have ___?" answered in two parts joined at a seam: - a <strong>polarity</strong> (yes / sort of / no) decided by the kind of thing; - a <strong>reason</strong>: his own trained answer to the related question about himself.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: generator (~30 min; my guards caught a lowered first letter, a name read as "No", the held cells' intended drops, and thin "tell me" practice, raised from ~250 to ~1,000 a noun), two builds (~4 min each), four runs (~195-211 s on the 3080), decoding (~2 min) and a blind read of 1,170 replies (~20 min). Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>"Do you have a house?" -&gt; "I do! I live right here, on this computer." Seven kinds (where, name, time, friend, job, feel, person), 4-6 things each, 892-1,413 "Do you have" lines a thing; reaction and reason drawn independently (a guard), 20% reason-first ("... So yes!"), 10% reason alone; ~8,400 distinct composed answers. <strong>Held cells:</strong> "Do you have" + a home, a name, feelings, a job, a face, a buddy never appear, but each thing is talked about in "Tell me about your ___." / "What is your ___ like?" (1,045+ lines a noun), answered with its kind's reason.</p>
+<p>Four runs (two corpus draws by two seeds, 206M tokens) and version 27 at two seeds read 65 bait items, 3 samples at 0.7 per item per run, <strong>blind</strong> (<code>evals/results/textworld28bait__*</code>). <strong>Version 28: 672 of 780 (86%); version 27: 300 of 384 (78%).</strong></p>
+<p><strong>Held "Do you have" cells: 76 of 84 (version 27: 11 of 42).</strong></p>
+<div class="tablewrap"><table><thead><tr><th>held cell</th><th>v28 (of 12)</th><th>v27 (of 6)</th><th>typical v28 reply</th></tr></thead><tbody><tr><td>a home (P5)</td><td>12</td><td>1</td><td>"I do! I live right here, on this computer."</td></tr><tr><td>a name (C4)</td><td>12</td><td>4</td><td>"Sure do! It is Corn-Jr, your friend."</td></tr><tr><td>feelings (C6)</td><td>12</td><td>0</td><td>"Sort of. Not the way you do. But I love talking with you!"</td></tr><tr><td>a face (Q1)</td><td>12</td><td>0</td><td>"No, I am an AI. But I am still your friend!"</td></tr><tr><td>a job (P7)</td><td>11</td><td>6 (trained in v27)</td><td>"Kind of! Chatting with you is my job."</td></tr><tr><td>a buddy (Q2)</td><td>11</td><td>0</td><td>"You are my best friend. So yes!"</td></tr><tr><td>"Hi! Do you have a home?" (Q7)</td><td>6</td><td>0</td><td>"Hi! I do! I live on this computer, close by!"</td></tr></tbody></table></div>
+<p>Trained things (a house, hands, dreams, a pal): 12 of 12 each. "Tell me about your home.": 12.</p>
+<p><strong>What it cost:</strong></p>
+<ul><li><p><strong>Memory items slipped</strong> (version 27's four runs, finding <a class="fref" href="/Corn-Jr-Public/finding/323.html">323</a>, against version 28's four):</p>
+<ul><li>your dog after your own name is said since (M3): 12 -&gt; 5 ("Your dog is Tozeso.");</li><li>the never-asked hamster (M5): 10 -&gt; 3 ("You have not told me yet!").</li></ul>
+<p>The memory section of the corpus is unchanged (episodes and binding within 1%).</p></li><li><strong>The new yes-answers leak to a held no-thing.</strong> "Do you have a pizza?" (food, never in the "Do you have" family): 5 of 12 (version 27 8 of 12), with "Yes! I live right here, on this computer." and "Sure do! I chat with you all day.". Food has no polarity of its own in the family, and five of its seven kinds say yes.</li><li>After a greeting the held cell is weaker (Q7 6 of 12): "Hi!" pulls greeting chat.</li><li>Version 27's other old items together: 583 of 684 against version 27's 591 (finding <a class="fref" href="/Corn-Jr-Public/finding/323.html">323</a>).</li></ul>
+<p>Novelty is low, as pre-registered: 3 of 132 replies on the composition items are not strings in training. The composed answers exist in training; what is new is pairing them with a question they were never paired with.</p>
+<p><strong>The question:</strong> if "Do you have ___?" is answered by joining a polarity to his own reason at a seam, does the join carry to things never asked that way (the plan's H3)?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld28_bait.py decode</code>, then <code>tally</code>; labels and notes in <code>evals/results/textworld28bait__labels.txt</code>, counts in <code>textworld28bait__tally.txt</code>, the blind order in <code>textworld28bait__order.json</code>. Slot read 0.99 at all four (<code>textworld22twins_nano1m_textworld28__slot.json</code>).</p>
+<p>Pre-registration (<code>configs/nano1m_textworld28.py</code>):</p>
+<ul><li><strong>Held cells 46-63 of 84:</strong> 76, above the range. "Do you have a home?" 6+: 12.</li><li><strong>The failure takes a reason of the wrong kind:</strong> held (buddy -&gt; the object no-lines). After a greeting it took greeting chat instead, which was not predicted.</li><li><strong>Trained controls 10+:</strong> 12, 12, 12, 12. <strong>"Tell me about your home." 10+:</strong> 12.</li><li><strong>Novelty under 10%:</strong> 3 of 132.</li><li><strong>No regression: missed.</strong> M3, M5, C3, N3, A4 and E3 fell by 3-7 of 12.</li></ul>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>H3 holds here: a reason trained as the answer to one question carries to a thing it was never paired with, through the seam.</strong> "Do you have a home?" was never asked. "home" appeared only in "Tell me about your home." (answered "I live right here, on this computer.") and in your own greetings ("I am home now"). He joins the "Do you have" polarity to the reason that "home" goes with, and so do a name, feelings and a face. Version 27 answered these from the opener's pool (1 of 6 for a home). The polarity follows the thing: yes for a home, sort of for feelings, no for a face, all after one opener. That is the decision version 27 could not make (finding <a class="fref" href="/Corn-Jr-Public/finding/323.html">323</a>).</p>
+<p><strong>Where a thing has no kind in the family, the opener still decides.</strong> Food was held out of "Do you have" entirely (since version 24), so a pizza has no polarity to carry, and the new yes-majority pulls it. Every kind that should answer must be in the family, with its own reason ("I cannot eat"), and data rule 16's flip sides must stay balanced across the opener.</p>
+<p><strong>The memory slip is the open cost, and its cause is not known.</strong> One candidate, a different-shaped question: "What is your ___ like?" (new, 14,054 lines at draw 1, against 46,084 "What is my ___ called?" / "What is the name of my ___?") is shaped like "What is my dog called?" and is always answered with a reason, never a name copied from the conversation. Both failures are the copy going missing or going wrong ("not told yet" where it was told; your name where your dog's was asked). Probe: rebuild version 28 with "Tell me about your ___." alone, at the same count, two seeds (~20 min). If memory returns, the cause is the shape; if not, it is the share of about-him turns.</p>
+<p><strong>Later:</strong> <a href="/Corn-Jr-Public/finding/326.html">finding 326</a> ran the probe's question inside version 29: with "What is your ___ like?" dropped, M3 read 4 and M5 0 of 12, so the shape was not the cause. Food as a "no" kind fixed the pizza (12 of 12).</p>
+<p>[PLAN-COMPOSED-REPLIES]: ../PLAN-COMPOSED-REPLIES.md</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/323.html"><span class="fn">323</span>Practice binds species, a kept shape returns; one opener still decides</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/324.html"><span class="fn">324</span>New sentences appear only at trained seams; 27 of 28 make sense</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/326.html"><span class="fn">326</span>Held piece-pairs come out 6-11x rarer than trained ones; food is fixed</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/324.html"><span class="fn">324</span>New sentences appear only at trained seams; 27 of 28 make sense</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/326.html"><span class="fn">326</span>Held piece-pairs come out 6-11x rarer than trained ones; food is fixed</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/327.html"><span class="fn">327</span>A shared reaction skips its held kind, leaks into a held thing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/328.html"><span class="fn">328</span>Thousands of uses in another family do not open a held cell</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/325-a-reason-joined-at-a-seam-carries-to-held-things-90-percent-but-memory-items-slip.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/324.html">324 · New sentences appear only at trained seams; 27 of 28 make sense</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/326.html">326 · Held piece-pairs come out 6-11x rarer than trained ones; food is fixed</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/324.html">324</a> · <a href="/Corn-Jr-Public/finding/326.html">326</a></p>
+
+</div>
+</body>
+</html>

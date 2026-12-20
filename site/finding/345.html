@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>345 · Spelt unknown words start right and end as a word he knows · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">345</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 4 December 2026</p>
+    <h1>Spelt unknown words start right and end as a word he knows</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The spelt read (owner 2026-12-04: "Can we try out a different or custom tokenizer and see if unknown words work?", then "make sure it's a new tokenizer so we still have our current one"). Finding <a class="fref" href="/Corn-Jr-Public/finding/344.html">344</a>'s 8 x 128 on deck677, its two whole-word runs reused, against the same shape on a new tokenizer kind (<code>corn/spelltok.py</code>, <code>wordfirst_spelt677</code>) that keeps taught and common words whole and spells the ring's 201 things and 712 rare words — 2.5% of the training words — from 352 letter chunks learned on training text alone. <strong>A never-seen thing is named back right 0 of 76 times in both arms</strong>, sampled and greedy: the pre-registered call is <em>spelling is not enough</em>. But what fails changed. <strong>With spelling, 18 and 20 of 38 replies name a different word that starts with the never-seen word's letters</strong> — kheer as <strong>k</strong>nish and <strong>k</strong>ulfi, keychain as <strong>key</strong>board, headlight as <strong>head</strong>phones, suspenders as <strong>su</strong>bway, memorial as <strong>me</strong>ringues — against 3 and 2 for whole words and a floor of 4-7% (the same count against another line's thing). He copies the first chunk and then finishes the word from memory. Spelling cost nothing measured: blind read of 75 held-back lines, 150 replies a cell, spelt <strong>103 / 13 / 34</strong> (24 garbled) against whole <strong>106 / 13 / 31</strong> (23); learned by heart 36% against 37%; ring tiers A and C level or better. And it bought one thing: <strong>practised things carried into new kinds of line are named back right 48 and 47 of 64 against 36 and 36</strong> (greedy 50 and 54 against 44 and 41).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-04, ~10:40 to ~12:05 by the shell clock (~85 min, estimate ~2 h 30 with the build): the tokenizer, its guard, the build command and the probe set ~45 min, the pre-registration ~10, two runs 10.7 min on the 3080, decode 203 s and greedy 199 s, two sheets (300 and 152 replies) ~20 min, the write-up ~15 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>The runs</strong> (<code>configs/nano1m_wordfirst_spelt677_8x128_p100.py</code> holds the pre-registration, committed before any run in e14daeed with the tokenizer, its guard <code>scripts/check_spelltok.py</code>, and the probe set). <em>Whole</em>: <code>nano1m_wordfirst_deck677_8x128_p100</code> and <code>..._seed2</code> (finding <a class="fref" href="/Corn-Jr-Public/finding/344.html">344</a>, unchanged, 2,060,032 parameters). <em>Spelt</em>: <code>nano1m_wordfirst_spelt677_8x128_p100</code> and <code>..._seed2</code>, 2,018,560 parameters (the smaller table: 3,337 ids against 3,661), 30,150 iterations (100 passes of 1,234,963 tokens), lr 3e-3 to 3e-4, block 128, batch 32, compile on; 328 s and 312 s on the 3080, uncontended, none diverged; final val 0.494 and 0.482 (per token, not comparable with whole words'). The word tokenizer <code>wordfirst_deck677</code> is untouched, its fingerprint pinned by the guard.</p>
+<h3 id="the-counts-scripts-probe-wordfirst-ring-py-decode-arms-spelt">The counts (<code>scripts/probe_wordfirst_ring.py decode --arms spelt</code>)</h3>
+<p>At 0.7, seed 5101; greedy beside it. Reply loss per token is not compared across the arms (pre-registered: a spelt word is several easier tokens).</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>seed</th><th>thing lines kept</th><th>swaps</th><th>tier A</th><th>tier B</th><th>tier C</th><th>carry</th><th>never-seen right</th></tr></thead><tbody><tr><td>whole</td><td>1337 / 2</td><td>2,125 / 2,158</td><td>80 / 76</td><td>128 / 126</td><td>134 / 130</td><td>56 / 55</td><td>36 / 36</td><td>0 / 0</td></tr><tr><td>spelt</td><td>1337 / 2</td><td>2,137 / 2,243</td><td>85 / 78</td><td>127 / 127</td><td>136 / 138</td><td>59 / 58</td><td><strong>48 / 47</strong></td><td>0 / 0</td></tr><tr><td>whole, greedy</td><td>1337 / 2</td><td></td><td></td><td></td><td></td><td></td><td>44 / 41</td><td>0 / 0</td></tr><tr><td>spelt, greedy</td><td>1337 / 2</td><td></td><td></td><td></td><td></td><td></td><td><strong>50 / 54</strong></td><td>0 / 0</td></tr></tbody></table></div>
+<p>Tier A of 132, B of 139, C of 61, carry of 64 (ring things trained, asked of in a kind of line they were not trained in), never-seen of 38 (things in no trained or held-back line).</p>
+<p><strong>Said by heart</strong> (<code>heart --arms spelt</code>, against gold's 24%): whole 37% / 37%, spelt 36% / 36%; whole replies 621 / 654 against 645 / 623.</p>
+<p><strong>Started right, ended as another word</strong> (scratch count, from the saved replies: a reply word that is not the never-seen thing and shares its first 2, 3 or 4 letters; the floor is the same count of each run's replies against the other never-seen lines' things):</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>seed 1337</th><th>seed 2</th><th>floor</th></tr></thead><tbody><tr><td>whole</td><td>3 of 38</td><td>2 of 38</td><td>5%, 6%</td></tr><tr><td>spelt</td><td><strong>18</strong> (4 at four letters, 2 at three)</td><td><strong>20</strong> (4, 2)</td><td>7%, 4%</td></tr></tbody></table></div>
+<h3 id="read-by-hand">Read by hand</h3>
+<p><strong>Sheet 1</strong> (<code>evals/results/wordfirst_spelt677__blind.txt</code>): finding <a class="fref" href="/Corn-Jr-Public/finding/344.html">344</a>'s 75 lines, all four runs, 300 replies, shuffled, labelled blind with a wrong reply's kind.</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>seed 1337</th><th>seed 2</th><th>both</th><th>garbled</th><th>another thing</th><th>wrong fact</th><th>advice that does not fit</th></tr></thead><tbody><tr><td>whole</td><td>55 / 6 / 14</td><td>51 / 7 / 17</td><td><strong>106 / 13 / 31</strong></td><td>23</td><td>3</td><td>1</td><td>4</td></tr><tr><td>spelt</td><td>53 / 6 / 16</td><td>50 / 7 / 18</td><td><strong>103 / 13 / 34</strong></td><td>24</td><td>2</td><td>2</td><td>6</td></tr></tbody></table></div>
+<p>The whole runs' replies are the same draw finding <a class="fref" href="/Corn-Jr-Public/finding/344.html">344</a> read, labelled again here blind among the spelt ones: the totals came out the same, 106 / 13 / 31 with 23 garbled — the labelling held across two sheets.</p>
+<p><strong>Sheet 2</strong> (<code>..._blind2.txt</code>, <code>never --arms spelt</code>): the 38 never-seen lines, all four runs. <strong>Not blind</strong>: the raw never-seen replies were read with their runs before the sheet was labelled (CLAUDE.md's "read raw output first" ran ahead of the sheet); the mechanical counts above carry the claim, this sheet only sorts the wrongs.</p>
+<div class="tablewrap"><table><thead><tr><th>cell</th><th>seed 1337</th><th>seed 2</th><th>clean</th><th>garbled</th><th>another thing</th></tr></thead><tbody><tr><td>whole</td><td>2 / 0 / 36</td><td>6 / 0 / 32</td><td>8</td><td>32</td><td>36</td></tr><tr><td>spelt</td><td>1 / 0 / 37</td><td>1 / 0 / 37</td><td>2</td><td>22</td><td>51</td></tr></tbody></table></div>
+<p>Whole words, given a blank card, fall back more often to a reply with no thing in it ("Ooh, what a good way to fill up.", "Ah, maybe write down a few things you loved about it.") and garble more; one named the kind — "Great, good call on the dessert." for kheer. Spelt commits to a word, nearly always the wrong one, and garbles less.</p>
+<p><strong>What the spelt runs write</strong> for a never-seen thing, one line each: "I just ate some kheer." -&gt; "Yay, the knish must have been so good. And would you have the knish again?"; "I totally forgot my keychain." -&gt; "For the keyboard, set a reminder for next time. So, do you need the keyboard today?" (both seeds, word for word); "I forgot the headlight last night." -&gt; "Ugh, forgetting the headphones last night is the worst. For the headphones, see if you can go back for them."; "My suspenders? I lost them." -&gt; "Losing your subway can really throw off a day."; "I miss the memorial so much." -&gt; "Oh no, you miss the meringues." Where no trained word starts that way, he spells on and the word falls apart: "playhimant" (playoff), "tresh", "trolle" and "torteis" (tzatziki), "subscht" and "suddec" (suspenders), "meanct" (memorial). The whole runs: "crackers" for cornbread and waffles, "manor" for kheer, "baton" for keychain — trained things with no tie to the word's letters.</p>
+<h3 id="predictions-by-row">Predictions, by row</h3>
+<p>Written in <code>configs/nano1m_wordfirst_spelt677_8x128_p100.py</code> before any run.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>predicted</th><th>got</th><th></th></tr></thead><tbody><tr><td>never-seen right, spelt: 5+ of 76 (odds 60%)</td><td>5+</td><td>0</td><td>missed</td></tr><tr><td>never-seen right, spelt: 20+ of 76 (25%)</td><td>20+</td><td>0</td><td>missed</td></tr><tr><td>never-seen right, whole stays at 0 (95%)</td><td>0</td><td>0</td><td>as predicted</td></tr><tr><td>tier A, spelt within 10 of whole's 254 of 264 (55%)</td><td>within</td><td>254</td><td>as predicted</td></tr><tr><td>tier C, spelt within 10 of 111 of 122 (45%)</td><td>within</td><td>117</td><td>as predicted</td></tr><tr><td>sheet 1, spelt within 10 of whole (60%)</td><td>within</td><td>103 against 106</td><td>as predicted</td></tr><tr><td>sheet 2, spelt clean 10+ above whole (55%)</td><td>10+ above</td><td>2 against 8</td><td>missed</td></tr><tr><td>garbled on sheet 1, spelt at or above whole (55%)</td><td>at or above</td><td>24 against 23</td><td>as predicted</td></tr><tr><td>commonest wrong spelling: right end, wrong first chunk (40%) / a wrong end or no word (60%)</td><td></td><td>the right start, a wrong end: another word he knows</td><td>the 60% branch</td></tr><tr><td>call</td><td></td><td>never-seen 0</td><td><em>spelling is not enough</em></td></tr></tbody></table></div>
+<p>Six of nine.</p>
+<h3 id="what-it-says">What it says</h3>
+<ol><li><strong>A spelt word is copied as far as its first chunk, then recalled.</strong> He is not failing to see the word: the start is right two times in five against a floor of one in twenty. What takes over after it is the cheapest route the training left him. Every spelt word in training is one of a fixed set — the ring's 201 things and the rare words — so once its first chunk is out, the rest is predictable from memory: training never asked him to copy a word past the point where he could recall it. A never-seen word is the first time copying chunk by chunk is the only right answer, and he has never practised it. This is GENERATORS.md's rule from the other side: he takes the cheapest route the lines allow, and the lines allowed recall.</li><li><strong>That is the text world's result turned round.</strong> There, names were drawn from syllables at random, so no name could be recalled and every one had to be copied; never-seen names were copied whole once the copy budget was large enough (findings <a class="fref" href="/Corn-Jr-Public/finding/316.html">316</a>, <a class="fref" href="/Corn-Jr-Public/finding/318.html">318</a>), and the slip was a wrong first syllable with the rest right. Here the slip is a right start with the rest recalled. What the text world had and this deck has not is spellings he cannot finish from memory.</li><li><strong>Spelling is free and helps where practice exists.</strong> Nothing on the ordinary read moved, by heart did not move, and the ring's carry set — practised things in a new kind of line — rose by 11 to 12 a seed, sampled and greedy. The spelt kind stays as the deck's second tokenizer (the pre-registered call says the next step comes before any other tokenizer).</li></ol>
+<p><strong>The next step the call names</strong>, not run: copy practice that recall cannot answer — ring scenes whose things are spelt from chunks in combinations training never repeats (invented words, as the text world's names were), so the only way to say one back is to copy it chunk by chunk. Read on the same never-seen lines; the start-right count above is its floor.</p>
+<p><strong>What it does not settle.</strong> One deck, one shape, one chunk table (352, at 50 uses); a smaller threshold spells more words and gives the copy more practice, a larger one less. Two seeds. Sheet 2 is not blind. The start-right count is a scratch script on the committed replies, not a probe subcommand.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/316.html"><span class="fn">316</span>Saying an unseen name breaks copying; a header alone rarely does</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/344.html"><span class="fn">344</span>At one size, each extra layer reads a little cleaner</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/346.html"><span class="fn">346</span>Practice on invented words lets him copy a few never-seen words</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/347.html"><span class="fn">347</span>Fresh words each pass teach him to copy never-seen words</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/345-spelt-unknown-words-start-right-and-end-as-a-word-he-knows.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/344.html">344 · At one size, each extra layer reads a little cleaner</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/346.html">346 · Practice on invented words lets him copy a few never-seen words</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/344.html">344</a> · <a href="/Corn-Jr-Public/finding/346.html">346</a></p>
+
+</div>
+</body>
+</html>

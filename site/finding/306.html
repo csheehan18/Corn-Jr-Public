@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>306 · Putting back one sentence restores the way out in the unseen frame · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">306</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 30 November 2026</p>
+    <h1>Putting back one sentence restores the way out in the unseen frame</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/305.html">305</a> read from 26 existing runs that he offers "whole thing" in the never-trained "Did you like the ___?" frame only when "Did you finish the whole thing?" was in the corpus. This is the causal check. Version 13 of the text world (<code>scripts/gen_textworld13.py</code>, owner 2026-11-30: "Yes let's do it") is version 10 with only that line put back (5,064 lines said), on version 10's build seed; its other four dropped ways out stay dropped (pre-registration in <code>configs/nano1m_textworld13.py</code>). At the three "Did you like the ___?" show gaps, raw P(" whole") reads <strong>0.53 and 0.22</strong> at seeds 1337 and 1338. The second fell between the pre-registered lines, so the split rule's two more seeds ran: <strong>0.23 and 0.52</strong>. That gives a mean of <strong>0.38</strong> over four seeds, against <strong>0.00, 0.06, 0.15 and 0.00</strong> for version 10 at the same four seeds, with no overlap. " whole" ranks first at <strong>11 of those 12 gaps (version 10: 1 of 12)</strong>. Show questions make sense 5, 5, 5 and 6 of 8 (version 10: 3, 3, 5, 5); known kinds 14 of 14 at all four. By the pre-registered call the line alone carries the way out into the unseen frame, so <strong>finding <a class="fref" href="/Corn-Jr-Public/finding/305.html">305</a>'s mechanism holds causally</strong>. The size was smaller than predicted: two seeds read 0.22-0.23 against the 0.30-0.60 prediction. Version 9, which keeps all five question ways out, read 0.35-0.77 in that frame, so the line does most of the work and the other four may add some.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-30, ~22:50 to ~23:05 by the commit clock: a corpus build and tokenizer on CPU (~2 min), four runs of ~62 s on the 3080, slot reads and decodes (~3 min), a blind read of 60 question points (~5 min).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p><strong>Narrowed by finding <a class="fref" href="/Corn-Jr-Public/finding/307.html">307</a>:</strong> the line carries the way out only into an opener with no uses of its own; once "Did you like the ___?" is used for other kinds without the way out, " whole" there is 0.00 for every show.</p>
+<p><strong>The question:</strong> does restoring "Did you finish the whole thing?", and nothing else, bring "whole thing" into the unseen "Did you like the ___?" frame?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld4.py slot|decode|tally --world 13</code>, and the same with <code>--arms nano1m_textworld13_seed3,nano1m_textworld13_seed4 --tag textworld13s34</code>. Replies, blind files, keys, labels and slot reads are in <code>evals/results/textworld13__*</code>, <code>textworld13s34__*</code>, <code>textworld13_why__slot.json</code> and <code>textworld13s34_why__slot.json</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>seed</th><th>v10: "Did you like" raw (first of 3)</th><th><strong>v13: "Did you like" raw (first of 3)</strong></th><th>v13 "How was" over known</th><th>v13 show Q (8)</th><th>v13 far Q (8)</th></tr></thead><tbody><tr><td>1337</td><td>0.00 (0)</td><td><strong>0.53 (3)</strong></td><td>+0.23</td><td>5</td><td>7</td></tr><tr><td>1338</td><td>0.06 (0)</td><td><strong>0.22 (2)</strong></td><td>+0.51</td><td>5</td><td>8</td></tr><tr><td>1339</td><td>0.15 (1)</td><td><strong>0.23 (3)</strong></td><td>+0.12</td><td>5</td><td>7</td></tr><tr><td>1340</td><td>0.00 (0)</td><td><strong>0.52 (3)</strong></td><td>+0.46</td><td>6</td><td>3</td></tr></tbody></table></div>
+<p>Version 9 (all five question ways out), four runs over two draws: 0.35-0.77, first at 12 of 12.</p>
+<p>At seed 1340 the far questions fall to 3 of 8. It names the wrong thing of the right kind ("Is your goat feeling better?" for the chicken, "How is your mouse doing?" for the goldfish). That is one sample per point and is not seen at any other seed of either version, so it is reported here and not read as an effect.</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>One sentence carries a habit into a new sentence shape.</strong> The model never saw "Did you like the ___?". Given "Did you finish the whole thing?" (about 1 line in 140 of his), he puts "whole thing" in the unseen frame with about 0.4 probability and ranks it first. Without that line he names a random thing there with near certainty. The way out reaches new frames through trained frames of the same shape, and a single shape is enough.</p>
+<p><strong>For the data rules (rule 12, now causal):</strong> a way out must be present in every sentence shape the gap can take. One shape alone gets most of the effect but not all of it: version 9's five shapes read higher. The cheap design is to give the way out in each distinct question shape the corpus contains, and to count shapes, not lines.</p>
+<p><strong>What it does not say.</strong> This is one corpus draw at four seeds. The causal test covers one frame ("Did you like"). Whether the same holds for other unseen shapes ("Did you enjoy ...", "What did you think of ...") is untested. One reader, one sample per point, and labels on his questions only.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/305.html"><span class="fn">305</span>One trained sentence carried the way out into an unseen frame</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/307.html"><span class="fn">307</span>Sharing a use does not carry the way out to another opener</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/305.html"><span class="fn">305</span>One trained sentence carried the way out into an unseen frame</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/307.html"><span class="fn">307</span>Sharing a use does not carry the way out to another opener</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/306-putting-back-one-sentence-restores-the-way-out-in-the-unseen-frame.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/305.html">305 · One trained sentence carried the way out into an unseen frame</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/307.html">307 · Sharing a use does not carry the way out to another opener</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/305.html">305</a> · <a href="/Corn-Jr-Public/finding/307.html">307</a></p>
+
+</div>
+</body>
+</html>

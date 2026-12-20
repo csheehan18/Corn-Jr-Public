@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>313 · A yes or no reads his question, and world chats run clean · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">313</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>A yes or no reads his question, and world chats run clean</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/312.html">312</a>'s no-news section left a shortcut: in its data "Yes.", "No.", "Okay." and "Sure." only ever followed an offer, so a yes after anything else got an acceptance (27 of 76 real-chat misses). Version 20 (<code>scripts/gen_textworld20.py</code>, owner "Yes") shows yes and no after his ordinary yes/no questions, 90,000 turns, sorted into ten kinds by what the question means: - yes is good and no a small miss ("Did you take any pictures?") - yes is good and no real trouble ("Did you still make it on time?") - yes is bad ("Were you late?") - his suggestion ("Did you check your pockets?") - how hard it was; have you eaten; what is behind it; a pet's trick; "Is there anything I can do?"</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: generator and three build passes (a regex placed inside the wrong group, a kind split after a hand read, a flippant line replaced), two runs of ~62-76 s on the 3080, decodes on CPU (~7 min), a blind hand read of 192 yes/no replies, 400 chat replies, 280 no-news replies, 176 reactions, 320 greetings and 60 question points (~45 min). Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>It also adds "Okay.", "Yes.", "True.", "I know." and "Sure." after a reply with no question (25,450), answered by mood. "Yes." now follows offers 5,511 times, his questions 6,131 and plain lines 4,346, so the word alone settles nothing. Answers that agree with the question ("Yes, I did.") are drawn only where they agree, under a guard. Version 19's missed together-offer ("Can we go to the beach together next time?") joins the offers. Hand-reading the first build found "Oh no, I am sorry." after a missed photo, which was too strong, so that kind was split. Two seeds, read blind by hand (pre-registration in <code>configs/nano1m_textworld20.py</code>). <strong>He reads the question: 139 of 144 yes/no replies make sense on trained wordings (35 of 48 held). World chats run clean, 100 of 100 replies at both seeds with every chat clean (version 19: 95, 96), and real chats reach 70 and 71 of 100, with 4 and 5 clean (version 19: 65, 59; 3, 2).</strong> Bare-yes slips fall from 27 to 12. Regressions:</p>
+<ul><li>No-news prompts: 266 of 280 (version 19: 271). The held goodbyes "Okay, heading to bed." (4 of 8, from 7) and "Talk soon!" (6 of 8, from 8) slipped, and "Doing great!" stays at 1.</li><li>Reactions: 172 of 176. Greetings: 318 of 320. Version 4's known questions 14/14 and far 7 and 8.</li></ul>
+<p>The bare yes after "Yay, good!" splits by seed: 4 of 4 at seed 1337, 0 of 4 at 1338 ("Okay, I am listening." to an offer never made). Predictions: trained, real chats, clean chats, world chats and no-regression right; held 75%+ wrong (73%); bare-yes slips to 10 or fewer wrong (12).</p>
+<p><strong>The question:</strong> with yes and no after his ordinary questions, each kind of question with its own reply, does a bare yes stop being read as an acceptance, and does a real chat hold longer?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld15.py decode|tally --world 20 --tests yn_tests --tag textworld20y</code>; <code>python scripts/probe_textworld_chats.py decode|tally --world 20</code>; version 19's no-news, reaction, greeting and version 4 probes with <code>--world 20</code>. Replies, blind files, keys and labels are in <code>evals/results/textworld20y__*</code>, <code>textworld20c__*</code>, <code>textworld20n__*</code>, <code>textworld20r__*</code>, <code>textworld20g__*</code> and <code>textworld20__*</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>hand read (blind, both seeds)</th><th>v18</th><th>v19</th><th><strong>v20</strong></th></tr></thead><tbody><tr><td>yes/no prompts, trained / held</td><td>--</td><td>--</td><td><strong>139/144</strong>, 35/48</td></tr><tr><td>real chats: replies; clean</td><td>42, 42; 0, 0</td><td>65, 59; 3, 2</td><td><strong>70, 71; 4, 5</strong></td></tr><tr><td>world chats: replies; clean</td><td>94, 93; 6, 4</td><td>95, 96; 7, 8</td><td><strong>100, 100; 10, 10</strong></td></tr><tr><td>no-news prompts</td><td>--</td><td>271/280</td><td>266/280</td></tr><tr><td>reactions / greetings</td><td>174, 318</td><td>173, 320</td><td>172, 318</td></tr><tr><td>version 4: known / far</td><td>14, 8</td><td>14, 8</td><td>14, 7-8</td></tr></tbody></table></div>
+<p>Real-chat misses by kind, both seeds:</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>v18</th><th>v19</th><th>v20</th></tr></thead><tbody><tr><td>short answers / bare yes</td><td>~37</td><td>27</td><td><strong>12</strong></td></tr><tr><td>questions to him</td><td>~20</td><td>20</td><td>20</td></tr><tr><td>small talk</td><td>~15</td><td>16</td><td>16</td></tr><tr><td>goodbyes / thank you</td><td>~29</td><td>1</td><td>0</td></tr><tr><td>answering him with new detail</td><td>7</td><td>8</td><td>6</td></tr><tr><td>mixed moods, mismatches</td><td>3</td><td>4</td><td>5</td></tr></tbody></table></div>
+<p>His replies, seed blind. "Did you get there early?" / "Yes." → "Oh, that is the best."; / "No." → "Aw, maybe next time." "Were you late?" / "Yes." → "Aw, that is a shame."; / "No." → "Phew, that is good." "Did you check your pockets?" / "No, I did not." → "Try that first, just in case." "Have you eaten anything today?" / "No, not yet." → "Please eat something soon." "It has to be somewhere." / "I know." → "I know it is hard. I am here." In a real chat: "Did you check your bag?" / "Yes." → "Good call."; "Hey!" / "Good." / "Yes." → "Okay! Anything else going on?".</p>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>The same "Yes." now gets opposite replies, and the question decides.</strong> The twin worked: after a good-if-yes question he is glad, after a bad-if-yes question he is sorry, after a suggestion he says "good thinking" or "try that". That is the meaning of his own question deciding his reply, at 1M, from data where no answer word could settle it.</p>
+<p><strong>Every line fitting every question of its kind is what made it clean.</strong> The world chats reached 100 of 100 because no reply line was drawn in a place it does not fit. The first build failed that rule once (sorry for a missed photo); a hand read caught it and the kind was split.</p>
+<p><strong>What is left in real chat is two sections, and they are now most of it.</strong> Questions to him (20) and small talk (16) are 36 of 59 misses. Bare yes (12) remains where nothing in the chat says what the yes means ("Yes." after "Okay. I am here if that changes.").</p>
+<p><strong>Held wordings soften as the world grows.</strong> Three held goodbyes and "Fair enough." read worse than in version 19, while every trained wording held. More kinds of no-news turn make each held wording's nearest trained neighbour less certain. One draw and two seeds cannot separate that from noise; the held column is a bound.</p>
+<p><strong>What it does not say.</strong> One corpus draw, one reader, chat scripts written before version 19.</p>
+<p><strong>Later:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/314.html">314</a> built the small-talk section this read called for: small-talk slips 16 -&gt; 0, real chats 80 and 80.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/312.html"><span class="fn">312</span>Thanks, goodbyes and offer answers install; a bare yes becomes an acceptance</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/314.html"><span class="fn">314</span>Small talk said alone installs, and real chats reach 80</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/314.html"><span class="fn">314</span>Small talk said alone installs, and real chats reach 80</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/313-yes-and-no-after-his-questions-read-the-question-and-world-chats-run-clean.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/312.html">312 · Thanks, goodbyes and offer answers install; a bare yes becomes an acceptance</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/314.html">314 · Small talk said alone installs, and real chats reach 80</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/312.html">312</a> · <a href="/Corn-Jr-Public/finding/314.html">314</a></p>
+
+</div>
+</body>
+</html>

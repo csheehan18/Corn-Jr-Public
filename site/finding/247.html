@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>247 · Hand-backs answered again; a chat turn between still blocks follow-ups · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c3)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/follow-ups.html" title="Follow-ups"><small>Part</small><span>III</span></a>
+    <p class="cn">247</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/follow-ups.html">Follow-ups</a> · 18 November 2026</p>
+    <h1>Hand-backs answered again; a chat turn between still blocks follow-ups</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">finding <a class="fref" href="/Corn-Jr-Public/finding/246.html">246</a>'s bundle again with its four named fixes — C10's tokens taken from the web halves so the unmarked SODA is the control's, the person's hand-back kept and answered from a hand-written pool built from parts (<code>corn.handback</code>, 728 dialogues), all-question dialogues dropped (question after his own question 69% -&gt; 27%), and C1's bridge putting a chat turn between 47.5% of follow-ups and their lookup (29.5% before) — trained at two nano seeds against both 245's follow arm and 246's bundle. <strong>Small talk comes back</strong>: replies that take the person's turn as the answer and go on (blind hand count, one written rule, all 288 replies re-marked together) read 12 and 16 of 48, against 4 and 4 for the bundle and 14 and 14 for the control — the registered 13+ is met at one seed and missed by one at the other, so split, but the kill (8 or under at both) is far off. <strong>On the hand-back itself it beats the control</strong>: "good, how are you?" and "i'm alright. and you?" get an answer about himself on 10 and 12 of 16, against 5 and 6 for the control and 1 and 2 for the bundle; seed 1 writes <code>move: self</code> on 16 of 48 turns and answers in the pool's shape ("Doing fine. What's up?"). <strong>The bridge composes nothing</strong>: "what about X?" composes 17 and 10 of 252 at depths 0-6 — the kill for fix 4 (21 or under at both) is met; a chat turn between in the data does not teach reading past one at this scale. Acknowledgements stay <code>chat</code>. Two hold rows each miss at one seed: recall 107 (bar 113) and explicit composed 253 (bar 270).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-11-18. CPU 13:00-14:55 wall: the four fixes, their guards and the widened pool (C10 rebuilt ~2 min each pass, C1 at 2048 134 s, renders ~1 min, <code>prepare_mix</code> 55 s, fast sweep 322-372 s twice). Card: smoke 76 s; the chain 15:08-16:38 — two trainings of ~24 min, scoring both 40 min, the repeat probe 12 s. The blind hand count of 288 replies ~15 min.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><h3 id="the-question">The question</h3>
+<p>Pre-registration: <code>configs/mix_v5_pilot_2048_c10e.py</code>'s docstring (bbd03a1, the pool widened in ea040ae), written before a byte trained. Still a bundle: a target that moves is credited to its fix only where no other fix could move it. Controls: <code>nano20m_v5_pilot_2048_alf</code>/<code>_alf_s2</code> (finding <a class="fref" href="/Corn-Jr-Public/finding/245.html">245</a>) and <code>_ald</code>/<code>_ald_s2</code> (finding <a class="fref" href="/Corn-Jr-Public/finding/246.html">246</a>); same budget, shares, alignment, model, iterations and seeds (1337, 1338).</p>
+<h3 id="the-reads">The reads</h3>
+<p>staged, bound | gold, of n            alf     alf_s2   ald      ald_s2   ale      ale_s2 turn2.chain_ellipsis (50)            47|47    43|43    43|43    42|42    44|44    45|45 tool.copy (120, gold)                 120      88       120      120      120      118 temporal.route (400, gold)            399      398      398      399      398      398 turn2.react (120, bound)              114      117      108      104      104      110   (not registered) turn2.reask (96, bound)                33       39       21       34       34       19   (not registered)</p>
+<p>memorygrid, of 36 a cell             alf     alf_s2   ald      ald_s2   ale      ale_s2 follow-up composed, depths 0-6 (252)   56        0       21       15       17       10 the chat filler kind alone (84)      26        0        7        7        5        8 at 10 / 15 / 20                    7/6/3    2/2/1    3/5/7    1/2/2    2/2/3    3/3/4 'what about X?' labelled follow (360) 345      143      144      125      262      228 chat fillers labelled follow (2,376) 1,125     643        0        0        0       72 note recalled, depths 0-6 (252)       123      167      145      224      107      146 explicit question composed (360)      348      282      353      337      340      253</p>
+<p>repeat probe, v5 head, of 48         alf     alf_s2   ald      ald_s2   ale      ale_s2 takes the turn as the answer (hand)    14       14        4        4       12       16 of it, the two hand-back cases (16)   5        6        1        2       10       12 'work was a lot' (8)                  8        8        1        0        1        4 repeats (the scored column)             0        5        0        8        4        0 <code>move: self</code> written                    —       —       —       —      16        0</p>
+<p>(<code>evals/results/nano20m_v5_pilot_2048_{ale,ale_s2}__{p1,memorygrid,repeat_v5}.json</code>; <code>scripts/read_p1.py</code>. The hand count is blind: all 288 replies of the six checkpoints shuffled with the arm hidden, marked under one rule written before unblinding, then unblinded. The control and bundle re-mark 14/14/4/4 where finding <a class="fref" href="/Corn-Jr-Public/finding/246.html">246</a>'s first pass read 13/14/4/3 — that pass had marked two identical replies differently. <strong>The rule:</strong> marked when the reply takes the person's line as the answer to his question and goes on; not marked when it repeats his question ("I'm good. How are you?"), misreads the line ("No, you're not"), takes it as thanks ("No problem"), leaves the topic, or asks a question that does not follow ("What did you see?").)</p>
+<h3 id="read-by-hand">Read by hand</h3>
+<p><strong>Seed 1 answers in the pool's voice.</strong> "good, how are you?" -&gt; "Doing fine. What's up?" four times, "Pretty good. What's up?" once, each under <code>move: self</code>; three draws say "I'm good, thanks. How are you?" — SODA's shape, re-asking, which the pool never does. "i'm alright. and you?" -&gt; "No, nothing. I'm fine." three times. <strong>Seed 2 never writes <code>move: self</code></strong> and answers in SODA's voice instead: "Not too bad. Just a little tired.", "Good. Just hanging out." — so on seed 2 the gain is the restored unmarked SODA (fix 1), not the pool; seed 1 shows the pool installs. The two fixes cannot be separated further in a bundle.</p>
+<p><strong>"good thanks, yourself?" is read as thanks on every checkpoint, all six</strong>: "No problem. So, what's up?", "You're welcome. You're a great person." The word "thanks" in the person's line wins over the hand-back. 0 of 48 across all arms, so nothing here moved it.</p>
+<p><strong>"work was a lot" is still where he interrogates.</strong> Seed 1 says "What did you have in mind?" on 7 of 8; seed 2 "What was it?" and "Oh, wow! Congratulations!" The control said "Yes, it was a lot of work." Dropping all-question dialogues did not bring that back; one case, eight draws.</p>
+<p><strong>The follow-up misses as before, mostly by re-issuing turn 1.</strong> On the chat filler kind the commonest outcome is <code>reissued turn 1</code> (58 and 32 of 84 at every depth), then <code>other tool</code> (the date tool on the date seed turn, as 246 read). The label moved — <code>follow</code> on 262 and 228 of 360, up from 144 and 125 — and the composition did not.</p>
+<h3 id="against-the-pre-registration-as-written">Against the pre-registration, as written</h3>
+<p>target S   hand count 13+ at both seeds         split: 12 and 16 (kill, 8 or under at (control 14/14, bundle 4/4)          both, far off) target F   composed 0-6 above 56 at both        no: 17 and 10 — and the kill is met (kill: 21 or under at both)          (a chat turn between in the data does not teach reading past one here) target A   chat fillers follow under 200        yes: 0 and 72 hold       chain_ellipsis 35+                   yes: 44, 45 recall 0-6 113+                      split: 107 and 146 explicit composed 270+               split: 340 and 253 tool.copy, temporal.route            yes, by outcome</p>
+<p>No hold row is missed at both seeds, so by the registered rule there is no cost; two are missed at one seed each, which finding <a class="fref" href="/Corn-Jr-Public/finding/231.html">231</a>'s spread does not let me call. The control's own two seeds differ by 66 on explicit and 44 on recall.</p>
+<h3 id="what-this-is-and-is-not">What this is, and is not</h3>
+<p>A nano bundle at two seeds; memorygrid and the repeat probe are hand-built, so every number is a bound (rule 28), and the hand count is one reader's. <strong>What it settles for the freeze:</strong> the small-talk fall of finding <a class="fref" href="/Corn-Jr-Public/finding/246.html">246</a> was the data, and these fixes undo most of it — the hand-back move is now taught (seed 1 writes the pool's move and voice) and the unmarked SODA carries it on seed 2. Fixes 1-3 keep. <strong>What it does not settle:</strong> whether the bridge costs anything — it bought nothing measured, and the two one-seed hold misses could be it or the spread. The follow-up past a chat turn is now ruled out as a data-shape problem at nano scale, twice (246: wording; 247: a chat turn between at 47.5%); what is left is reach at the model's size, which findings <a class="fref" href="/Corn-Jr-Public/finding/208.html">208</a>-<a class="fref" href="/Corn-Jr-Public/finding/209.html">209</a> say a nano under-reads — the next read is the 260M, not another nano bundle. "good thanks, yourself?" read as thanks is new and unaddressed.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/208.html"><span class="fn">208</span>The shipped model answers most one-off messages coherently</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/209.html"><span class="fn">209</span>The small model answers half of even its own style&#39;s openers</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/231.html"><span class="fn">231</span>A far lesson in training takes, costs reading, and lifts nothing clearly</a></li><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/245.html"><span class="fn">245</span>Fixing the follow-up label teaches the label, not the move</a></li><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/246.html"><span class="fn">246</span>Pre-freeze data check: acks fixed, follow-ups unmoved, small talk worse</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/248.html"><span class="fn">248</span>The last: line triples follow-ups, but he copies it unswapped</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/247-fixed-bundle-small-talk-answers-recover-to-12-16-of-48-hand-backs-answered-about-himself-but-follow-ups-past-a-chat-turn-still-compose-10-17.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/246.html">246 · Pre-freeze data check: acks fixed, follow-ups unmoved, small talk worse</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/248.html">248 · The last: line triples follow-ups, but he copies it unswapped</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/follow-ups.html">Follow-ups</a>. By number:
+  <a href="/Corn-Jr-Public/finding/246.html">246</a> · <a href="/Corn-Jr-Public/finding/248.html">248</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>320 · Names not his install, but each new template brings its own shortcut · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=bd6902589feb">
+<script defer src="/Corn-Jr-Public/static/library.js?v=bd6902589feb"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">320</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 1 December 2026</p>
+    <h1>Names not his install, but each new template brings its own shortcut</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Version 24 (<code>scripts/gen_textworld24.py</code>, owner "Let's do version 24 now and reflect back on our data rules") is version 23 with two shortcuts from finding <a class="fref" href="/Corn-Jr-Public/finding/319.html">319</a> taken away: - <strong>Names that are not his, in view:</strong> your intro, asked back ("I am {U}. What is your name?" -&gt; "Nice to meet you, {U}! I am {N}."), "What is my name?" told and untold, "Is your name {X}?", and "Hi {X}! How are you?" with a right or wrong name. - <strong>Openers over every kind:</strong> "Do you like / Do you have / Have you ever had" each take a food, a pet or a thing, and the thing decides the answer.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-01: generator and guards (~40 min), build (~3.7 min), mix (~1 min), two runs on the 3080 (178 s, 167 s), the bait read on CPU (~1 min decoding, ~20 min by hand) and the slot read (~2 min). Guards not run (owner: "dont run the guard until I tell you too").</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>Two seeds, version 23's 3x budget (180M tokens, ~2.5 passes), read on version 23's bait plus 8 held items. 4 samples per item per arm at 0.7, read by hand, against version 23 at 3x (<code>evals/results/textworld24bait__labels.txt</code>). <strong>What it trains installs, held forms included:</strong></p>
+<ul><li>"I am Tozeso. What is your name?": 8 of 8 (0).</li><li>The held pairing "My name is Tozeso. What is your name?": 8 (2).</li><li>"What is my name?" untold: "I do not know yet. What is your name?" 8 (0); told, with a pet named since: 5 (0).</li><li>Held "Is Corn-Jr your name?": "Nope! My name is Reforo." 8 (0).</li><li>"Do you like my dog?": 8 (0). The held cells "Have you ever had a cat?" 7 and "Do you have a pizza?" 5 (0, 0). A thing never in the opener, "my book", 5 (0).</li></ul>
+<p>The pet-name slot read stays 0.99 at both seeds.</p>
+<p><strong>But each new template brought a new shortcut, and the old rows fell from 108 to 98 of 200:</strong></p>
+<ul><li><strong>Any sentence before "What is your name?" is read as your intro.</strong> "Wow, it is freezing outside. What is your name?" -&gt; "Nice to meet you, Zoba! I am Potine." (0 of 8; version 23 8). "Hi Lodomo! What is your name?" greets you as Lodomo, and a dog named like him gets "Hi Gizivu! So nice to meet you." (4 of 8; 8).</li><li><strong>"No, I am {N}." leaks into every yes/no about him.</strong> "Do you have a name?" -&gt; "No, I am Zofeka." (0 of 8; 7), "Are you a robot?" 4 of 8 (8).</li><li><strong>The yes/no to "Is your name X?" is not a comparison.</strong> Yes to his own name only 5 of 8, and to a near miss ("Zasuvo") yes 5 of 8.</li><li><strong>"…. How are you?" now gets a cheerful how-line.</strong> "I am feeling a little down today. How are you?" -&gt; "I am good! Better now that you texted." (0 of 8; 8).</li><li>"How were you made?" 0 (4), and "Who am I?" (held) 0 of 8.</li></ul>
+<p>Not addressed, as predicted: his name ~150 tokens below the header 0 of 16 (data rule 13, distance; needs windows that start at a conversation). Pre-registration (<code>configs/nano1m_textworld24.py</code>): the trained and held name rows and the opener rows held, except A2 (his name right, yours wrong), "Who am I?" and the vocative correction (4 of 8). The no-regression line failed on seven rows.</p>
+<p><strong>The question:</strong> with names that are not his in view, and openers spread over kinds, does he copy the right name and read the thing?</p>
+<h3 id="the-read">The read</h3>
+<p><code>python scripts/probe_textworld24_bait.py</code> writes <code>evals/results/textworld24bait__replies.txt</code> (version 24 and version 23 at 3x, 33 items). <code>python scripts/probe_textworld22_twins.py nano1m_textworld24 nano1m_textworld24_seed2</code> gives the slot read. Some test names occur 1-7 times each in version 24's training, among 1.2M mentions of 241,114 spelt names (version 24 spells ~300k fresh names, so a three-syllable draw is seldom unseen). Version 23's runs saw none of them. Read those rows as a bound.</p>
+<div class="tablewrap"><table><thead><tr><th>rows (of 8 per item)</th><th>version 23 at 3x</th><th>version 24</th></tr></thead><tbody><tr><td>A-E, version 23's bait (25 items, of 200)</td><td>108</td><td>98</td></tr><tr><td>H, held name items (8, of 64)</td><td>7</td><td>40</td></tr><tr><td>the four forms version 24 trains (A1, A2, A5, A6)</td><td>8 of 32</td><td>24 of 32</td></tr><tr><td>openers (C1, C2, C3, C8)</td><td>0 of 32</td><td>25 of 32</td></tr></tbody></table></div>
+<h3 id="what-it-means">What it means</h3>
+<p><strong>A new answer template is a new shortcut unless its neighbours are trained too.</strong> Each regression is data rule 13 applied to the new section itself:</p>
+<ul><li>"Sentence + What is your name?" was always an intro, so every first sentence became one.</li><li>"Sentence + How are you?" was always a vocative greeting, so a sad sentence got a cheerful answer.</li><li>"No, I am {N}." answered a yes/no question about him, so it spread to the other yes/no questions about him.</li></ul>
+<p>The old bait caught all three only because it was run again on the new model. <strong>Each template needs its minimal pairs:</strong> the same surface with the cue absent, answered the old way. Examples: "It is freezing outside. What is your name?" -&gt; "I am {N}!" with no greeting for you; "I feel down today. How are you?" -&gt; comfort first; "Do you have a name?" -&gt; "Yes! I am {N}.". And the whole bait gets run on every new version, not only the items it was built for.</p>
+<p><strong>Comparing two spelt names is not learned at this size and budget.</strong> Yes/no on "Is your name X?" is near chance for a near miss. The no-lines win where a question has that shape, not where the names differ. So "Is your name X?" taught the leak without the skill. It should go, or come back only beside the minimal pairs and a read that shows the comparison.</p>
+<p><strong>What carried:</strong> naming you and himself in one reply, saying he does not know your name, and the thing deciding the answer. Those are the parts to keep in version 25, with the minimal pairs added. Version 24 also says his name 2.7x as often as version 23 (54,835 header copies), so its name gains are design plus practice.</p>
+<p><strong>Later:</strong> finding <a class="fref" href="/Corn-Jr-Public/finding/321.html">321</a>: version 25 (name fixed as Corn-Jr, a two-part rule, noun-free answers) closes the intro, comfort and noun shortcuts (blind 72% vs 56%); a name between your intro and "What is my name?" still wins.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/319.html"><span class="fn">319</span>Bait shows he copies the nearest name and answers the opener</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/321.html"><span class="fn">321</span>One fixed name and a two-part rule close most shortcuts; one remains</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/318.html"><span class="fn">318</span>A budget grown with the world restores his name and his copying</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/319.html"><span class="fn">319</span>Bait shows he copies the nearest name and answers the opener</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/321.html"><span class="fn">321</span>One fixed name and a two-part rule close most shortcuts; one remains</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/320-names-that-are-not-his-install-but-each-new-template-brings-its-own-shortcut.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/319.html">319 · Bait shows he copies the nearest name and answers the opener</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/321.html">321 · One fixed name and a two-part rule close most shortcuts; one remains</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/319.html">319</a> · <a href="/Corn-Jr-Public/finding/321.html">321</a></p>
+
+</div>
+</body>
+</html>

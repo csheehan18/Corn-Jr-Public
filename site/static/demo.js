@@ -70,7 +70,10 @@
   var lines = $("lines"), form = $("say"), input = $("line"), send = form.querySelector("button"),
       again = $("again"), cannot = $("cannot"), room = $("room"), check = $("check"),
       save = $("save"), kept = $("kept"), log = [], slip = lines.parentNode, box = null, boxIn = null, boxFor = null,
-      picks = Array.prototype.slice.call(document.querySelectorAll("#openers button"));
+      picks = Array.prototype.slice.call(document.querySelectorAll("#openers button")),
+      modelPick = $("model-pick"), relManifestEl = $("releases-manifest");
+  var activeUrls = { model: $("demo-model").href, weights: $("demo-weights").href, parity: $("demo-parity").href };
+  var loadEpoch = 0;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PACE = 26;                        // ms a piece: fast enough to be him, slow enough to read as writing
   var model = null, chat = null, rows = [], busy = false, epoch = 0;
@@ -361,9 +364,18 @@
       if (n.done) {
         his.el.classList.remove("writing");
         if (!ids.length) { his.body.textContent = "(he wrote nothing)"; his.body.className = "m"; }
+        var rd = (chat.last && chat.last.read) ? chat.last.read : "";
+        if (rd) {
+          var badge = document.createElement("span");
+          badge.className = "readnote";
+          badge.title = "his mood note before replying";
+          badge.textContent = "read: " + rd;
+          his.body.insertBefore(badge, his.body.firstChild);
+        }
         his.end = chat.hist.length;
         var entry = { at: new Date().toISOString(), model: card.name || "", seed: card.seed, typed: typed, read: read.text,
-                      reply: ids.length ? his.body.textContent : "", expected: "" };
+                      reply: ids.length ? (rd ? his.body.textContent.slice(("read: " + rd).length) : his.body.textContent) : "", expected: "" };
+        if (rd) entry.note = rd;
         if (train) entry.verdict = "skipped";
         trainTurn(entry); log.push(entry); arrow(his, entry); tally(); trainKeep(entry);
         busy = false; lock(false); refresh(); follow();
@@ -427,8 +439,8 @@
   // PyTorch's answers, replayed here one prompt at a time so the page never
   // stalls on them. Resolves to the merged result, or null when parity.json
   // could not be fetched (then he is unchecked, which the page says).
-  function verify() {
-    return fetch($("demo-parity").href, { cache: "no-cache" }).then(function (r) {
+  function verify(parityUrl) {
+    return fetch(parityUrl || activeUrls.parity, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (ref) {
@@ -451,26 +463,92 @@
     }, function () { return null; });
   }
 
-  shown(function () {
-    CornWeb.load($("demo-model").href, $("demo-weights").href).then(function (m) {
+  function updateFacts(m, releaseId) {
+    var card = m.meta.card || {}, t = m.tok;
+    var seen = {}, nWords = 0;
+    for (var i = t.nSpecials; i < t.nWords; i++) {
+      var w = t.table[i].trim();
+      if (!/^[A-Za-z]+$/.test(w)) continue;
+      var k = w.toLowerCase();
+      if (!(k in seen)) { seen[k] = 1; nWords++; }
+    }
+    var set = function (id, txt) { var el = $(id); if (el) el.textContent = txt; };
+    set("fact-name", card.name || "");
+    set("fact-seed", card.seed != null ? String(card.seed) : "");
+    set("fact-size", (card.params || 0).toLocaleString() + " parameters: " + m.meta.n_layer + " layers, " + m.meta.n_head + " heads, " + m.meta.n_embd + " wide");
+    set("fact-words", nWords.toLocaleString() + (t.kind === "spelt" ? " read whole; any other word of letters spelt from pieces" : ", each read whole"));
+    set("fact-world", (card.world || "") + ": " + Math.round((card.tokens_seen || 0) / 1000000) + " million pieces of generated conversation");
+    set("fact-date", card.exported || "");
+    var dl = $("fact-dl");
+    if (dl) {
+      dl.href = activeUrls.weights;
+      dl.download = releaseId ? "corn-jr-" + releaseId + ".bin" : "corn-jr.bin";
+    }
+    if (fold) {
+      var list = fold.querySelector(".wordlist");
+      if (list) list.textContent = "";
+    }
+  }
+
+  function loadModel(urls, releaseId, clearChat) {
+    var tok = ++loadEpoch;
+    activeUrls = urls;
+    busy = true; lock(true); input.disabled = true; again.disabled = true;
+    talk.classList.remove("ready");
+    if (clearChat) { epoch++; shut("away"); rows = []; lines.textContent = ""; input.value = ""; }
+    check.textContent = "checking…";
+    say(releaseId ? "Fetching " + releaseId + "…" : "Fetching him…");
+    return CornWeb.load(urls.model, urls.weights).then(function (m) {
+      if (tok !== loadEpoch) return;
       model = m;
+      updateFacts(m, releaseId);
       say("Checking him against PyTorch.");
-      return verify();
+      return verify(urls.parity);
     }).then(function (got) {
+      if (tok !== loadEpoch || got === undefined) return;
       if (got && !got.ok) {
         check.textContent = "differs from PyTorch: " + got.bad[0];
         say("This browser computes him differently from PyTorch, so the page will not put words in his mouth.");
         if (window.console) console.warn("corn-web parity", got.bad);
+        busy = false;
         return;
       }
       check.textContent = got ? "agrees with PyTorch on " + got.prompts + " prompts, to " + got.worst.toFixed(5)
                               : "could not be checked against PyTorch";
       chat = new CornWeb.Chat(model);
-      input.disabled = false; lock(false); say(""); refresh();
+      busy = false; input.disabled = false; lock(false); say(""); refresh();
       talk.classList.add("ready");
     }).catch(function (err) {
+      if (tok !== loadEpoch) return;
+      busy = false;
       say("He could not be fetched. Reload the page to try again.");
       if (window.console) console.error(err);
     });
+  }
+
+  function releaseUrls(base, id) {
+    var root = base.replace(/manifest\.json(\?.*)?$/, "");
+    return { model: root + id + "/model.json", weights: root + id + "/model.bin", parity: root + id + "/parity.json" };
+  }
+
+  shown(function () {
+    var q = new URLSearchParams(location.search).get("model");
+    if (modelPick && relManifestEl) {
+      var valid = Array.prototype.map.call(modelPick.options, function (o) { return o.value; });
+      var chosen = (q && valid.indexOf(q) >= 0) ? q : (valid[0] || "");
+      modelPick.addEventListener("change", function () {
+        var id = modelPick.value;
+        var u = new URL(location.href);
+        u.searchParams.set("model", id);
+        history.replaceState(null, "", u.toString());
+        loadModel(releaseUrls(relManifestEl.href, id), id, true);
+      });
+      if (chosen) {
+        modelPick.value = chosen;
+        loadModel(releaseUrls(relManifestEl.href, chosen), chosen, false);
+        return;
+      }
+    }
+    loadModel(activeUrls, null, false);
   });
 })();
