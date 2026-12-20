@@ -17,22 +17,6 @@
         "broken_chains": "0 of 608 misses"
       },
       "limits": "Single-turn only. Trained strictly on synthetic data, so open-ended stranger lines still hit ~26% opposite-side flips and occasional off-topic follow-up tails (open set 50.1 balanced)."
-    },
-    {
-      "id": "v0.00",
-      "title": "Level mood parts (previous demo)",
-      "date": "2026-12-09",
-      "vocab": "wordfirst_parts (3,113 words whole; spelt fallback)",
-      "summary": "The earlier live browser demo, kept here so you can compare it directly against v0.01. Trained with mood rows built from parts kept level across good and bad news, answering directly without writing a mood note first.",
-      "highlights": [
-        "Gave up on far fewer lines than the earlier chat2 baseline.",
-        "Runs entirely in the browser via the same plain-JS engine (corn-web.js)."
-      ],
-      "metrics": {
-        "strangers": "pre-ruler baseline",
-        "broken_chains": "n/a (no note)"
-      },
-      "limits": "No internal mood note, smaller vocabulary (no Stage A/B words), replies can read stiff, and answers without the first-word space rule."
     }
   ]
 }
