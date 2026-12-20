@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=5743f5ac9fa8">
+<script defer src="/Corn-Jr-Public/static/library.js?v=5743f5ac9fa8"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap" class="here">Roadmap</a><a href="/Corn-Jr-Public/doc/VISION.html" data-key="VISION">Vision</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+<section class="grid titlepage short">
+  <h1>Roadmap</h1>
+  <p class="sub">Where the small ~2.3–2.7M Corn-Jr is headed — one versioned drop at a time.</p>
+</section>
+
+<section class="grid rm-sec">
+  <div class="rm-wrap">
+    <div class="rm-top">
+      <div class="rm-legend" aria-label="Status legend">
+        <span class="rm-leg"><i class="rm-dot is-shipped"></i>Live now</span>
+        <span class="rm-leg"><i class="rm-dot is-next"></i>Next up</span>
+        <span class="rm-leg"><i class="rm-dot is-exploring"></i>Exploring</span>
+        <span class="rm-leg"><i class="rm-dot is-later"></i>Later</span>
+      </div>
+      <span class="rm-scope">Small-model track (~2.3–2.7M params)</span>
+    </div>
+
+    <div class="rm-track" role="img" aria-label="Progress track from v0.01 to v0.04+">
+      <div class="rm-rail">
+        <div class="rm-rail-fill" style="width: 12.5%"></div>
+      </div>
+      <ol class="rm-nodes">
+        
+        <li class="rm-node is-shipped">
+          <a href="#ch-v0.01">
+            <span class="rm-node-pip" aria-hidden="true"></span>
+            <span class="rm-node-tag">v0.01</span>
+          </a>
+        </li>
+        
+        <li class="rm-node is-next">
+          <a href="#ch-v0.02">
+            <span class="rm-node-pip" aria-hidden="true"></span>
+            <span class="rm-node-tag">v0.02</span>
+          </a>
+        </li>
+        
+        <li class="rm-node is-exploring">
+          <a href="#ch-v0.03">
+            <span class="rm-node-pip" aria-hidden="true"></span>
+            <span class="rm-node-tag">v0.03</span>
+          </a>
+        </li>
+        
+        <li class="rm-node is-later">
+          <a href="#ch-v0.04">
+            <span class="rm-node-pip" aria-hidden="true"></span>
+            <span class="rm-node-tag">v0.04+</span>
+          </a>
+        </li>
+        
+      </ol>
+    </div>
+
+    <div class="rm-board">
+      
+      <article class="rm-col is-shipped" id="ch-v0.01">
+        <header class="rm-col-head">
+          <div class="rm-col-meta">
+            <span class="rm-tag">v0.01</span>
+            <span class="rm-stamp is-shipped">Live now</span>
+          </div>
+          <h2>Pure Synthetic Reader</h2>
+          <p class="rm-col-sum">Trained from scratch purely on generated messages. Reads an explicit mood note before speaking, runs live in your browser, and drops at 10.1 MB.</p>
+        </header>
+
+        <ul class="rm-items">
+          
+          <li class="rm-item is-done">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+            <span>Warm two-slot voice &amp; everyday chat foundation</span>
+          </li>
+          
+          <li class="rm-item is-done">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+            <span>Explicit mood note before every reply (&lt;|obs|&gt;)</span>
+          </li>
+          
+          <li class="rm-item is-done">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+            <span>Stage A + B vocabulary (2,000 taught words, 4,990 whole)</span>
+          </li>
+          
+          <li class="rm-item is-done">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+            <span>Clean shrug &amp; contrast notes (0 broken chains on misses)</span>
+          </li>
+          
+          <li class="rm-item is-done">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+            <span>Live JS browser demo + downloadable float32 weights</span>
+          </li>
+          
+        </ul>
+
+        <footer class="rm-col-foot">
+          <span class="rm-goal-lab">Shipped stats</span>
+          <span class="rm-goal">2.66M params · 59.0% raw / 55.8 bal. · 10.1 MB</span>
+          
+          <div class="rm-ctas">
+            <a class="rel-btn" href="/Corn-Jr-Public/demo.html?model=v0.01">Try v0.01 →</a>
+            <a class="rm-link2" href="/Corn-Jr-Public/releases.html#v0.01">Weights</a>
+          </div>
+          
+        </footer>
+      </article>
+      
+      <article class="rm-col is-next" id="ch-v0.02">
+        <header class="rm-col-head">
+          <div class="rm-col-meta">
+            <span class="rm-tag">v0.02</span>
+            <span class="rm-stamp is-next">Next up</span>
+          </div>
+          <h2>Breaking 70% Reading</h2>
+          <p class="rm-col-sum">Adding real, everyday situations beyond synthetic templates — keeping strict leak checks and honest plain / okay calibration.</p>
+        </header>
+
+        <ul class="rm-items">
+          
+          <li class="rm-item is-next">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.2L12.5 8l-4 3.8"/></svg></span>
+            <span>Hybrid real everyday situations (work, health, money, leisure)</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Strict leak checks against every held-out stranger set</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Data vs. capacity check (~2.66M vs. modest step up)</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Cut off-topic follow-up tails in replies</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Keep shrug &amp; plain honest (no ruler gaming)</span>
+          </li>
+          
+        </ul>
+
+        <footer class="rm-col-foot">
+          <span class="rm-goal-lab">Target unlock</span>
+          <span class="rm-goal">70%+ raw accuracy on unseen strangers</span>
+          
+        </footer>
+      </article>
+      
+      <article class="rm-col is-exploring" id="ch-v0.03">
+        <header class="rm-col-head">
+          <div class="rm-col-meta">
+            <span class="rm-tag">v0.03</span>
+            <span class="rm-stamp is-exploring">Exploring</span>
+          </div>
+          <h2>Tool-Description Reader</h2>
+          <p class="rm-col-sum">Teaching him to decide whether to call a brand-new tool purely by reading its description — without keyword-matching shortcuts.</p>
+        </header>
+
+        <ul class="rm-items">
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Standalone (description, message) → call / don&#39;t call probe</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Unseen tools held out whole; beat word-overlap baseline</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Negation, tense &amp; chatter-vs-request minimal-pair twins</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>One-word description-flip tests (saves vs. deletes)</span>
+          </li>
+          
+        </ul>
+
+        <footer class="rm-col-foot">
+          <span class="rm-goal-lab">Target unlock</span>
+          <span class="rm-goal">Zero-shot tool gating from descriptions</span>
+          
+        </footer>
+      </article>
+      
+      <article class="rm-col is-later" id="ch-v0.04">
+        <header class="rm-col-head">
+          <div class="rm-col-meta">
+            <span class="rm-tag">v0.04+</span>
+            <span class="rm-stamp is-later">Later</span>
+          </div>
+          <h2>Small Daily Companion</h2>
+          <p class="rm-col-sum">Turning a sharp tiny reader into a fast, private, multi-turn local assistant that runs anywhere.</p>
+        </header>
+
+        <ul class="rm-items">
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Multi-turn memory beyond a single message</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Wire verified description reading to live pluggable tools</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Richer, grounded conversational replies</span>
+          </li>
+          
+          <li class="rm-item is-todo">
+            <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
+            <span>Quantized / even smaller browser download</span>
+          </li>
+          
+        </ul>
+
+        <footer class="rm-col-foot">
+          <span class="rm-goal-lab">Target unlock</span>
+          <span class="rm-goal">Tiny, honest, tool-using local assistant</span>
+          
+        </footer>
+      </article>
+      
+    </div>
+
+    <p class="rm-foot-note">Roadmap shifts whenever a measurement surprises us. Every shipped version stays playable and downloadable on the <a href="/Corn-Jr-Public/releases.html">Releases</a> page.</p>
+  </div>
+</section>
+
+  
+</div>
+</body>
+</html>
