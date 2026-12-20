@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>409 · A no-side lesson teaches plain and okay; new words alone do not · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">409</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 16 December 2026</p>
+    <h1>A no-side lesson teaches plain and okay; new words alone do not</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">One day on the 1M model's mood reading, four results. The deck taught him that everything that happens is news: outside greeting and unknown-word rows it calls a stated happening plain on about 4% of rows, and the shrug words strangers use (whatever, oh well, eh, it's fine, no big deal) are in none. A lesson of plain happenings, lines to the listener and shrugged-off small things, each with a twin that has a real stake, at 10% of the stream, fixed it. <strong>On 286 open lines plain is read right 55.1% of the time against 19.6 (three runs a side: 50.0 / 60.9 / 54.3), okay 28.1 against 6.2, and the balanced score is 53.4 against 41.4; on the sealed sets the balanced score is 58.1 against 56.1 and okay 47.5 against 37.5. It costs good news: sealed good-news recall 63.8 against 70.5. Read blind, his replies are no worse on 75 fresh sealed lines (clean 36 / awkward 19 / wrong 20 against 37 / 15 / 23) and better on 25 lines with no side (11 / 10 / 4 against 3 / 11 / 11).</strong> The owner adopted it. A layer of about 1,000 everyday words at the same share, built first, was learned (its held pairs 96.3 against 49.3) and did not lift reading through its words: lines it newly covered read 48.0 against 47.8. And the ruler was wrong: set accuracy on R and Q, which hold only good and bad lines and on Q two bad for each good, rewards saying bad more often. Mood is steered by the mean of the per-mood recalls from here.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-16, one sitting of about nine hours with the owner on his phone. Card through the lock: anc25/1-3 and their reads about 40 min, every10/1-3 and reads about 40 min, noside10/1-3 and reads 2,487.5 s, the open-line decodes and the plain-layer check under 2 min. Off the card: two build agents (everyday layer about 45 min, no-side lesson 61 min), two literature checks, two blind reads of 150 and 200 replies by the orchestrator. Estimates given: everyday layer 3 h (took 1 h 45), no-side arm 1.5 h (took 1 h 50).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>All of it is on the standard 8 x 128 run, 44,815 iterations, tokenizer <code>wordfirst_parts</code>, three seeds a side unless said, every arm registered and committed before it trained. The control for the day is anc25/1-3: the standard deck with the anchor layer re-read to 25% of the stream, adopted that morning on the owner's word (9a73500f; its runs e8233e71, 23fb83a6).</p>
+<h3 id="1-what-the-misses-were-counts-no-training">1. What the misses were (counts, no training)</h3>
+<p><code>scripts/probe_mood_misses.py</code> on eng/1-4 (5954fa40): 1,280 misses in 3,076 run-rows; a quarter of sided lines read on the opposite side; 76% of misses on a line with no leaning word; lines with 0 / 1 / 2+ words outside the deck read right 66.2 / 53.2 / 48.6. That last row made "he lacks everyday words" the first idea. <code>scripts/probe_deck_wordgaps.py</code> (f2b9634d) counted the gap: the deck covers 46.3% of a frequency list's top 5,000 and no generator owns stance adverbs or concessives.</p>
+<h3 id="2-the-everyday-words-layer-learned-and-not-the-cause-everyda">2. The everyday-words layer: learned, and not the cause (EVERYDAY_DOC, 530285d6)</h3>
+<p><code>scripts/wfgen/everyday.py</code>: about 1,000 words in 284,044 blocks, 8,876,515 tokens, 10% of the stream (<code>configs/mix_wordfirst_enganc25every10p25.py</code>), runs every10/1-3. A word counter trained on the deck with the layer passed its CPU gate (+3.2 pooled, 90e6e557). Read in 86c364a0:</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>bar</th><th>control</th><th>every10</th><th>holds?</th></tr></thead><tbody><tr><td>E1 set R mood</td><td>+3</td><td>66.1</td><td>66.0</td><td>no</td></tr><tr><td>E2 set Q mood</td><td>+3</td><td>62.1</td><td>67.1</td><td>yes — and see section 3</td></tr><tr><td>E3 set T mood</td><td>+3</td><td>58.2</td><td>58.9</td><td>no</td></tr><tr><td>E4 opposite-side reads</td><td>-4</td><td>29.7</td><td>27.7</td><td>no</td></tr><tr><td>E5 plain said to a sided line</td><td>no rise</td><td>4.5</td><td>4.8</td><td>no</td></tr><tr><td>E6 held pairs / whole held words</td><td>85+ / 75+</td><td>49.3 / 51.8</td><td>96.3 / 63.8</td><td>yes / no</td></tr><tr><td>E7 no harm (kind question, held combinations)</td><td>within 5 / 3</td><td>81.2 / 96.9</td><td>81.5 / 95.7</td><td>yes</td></tr></tbody></table></div>
+<p>The counted cause (<code>scripts/probe_everyday_cause.py</code>): sealed lines whose out-of-deck words the layer newly covers read 48.0 against 47.8; lines whose words were all known already read 70.3 against 66.9; he says bad 47.8% of the time against 41.9. So the words mark the hard lines and do not make them hard, and the layer's effect was a lean toward bad. The CPU word counter predicted R up and Q down; the models did the reverse. Not adopted.</p>
+<h3 id="3-the-ruler-4a266065">3. The ruler (4a266065)</h3>
+<p><code>scripts/probe_mood_ruler.py</code> prints, per set, recall by gold mood, their mean (BALANCED), accuracy, and what share of his answers each mood takes. Re-read on it, E2's +5.0 on Q is +1.9 (65.9 to 67.8): most of it was the lean toward bad on a set that is two-thirds bad. On the standard, pooled over R, Q, T and T-known: good 70.5, bad 60.2, okay 37.5, BALANCED 56.1. On the 286 stand-alone lines of the open sets X, X-known, V, V-known (<code>scripts/probe_mood_hardlines.py</code>): good 78.7, bad 61.2, plain 19.6, okay 6.2, BALANCED 41.4.</p>
+<h3 id="4-why-plain-did-not-carry">4. Why plain did not carry</h3>
+<p>A hand sort of the 114 open lines missed by two or more of three runs (93a233a4): gold plain given a side 37, gold okay 31, an event with no feeling word 22, cannot be read alone 9, a feeling word present 5, the rest 11. <code>scripts/probe_plain_carry.py</code> (59c4b722): outside greeting and unknown-word rows the deck's stream calls a stated happening plain about 3.8% of the time; plain errand statements are 4.2% of its plain rows; the shrug words are in 0 rows; the open plain lines mention the listener 43.5% of the time against the deck's 1.6. A registered check that the anchor layer was the cause MISSES (a8277d39): plain recall is 16.8 with no layer, 19.6 at 25%, and 13.0 / 23.9 / 21.7 at 10 / 25 / 50% — no run of any deck reads those lines above 24.</p>
+<h3 id="5-the-no-side-lesson-noside-doc-135840b9-read-0829d31c">5. The no-side lesson (NOSIDE_DOC, 135840b9; read 0829d31c)</h3>
+<p><code>scripts/wfgen/noside.py</code>, written by a sub agent barred from the sealed sets and from the open sets that judge it: 231,840 blocks, 8,675,557 tokens, once through at 10% (<code>configs/mix_wordfirst_enganc25noside10p25.py</code>). Plain errands 27.3% of rows, schedule facts 13.2, lines to the listener 14.9, third-party news 11.7, a small bad thing shrugged off 19.0, mild mixes 13.9; 67,375 of 155,156 groups carry a twin in the same frame with the same thing and a real stake; a shrug word means okay 72% of the time and bad the rest. Runs noside10/1-3.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>bar</th><th>control</th><th>every10 beside</th><th>noside10 (three runs)</th><th>holds?</th></tr></thead><tbody><tr><td>N1 open plain recall</td><td>45+</td><td>19.6</td><td>34.1</td><td><strong>55.1</strong> (50.0 / 60.9 / 54.3)</td><td><strong>yes</strong></td></tr><tr><td>N2 open okay recall</td><td>30+</td><td>6.2</td><td>5.2</td><td>28.1 (40.6 / 12.5 / 31.2)</td><td>no, by 1.9 on 32 lines</td></tr><tr><td>N3 open good / bad recall</td><td>70.7+ / 53.2+</td><td>78.7 / 61.2</td><td>70.2 / 61.2</td><td>71.9 / 58.5</td><td>yes</td></tr><tr><td>N4 open BALANCED</td><td>50+</td><td>41.4</td><td>42.7</td><td><strong>53.4</strong> (56.5 / 49.0 / 54.6)</td><td><strong>yes</strong></td></tr><tr><td>N5 sealed BALANCED; T + T-known okay</td><td>54.1+; 45+</td><td>56.1; 37.5</td><td>58.5; 42.5</td><td>58.1 (62.2 / 54.8 / 57.3); 47.5</td><td>yes</td></tr><tr><td>N6 plain said to a sealed sided line</td><td>9.5 or under</td><td>4.5</td><td>4.8</td><td>7.5</td><td>yes</td></tr><tr><td>N7 own held lines: plain / okay / good / bad</td><td>90 / 85 / 80 / 80</td><td>13.3 / 4.5 / 72.5 / 61.1</td><td>--</td><td>92.9 / 99.4 / 98.3 / 88.2</td><td>yes</td></tr><tr><td>N8 kind question; held combinations</td><td>76+; 94+</td><td>81.2; 96.9</td><td>81.5; 95.7</td><td>84.2; 95.3</td><td>yes</td></tr></tbody></table></div>
+<p>every10 has the same stream length with another tenth, so the gain is this lesson and not a diluted deck. <strong>The cost:</strong> sealed good-news recall 63.8 against 70.5 (set R BALANCED 63.0 against 66.1); gold-good lines go plain 6.6% (4.0) and okay 3.1 (1.1). Bad read as good falls to 24.5 from 34.2. N2's miss, counted in part: a missed open okay line is now read bad 42.7% and good 24.0 (control: good 46.9) — he reads the small bad event and not the shrug. In a hand read of 12 sided open lines one run now calls plain or okay, six carry a giving-up reply and three a shrug on real bad news: the twins' rule did not fully hold on strangers' lines.</p>
+<h3 id="6-the-replies-read-blind-a2ab5ab6-and-where-the-wrong-ones-c">6. The replies, read blind (a2ab5ab6), and where the wrong ones come from (d41ffb27)</h3>
+<p><code>scripts/probe_blind100.py</code>: 75 fresh sealed lines and 25 open plain / okay lines, noside10/1 against anc25/1, labels committed before the key was opened. Sealed: clean 36 / awkward 19 / wrong 20 against 37 / 15 / 23; by heart 53 and 53; new and clean 9 and 11. No-side lines: 11 / 10 / 4 against 3 / 11 / 11. That morning's read on other lines (<code>scripts/probe_blind75.py</code>, 14a6efc6) had anc25/1 at 32 / 17 / 26.</p>
+<p><code>scripts/probe_blind_cause.py</code> joins those labels to his note: <strong>18 of noside10/1's 20 wrong replies sit on a line read on the opposite side; a line read right gets clean 33 / awkward 10 / wrong 1 of 44, a line read opposite 0 / 1 / 18 of 19</strong> (anc25/1: 21 of 23; 33 / 10 / 0 of 43). The wrong replies are a reading fault and not a reply-pool one.</p>
+<h3 id="what-this-does-not-show">What this does not show</h3>
+<ul><li>The open sets were hand-read before the lesson was described, so they are a development set for it. The sealed sets hold no plain line; a fresh read of plain needs set W, unspent.</li><li>Three seeds; okay on 32 open lines and plain on 46; one seed read 4 of 32 okay lines.</li><li>The blind reads are one run a side and one reader.</li><li>The lesson's replies are stock on two classes (41% on lines to the listener, 52% on third-party news), about one row in eight reads oddly, and neither adopted layer has a <code>check_all</code> guard.</li><li>A lead, not a result: all 19 of noside10/1's opposite reads on the blind lines carry a chain note and none a one-word note. <code>scripts/probe_mood_noteshape.py</code> (14a6efc6) read the chain gap as selection on the eng runs; it has not been re-read on this standard.</li></ul>
+<h3 id="what-it-changes">What it changes</h3>
+<ul><li>The standard 1M mix is deck 65% + anchor layer 25% + the no-side lesson 10% (70f5772c); noside10/1-3 are the control.</li><li>A lesson forms at a tenth of the stream when its lines differ from their twins in the one thing that matters; a thousand words in template sentences at the same share do not carry to strangers' sentences.</li><li>Mood arms are read on BALANCED with the answer shares beside it.</li><li>Next is reading events that carry no feeling word, as a reading lesson.</li></ul></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <p class="aside">No other finding by number.</p>
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/410.html"><span class="fn">410</span>Stage B teaches 1,386 words; strangers&#39; lines do not move</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/409-a-no-side-lesson-teaches-plain-and-okay-new-words-alone-do-not.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/408.html">408 · The third two-turn layer carries on a fresh set and costs nothing</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/410.html">410 · Stage B teaches 1,386 words; strangers&#39; lines do not move</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/408.html">408</a> · <a href="/Corn-Jr-Public/finding/410.html">410</a></p>
+
+</div>
+</body>
+</html>

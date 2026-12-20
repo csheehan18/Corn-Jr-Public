@@ -87,7 +87,14 @@ h2.small + * {margin-top:10px}
 .latest small{display:block;margin-left:40px;font-size:13.5px;color:var(--muted);font-style:italic}
 .fn{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:19px;color:var(--c);
   font-variant-numeric:lining-nums tabular-nums}
-.live{margin:0 0 18px;padding:0 0 0 18px;font-size:16.5px;line-height:1.5}
+.live-fold{margin:18px 0 16px;padding-top:10px;border-top:1px solid var(--rule)}
+.live-fold summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:22px;color:var(--ink);
+  list-style:none;display:inline-flex;align-items:center;gap:8px}
+.live-fold summary::-webkit-details-marker{display:none}
+.live-fold summary::before{content:"▸";font-size:13px;color:var(--muted);transition:transform .16s ease}
+.live-fold[open] summary::before{transform:rotate(90deg)}
+.live-fold summary:hover{color:var(--accent)}
+.live{margin:10px 0 4px;padding:0 0 0 18px;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;gap:5px}
 .live li::marker{color:var(--muted)}
 .aside{font-size:15px;font-style:italic;color:var(--muted)}
 .aside a{border-bottom:1px solid var(--rule)}

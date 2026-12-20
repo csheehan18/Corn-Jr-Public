@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>403 · The read can name who and what, at a small mood cost · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">403</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 13 December 2026</p>
+    <h1>The read can name who and what, at a small mood cost</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">The standard deck has him read only the mood of a line (<code>bad, but, good</code>) before he replies. An older research arm made the read also say who the line is about and what (<code>bad, but, good. me, coupon</code>), but it was never adopted and it predates the layer that teaches turns. The two-turn work needs a read that names a thing, so this arm puts that read on today's standard deck and asks two things: does naming the thing still work there, and is anything lost. Four runs (two draws, two seeds each) against the four standard runs. <strong>Naming the thing works about as well as on the older runs (48.3 against 50.7, bar 47.7), nothing is lost on turned lines, held combinations or replies read blind, and mood on one of the two stranger sets is 4.7 points lower (bar 3).</strong></p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-13, about 1 h 25 min and 2,777 s of card: build, gates and registration 16:39-17:05 (one Opus agent, then the orchestrator's checks); four runs 16:59-17:33 in one job (2,001 s, about 8.3 min a run); decodes of six sets and the held combinations 17:33-17:46 (776 s); scoring, the cause probe, two blind readers (about 2 min each) and this finding to 18:05. Estimate given: about 45 min of card.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>Registered as WHATSTD_DOC in <code>scripts/probe_wordfirst_voice.py</code> (d52cb887) before any run trained. One variable: with every <code>. who, what</code> removed, each new deck equals the standard deck byte for byte. The longer read is 14.6% more training text, so these runs get 2.86 passes over the deck where the control gets 3.28.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>bar</th><th>control</th><th>this arm (four runs)</th><th>holds?</th></tr></thead><tbody><tr><td>X1 'what' right, sets R + Q (373 lines)</td><td>47.7+ (space/1-3 read 50.7)</td><td>shift/1-4 write no what</td><td><strong>48.3</strong> (51.2 / 46.9 / 45.3 / 49.9); without the lowest run 49.3</td><td>yes, narrowly</td></tr><tr><td>X1 who right</td><td>83.1+ (space/1-3 read 86.1)</td><td>--</td><td>84.7 (84.8 / 84.8 / 84.5 / 84.5)</td><td>yes</td></tr><tr><td>X2 set T, read whole right</td><td>within 3 of 52.2</td><td>52.2</td><td>53.5 (53.1 / 58.9 / 46.4 / 55.5)</td><td>yes</td></tr><tr><td>X2 held combinations, whole right</td><td>93+</td><td>97.5</td><td>97.3 (96.8 / 98.0 / 96.8 / 97.5)</td><td>yes</td></tr><tr><td>X2 set R read mood</td><td>within 3 of 59.6</td><td>59.6</td><td>60.9 (60.7 / 59.7 / 59.7 / 63.4)</td><td>yes</td></tr><tr><td>X2 set Q read mood</td><td>within 3 of 60.3</td><td>60.3 (67.5 / 59.4 / 61.2 / 53.1)</td><td><strong>55.6</strong> (56.2 / 55.0 / 53.1 / 58.1); without the lowest run 56.4</td><td><strong>no</strong></td></tr><tr><td>X3 replies on the page, blind, set R</td><td>no more than 3 under</td><td>47.1 (shift/1-2)</td><td>46.2 (shiftw/1-2)</td><td>yes</td></tr></tbody></table></div>
+<p>Reported, no bar:</p>
+<ul><li><strong>Strangers' two-part lines</strong> (finding <a class="fref" href="/Corn-Jr-Public/finding/400.html">400</a>'s cell): same-mood lines whole right 61.7 against 65.2; turned lines 51.1 against 51.1.</li><li><strong>Set T with known words:</strong> 58.6 against 58.9.</li><li><strong>By where the thing sits</strong> (what right): first word 45.8, after a determiner 54.6, elsewhere 31.3 (space/1-3: 47.4 / 58.0 / 31.3).</li><li><strong>Held events</strong> (his own lines): what 93.6, who 98.6.</li><li><strong>'something'</strong>: he writes it as the what on 15.6% of lines, against 8.4% on space/1-3.</li><li><strong>Whats that are not a word of the line</strong>: 27.3% of written whats against 31.5% on space/1-3 (61.5% of wrong whats against 67.1%).</li><li><strong>Replies</strong>: recited from the deck 63.6% (control 62.5); reusing a content word of the line 28.9% (control 25.3); giving up 3.2% (control 2.2).</li><li><strong>Blind page read</strong> (two readers, 773 replies, agreement on page 96.2%): on the page and specific to the message 12.1 against 10.5; names a wrong thing 2.9 against 3.6; names the thing 25.9 against 23.5.</li></ul>
+<p><strong>The miss, and a cause to test.</strong> Mood on set Q falls 4.7. Dropping the lowest run does not rescue it (56.4 against a bar of 57.3), so by the registered rule it is a miss, not unsettled. Two things sit behind the number:</p>
+<ul><li>The control's own runs span 53.1 to 67.5 on this set, and one run (shift/1, 67.5) carries its mean; without it the control reads 57.9. The arm's runs span 53.1 to 58.1.</li><li>When he cannot name the thing he writes 'something', and a 'something' read is 'plain' far more often than any other read: 39.0% against 10.4% on set Q (32.5 against 13.1 on set R). This arm writes 'something' on 16.5% of set Q's reads where space/1-3 wrote it on 9.9%, and it reads 'plain' on 15.1% of set Q where the control reads 10.8%. In the deck the 'something' label lives mostly on small-talk rows whose mood is plain, so the two words may have been learned together. That is a count, not a separation: an arm whose 'something' rows carry every mood would test it. Not run. By the registration the arm is readable: X1 holds, so fewer passes and the read do not have to be told apart.</li></ul>
+<p><strong>By hand</strong> (22 set Q lines, this arm beside the control and space/1, raw reads and replies):</p>
+<ul><li>Where the older runs garbled the thing, this arm more often says 'something': "Finally fixed the wobbly kitchen table" reads <code>good. me, something</code> (space/1: 'wobbyo'); "Completely wiped out tonight" reads <code>plain. me, something</code> (space/1: 'wipedtely').</li><li>The mood chain and the thing sit together without trouble: "Cleaned my room, then lost my keys in it" reads <code>good, then, bad. me, keys</code>; "No one remembered my birthday until dinner" reads <code>good, no one, bad. me, birthday</code>.</li><li>The plain reads that cost mood: "Truck would not start this morning" reads <code>plain. me, truck</code> (control: <code>good, will not, bad</code>); "My brain is soup" reads <code>plain. me, soup</code>.</li><li>Near spellings remain ("the nursing job" reads 'wurd'; "tutoring job" reads 'tut'): finding <a class="fref" href="/Corn-Jr-Public/finding/402.html">402</a>'s finger is the tool for those, and it needs this read.</li></ul>
+<p><strong>Instrument notes.</strong></p>
+<ul><li>X1 is scored as registered (what-score with C0's two fixes). The scorer's plural hole noted at registration ('noodles' against 'noodle') moves one or two lines in 373 on each run (about +0.3; 'pancake' / 'pancakes', 'cookie' / 'cookies'; probe only — not on disk). No verdict depends on it.</li><li>Six set R lines hold digits and are not decoded by any arm; they are out of every denominator and show as six empty items on the blind sheet.</li><li>The two blind readers are the same model under one rule sheet: read their agreement as consistency.</li></ul>
+<p><strong>Call.</strong> The who/what read survives on the standard deck and costs nothing on turned lines, held combinations or the page; it costs mood on one stranger set, with a named cause that has not been tested. It is the base the two-turn arm (M3) is built on, with these four runs as that arm's control. Whether the who/what read joins the standard deck is the owner's call. Nothing is adopted.</p>
+<p>Registered: WHATSTD_DOC in <code>scripts/probe_wordfirst_voice.py</code> (d52cb887). Decks: <code>data/wordfirst/ partsevwhatshiftspace_p25</code>, <code>partsevwhatshiftbspace_p25</code>. Runs: shiftw/1-4 = nano1m_wordfirst_shiftw_8x128, _seed2, nano1m_wordfirst_shiftwb_8x128_seed3, _seed4. Scores: <code>evals/results/wordfirst_whatstd_space-shift-shiftw__score_ c0ac.txt</code>, <code>wordfirst_shifts__t_score_shiftw.txt</code>, <code>__tk_score_shiftw.txt</code>, <code>__held_score_shiftw.txt</code>, <code>__lost_shiftw.txt</code>, <code>wordfirst_m1__score_shiftw.txt</code>, <code>wordfirst_whatstd__read.txt</code> (sheet, key and both label files beside it). Decodes: <code>evals/results/wordfirst_parts__replies_nano1m_wordfirst_shiftw*</code>, <code>wordfirst_shifts__ held_shiftw1-4.json</code>.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/400.html"><span class="fn">400</span>Taught turns did not hurt lines that keep one mood</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/402.html"><span class="fn">402</span>Finishing the word he starts names the thing five points more often</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/404.html"><span class="fn">404</span>He follows his own practice chats, not strangers&#39; two-message chats</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/405.html"><span class="fn">405</span>Practice words shaped like English lift unseen real-word copy eleven points</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/406.html"><span class="fn">406</span>The copy helper no longer adds a stray word to his note</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/408.html"><span class="fn">408</span>The third two-turn layer carries on a fresh set and costs nothing</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/403-the-read-can-name-who-and-what-at-a-small-mood-cost.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/402.html">402 · Finishing the word he starts names the thing five points more often</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/404.html">404 · He follows his own practice chats, not strangers&#39; two-message chats</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/402.html">402</a> · <a href="/Corn-Jr-Public/finding/404.html">404</a></p>
+
+</div>
+</body>
+</html>

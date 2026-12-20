@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>400 · Taught turns did not hurt lines that keep one mood · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">400</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 13 December 2026</p>
+    <h1>Taught turns did not hurt lines that keep one mood</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/399.html">399</a> reported a cost of the shifts layer: strangers' two-part lines that keep one mood ("X and then Y", both bad) read whole right 64.8 before the layer and 50.0 after. That cell is set T's 18 control lines. Before building the fix the owner's roadmap asked for (item M1: more same-mood controls), the cost was checked on a larger cell made from sets R, Q and S, which the std and shift runs had already decoded. A written rule (<code>two_part</code>) takes 247 of their 694 lines as two-part. Two blind taggers, who saw only the lines, gave each part's mood and the whole's. <strong>On the 107 decoded lines whose two parts share a mood, the read's whole is right 64.2 without the layer (std/1-3) and 65.2 with it (shift/1-4). The cost does not replicate.</strong> On the 27 lines that turn, the layer reads 51.1 against 20.3.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-13, about 27 min and no card: one Opus agent 16:10-16:34 (the rule, two blind tagger sub-agents, the score, the layer's counts, the controls generator, two deck draws, gates, the registration), then the orchestrator's re-run of the score and the write-up to 16:37. Estimate given: about 1 h before training.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><div class="tablewrap"><table><thead><tr><th>lines (sets R + Q + S)</th><th>n</th><th>std/1-3</th><th>shift/1-4</th></tr></thead><tbody><tr><td>same mood in both parts: whole right</td><td>107</td><td>64.2 (67.3 / 60.7 / 64.5)</td><td><strong>65.2</strong> (70.1 / 62.6 / 68.2 / 59.8)</td></tr><tr><td>same mood: a multi-step read written</td><td>107</td><td>45.2</td><td>60.3</td></tr><tr><td>same mood: the read names "then"</td><td>107</td><td>0</td><td>36.0</td></tr><tr><td>turned: whole right (23 with an agreed whole)</td><td>27</td><td>20.3 (17.4 / 30.4 / 13.0)</td><td><strong>51.1</strong> (52.2 / 52.2 / 47.8 / 52.2)</td></tr><tr><td>turned: the read names "but"</td><td>27</td><td>0</td><td>39.8</td></tr><tr><td>set T's same-mood controls (finding <a class="fref" href="/Corn-Jr-Public/finding/399.html">399</a>)</td><td>18</td><td>64.8</td><td>50.0 (runs 44.4-61.1)</td></tr></tbody></table></div>
+<p>Structure and mood are separate columns. The layer changed the structure of his read on same-mood lines (he now writes <code>bad, then, bad</code> on a third of them) and left the whole where it was.</p>
+<p><strong>How often strangers keep one mood.</strong> Of 136 two-part lines where both taggers gave both parts a mood, 109 keep it: <strong>80.1%</strong>. By the joining word, same against turned: "and" 63 / 4, a comma 36 / 5, "but" 0 / 16, "so" 5 / 0, the "then" family 4 / 1. On every same-mood line the whole is the shared mood; on the turned lines it is the last part's on 17 of 23. Newswire counts agree for "and" (81.7% of conjoined adjective pairs share their polarity; Hatzivassiloglou &amp; McKeown 1997, ACL). The layer's own two-clause rows keep one mood 13.5% of the time, and in it the template decides: "but", "though", "even though" and "at least" rows always turn, "and" rows never do, "then" is a coin. A reader who knows only "and / then keep, but / though turn" is right on 90.2% of the layer and 91.9% of the strangers' 136 lines, so that shortcut is also how people write.</p>
+<p><strong>What his misses on same-mood lines are</strong> (20 raw reads and replies of shift/1, read by hand): mostly a mood word misread inside a clause, not "and" read as a turn. "Kitchen tap is dripping and it is driving me round the bend" reads <code>good, then, good</code>; "Laptop crashed and ate the whole presentation" reads <code>good, hurt, bad</code> and gets a fitting sorry; "My daughter has been made redundant, poor love" reads <code>good</code>. The feared reading shows once in twenty: "Boss yelled at me and then the vending machine ate my dollar" reads <code>bad, then, good</code>. A word-counter trained on the layer's rows reads these lines 67.9% right (a scratch count by the agent, not on disk), above the runs' mean. The cap is the clause's mood (finding <a class="fref" href="/Corn-Jr-Public/finding/390.html">390</a>), as on one-part lines.</p>
+<p><strong>The weak run.</strong> shift/4 is low here too (59.8), and it is the seed, not the draw: shift/3 shares its draw and reads 68.2 here and set R's mood 61.3 against shift/4's 53.9. Two seeds of one draw differ by 7.5 and 8.4 points on this 107-line cell. An 18-line cell moves by more than that from seeds alone.</p>
+<p><strong>Call.</strong> The same-mood cost in finding <a class="fref" href="/Corn-Jr-Public/finding/399.html">399</a> is an 18-line cell inside its seed spread; on six times the lines there is nothing to recover. The arm the roadmap asked for was still designed, built and registered so the owner can choose with it in front of him (<code>M1_DOC</code>): raising the layer's same-mood share to the natural 80% takes 524,603 more rows a draw, 37.6% more training tokens (2.39 passes against 3.28 at the same iterations), and the registration gives its primary row 25%. It has not been trained. Whether it runs is the owner's call. Nothing is adopted.</p>
+<p><strong>Instrument notes.</strong></p>
+<ul><li>This read was not registered before the decodes existed: it re-reads caches finding <a class="fref" href="/Corn-Jr-Public/finding/399.html">399</a> made, on labels made blind afterwards. The rule for a two-part line was fixed before any tagging; the taggers saw no model output.</li><li>The taggers agree on whether a line has two parts on 227 of 247, and on the 216 both kept, 93.5 / 95.8 / 94.9% on part A, part B and the whole. They are the same model under one rule sheet, so read that as consistency.</li><li>107 of the 109 same-mood lines are decoded: two hold a digit the tokenizer refuses (finding <a class="fref" href="/Corn-Jr-Public/finding/394.html">394</a>'s correction).</li><li>The layer's position gate (<code>shifts.py gates</code>) is now judged on rows whose parts differ, since on a same-mood row first, last and whole are one mood; today's deck reads 39.8% on that rule and passes, and the old all-rows figure is still printed.</li></ul>
+<p><strong>Closed by the owner, 2026-12-13.</strong> Asked "Close M1 on finding <a class="fref" href="/Corn-Jr-Public/finding/400.html">400</a> without training the controls arm", he answered "Yes go ahead on 1 to 3". Roadmap item M1 ends here: the controls arm (shiftc/1-4) stays registered and untrained, its decks built and unread by any checkpoint. It reopens only if a later read shows the same-mood cost on natural lines.</p>
+<p>Files: <code>scripts/probe_wordfirst_shifts.py</code> (<code>two_part</code>, <code>m1-sheet</code>, <code>m1-tags</code>, <code>m1-score</code>, <code>m1-raw</code>, <code>M1_DOC</code>); <code>evals/results/wordfirst_m1__twopart_sheet.txt</code>, <code>__tagger_brief.txt</code>, <code>__twopart_tags_one.txt</code>, <code>_two.txt</code>, <code>__twopart_gold.tsv</code>, <code>__score.txt</code>; the unbuilt arm's decks by <code>scripts/wfgen/shifts.py controls</code> (<code>wordfirst_m1__gates_*.txt</code>), configs <code>configs/nano1m_wordfirst_shiftc_8x128*.py</code>, <code>nano1m_wordfirst_shiftcb_8x128_seed3 / 4.py</code>.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/390.html"><span class="fn">390</span>Reading first: he follows his read, and events are the weak step</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/394.html"><span class="fn">394</span>He names a stranger&#39;s thing two times in five; replies barely change</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/399.html"><span class="fn">399</span>Taught turns compose on his own lines and carry partway to strangers</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/403.html"><span class="fn">403</span>The read can name who and what, at a small mood cost</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/400-taught-turns-did-not-hurt-lines-that-keep-one-mood.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/399.html">399 · Taught turns compose on his own lines and carry partway to strangers</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/401.html">401 · Unseen real words copy worse because of their letter pieces, not memory</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/399.html">399</a> · <a href="/Corn-Jr-Public/finding/401.html">401</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>393 · A neighbour barely moves his read, so side-by-side pairs were not built · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">393</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 12 December 2026</p>
+    <h1>A neighbour barely moves his read, so side-by-side pairs were not built</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Before the opposition-pairs arm was built, a check asked whether he uses a neighbouring exchange at all. Each of the 1,912 held events was read three ways by events/1-3 (finding <a class="fref" href="/Corn-Jr-Public/finding/391.html">391</a>'s arm, the standard deck), greedy, on the GPU: - alone; - after one training exchange about the same thing in the <strong>opposite</strong> direction; - after one about the same thing in the <strong>same</strong> direction.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-12, design and research about 16:45-17:00, neighbour command written and registered 17:01, check run (34 s of card for three seeds), finding written by 17:15 — about 30 min (estimate given: 2.5-3 h for the whole arm; it stopped at step 0).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>The neighbour is a whole training exchange: user line, read and reply.</p>
+<div class="tablewrap"><table><thead><tr><th>way</th><th>events reads</th><th>direction right among them</th><th>event mood right</th></tr></thead><tbody><tr><td>alone</td><td>89.3</td><td>85.6</td><td>84.5</td></tr><tr><td>opposite neighbour</td><td>89.2</td><td>84.8 (-0.8)</td><td>84.1</td></tr><tr><td>same neighbour</td><td>89.4</td><td>86.4 (+0.9)</td><td>85.4</td></tr></tbody></table></div>
+<p>Pooled over three seeds. The registered stop rule: if direction moves under 1 point both ways, the neighbour has no pull in his window and the arm is not built. <strong>Both moves are under 1 point, so the pairs arm (pairs-opp, pairs-mix, apart) was not built or trained.</strong></p>
+<p>What little pull there is leans toward copying the neighbour's direction, not flipping it: same up, opposite down, on every seed but one (events/1: 86.9 both ways against 87.0 alone). So the shortcut the pairs-mix arm guarded against (flip whatever came before) is not what he does in context.</p>
+<p>Registered before it ran: commit b296f75b, <code>scripts/probe_wordfirst_voice.py neighbour</code> (the command, and <code>neighbour_blocks</code>, which maps 60,023 training event exchanges back to their clause; a block is kept only when its read's value and direction equal the clause's). Score: <code>evals/results/dose_gpu/wordfirst_neighbour__score.txt</code>.</p>
+<h3 id="why-this-check-came-first">Why this check came first</h3>
+<p>The pairs design put an event and its opposite next to each other in the training stream. Training reads random 128-token windows, about four or five exchanges each, with attention running across exchange boundaries (<code>corn/data.py</code> <code>get_batch</code>). So adjacency could only teach through what he does with the neighbour in view. A model that ignores the exchange before barely feels its neighbour, and pairing would change little. That rests on:</p>
+<ul><li>the contrast literature: juxtaposing similar categories helps people discriminate them (Carvalho &amp; Goldstone 2013);</li><li>packing related text in a window (Zhao et al., ACL 2024);</li><li>counterfactual pairs (Kaushik et al. 2020; Joshi &amp; He 2022).</li></ul>
+<h3 id="limits">Limits</h3>
+<ul><li><strong>In-context use is not the whole mechanism.</strong> A pair in one window also shares one gradient step, and that could still shape what he learns even if the trained model ignores neighbours. The stop rule bets that a mechanism with no visible pull is unlikely to clear the arm's +3.4-point bar. This is a judgement registered in advance, not a proof.</li><li><strong>One neighbour, greedy.</strong> Several neighbours, or sampled reads, were not tried.</li><li><strong>The moves sit just under the line</strong> (0.8 and 0.9). The rule was set at 1 point before the run.</li></ul>
+<h3 id="what-it-means">What it means</h3>
+<p>He treats the exchange before as background: neither a hint nor a distraction worth a point. Two things follow:</p>
+<ul><li><strong>Opposition pairs are off the list.</strong></li><li><strong>The other window lever loses some of its case.</strong> That lever is blocking attention across exchange boundaries (Zhao et al.; findings <a class="fref" href="/Corn-Jr-Public/finding/139.html">139</a> and <a class="fref" href="/Corn-Jr-Public/finding/244.html">244</a> on the 260M). If neighbours barely move his reads, there is little distraction to remove, at least on the event step.</li></ul>
+<p>The remaining registered lever is a reaction step in the read. A third route is direct: the direction step is wrong mostly on bad things being helped (82%, against 85-88% in the other cells). He has to learn that "helped" applied to a bad thing (a cough getting worse, a price going up) is bad news.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c4)"><a href="/Corn-Jr-Public/finding/139.html"><span class="fn">139</span>Aligning training blocks to transcript starts helps parsing, short of target</a></li><li style="--c:var(--c3)"><a href="/Corn-Jr-Public/finding/244.html"><span class="fn">244</span>A wider window helps recall only when training keeps whole conversations</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/391.html"><span class="fn">391</span>Events: he reads strangers&#39; news better when he has seen happenings</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <p class="aside">No later finding yet.</p>
+      </div>
+    </div>
+    <p class="body source">docs/findings/393-a-neighbour-barely-moves-his-read-the-pairs-arm-is-not-built.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/392.html">392 · Half the events: more things matter more than more events a thing</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/394.html">394 · He names a stranger&#39;s thing two times in five; replies barely change</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/392.html">392</a> · <a href="/Corn-Jr-Public/finding/394.html">394</a></p>
+
+</div>
+</body>
+</html>

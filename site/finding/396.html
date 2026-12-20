@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>396 · A space before every line helps lines that open on their thing · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">396</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 13 December 2026</p>
+    <h1>A space before every line helps lines that open on their thing</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/395.html">395</a> found that a line's first word, which has no leading space, is often spelt in pieces ("Cough" -&gt; C-ou-gh), and that giving it its mid-line piece at decode alone (mid-start) helped. This run made training match use. Every user line opens on its first word's lower-case mid-line piece, wherever that piece is whole (<code>wordfirst_typed.space_start</code>), in the deck and at decode alike. That covers 94.9% of the deck's user lines, and whole first words on strangers' lines rise from 68.3% to 88.7%. Three seeds of 44,815 iterations on the who/what deck, against what/1-3, scored on finding <a class="fref" href="/Corn-Jr-Public/finding/394.html">394</a>'s stranger labels.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-13, design and two literature checks about 09:15-09:35, registered 09:40 (d48e4648), deck built in 13 s, 1,815 s of card for training and decoding three seeds, the finding written by 10:15 — about 1 h (estimate given: about 1 h).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><div class="tablewrap"><table><thead><tr><th>row</th><th>bar</th><th>as typed</th><th>mid-start (no training)</th><th>space-led</th><th>holds?</th></tr></thead><tbody><tr><td>S1 lines opening on their thing (93)</td><td>44+</td><td>29.0</td><td>39.8</td><td><strong>44.8</strong> (39.8 / 46.2 / 48.4)</td><td>yes, barely</td></tr><tr><td>S2 all 379 lines</td><td>48.5+</td><td>43.5</td><td>47.0</td><td>47.6 (45.4 / 48.3 / 49.1)</td><td>no, by 0.9</td></tr><tr><td>S3 after-a-determiner lines</td><td>within 3</td><td>53.6</td><td>54.8</td><td>55.1</td><td>yes</td></tr><tr><td>S3 read mood</td><td>within 2</td><td>61.3</td><td>62.2</td><td>60.5 (60.1 / 63.2 / 58.1)</td><td>yes</td></tr><tr><td>S3 who</td><td>within 3</td><td>84.1</td><td>85.4</td><td>84.8</td><td>yes</td></tr><tr><td>S3 the held events' what</td><td>within 2</td><td>91.0</td><td>--</td><td>93.4</td><td>yes</td></tr><tr><td>S4 first word written as the thing where it is not</td><td>under 3</td><td>0.1</td><td>0.1</td><td>0.7</td><td>yes</td></tr></tbody></table></div>
+<p>Reported, beside the bars:</p>
+<ul><li>the thing elsewhere in the line: 31.4 -&gt; 27.5;</li><li>lines where the cheap rule is wrong: 28.7 -&gt; 36.8;</li><li>picks recited from the deck: 59.5 -&gt; <strong>49.5</strong>;</li><li>replies reusing a content word of the line: 28.3 -&gt; 35.4;</li><li>giving up: 1.6 -&gt; 1.5.</li></ul>
+<p>The fall in recitation is the largest change, and nothing was aimed at it. It is a reported column, not a bar, so read it as a lead.</p>
+<p><strong>By hand</strong> (seed 2, twelve set R lines): mixed.</p>
+<ul><li>Better: "The neighbours invited us round" now reads 'neighbours' (was 'round'). "The wifi has been down" reads plainly bad (was a five-step read that came out good, and a cheerful reply).</li><li>Worse: "My mom found my old laptop charger" now reads 'me, bucked' (was 'my mom, charger') and the reply goes wrong. Opening-word changes reach every line, not just the bare ones.</li><li>The seed spread is wide: S1 runs 39.8-48.4 and mood 58.1-63.2. The S1 pass is one seed's worth from the bar, so the result is a lead, not a settled gain.</li></ul>
+<p><strong>Call.</strong> S1 and S3 hold: by the registration, "training and use should match", and whether the space rule joins the deck build and the decode default is the owner's call. Two cautions go with it:</p>
+<ul><li>S2 misses, and the overall gain over mid-start, which needs no training, is 0.6 points.</li><li>The gain over mid-start is on the lines it was aimed at (44.8 against 39.8), and on the cheap rule's misses.</li></ul>
+<p>Nothing is adopted.</p>
+<p>Registered before any run trained: SPACE_DOC in <code>scripts/probe_wordfirst_voice.py</code>, commit d48e4648. Deck: <code>scripts/wfgen/space.py build</code> from partsevwhat_p25. It refuses a line changed beyond its first word. Runs: configs/nano1m_wordfirst_evspace_8x128*.py. Score: <code>evals/results/dose_gpu/wordfirst_space__score.txt</code> (<code>what-score --space</code>).</p>
+<p><strong>Instrument correction (2026-12-13, C0).</strong> Under finding <a class="fref" href="/Corn-Jr-Public/finding/394.html">394</a>'s corrected <code>what-score</code>: S1 44.8 -&gt; <strong>47.4</strong> (39.8 / 46.2 / 48.4 -&gt; 43.3 / 48.9 / 50.0; as typed 29.0 -&gt; 30.4), S2 47.6 -&gt; <strong>50.7</strong> (49.1 / 51.2 / 51.7; as typed 43.5 -&gt; 45.8). S2 is now over its 48.5, but that bar was set five points above the old as-typed figure and the gain over as typed is 4.9, so read it as at the bar, not past it. Who 84.8 -&gt; 86.1, mood unchanged. Mid-start's caches were not rescored. <code>evals/results/c0/wordfirst_spacec__score_c0ac.txt</code>.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/394.html"><span class="fn">394</span>He names a stranger&#39;s thing two times in five; replies barely change</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/395.html"><span class="fn">395</span>Training bare openings teaches spellings word by word; mid-start fixes more</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/397.html"><span class="fn">397</span>The space rule needs every line; a narrow version loses the gain</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/396-a-space-before-every-line-helps-lines-that-open-on-their-thing.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/395.html">395 · Training bare openings teaches spellings word by word; mid-start fixes more</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/397.html">397 · The space rule needs every line; a narrow version loses the gain</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/395.html">395</a> · <a href="/Corn-Jr-Public/finding/397.html">397</a></p>
+
+</div>
+</body>
+</html>

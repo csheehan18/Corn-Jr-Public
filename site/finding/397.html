@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>397 · The space rule needs every line; a narrow version loses the gain · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">397</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 13 December 2026</p>
+    <h1>The space rule needs every line; a narrow version loses the gain</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/396.html">396</a>'s space rule changed the first word of 94.9% of the deck's user lines. Its per-line flips against what/1-3 (two or more of three seeds changing between right and wrong) were 31 gained and 22 lost. Shuffling which runs belong to which arm gives about 18 each way (95%: 24), so the gains beat chance and the losses do not. The losses leaned toward lines opening on a closed-class word ("My", "The", "So": 5 gained, 12 lost). So this run kept the rule only for lines opening on a real word and left the rest as typed (<code>wordfirst_typed.space_start_content</code>, <code>SPACE_SKIP</code>). That moves 12.6% of the deck's lines, and whole first words on strangers stay at 89.4%, the same as the full rule. Three seeds of 44,815 iterations on the who/what deck, against space/1-3 and what/1-3, scored on finding <a class="fref" href="/Corn-Jr-Public/finding/394.html">394</a>'s stranger labels. <strong>Every model row fails.</strong> The narrow rule keeps less than half the full rule's gain on real-word openings, does not recover the closed-class lines, and reads mood worse than either.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-13, flip read about 11:00-11:20, registered 11:45 (252332e2), deck built in 12 s and tokenized in 18 s, 1,886 s of card for training and decoding three seeds, the finding written by 12:35 — about 1 h 35 min (estimate given: about 45 min of mine plus 25 min of card).</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><div class="tablewrap"><table><thead><tr><th>row</th><th>bar</th><th>as typed (what)</th><th>full rule (space)</th><th>narrow (spacec)</th><th>holds?</th></tr></thead><tbody><tr><td>C1 lines opening on a closed-class word (189)</td><td>49+</td><td>49.4</td><td>47.3</td><td>48.5</td><td>no</td></tr><tr><td>C2 lines opening on a real word (190)</td><td>46+</td><td>37.7</td><td>47.9</td><td>43.0</td><td>no</td></tr><tr><td>C3 all 379 lines</td><td>48.5+</td><td>43.5</td><td>47.6</td><td>45.7 (47.2 / 48.3 / 41.7)</td><td>no</td></tr><tr><td>C4 read mood</td><td>within 2 of 61.3</td><td>61.3</td><td>60.5</td><td><strong>57.6</strong> (56.7 / 58.1 / 58.1)</td><td><strong>no</strong></td></tr><tr><td>C4 after-a-determiner lines</td><td>within 3 of 53.6</td><td>53.6</td><td>55.1</td><td>54.1</td><td>yes</td></tr><tr><td>C4 who</td><td>within 3 of 84.1</td><td>84.1</td><td>84.8</td><td>83.5</td><td>yes</td></tr><tr><td>C4 the held events' what</td><td>within 2 of 91.0</td><td>91.0</td><td>93.4</td><td>92.8</td><td>yes</td></tr><tr><td>C4 first word written as the thing where it is not</td><td>under 3</td><td>0.1</td><td>0.7</td><td>0.3</td><td>yes</td></tr></tbody></table></div>
+<p>Reported beside the bars:</p>
+<ul><li>lines opening on their thing: 29.0 / 44.8 / 38.7;</li><li><strong>picks recited from the deck: 59.5 / 49.5 / 58.7</strong>;</li><li>replies reusing a content word of the line: 28.3 / 35.4 / 28.5;</li><li>giving up: 1.6 / 1.5 / 3.1.</li></ul>
+<p>Per-line flips against the full rule: 12 gained, 19 lost, both inside chance (17 each way, 95%: 23). On real-word openings the narrow rule's net is 23 seed-reads down.</p>
+<p><strong>Recitation.</strong> The full rule's fall in recitation (59.5 -&gt; 49.5) does not come with the narrow rule (58.7), though both fix the same first words on strangers. So it came from rewriting the first word of nearly every training line. That shows up in his output as less verbatim reuse of deck replies, not as reading the first word better. It is a lead for the recitation work, untested on its own.</p>
+<p><strong>By hand</strong> (all three seeds, the lines from finding <a class="fref" href="/Corn-Jr-Public/finding/396.html">396</a>'s flip list):</p>
+<ul><li>The headline gains survive the narrow rule. "Fridge is empty...", "Package says delivered...", "Boiler packed in...", "Grumpy and I do not even know why", "Cough's finally gone" and the lake-house line read their thing on every seed.</li><li>The full rule's losses read just as badly here, with those lines left as typed. "So I twisted my ankle..." reads 'cursted' / 'dollarded'. "Jess cancelled our movie night..." reads 'thirdled'. "The electric bill..." reads 'bill' but good. So those losses were not the full rule's doing. They were hard lines and seed noise, as the shuffle said.</li></ul>
+<p><strong>Call.</strong> C2 fails: by the registration, "the narrow rule loses the gain". The full rule (finding <a class="fref" href="/Corn-Jr-Public/finding/396.html">396</a>) stands as the candidate. Its losses on closed-class openings are within chance, and narrowing it costs real-word lines, mood and the fall in recitation. Adoption of the full rule stays the owner's call. Nothing is adopted.</p>
+<p>Registered before any run trained: SPACEC_DOC in <code>scripts/probe_wordfirst_voice.py</code>, commit 252332e2. Deck: <code>scripts/wfgen/space.py build --content</code> from partsevwhat_p25. Runs: configs/nano1m_wordfirst_evspacec_8x128*.py. Score: <code>evals/results/dose_gpu/wordfirst_spacec__score.txt</code> (<code>what-score --space --spacec</code>).</p>
+<p><strong>Instrument correction (2026-12-13, C0).</strong> Under finding <a class="fref" href="/Corn-Jr-Public/finding/394.html">394</a>'s corrected <code>what-score</code> every arm rises two to three points and the order of the arms is the same on every row: closed-class openings what 51.7, narrow 51.1, full 50.1; real-word openings full 51.3, narrow 46.6, what 39.9; all lines full 50.7, narrow 48.9, what 45.8; mood unchanged (57.6). The narrow rule's figures now sit over C2's and C3's bars, which were set from the old instrument's baselines; against the rescored full rule it still keeps under half the gain on real-word openings, and C4's mood row still fails. The call stands. <code>evals/results/c0/wordfirst_spacec__score_c0ac.txt</code>.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/394.html"><span class="fn">394</span>He names a stranger&#39;s thing two times in five; replies barely change</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/396.html"><span class="fn">396</span>A space before every line helps lines that open on their thing</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <p class="aside">No later finding yet.</p>
+      </div>
+    </div>
+    <p class="body source">docs/findings/397-the-space-rule-needs-every-line-a-narrow-version-loses-the-gain.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/396.html">396 · A space before every line helps lines that open on their thing</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/398.html">398 · On every kind of message he lands a third; misses answer another</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/396.html">396</a> · <a href="/Corn-Jr-Public/finding/398.html">398</a></p>
+
+</div>
+</body>
+</html>

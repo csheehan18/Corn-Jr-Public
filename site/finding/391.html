@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>391 · Events: he reads strangers&#39; news better when he has seen happenings · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">391</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 12 December 2026</p>
+    <h1>Events: he reads strangers&#39; news better when he has seen happenings</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/390.html">390</a>'s read deck with one change: an events layer of 2,119 everyday events (238 things, seven human needs), each a thing that is good or bad to have plus what happened to it, the mood computed from the two, and the read one step deeper ("good, hurt, bad"; "good, help, good, did not, bad"). 100,000 event rows over 25 passes; every row of 390's deck byte-identical. Trained 44,815 iterations, three seeds, against 390's read/1-3 at the same length (the layer is +7.4% tokens, so about 7% fewer passes).</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-10 to 2026-12-12, over three sittings (the plan estimated 7-8 h in two). This sitting ran from about 11:50 to 14:40 on 2026-12-12: the last 8 briefs, two top-up writers and two blind markers as sub-agents (about 90-125k tokens each), three deck builds of about 20 minutes each (the first two stopped by guards), 1,460 s of card time for three seeds through the lock (uncontended), 1,223 s of CPU decodes, scoring and the write-up.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>The rows:</p>
+<ul><li><strong>E1 holds (primary).</strong> On set R, 197 strangers' everyday lines sealed before the build, his read's mood is right <strong>62.5%</strong> against read/1-3's <strong>50.6</strong> (bar 60). Every events seed is above every read seed: 64.4 / 63.4 / 59.7 against 53.4 / 52.4 / 46.1.</li><li><strong>E2 holds.</strong> On 1,912 held events (never trained) the event step of his read is right <strong>77.8%</strong> (bar 75; spread 0.8). The thing's value is right 91.5%, the direction 77.1%, the operator 91.5%.</li><li><strong>E3 holds.</strong> "plain" (no mood: the "Not sure what to make of that" replies) falls from 23.5% to <strong>13.1%</strong> of set Q's and set R's mood lines.</li><li><strong>E4 fails.</strong> Set Q right among signed picks is <strong>71.5</strong> against 71.9 (bar 75). Over <em>all</em> picks it rises 53.6 -&gt; <strong>61.2</strong>: he gives up less (8.8% against 16.9%) and commits to a side, but the newly signed replies land at about the old rate.</li><li><strong>E5 holds.</strong> H2 86.9 (read 82.2), H1 signed 96.6 (95.0), set Q giving up 8.8 (16.9), never-trained pairs 19.6% of two-slot replies (21.4).</li></ul>
+<p>His read's mood on set Q also rises, 51.5 -&gt; <strong>60.8</strong> (every events seed 58.1+, every read seed 54.4 or under). So the gain is real on both sets of strangers' lines and on what he writes before he replies. On set Q it shows as fewer admissions rather than more right sides among the replies he already signed. The registered call is <strong>"events carry to strangers"</strong>: whether the layer joins the deck design is the owner's to decide. Nothing is adopted.</p>
+<p><strong>Owner, 2026-12-12: adopted.</strong> The events layer joins the standard 1M deck, and with it what it is built on: 389's two-slot replies and 390's reads (<code>docs/COMMANDS.md</code>, the standard deck). The control for the next arm is events/1-3.</p>
+<p>Registered before the deck was built, any events run trained or any events row scored: <code>EVENTS_DOC</code> in <code>scripts/probe_wordfirst_voice.py</code> (commit 5671fa9a), amended at 7de2a9b2 after a first build's guards stopped it, before any row was trained. Plan: <span class="deadlink">PLAN-WORD-FIRST-EVENTS</span>. Records: <code>scripts/wfgen/events_records/</code>; tooling <code>scripts/wfgen/events.py</code>; the draw in <code>scripts/wfgen/parts.py</code> (<code>WF_EVENTS=1</code>). Configs <code>configs/nano1m_wordfirst_partsevents_8x128*.py</code>. Files: <code>evals/results/wordfirst_events__score.txt</code> (<code>events-score</code>: E1-E3, the read's columns), <code>wordfirst_events__score_slots.txt</code> (<code>parts-score --slots</code>: E4, E5), <code>wordfirst_events__comp.txt</code> (<code>slots-comp</code>: never-trained pairs), <code>wordfirst_events__reads.txt</code> (<code>reads-score</code>: he follows his read).</p>
+<h3 id="why">Why</h3>
+<p>Finding <a class="fref" href="/Corn-Jr-Public/finding/390.html">390</a> placed the failure: he names operators (94%) and combines them right (95%), but the event's own mood was right 80% on held lines and about half on strangers'. Set Q's wrong-mood rate was flat across spelt words, so the gap was situations, not words. The plan takes an event as a thing plus what happened to it, its mood computed by Deng &amp; Wiebe's rule (a good thing helped or a bad thing hurt is good news), written to Ding &amp; Riloff's seven human needs, with variety drawn as TinyStories draws it, and gated on coverage counts (Chang et al.'s coverage principle).</p>
+<h3 id="the-registered-rows-three-seed-means">The registered rows (three-seed means)</h3>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>measure</th><th>events</th><th>read (390)</th><th>bar</th><th>odds</th><th>read</th></tr></thead><tbody><tr><td>E1</td><td>set R, read's mood right</td><td>62.5 (64.4 / 63.4 / 59.7)</td><td>50.6 (53.4 / 52.4 / 46.1)</td><td>60+</td><td>35%</td><td>holds</td></tr><tr><td>E2</td><td>held events, event step right</td><td>77.8 (spread 0.8)</td><td>--</td><td>75+</td><td>50%</td><td>holds</td></tr><tr><td>E3</td><td>"plain" on Q and R mood lines</td><td>13.1</td><td>23.5</td><td>falls 5+</td><td>55%</td><td>holds</td></tr><tr><td>E4</td><td>set Q right, signed picks</td><td>71.5 (68.3 / 69.5 / 76.6)</td><td>71.9</td><td>75+</td><td>30%</td><td>fails</td></tr><tr><td>E5</td><td>H2 / H1 signed / Q giving up / never-trained</td><td>86.9 / 96.6 / 8.8 / 19.6%</td><td>82.2 / 95.0 / 16.9 / 21.4%</td><td>80+ / 92+ / 20- / 15+</td><td>65%</td><td>holds</td></tr></tbody></table></div>
+<p>Beside them:</p>
+<ul><li>set Q right over all picks 61.2 against 53.6;</li><li>set Q read's mood right 60.8 against 51.5;</li><li>he follows his read on 100.0% of 1,015 signed replies after a sided read (<code>reads-score</code>'s R3; 390: 99.9%);</li><li>H2's operator lines, own event right 84.6% against 80.1 (<code>reads-score</code>);</li><li>recited on pheld 71.1% (390: 74.1).</li></ul>
+<h3 id="the-read-s-columns-on-the-held-events-1-912-lines-a-seed">The read's columns on the held events (1,912 lines a seed)</h3>
+<div class="tablewrap"><table><thead><tr><th>column</th><th>events/1</th><th>events/2</th><th>events/3</th></tr></thead><tbody><tr><td>thing's value</td><td>91.1</td><td>91.8</td><td>91.7</td></tr><tr><td>direction</td><td>77.2</td><td>77.2</td><td>77.0</td></tr><tr><td>event's mood</td><td>77.5</td><td>77.6</td><td>78.3</td></tr><tr><td>operator (646 operator lines)</td><td>90.9</td><td>91.6</td><td>92.0</td></tr><tr><td>whole (operator lines)</td><td>78.3</td><td>79.4</td><td>78.3</td></tr><tr><td>the whole read exact</td><td>73.6</td><td>74.1</td><td>74.3</td></tr></tbody></table></div>
+<p>Two things in these columns:</p>
+<ul><li><strong>The direction is the weak step</strong>, not the thing: he knows whether a thing is good to have (91%) better than whether what happened helped or hurt it (77%).</li><li><strong>He sometimes writes the older read.</strong> About 8% of event lines (113-165 a seed) get the parts family's one-word read ("good") instead of three fields. They are scored as misses on the event step, so 77.8 is a lower bound. The mood they name is still right about three times in four.</li></ul>
+<h3 id="set-r-s-misses-by-need-read-wrong-or-plain-pooled-over-seeds">Set R's misses by need (read wrong or plain, pooled over seeds)</h3>
+<div class="tablewrap"><table><thead><tr><th>need</th><th>events</th><th>read (390)</th></tr></thead><tbody><tr><td>home</td><td>26.3% of 99</td><td>41.4%</td></tr><tr><td>work</td><td>24.1% of 54</td><td>35.2%</td></tr><tr><td>health</td><td>39.1% of 69</td><td>46.4%</td></tr><tr><td>leisure</td><td>37.9% of 66</td><td>47.0%</td></tr><tr><td>money</td><td>39.4% of 99</td><td>53.5%</td></tr><tr><td>social</td><td>39.6% of 96</td><td>47.9%</td></tr><tr><td>time</td><td>52.2% of 90</td><td>67.8%</td></tr></tbody></table></div>
+<p>Every need improves. Time stays the worst: half its lines still miss. Work improves though it had the smallest share of the layer (6% against a quota of 10%).</p>
+<h3 id="read-by-hand">Read by hand</h3>
+<p>Sixteen held events from events/2, decoded and read before any table:</p>
+<ul><li>15 have the read right and a reply on its side. Examples: "The concert my roommate paid for got canceled." -&gt; "good, hurt, bad" -&gt; "Not what your roommate was hoping for, what would cheer them up?"; "The camera from my colleague is not missing." -&gt; "good, hurt, bad, is not, good" -&gt; "That's great to hear, how's your colleague feeling now?"; "The bar never paid back my cover charge." -&gt; "bad, hurt, good, never, bad".</li><li>One is wrong: "My mom went off on a lecture." reads "bad, hurt, good" and he replies "That's great to hear".</li><li>One right whole in the older form: "They never offered me the job." -&gt; "good, never, bad".</li></ul>
+<p>Set R's and set Q's lines were not read here: they are sealed and scored by counts only.</p>
+<h3 id="what-the-build-found-on-the-way-all-fixed-before-training">What the build found on the way (all fixed before training)</h3>
+<ul><li><strong>Event rows moved parts replies.</strong> Voiced in pass order on the parts family's random stream, the event rows moved 249,198 of 390's replies. They are now voiced after every parts row on a stream of their own. Every block of 390's deck is now in the events deck byte for byte, plus exactly 100,000 event blocks.</li><li><strong>Event clauses equal to held lines.</strong> 13 event clauses equalled held parts lines (H1 / H2), which would have trained 31 held test rows. They were reworded, and <code>events.py validate</code> now refuses such a clause.</li><li><strong>Operators leaned in the draw.</strong> The draw emitted "did not" 65% glad (the records put it on hurt events more often). The draw now takes each operator half glad, half sorry at its own share of the clauses.</li></ul>
+<h3 id="gates-before-the-gpu">Gates before the GPU</h3>
+<ul><li>Validate clean; every thing in 4+ events and both moods; every operator x value x direction cell 20+ clauses.</li><li>Blind re-mark of a seeded 10 of 40 briefs: 453 of 456 agree on value and direction (99.3%; the plan's amendment's bar 95). The 3 disagreements were all price changes and were dropped.</li><li>Word-counter (naive Bayes on the layer's trained clauses, read on its held clauses, balanced): 61.5 counting each record once; <strong>59.3</strong> weighted as the draw emits rows (bar 60, so it passes on the deck's own weights). Thing words alone read 40.2; the happening verbs carry the rest, because 58% of things are good to have.</li><li>Known and left: 71 words with 20+ clauses sit outside 35-65% good after a two-writer top-up (lost 18 -&gt; 31, broke 18 -&gt; 29); the layer's guard 79b lists 12 of them. Need shares are off quota for work (6%) and leisure (9%), because a thing word two needs share went to the first need.</li></ul>
+<h3 id="limits">Limits</h3>
+<ul><li><strong>Instrument:</strong> <code>reads-score</code>'s set Q column reads 54.8% for these arms, against <code>events-score</code>'s 60.8. Its parser (<code>reads_parse</code>) knows only 390's reads of one or three fields and refuses five-field events reads, so that column is not used here. Every set Q and set R read number in this finding is <code>events-score</code>'s, which takes the last field for both formats. It reproduces 390's 51.5 and the registered 50.6 on read/1-3's caches.</li><li><strong>Decoded on the CPU,</strong> like read/1-3's caches, so arm and control share a device.</li><li><strong>The layer is single-clause.</strong> Every event line is one clause of 2-9 words. Strangers' lines are often longer, with the event inside chat. Set R's lines are everyday news by fresh writers, not tuned to the layer's shape.</li></ul>
+<h3 id="what-it-means">What it means</h3>
+<p>The event step was the weak link (390), and seeing many happenings, each a thing with a value and something that helped or hurt it, moved his read on strangers' lines by about 12 points, on both sealed sets. The rule carried beyond the layer's own events. On set Q, though, the reply's right-side rate among signed picks did not move. The gain shows as fewer "I don't know" replies, and the lines he now commits on are harder ones. The weakest column is the direction (77% on held events), and the weakest need is time.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/390.html"><span class="fn">390</span>Reading first: he follows his read, and events are the weak step</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/392.html"><span class="fn">392</span>Half the events: more things matter more than more events a thing</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/393.html"><span class="fn">393</span>A neighbour barely moves his read, so side-by-side pairs were not built</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/398.html"><span class="fn">398</span>On every kind of message he lands a third; misses answer another</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/391-events-he-reads-strangers-news-better-when-he-has-seen-happenings.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/390.html">390 · Reading first: he follows his read, and events are the weak step</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/392.html">392 · Half the events: more things matter more than more events a thing</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/390.html">390</a> · <a href="/Corn-Jr-Public/finding/392.html">392</a></p>
+
+</div>
+</body>
+</html>

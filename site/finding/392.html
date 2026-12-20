@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>392 · Half the events: more things matter more than more events a thing · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">392</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 12 December 2026</p>
+    <h1>Half the events: more things matter more than more events a thing</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">Finding <a class="fref" href="/Corn-Jr-Public/finding/391.html">391</a>'s events layer halved two ways at the same 100,000 rows: every thing keeps half its events (halfper: 854 of 1,592, all 238 things), or half the things keep all theirs (halfthings: 801 events, 119 things). Each kept event is seen about twice as often, so only variety changes. Three seeds each, at the standard deck's length, against events/1-3 (the full layer) and read/1-3 (no events). All five arms were decoded on the GPU.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-12, design and research about 15:00-15:05, registered 15:05, finding written by 16:40 — about 1 h 40 min (estimate given: about 2 h). Two deck builds in parallel (~20 min), 2,898 s of card for six seeds, 372 s of GPU decodes for the six and 452 s for the controls (the CPU busy with the builds at the time), scoring and the write-up.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>The share of the layer's gain each half keeps, g = (half - none) / (full - none):</p>
+<div class="tablewrap"><table><thead><tr><th>arm</th><th>D1 held events, event mood</th><th>D2 strangers' lines (sets R + Q)</th><th>g on D1</th><th>g on D2</th><th>registered call (D2)</th></tr></thead><tbody><tr><td>read (no events)</td><td>60.2</td><td>50.5</td><td>--</td><td>--</td><td>--</td></tr><tr><td>halfper</td><td>80.4</td><td>61.3</td><td>0.83</td><td><strong>0.95</strong></td><td>near flat: another lever</td></tr><tr><td>halfthings</td><td>75.2</td><td>58.8</td><td>0.62</td><td><strong>0.73</strong></td><td>between: more events help a little</td></tr><tr><td>events (full)</td><td>84.6</td><td>61.8</td><td>--</td><td>--</td><td>--</td></tr></tbody></table></div>
+<ul><li><strong>More events for the same things barely help strangers.</strong> Half the events a thing keeps 95% of the gain on strangers' lines and 83% on held events.</li><li><strong>More things help more.</strong> Half the things keep 73% of the gain on strangers' lines and 62% on held events.</li><li><strong>Neither curve is steep.</strong> By the registered calls, writing more events of either kind buys little on strangers' lines. Doubling the things might add a few points. The bigger lever is elsewhere.</li></ul>
+<p>The strangers' row is noisy: seed spreads reach 6.3 points against differences of 0.5 (halfper) and 3.0 (halfthings). So D2 says "small at most", not a ranking; D1 (spreads under 3) ranks the arms. Nothing is adopted.</p>
+<p>Registered before either deck was built, any run trained or any row scored: <code>DOSE_DOC</code> in <code>scripts/probe_wordfirst_voice.py</code> (commit fb480a64), with the halvings in <code>scripts/wfgen/parts.py</code> (<code>ev_subset</code>, <code>WF_EVENTS_SUBSET</code>) and the scorer <code>dose-score</code>. Configs <code>configs/nano1m_wordfirst_evhalf*_8x128*.py</code>. Files: <code>evals/results/dose_gpu/wordfirst_dose__score.txt</code> and the five arms' GPU caches beside it.</p>
+<h3 id="why">Why</h3>
+<p>Finding <a class="fref" href="/Corn-Jr-Public/finding/391.html">391</a>'s layer lifted strangers' reads about 12 points. Writing more events costs writer tokens under a tight weekly limit, so the question was whether the curve is still steep. The literature says variety, not volume, drives generalisation to unseen combinations:</p>
+<ul><li>Uselis et al. 2025: four times the in-distribution data did not close the gap; more distinct values did.</li><li>Only-IF 2024: the same for instruction data.</li><li>Chang et al.'s coverage principle (ICLR 2026): success is predicted by the number of distinct contexts behind each equivalence.</li></ul>
+<p>So variety was halved at fixed rows, along the two axes a writer can grow: things, and events a thing.</p>
+<h3 id="the-read-s-columns-on-the-held-events-pooled-over-seeds">The read's columns on the held events (pooled over seeds)</h3>
+<div class="tablewrap"><table><thead><tr><th>arm</th><th>value</th><th>direction</th><th>event</th><th>whole</th></tr></thead><tbody><tr><td>read</td><td>--</td><td>--</td><td>60.2</td><td>59.5</td></tr><tr><td>halfper</td><td>80.8</td><td>71.9</td><td>80.4</td><td>80.4</td></tr><tr><td>halfthings</td><td>59.9</td><td>54.8</td><td>75.2</td><td>75.2</td></tr><tr><td>events</td><td>85.9</td><td>77.3</td><td>84.6</td><td>84.4</td></tr></tbody></table></div>
+<p>Value and direction count over every held line: a line where he writes the one-word read instead counts as a miss in both (corrected 2026-12-12: this note first said "only where he writes an events read"; the numbers did not change). Among his events reads, the events arm's direction is right 85.6% of the time and accounts for 83% of the wrong event moods; value accounts for the other 17%. The same held lines, split by whether halfthings trains the line's thing:</p>
+<div class="tablewrap"><table><thead><tr><th>arm</th><th>thing kept: event</th><th>thing kept: value</th><th>thing dropped: event</th><th>thing dropped: value</th></tr></thead><tbody><tr><td>read</td><td>58.1</td><td>--</td><td>62.1</td><td>--</td></tr><tr><td>halfper</td><td>79.4</td><td>82.1</td><td>81.5</td><td>79.5</td></tr><tr><td>halfthings</td><td>79.8</td><td>86.4</td><td>70.7</td><td>33.8</td></tr><tr><td>events</td><td>83.4</td><td>85.9</td><td>85.8</td><td>85.9</td></tr></tbody></table></div>
+<h3 id="read-by-hand">Read by hand</h3>
+<p>Ten held events on things halfthings never trained (halfthings/2):</p>
+<ul><li>Right in full: "The rubbish has not been cleared." -&gt; "bad, hurt, good, has not, bad"; "The tax went up on my grandpa." -&gt; "bad, help, bad".</li><li><strong>Falling back to the one-word read</strong>, with the mood right: "The doctor fixed my hearing." -&gt; "good"; "Stitches are red and sore." -&gt; "bad".</li><li>Wrong: "Deadline is getting close." -&gt; "good"; "More rain is on the way." -&gt; "plain"; "The insurance is holding up my money." -&gt; "good, help, good".</li></ul>
+<p>So the 33.8% value column on dropped things is mostly the format falling back, not wrong values. Where he writes an events read on a thing he never trained, the value is right 303 of 405 times (75%). On things never seen he leans on the older one-word read, and the event's mood still lands 70.7%: well above no events (62.1), well below the full layer (85.8).</p>
+<h3 id="limits">Limits</h3>
+<ul><li><strong>D2 is underpowered for a ranking.</strong> Seed spreads: halfper 6.3, read 3.5, halfthings 2.6, events 3.1, against arm differences of 0.5-3.0 at the half arms. A g on D2 carries roughly +/-0.3.</li><li><strong>The curve has three points</strong> (none, half, full) on each axis. Doubling was not tested: it needs writing. "Near flat" is an extrapolation from the halves.</li><li><strong>Decoded on the GPU,</strong> all five arms alike. The control caches differ from finding <a class="fref" href="/Corn-Jr-Public/finding/391.html">391</a>'s CPU caches by draw; events/1-3 read D2 61.8 here against 61.7 there.</li><li><strong>Exposure doubles</strong> in the half arms: each kept event is seen about twice as often. Halving variety at fixed exposure is the design; a model that needs repetition would look better here than with half the rows.</li></ul>
+<h3 id="what-it-means">What it means</h3>
+<p>The events layer's gain is mostly bought already by the first half of its variety. More events for the things already written do nearly nothing for strangers. More things do a little: a thing he has never seen costs him its value, and he falls back to the older one-word read. Writer tokens spent on more of the same layer would buy a few points at most. The registered next levers are opposition pairs (the same thing helped and hurt, side by side, for the weak direction step) and a reaction step in the read. If the layer grows at all, it should grow in things, not in events a thing.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/391.html"><span class="fn">391</span>Events: he reads strangers&#39; news better when he has seen happenings</a></li></ul>
+        
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <p class="aside">No later finding yet.</p>
+      </div>
+    </div>
+    <p class="body source">docs/findings/392-half-the-events-more-things-matter-more-than-more-events-a-thing.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/391.html">391 · Events: he reads strangers&#39; news better when he has seen happenings</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/393.html">393 · A neighbour barely moves his read, so side-by-side pairs were not built</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/391.html">391</a> · <a href="/Corn-Jr-Public/finding/393.html">393</a></p>
+
+</div>
+</body>
+</html>

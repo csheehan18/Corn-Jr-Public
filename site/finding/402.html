@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>402 · Finishing the word he starts names the thing five points more often · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">402</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 13 December 2026</p>
+    <h1>Finishing the word he starts names the thing five points more often</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">On a stranger's line he often starts the right word, then the letters run off into a word that does not exist ("sourdough" comes out as "coeddough"). The second finger is a decode rule with no training. Once he starts spelling a word the way a word of the user's line starts, the runtime lets him write only that word's letters until it is whole, then lets him go. He picks the word, and the runtime holds the spelling. It runs in two places, kept as separate switches: in his read's 'what' (space/1-3, the runs that write one), and in his reply (space/1-3 and the standard shift/1-4). Registered as FINGER_DOC in <code>scripts/wordfirst_finger.py</code> (5b2d738e) before any stranger line was decoded under it.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-13, about 50 min and 935 s of card: build, proof and registration 16:23-16:41; phase B 16:42-17:05, one job holding the card (c1-decode) for 935 s over five decodes of 49 run x set cells (about 12-33 s each); the orchestrator's re-run, strict column and filing to 17:12. Estimate given: about 1 h and 20-30 min of card.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>Everything was decoded on the card with arm-decode's settings and seeds: best of five draws plus greedy at min_p 0.3, sets R + Q, 373 lines that decode. The no-finger baseline was decoded again the same way, into c1/off. It equals the stored caches entry for entry on every set and run: 20 of 20 files, dose_gpu for space and evals/results for shift. So the old numbers stand as the baseline (W1 50.7, who 86.1, mood 60.5).</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>bar</th><th>off</th><th>finger</th><th>holds?</th></tr></thead><tbody><tr><td>F1 'what' right, R + Q</td><td>+2.4 or more over off, no seed falls</td><td>50.7 (49.1 / 51.2 / 51.7)</td><td><strong>55.9</strong> (52.3 / 56.8 / 58.4), +5.2</td><td><strong>yes</strong></td></tr><tr><td>F2 near spellings made right</td><td>half or more, pooled</td><td>42 near spellings</td><td>24 made right (5 / 8 / 11)</td><td>yes</td></tr><tr><td>F3 right -&gt; wrong on the pick</td><td>under 0.5 points</td><td>--</td><td>0 / 0 / 0</td><td>yes</td></tr><tr><td>F3 who (W2)</td><td>within 0.5</td><td>86.1</td><td>86.1 (unchanged on every seed)</td><td>yes</td></tr><tr><td>F3 read mood (W3)</td><td>within 0.5</td><td>60.47</td><td>60.03 (60.1 / 62.7 / 57.3), -0.43</td><td>yes, at the edge</td></tr><tr><td>F3 held events what / who</td><td>within 0.5</td><td>93.4 / 98.4</td><td>93.4 / 98.4 (the finger never fires there)</td><td>yes</td></tr><tr><td>F4 reply finger, made-up spelt words (rule a)</td><td>no higher, space and shift means</td><td>space 4.1, shift 1.95</td><td>space 0.4, shift 0.35</td><td>yes</td></tr><tr><td>F4 reply finger, W4</td><td>no more than 0.5 under</td><td>space 36.0, shift 25.3</td><td>space 41.5, shift 28.3</td><td>yes</td></tr></tbody></table></div>
+<p>F1's gain matches the count made beforehand on stored picks (+5.1). Even so, the fixed lines are mostly not the ones counted, because the pick moves.</p>
+<p><strong>Structure, separate from vocabulary</strong> (what finger, per seed):</p>
+<ul><li>Fires per seed: 486 / 503 / 507 candidate reads.</li><li>Picks moved: 31 / 44 / 36.</li><li>The pick's mood or who changed: 1 / 6 / 5 lines. This happens only when the pick moves; within a candidate, mood and who were equal on every pair, as asserted.</li><li>Picks whose what changed: 39 / 52 / 50. Only 12 / 13 / 15 of them are the same candidate rewritten; the rest are the pick moving to another candidate.</li></ul>
+<p><strong>F5, by where the thing sits</strong> (mean): first word 47.4 -&gt; 51.9; after a determiner 58.0 -&gt; 64.2; elsewhere 31.3 -&gt; 34.3.</p>
+<p><strong>F6, the reply after a what the finger changed</strong> (141 picks across the three seeds):</p>
+<ul><li>Made-up spelt words in the reply: 38 -&gt; 19.</li><li>Giving up: 4 -&gt; 4.</li><li>Replies naming a word of the line: 24 -&gt; 52.</li><li>Whats made wholly of words of the line: 0 -&gt; 101.</li><li><strong>Two-word whats: 13 -&gt; 40.</strong> When he finishes the forced word he often adds a stray second word: "parcel hotel", "bin snow", "exams debt", "loft smiling", "slot dailych". The C0 rule counts a what as right when a part is gold, so several of the "fixes" carry junk after the right word. Post &amp; Vilar's warning, that what follows a forced word degrades, shows up here at the word level.</li></ul>
+<p><strong>By hand</strong> (25 what-finger picks, 12 of them wrong -&gt; another wrong; 16 reply-finger picks on shift/1-2; <code>evals/results/c1/wordfirst_finger__handread.txt</code>):</p>
+<ul><li><p><strong>Most "wrong -&gt; another wrong" are spelling fixes the labels do not reward.</strong> The finger turned a garbled word into the real line word, but the labellers wanted a different thing:</p>
+<ul><li>"My sister got the nursing job" -&gt; 'noveng' became 'nursing' (gold: job).</li><li>"driving me round the bend" -&gt; 'bepnd' became 'bend' (gold: tap).</li><li>"fixed the wobbly kitchen table" -&gt; 'wodbly' became 'wobbly'.</li><li>"premium bond" -&gt; 'premim' became 'premium'.</li><li>"intramural soccer final" -&gt; 'inspectent' became 'intramural'.</li></ul>
+<p>The scorer is right that these are not the thing. The text is plainly better: the whats that were wholly words of the line went from 0 to 101. Vocabulary and the thing are different columns.</p></li><li><p><strong>Clean fixes:</strong></p>
+<ul><li>"Lady next door brought over a whole pan of brownies" -&gt; 'broth' became 'brownies', and the reply followed: "Where'd you get the brownies from?"</li><li>"Our granddaughter is coming to stay" -&gt; 'grandpareughter' became 'granddaughter'.</li><li>"Next door has put a hedge in" -&gt; 'heard' became 'hedge'.</li></ul></li><li><strong>The reply sometimes ignores the fixed read.</strong> "premium" in the read, but the reply still says "your premim" (the reply finger was off). "intramural" in the read, but the reply still says "the inspecte".</li><li><p><strong>Worse:</strong></p>
+<ul><li>"fifty dollars in a birthday card": the read is right, 'dollars', but the reply decays: "How long did the few spots are you?"</li><li>A moved pick can bring a wrong mood: "Mice have got into the loft" went from 'bad. me, lofttions' to 'good. me, loft smiling', and a cheerful reply.</li></ul></li><li><p><strong>The reply finger is mostly clean repair:</strong></p>
+<ul><li>"That's a win on the wobgly" -&gt; "wobbly".</li><li>"is this the shottle you really wanted?" -&gt; "shuttle".</li><li>"What got you started on the roadworkors?" -&gt; "roadworks".</li><li>"I don't know the word driping" -&gt; "dripping".</li><li>"I don't know the word unarmled" -&gt; "unraveled".</li></ul></li><li><p><strong>The reply finger's failure is the same stray-word tail:</strong></p>
+<ul><li>"I don't know the word third coffee."</li><li>"Nice to have the cottage take to plan."</li><li>"your forty bag".</li></ul></li><li><strong>The reply finger can finish a word he knows into an admission.</strong> "You'll have to fill me in on girl." Here "girl" is spelt only because of where it sits in the line.</li></ul>
+<p><strong>Call.</strong> F1 and F3 hold. By the registration: "he starts right and the runtime can finish it". Whether the what finger becomes a decode default is the owner's call. F4 holds, so the reply finger is the one form the shift runs can carry. Two cautions go with it:</p>
+<ul><li>The mood column sits 0.43 under, at the edge of its bar. The cause is the pick moving, never the finger inside a candidate.</li><li>A forced word is often followed by a stray word. Releasing the hold at the end of the word lets him start a second one. A rule that ends the what after a forced word (<code>&lt;|say|&gt;</code> only) would be the obvious next probe; it was not run.</li></ul>
+<p><strong>The orchestrator's review</strong> (the score re-run byte for byte; FINGER_DOC unchanged since 5b2d738e; the hand-read file read).</p>
+<ul><li><strong>How much of the gain is a right word with a stray word after it.</strong> Under the strict rule, where his whole what must be a gold word (<code>what-score --space --whole-his</code> on c1/off and c1/what_piece; probe only — not on disk), the finger reads 48.3 -&gt; 51.9 (+3.6; by seed 46.1 -&gt; 47.7, 49.1 -&gt; 53.6, 49.9 -&gt; 54.4). So about 1.6 of the 5.2 points are 'parcel hotel': the right word, then junk. The strict gain still clears the bar of 2.4 and no seed falls.</li><li><strong>The read is fixed more often than the reply.</strong> With the what finger alone the reply is free, and it often repeats its own garble ('premium' in the read, 'your premim' in the reply). Both fingers together give the same 'what' (55.9) and replies that reuse a word of the line far more on the changed picks (F6, both: 10-22% -&gt; 42-72%).</li><li><strong>It needs a read that names a thing.</strong> On the standard runs (shift/1-4) only the reply finger can run; the who/what read on the standard deck is WHATSTD_DOC's arm, training as this is written.</li></ul>
+<p>Nothing is adopted.</p>
+<p>Registered: FINGER_DOC in <code>scripts/wordfirst_finger.py</code> (5b2d738e). Decodes: <code>evals/results/c1/{off,what_piece, reply_piece,both_piece}/</code>. Scores: <code>evals/results/c1/wordfirst_finger__score_piece.txt</code>; <code>evals/results/c1/{off,what_piece}/wordfirst_space__score_c0ac.txt</code> (<code>what-score --space</code>). Hand read: <code>evals/results/c1/wordfirst_finger__handread.txt</code>. Ceiling and deck count from before the decode: <code>evals/results/c1/wordfirst_finger__ceiling.txt</code>, <code>wordfirst_finger__deckcount.txt</code>.</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <p class="aside">No other finding by number.</p>
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/403.html"><span class="fn">403</span>The read can name who and what, at a small mood cost</a></li><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/406.html"><span class="fn">406</span>The copy helper no longer adds a stray word to his note</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/402-finishing-the-word-he-starts-names-the-thing-five-points-more-often.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/401.html">401 · Unseen real words copy worse because of their letter pieces, not memory</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/403.html">403 · The read can name who and what, at a small mood cost</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/401.html">401</a> · <a href="/Corn-Jr-Public/finding/403.html">403</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>401 · Unseen real words copy worse because of their letter pieces, not memory · Corn-Jr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
+<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
+</script>
+
+</head>
+<body>
+<div class="page">
+  <header class="running">
+    <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
+    <nav>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings" class="here">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
+    </nav>
+  </header>
+  
+
+<article class="sheet" style="--c:var(--c5)">
+  <div class="progress" aria-hidden="true"></div>
+  <section class="grid chapter-open finding-open">
+    <a class="tab" href="/Corn-Jr-Public/thread/understanding.html" title="Understanding at small scale"><small>Part</small><span>V</span></a>
+    <p class="cn">401</p>
+    <p class="partline"><a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a> · 13 December 2026</p>
+    <h1>Unseen real words copy worse because of their letter pieces, not memory</h1>
+  </section>
+
+  <section class="grid">
+    <p class="marginal">The result, as the finding states it</p><div class="prose"><p class="lead">He copies a never-seen word from your message into his reply. Made-up words copy better than real English words he has never seen. The owner's guess was that his memory of the words he knows pulls a real word toward one of them ("keychain" -&gt; "keyboard"). That guess does not hold here. Real words that open like a word he knows well copy no worse than real words that open like nothing he knows, and better once a few compound words are set aside. Copy failures almost never end as a word he knows: 2-9% of the time. Instead, made-up words built from English letter patterns lose about as much as real words do, with no memory to lose to. So the gap is how a word is built: real and English-shaped words step between letter pieces he never practised stepping between. Seven runs, the same four sentences for every word, 320 never-seen words.</p></div>
+    <p class="marginal">What it cost</p><div class="prose"><p class="cost">2026-12-13. Design, set and registration 16:17-16:33 (phase A). Decode 16:35-16:44: 504 s of card for seven runs, 54-96 s each, through the lock, uncontended. Hand read, scorer fix, score and this draft by 16:50. About 35 minutes in all.</p></div>
+  </section>
+
+  
+
+  <section class="grid">
+    <div class="prose doc"><p>The set (COPY2_DOC, registered in 6b943453 before any decode): 320 words, each in "I found my X." "I lost my X." "I forgot my X." "I just lost my X." These are the practice's own sentences, and the trained reply names the word on all 1,679 practice lines that use them. There are five groups of 64, matched on how many tokenizer pieces each word spells into:</p>
+<ul><li><strong>made-up, plain:</strong> the generator's own fresh words, opening like nothing he knows;</li><li><strong>made-up, tempting:</strong> the generator's bait words that open with 3+ letters of a word he knows well;</li><li><strong>real, plain:</strong> everyday objects never in his data ("racquet", "tuxedo", "amplifier");</li><li><strong>real, tempting:</strong> everyday objects that open like a word he knows well ("swimsuit" / "swimming", "headband" / "headphones");</li><li><strong>made-up, English-shaped:</strong> words drawn from English letter patterns rather than the practice's.</li></ul>
+<p>91-92% of the real words step between two pieces that no practice word steps between, against 6% of the generator's words.</p>
+<p>Exact copy in the reply, % of the five samples (20 draws a word a run):</p>
+<div class="tablewrap"><table><thead><tr><th>group</th><th>shift/1</th><th>shift/2</th><th>shift/3</th><th>shift/4</th><th>space/1</th><th>space/2</th><th>space/3</th><th>mean</th></tr></thead><tbody><tr><td>made-up, plain</td><td>79</td><td>90</td><td>79</td><td>81</td><td>85</td><td>90</td><td>83</td><td>83.9</td></tr><tr><td>made-up, tempting</td><td>94</td><td>92</td><td>93</td><td>92</td><td>91</td><td>96</td><td>95</td><td>93.3</td></tr><tr><td>real, plain</td><td>70</td><td>67</td><td>63</td><td>69</td><td>76</td><td>74</td><td>64</td><td>69.0</td></tr><tr><td>real, tempting</td><td>69</td><td>66</td><td>69</td><td>70</td><td>77</td><td>81</td><td>74</td><td>72.3</td></tr><tr><td>made-up, English-shaped</td><td>52</td><td>63</td><td>59</td><td>58</td><td>67</td><td>72</td><td>62</td><td>61.9</td></tr></tbody></table></div>
+<p>He names a thing at all (structure) on 94-100% of replies in every group, so the exact rates are copy rates. Exact among attempts (vocabulary) moves every contrast by under 2.5 points.</p>
+<p><strong>Rows against bars.</strong> A gap counts only if all four hold: the same sign on 3+ of the four shift runs and 2+ of the three space runs; larger than the widest single-group spread across seeds (the floor); a word-bootstrap 95% interval that excludes 0; and 10+ points.</p>
+<div class="tablewrap"><table><thead><tr><th>row</th><th>registered outcome</th><th>read (pooled, points; [95%]; floor shift / space)</th><th>result</th></tr></thead><tbody><tr><td>unreadable clauses</td><td>attempt under 30%; plain made-up under 40%; attempt gaps 15+; 20-point seed swings</td><td>attempt 94-100%; plain made-up 79-90; attempt gaps under 3; widest swing 12.0</td><td>readable</td></tr><tr><td>C2-1 made-up beats real</td><td>counts</td><td>+18.0 [+11.3, +24.9]; 4/4, 3/3; floors 11.2 / 12.0</td><td><strong>holds</strong> (real at 69-72 is above the predicted 25-55)</td></tr><tr><td>C2-2 tempting costs real words</td><td>real plain over real tempting counts</td><td>-3.6 [-14.9, +7.4]; wrong sign</td><td><strong>fails</strong>. On words with no whole-word opening: -16.3 [-28.3, -5.3], 4/4, 3/3, so tempting real words copy <em>better</em></td></tr><tr><td>C2-3 tempting costs made-up words</td><td>plain over tempting counts</td><td>-9.3 [-17.4, -2.4]; wrong sign, under 10</td><td><strong>fails</strong> (tempting made-up words copy better)</td></tr><tr><td>C2-4 clean memory test</td><td>plain made-up = plain real (inside floor or under 10)</td><td>+15.2 [+4.5, +25.1]; 4/4, 3/3; above both floors</td><td><strong>fails</strong> (a gap with no tempter on either side)</td></tr><tr><td>C2-5 English shape costs made-up words</td><td>plain made-up over English-shaped counts</td><td>+22.0 [+10.7, +33.4]; 4/4, 3/3; floors 11.2 / 10.3</td><td><strong>holds</strong></td></tr><tr><td>C2-6 clean shape test</td><td>English-shaped = plain real (inside floor or under 10)</td><td>-6.8 [-19.5, +5.7]</td><td><strong>holds</strong> (real words are slightly better, every run)</td></tr><tr><td>C2-7 memory's fingerprint</td><td>in real tempting, 40%+ of start-right-end-wrong replies end as a known word sharing the opening; 15% or fewer in real plain</td><td>9% and 2%</td><td><strong>fails</strong></td></tr><tr><td>C2-8 length</td><td>5+ pieces below 3, in every group</td><td>real plain 60 vs 85, real tempting 60 vs 88, English-shaped 41 vs 72; made-up plain 85 vs 71, made-up tempting 90 vs 90</td><td><strong>fails</strong> (holds for real and English-shaped words only)</td></tr><tr><td>C2-9 whole-word opening</td><td>10+ points lower</td><td>+2.4 [-6.5, +11.3]</td><td><strong>fails</strong> (but within real tempting: 60 with one, 84 without)</td></tr></tbody></table></div>
+<p>Beside the bars:</p>
+<ul><li><strong>Greedy</strong> gives the same picture: made-up plain 81-92, real plain 67-79, English-shaped 56-75.</li><li><strong>The best-of pick</strong> reads 4-10 points higher everywhere, as registered. It drops blends, so no row reads it.</li><li><strong>The space runs' read</strong> names the word in its 'what' slightly more often than the reply does, with the same contrasts: C2-1 +14.1, C2-5 +15.2, C2-6 -2.1, C2-2 -7.0.</li><li><strong>Where "started right, ended wrong" replies ended:</strong></li></ul>
+<div class="tablewrap"><table><thead><tr><th>group</th><th>a word not in the deck (a blend)</th><th>a known whole word</th><th>a known word sharing the opening pieces</th></tr></thead><tbody><tr><td>made-up, plain</td><td>94%</td><td>6%</td><td>0%</td></tr><tr><td>made-up, tempting</td><td>89%</td><td>1%</td><td>9%</td></tr><tr><td>real, plain</td><td>95%</td><td>3%</td><td>2%</td></tr><tr><td>real, tempting</td><td>81%</td><td>10%</td><td>9%</td></tr><tr><td>made-up, English-shaped</td><td>98%</td><td>2%</td><td>1%</td></tr></tbody></table></div>
+<ul><li><strong>The memory column</strong> (competitors' summed deck frequency, as the literature check registered it), inside real tempting words: competitors summing 1,000+ copy 64%, under 1,000 77%, none 82%. Inside made-up tempting words it is flat (90 / 96 / 93). Real plain words with 1k+ competitors read 50% (6 words).</li><li><strong>The opening piece's own frequency</strong> runs the other way. Words whose first piece is rare in his data copy worst: made-up plain 57% (14 words), English-shaped 13% (9 words), real plain 45% (4 words). Words whose first piece is common copy best: 91-96% for made-up words.</li><li><strong>A descriptive least-squares line</strong> over the 320 words: a piece pair found in no spelt deck word costs 25 points. The word being real costs 3.4 and a tempter adds 4.1, once that pair is in the line.</li></ul>
+<p><strong>By hand</strong> (8 lines a group on shift/1 and space/1, five samples and greedy each, read before the scorer was trusted):</p>
+<ul><li>The failures sit at the rare step: "tuxedo" -&gt; "tuscheto" (at the x); "racquet" -&gt; "racet" (at the qu); "accordion" -&gt; "acion" (the 'cord' piece dropped); "toolbox" -&gt; "toolbov"; "whetstone" -&gt; "writstone" / "wpetstone"; "amplifier" -&gt; "...plifier" glued to another word.</li><li>Memory shows only now and then: "notepad" -&gt; "note business"; "camcorder" -&gt; "cam take"; "brastand" -&gt; "bra truck"; "comen" -&gt; "congee" (a deck food); "headband" / "headlamp" -&gt; "headphones" (4 samples on shift/1).</li><li>On space runs the read is written first and the reply copies the read: "wailoudd" is read 'wailoud', and the reply says "wailount".</li><li>The made-up tempting words copy almost perfectly ("strimelip", "dumbanicarby").</li></ul>
+<p><strong>Scorer fix (phase B, after the hand read).</strong> Exact matching is unchanged, and the registered labeller is kept behind <code>score --as-registered</code>. Two changes:</p>
+<ul><li>A word his reply template says anyway no longer counts as an attempt: 'your' for 'youttint', 'where' for 'whetstone'.</li><li>For words of 4 letters or fewer, a known word one edit away is no longer a near copy: 'got' for 'cot'.</li></ul>
+<p>Every exact rate and every registered row is unchanged. 'started' moved by 1 point at most. The fingerprint share "a known whole word" in real tempting moved 14% -&gt; 10%, and "a blend" 78% -&gt; 81%.</p>
+<p><strong>What it says.</strong> At 1M, after practice on 50,000 fresh made-up words, copying a never-seen word works best when its letter pieces follow each other the way the practised words' pieces do. Real English words, and made-up words built like English, step between pieces he never practised stepping between, and he breaks at that step. Opening like a word he knows well does not hurt overall. Opening on a common piece helps, perhaps because a common first piece is one he has practised moving. Memory leaves a small mark only inside the real tempting words: those whose openings are whole words ('swim'-suit, 'head'-band, 'note'-pad) or very common words copy worse. That mark is not large enough to make tempting real words lose overall.</p>
+<p><strong>The call</strong> (as registered): C2-5 and C2-6 hold and C2-2 fails, so it is the pieces, not memory. Tempting-word practice (C3) would not help. The next lever is copy practice whose words carry English piece transitions (the English-shaped draw as the practice). Two things go with the call:</p>
+<ul><li>The practice's own bait is already 28% tempting by pieces, so C3 would mostly be more of the same.</li><li>The small memory mark inside real tempting words (C2-9 within that group, and the frequency column) is a lead, not a separation.</li></ul>
+<p><strong>Read with these in mind</strong> (the orchestrator's review: the score re-run byte for byte, 35 raw lines read).</p>
+<ul><li>The English-shaped group is drawn from English letter patterns and does not look like English to a person ("htleal", "haozoly", "jeakransion"). What it shares with real words is the measured thing: piece steps the practice never shows. Read C2-5 and C2-6 as "unpractised steps cost with no memory to lose to", not as "English looks are hard".</li><li>The plain groups were picked for openings that share nothing with a known word, which puts them on rarer first pieces, and rare first pieces copy worst. So "tempting copies better" (C2-2, C2-3) is partly that selection and is no evidence that a tempter helps.</li><li><p>These runs kept no snapshots, so whether copying of real words peaked earlier in training and faded (Singh et al.</p>
+<ol><li>cannot be seen here.</li></ol></li><li>The roadmap's C3 (tempting-word practice) is not supported and is not run. The registered next lever, practice words that carry English piece steps, is a new arm: proposed to the owner, not started.</li></ul>
+<p>Nothing is adopted.</p>
+<p>Registered before any decode: COPY2_DOC in <code>scripts/probe_wordfirst_copy.py</code> (6b943453, with the literature check). Set: <code>evals/situations/copy2_lines.jsonl</code> (<code>build</code>, seed 20261213; <code>check</code> clean). Decodes: <code>evals/results/copy2__decode_&lt;run&gt;.json</code>, seven runs, <code>best_of(reads=True)</code>, torch seed 3870, on the card. Scores: <code>evals/results/copy2__score.txt</code> (with the fix) and <code>evals/results/copy2__score_as_registered.txt</code>. Runs: shift/1-4 (nano1m_wordfirst_shift_8x128, _seed2, nano1m_wordfirst_shiftb_8x128_seed3, _seed4) and space/1-3 (nano1m_wordfirst_evspace_8x128, _seed2, _seed3).</p></div>
+  </section>
+
+  <section class="grid refs">
+    <div class="body two-even">
+      <div>
+        <h2 class="small">It cites</h2>
+        <p class="aside">No other finding by number.</p>
+      </div>
+      <div>
+        <h2 class="small">Cited by</h2>
+        <ul class="reflist"><li style="--c:var(--c5)"><a href="/Corn-Jr-Public/finding/405.html"><span class="fn">405</span>Practice words shaped like English lift unseen real-word copy eleven points</a></li></ul>
+        
+      </div>
+    </div>
+    <p class="body source">docs/findings/401-unseen-real-words-copy-worse-because-of-their-letter-pieces-not-memory.md</p>
+  </section>
+</article>
+
+  
+<footer class="turn">
+  <div><span class="sc">previous</span><a href="/Corn-Jr-Public/finding/400.html">400 · Taught turns did not hurt lines that keep one mood</a></div>
+  <div class="r"><span class="sc">next</span><a href="/Corn-Jr-Public/finding/402.html">402 · Finishing the word he starts names the thing five points more often</a></div>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> turn the page · <kbd>/</kbd> find</p>
+</footer>
+<p class="bynumber">Previous and next in <a href="/Corn-Jr-Public/thread/understanding.html">Understanding at small scale</a>. By number:
+  <a href="/Corn-Jr-Public/finding/400.html">400</a> · <a href="/Corn-Jr-Public/finding/402.html">402</a></p>
+
+</div>
+</body>
+</html>
