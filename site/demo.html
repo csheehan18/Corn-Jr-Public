@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talk to him · Corn-Jr</title>
+<title>Chat · Corn-Jr</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=5743f5ac9fa8">
-<script defer src="/Corn-Jr-Public/static/library.js?v=5743f5ac9fa8"></script>
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=6ab694013e2b">
+<script defer src="/Corn-Jr-Public/static/library.js?v=6ab694013e2b"></script>
 <script type="speculationrules">
 {"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
 </script>
@@ -17,8 +17,8 @@
 <link rel="x-demo-model" id="demo-model" href="/Corn-Jr-Public/static/demo/model.json">
 <link rel="x-demo-weights" id="demo-weights" href="/Corn-Jr-Public/static/demo/model.bin">
 <link rel="x-demo-parity" id="demo-parity" href="/Corn-Jr-Public/static/demo/parity.json">
-<script defer src="/Corn-Jr-Public/static/corn-web.js?v=f3d9c5b0313e"></script>
-<script defer src="/Corn-Jr-Public/static/demo.js?v=f3d9c5b0313e"></script>
+<script defer src="/Corn-Jr-Public/static/corn-web.js?v=d34f4b3d236e"></script>
+<script defer src="/Corn-Jr-Public/static/demo.js?v=d34f4b3d236e"></script>
 
 </head>
 <body>
@@ -26,69 +26,79 @@
   <header class="running">
     <a class="book" href="/Corn-Jr-Public/">Corn-Jr · The Record</a>
     <nav>
-      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo" class="here">Talk to him</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
+      <a href="/Corn-Jr-Public/" data-key="shelf">Shelf</a><a href="/Corn-Jr-Public/findings.html" data-key="findings">Findings</a><a href="/Corn-Jr-Public/demo.html" data-key="demo" class="here">Chat</a><a href="/Corn-Jr-Public/releases.html" data-key="releases">Releases</a><a href="/Corn-Jr-Public/roadmap.html" data-key="roadmap">Roadmap</a><a href="/Corn-Jr-Public/about.html" data-key="about">About</a><a href="/Corn-Jr-Public/doc/GLOSSARY.html" data-key="GLOSSARY">Glossary</a>
       <a href="https://github.com/csheehan18/Corn-Jr-Public">Source</a>
     </nav>
   </header>
   
 
-<section class="grid titlepage short">
-  <h1>Talk to him</h1>
-  <p class="sub">A Corn-Jr of 2,658,816 parameters, running inside this page. What you write stays in it.</p>
-</section>
+<section class="chat-shell" id="talk">
+  <header class="chat-title">
+    <h1>Chat with Corn-Jr</h1>
+    <p class="chat-sub">2,658,816 parameters, running live in your browser. Nothing you type leaves this page.</p>
+  </header>
 
-<section class="grid talk" id="talk">
-  <p class="marginal">He knows 4,990 words whole and spells any other from pieces of letters. He reads letters and the marks of a message, and no numbers. He answers each message on its own.</p>
-  <div class="bench">
-    <div class="bench-head">
+  <div class="chat-card">
+    <div class="chat-head">
       
       <label class="model-pick-wrap" for="model-pick">
-        <span class="model-pick-lab">Version</span>
+        <span class="model-pick-lab">Model</span>
         <select id="model-pick" class="model-pick" aria-label="Choose model version">
           <option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
         </select>
       </label>
       
-      <span class="room" id="room"></span>
-      <button type="button" class="again" id="again" disabled title="Clear this conversation and start another">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1"/><path d="M12.4 1.4V4.4H9.4"/></svg>New conversation</button>
+      <div class="chat-head-right">
+        <span class="room" id="room"></span>
+        <button type="button" class="again" id="again" disabled title="Clear chat">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1"/><path d="M12.4 1.4V4.4H9.4"/></svg>Clear</button>
+      </div>
     </div>
-    <div class="slip">
-      <ol class="lines" id="lines" aria-live="polite" aria-label="The conversation" data-empty="Nothing said yet."></ol>
-      <form class="say" id="say" autocomplete="off">
-        <label class="k" for="line">to him</label>
-        <input id="line" name="line" type="text" maxlength="200" placeholder="Hi!" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" disabled>
+
+    <div class="slip chat-slip">
+      <ol class="lines chat-lines" id="lines" aria-live="polite" aria-label="Conversation" data-empty="Say something to start — he reads each message on its own."></ol>
+      <form class="say chat-say" id="say" autocomplete="off">
+        <label class="k sr-only" for="line">Message</label>
+        <input id="line" name="line" type="text" maxlength="200" placeholder="Send a message…" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" disabled>
         <button type="submit" disabled>Send</button>
       </form>
     </div>
-    <p class="cannot" id="cannot" role="status">Fetching him: 10.1 MB, once.</p>
-    <noscript><p class="cannot">He runs in this page, so the page needs JavaScript.</p></noscript>
-    <p class="keep"><span id="kept">Each exchange is kept in this page until it closes, and goes nowhere unless you save it. The arrow beside a reply of his takes the one you hoped for.</span> <button type="button" id="save" disabled title="Download every exchange since the page opened as a .jsonl file">Save the log</button></p>
-    <p class="openers" id="openers"><span>Or send him one of these</span><button type="button" disabled>Hi!</button><button type="button" disabled>How are you?</button><button type="button" disabled>I aced my test!</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>I feel sad today.</button><button type="button" disabled>My bus was late this morning.</button><button type="button" disabled>I fixed my bike today.</button><button type="button" disabled>I lost my keys.</button><button type="button" disabled>My sister is visiting this weekend.</button><button type="button" disabled>I am so tired.</button><button type="button" disabled>I finally finished my book.</button><button type="button" disabled>Good night!</button></p>
+
+    <p class="cannot chat-status" id="cannot" role="status">Loading model (10.1 MB)…</p>
+    <noscript><p class="cannot chat-status">JavaScript is required to run this model in your browser.</p></noscript>
   </div>
-</section>
 
-<section class="grid about">
-  <h2 class="sec">What he is</h2>
-  <div class="prose doc">
-    <p>A tiny language model trained from scratch on everyday messages to see how much real reading fits inside a few million parameters. Everything runs right in your browser, and nothing you type leaves this page. Before he replies, your message is tidied to match how he trained (contractions expanded, a capital letter, and ending punctuation). He writes six replies — his likeliest plus five draws — drops any that invent words, repeat themselves, or fail to finish, and shows the highest-scoring one. Nothing edits what he writes: when he gets something wrong, it stays wrong.</p>
-    <p>v0.01: 2,000 taught everyday words (Stages A + B), reads mood before replying, and un-collided notes (0 broken chains across 1,734 stranger chains). Pure synthetic data: ~59% raw / 55.8 balanced on sealed strangers.</p>
-    <dl class="facts">
-      <dt>The model</dt><dd><code id="fact-name">nano1m_wordfirst_notesclean_8x128</code>, seed <span id="fact-seed">1337</span></dd>
-      <dt>Its size</dt><dd id="fact-size">2,658,816 parameters: 8 layers, 4 heads, 128 wide</dd>
-      <dt>What he reads</dt><dd>only the message you just sent, up to 68 pieces, a piece being a word, a mark or a part of a spelt word: he was taught one message and one reply, so he does not see the ones before it</dd>
-      <dt>His words</dt><dd id="fact-words">4,990 read whole; any other word of letters spelt from pieces</dd>
-
-      <dt>Taught on</dt><dd id="fact-world"><code>wordfirst_parts3</code>: 220 million pieces of generated conversation</dd>
-      <dt>A reply</dt><dd>up to 60 pieces, each drawn from the words he rates at least 30% as likely as his likeliest; the best of 6, as above</dd>
-
-      <dt>Weights</dt><dd><a id="fact-dl" href="/Corn-Jr-Public/static/demo/model.bin" download="corn-jr.bin">Download float32 weights</a> · <a href="/Corn-Jr-Public/releases.html">All releases</a></dd>
-      <dt>In this browser</dt><dd id="check">not checked yet</dd>
-      <dt>Put here</dt><dd id="fact-date">19 December 2026</dd>
-    </dl>
-    <p class="hint"><button type="button" id="words-open" aria-expanded="false" aria-controls="words">Show every word he reads whole</button></p>
-    <div class="fold" id="words"><div><p class="wordlist"></p></div></div>
+  
+  <div class="openers chat-openers" id="openers">
+    <span class="chat-openers-lab">Try:</span>
+    <button type="button" disabled>Hi!</button><button type="button" disabled>How are you?</button><button type="button" disabled>I aced my test!</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>I feel sad today.</button><button type="button" disabled>My bus was late this morning.</button><button type="button" disabled>I fixed my bike today.</button><button type="button" disabled>I lost my keys.</button><button type="button" disabled>My sister is visiting this weekend.</button><button type="button" disabled>I am so tired.</button><button type="button" disabled>I finally finished my book.</button><button type="button" disabled>Good night!</button>
   </div>
+  
+
+  <p class="keep chat-foot">
+    <span id="kept">Runs locally in your browser · each message is answered on its own · nothing is edited or hidden.</span>
+    <button type="button" id="save" disabled title="Download this chat as JSONL">Export chat</button>
+  </p>
+
+  <details class="chat-details">
+    <summary>About this model</summary>
+    <div class="prose doc chat-details-body">
+      <p>A tiny language model trained from scratch on everyday messages to test how much real reading fits inside a few million parameters. Your message is tidied to match training (expanded contractions, capital letter, ending punctuation), then six replies are generated — greedy plus five draws — filtering out invented words, repeats, or unfinished lines and showing the top-scoring one.</p>
+      <p>v0.01: 2,000 taught everyday words (Stages A + B), reads mood before replying, and un-collided notes (0 broken chains across 1,734 stranger chains). Pure synthetic data: ~59% raw / 55.8 balanced on sealed strangers.</p>
+      <dl class="facts">
+        <dt>Checkpoint</dt><dd><code id="fact-name">nano1m_wordfirst_notesclean_8x128</code>, seed <span id="fact-seed">1337</span></dd>
+        <dt>Size</dt><dd id="fact-size">2,658,816 parameters: 8 layers, 4 heads, 128 wide</dd>
+        <dt>Context</dt><dd>Single message, up to 68 tokens (no multi-turn memory yet)</dd>
+        <dt>Vocabulary</dt><dd id="fact-words">4,990 words whole; any other word of letters spelled from subword pieces</dd>
+        <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts3</code>: 220M tokens</dd>
+        <dt>Weights</dt><dd><a id="fact-dl" href="/Corn-Jr-Public/static/demo/model.bin" download="corn-jr.bin">Download float32 weights</a> · <a href="/Corn-Jr-Public/releases.html">All releases</a></dd>
+        <dt>Parity check</dt><dd id="check">not checked yet</dd>
+        <dt>Published</dt><dd id="fact-date">19 December 2026</dd>
+      </dl>
+      <p class="hint"><button type="button" id="words-open" aria-expanded="false" aria-controls="words">Show known vocabulary</button></p>
+      <div class="fold" id="words"><div><p class="wordlist"></p></div></div>
+    </div>
+  </details>
 </section>
 
   

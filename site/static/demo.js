@@ -326,7 +326,7 @@
   // What he can still see, and how full his window is.
   function refresh() {
     if (model.oneLine) {
-      room.textContent = rows.length ? "he answers each message on its own: he does not see the ones before it" : "";
+      room.textContent = rows.length ? "single-turn mode" : "";
       again.disabled = !rows.length;
       return;
     }
@@ -352,7 +352,7 @@
     if (f.open.length + f.user.length + read.ids.length + f.say.length > chat.window) { say("That is more than he reads at once."); return; }
     var typed = text.replace(/\s+/g, " ").trim(), card = model.meta.card || {};
     shut("away"); say(""); input.removeAttribute("aria-invalid"); input.value = "";
-    var mine = row("you", "you", read.text), his = row("him", "he wrote", ""), ids = [];
+    var mine = row("you", "You", read.text), his = row("him", "Corn-Jr", ""), ids = [];
     mine.end = chat.hist.length + f.user.length + read.ids.length + f.say.length;
     his.el.classList.add("writing");
     busy = true; lock(true); again.disabled = false;
@@ -433,7 +433,7 @@
     }
     var on = fold.classList.toggle("open");
     open.setAttribute("aria-expanded", on ? "true" : "false");
-    open.textContent = on ? "Hide the words" : "Show every word he " + (model && model.tok.kind === "spelt" ? "reads whole" : "can read");
+    open.textContent = on ? "Hide vocabulary" : "Show known vocabulary";
   });
 
   // PyTorch's answers, replayed here one prompt at a time so the page never
@@ -476,8 +476,8 @@
     set("fact-name", card.name || "");
     set("fact-seed", card.seed != null ? String(card.seed) : "");
     set("fact-size", (card.params || 0).toLocaleString() + " parameters: " + m.meta.n_layer + " layers, " + m.meta.n_head + " heads, " + m.meta.n_embd + " wide");
-    set("fact-words", nWords.toLocaleString() + (t.kind === "spelt" ? " read whole; any other word of letters spelt from pieces" : ", each read whole"));
-    set("fact-world", (card.world || "") + ": " + Math.round((card.tokens_seen || 0) / 1000000) + " million pieces of generated conversation");
+    set("fact-words", nWords.toLocaleString() + (t.kind === "spelt" ? " words whole; any other word of letters spelled from subword pieces" : " words"));
+    set("fact-world", (card.world || "") + ": " + Math.round((card.tokens_seen || 0) / 1000000) + "M tokens");
     set("fact-date", card.exported || "");
     var dl = $("fact-dl");
     if (dl) {
@@ -497,7 +497,7 @@
     talk.classList.remove("ready");
     if (clearChat) { epoch++; shut("away"); rows = []; lines.textContent = ""; input.value = ""; }
     check.textContent = "checking…";
-    say(releaseId ? "Fetching " + releaseId + "…" : "Fetching him…");
+    say(releaseId ? "Loading " + releaseId + "…" : "Loading model…");
     return CornWeb.load(urls.model, urls.weights).then(function (m) {
       if (tok !== loadEpoch) return;
       model = m;
@@ -521,7 +521,7 @@
     }).catch(function (err) {
       if (tok !== loadEpoch) return;
       busy = false;
-      say("He could not be fetched. Reload the page to try again.");
+      say("Could not load model weights. Reload the page to try again.");
       if (window.console) console.error(err);
     });
   }
