@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=845633328b77">
-<script defer src="/Corn-Jr-Public/static/library.js?v=845633328b77"></script>
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=19429e760015">
+<script defer src="/Corn-Jr-Public/static/library.js?v=19429e760015"></script>
 <script type="speculationrules">
 {"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
 </script>
@@ -42,8 +42,8 @@
             <th>Download</th>
             <th>Strangers test</th>
             <th>Taught words</th>
-            <th>Reciting</th>
-            <th>Composing</th>
+            <th>Copied</th>
+            <th>New replies</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -57,7 +57,7 @@
             <td>59.0% raw / 55.8 bal.</td>
             <td>92.1% (66.3/72)</td>
             <td>74.8% open</td>
-            <td>24.3% open</td>
+            <td>25.2% open</td>
             <td class="rel-actions">
               <a href="/Corn-Jr-Public/demo.html?model=v0.01">Try</a>
               <span class="sep">·</span>
@@ -99,15 +99,15 @@
         </div>
         
         <div class="kpi is-amber">
-          <span class="kpi-lab">Reciting (open)</span>
+          <span class="kpi-lab">Copied replies (open)</span>
           <span class="kpi-val">74.8%</span>
-          <span class="kpi-sub">32.5% anchor held</span>
+          <span class="kpi-sub">32.5% on anchor held</span>
         </div>
         
         <div class="kpi is-slate">
-          <span class="kpi-lab">Composing (open)</span>
-          <span class="kpi-val">24.3%</span>
-          <span class="kpi-sub">67.5% anchor held</span>
+          <span class="kpi-lab">New replies (open)</span>
+          <span class="kpi-val">25.2%</span>
+          <span class="kpi-sub">67.5% on anchor held</span>
         </div>
         
       </div>
@@ -155,30 +155,34 @@
 
         
         <section class="viz-box">
-          <h3>Recited vs. composed replies</h3>
+          <h3>Copied vs. new replies</h3>
           <div class="split-legend">
-            <span><i class="sw-dot is-amber"></i>Exact trained reply</span>
-            <span><i class="sw-dot is-slate"></i>New pair composed</span>
+            <span><i class="sw-dot is-amber"></i>Copied word for word</span>
+            <span><i class="sw-dot is-green"></i>Mixed known parts</span>
+            <span><i class="sw-dot is-slate"></i>New wording</span>
           </div>
           <div class="split-list">
             
             <div class="split-row">
-              <div class="split-head"><strong>Open chat</strong><span>74.8% recited · 24.3% new pair (12.7% recombined)</span></div>
+              <div class="split-head"><strong>Open chat (286 everyday lines)</strong><span>74.8% copied · 10.1% mixed · 15.1% new wording</span></div>
               <div class="split-track">
-                <span class="split-seg is-amber" style="width: 74.8%" title="Recited 74.8%"></span>
-                <span class="split-seg is-slate" style="width: 24.3%" title="Composed 24.3%"></span>
+                <span class="split-seg is-amber" style="width: 74.8%" title="Copied word for word: 74.8%"></span>
+                <span class="split-seg is-green" style="width: 10.1%" title="Mixed known parts: 10.1%"></span>
+                <span class="split-seg is-slate" style="width: 15.1%" title="New wording: 15.1%"></span>
               </div>
             </div>
             
             <div class="split-row">
-              <div class="split-head"><strong>Anchor held</strong><span>32.5% recited · 67.5% new pair (43.4% recombined)</span></div>
+              <div class="split-head"><strong>Anchor held (700 new combos)</strong><span>32.5% copied · 43.4% mixed · 24.1% new wording</span></div>
               <div class="split-track">
-                <span class="split-seg is-amber" style="width: 32.5%" title="Recited 32.5%"></span>
-                <span class="split-seg is-slate" style="width: 67.5%" title="Composed 67.5%"></span>
+                <span class="split-seg is-amber" style="width: 32.5%" title="Copied word for word: 32.5%"></span>
+                <span class="split-seg is-green" style="width: 43.4%" title="Mixed known parts: 43.4%"></span>
+                <span class="split-seg is-slate" style="width: 24.1%" title="New wording: 24.1%"></span>
               </div>
             </div>
             
           </div>
+          <p class="split-note">Every reply is checked against all 852,937 replies from training. Mixed known parts means he joined a known reaction and question that never appeared together. New wording means at least one part was phrased a way training never showed (novelty, not quality).</p>
         </section>
         
       </div>

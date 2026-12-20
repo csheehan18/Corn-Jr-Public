@@ -476,6 +476,7 @@ pre code{font-size:13.5px;overflow-wrap:normal;white-space:pre}
 .split-legend span{display:inline-flex;align-items:center;gap:6px}
 .sw-dot{width:9px;height:9px;border-radius:2px;display:inline-block}
 .sw-dot.is-amber{background:#b86b24}
+.sw-dot.is-green{background:#2d6a4f}
 .sw-dot.is-slate{background:#3d5a80}
 .split-list{display:flex;flex-direction:column;gap:16px}
 .split-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px;font-size:13px}
@@ -483,7 +484,9 @@ pre code{font-size:13.5px;overflow-wrap:normal;white-space:pre}
 .split-track{display:flex;height:20px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .split-seg{height:100%;display:block}
 .split-seg.is-amber{background:#b86b24}
+.split-seg.is-green{background:#2d6a4f}
 .split-seg.is-slate{background:#3d5a80}
+.viz-box .split-note{margin:16px 0 0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--rule) 75%,transparent);font-size:12.5px;line-height:1.45;color:var(--muted)}
 
 .rel-bottom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:6px}
 .rel-bottom .rel-facts{margin:0}

@@ -10,18 +10,19 @@
         "strangers": "59.0% raw / 55.8 bal.",
         "taught_words": "92.1% (66.3/72)",
         "reciting": "74.8% open",
-        "composing": "24.3% open"
+        "composing": "25.2% open"
       },
       "kpis": [
         { "label": "Strangers test", "value": "59.0%", "sub": "55.8 balanced", "tone": "slate" },
         { "label": "Taught words", "value": "92.1%", "sub": "66.3 of 72 pairs", "tone": "green" },
-        { "label": "Reciting (open)", "value": "74.8%", "sub": "32.5% anchor held", "tone": "amber" },
-        { "label": "Composing (open)", "value": "24.3%", "sub": "67.5% anchor held", "tone": "slate" }
+        { "label": "Copied replies (open)", "value": "74.8%", "sub": "32.5% on anchor held", "tone": "amber" },
+        { "label": "New replies (open)", "value": "25.2%", "sub": "67.5% on anchor held", "tone": "slate" }
       ],
       "split_bars": [
-        { "label": "Open chat", "recited": 74.8, "composed": 24.3, "note": "74.8% recited · 24.3% new pair (12.7% recombined)" },
-        { "label": "Anchor held", "recited": 32.5, "composed": 67.5, "note": "32.5% recited · 67.5% new pair (43.4% recombined)" }
+        { "label": "Open chat (286 everyday lines)", "recited": 74.8, "mixed": 10.1, "other_new": 15.1, "note": "74.8% copied · 10.1% mixed · 15.1% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 32.5, "mixed": 43.4, "other_new": 24.1, "note": "32.5% copied · 43.4% mixed · 24.1% new wording" }
       ],
+      "split_caption": "Every reply is checked against all 852,937 replies from training. Mixed known parts means he joined a known reaction and question that never appeared together. New wording means at least one part was phrased a way training never showed (novelty, not quality).",
       "extra_bars": [
         { "label": "Unseen combinations", "value": 95.0, "tone": "green" },
         { "label": "Taught words", "value": 92.1, "tone": "green" },
