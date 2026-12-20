@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=30dc1c49e7b7">
-<script defer src="/Corn-Jr-Public/static/library.js?v=30dc1c49e7b7"></script>
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=845633328b77">
+<script defer src="/Corn-Jr-Public/static/library.js?v=845633328b77"></script>
 <script type="speculationrules">
 {"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
 </script>
@@ -32,8 +32,6 @@
   </header>
 
   <div class="prose doc rel-wide">
-    <p class="rel-intro">Each release includes the raw float32 weights (<code>model.bin</code>) along with the word list and config (<code>model.json</code>). Every build is checked to match PyTorch inside plain JavaScript, and nothing you type leaves your browser.</p>
-
     <div class="rel-table-wrap">
       <table class="rel-table">
         <thead>
@@ -76,45 +74,208 @@
       <div class="rel-card-head">
         <div>
           <h2>v0.01 <span class="rel-title">· Pure synthetic reader</span></h2>
-          <p class="rel-sub">2026-12-19 · <code>corn-jr-v0.01</code> (seed 1337)</p>
+          <p class="rel-sub">2026-12-19 · <code>corn-jr-v0.01</code> (seed 1337) · 2,658,816 params (8L · 4H · 128D) · 10.1 MB</p>
         </div>
         <div class="rel-card-cta">
           <a class="rel-btn" href="/Corn-Jr-Public/demo.html?model=v0.01">Try v0.01</a>
         </div>
       </div>
 
-      <p>First public drop of the small Corn-Jr, trained from scratch using only generated text. He writes a short mood note before replying, knows everyday feelings and events, and handles contrast words much more cleanly than earlier runs.</p>
+      <p class="rel-sum">First public drop of the small Corn-Jr, trained from scratch using only generated text. He writes a short mood note before replying, knows everyday feelings and events, and handles contrast words cleanly.</p>
 
       
-      <ul class="rel-list">
-        <li>Writes a short mood note before every reply, including a shrug note for small bad news brushed off as okay.</li><li>Scores 92.1% (66.3/72) on the taught words test while keeping 95.0% on unseen word combinations and 86.0% on matching questions.</li><li>On unseen everyday lines he recites a trained reply 74.8% of the time and composes a new pair 24.3% of the time (12.7% true recombined known parts). On the anchor held set he recites 32.5% and composes 67.5% (43.4% true recombined).</li><li>Scores on unseen contrast and negation words: at least 90.0%, did not 84.2%, no one 81.8%, then 79.0%, is not 78.6%, thought 77.5%, even though 71.8%.</li>
-      </ul>
+      <div class="kpi-grid">
+        
+        <div class="kpi is-slate">
+          <span class="kpi-lab">Strangers test</span>
+          <span class="kpi-val">59.0%</span>
+          <span class="kpi-sub">55.8 balanced</span>
+        </div>
+        
+        <div class="kpi is-green">
+          <span class="kpi-lab">Taught words</span>
+          <span class="kpi-val">92.1%</span>
+          <span class="kpi-sub">66.3 of 72 pairs</span>
+        </div>
+        
+        <div class="kpi is-amber">
+          <span class="kpi-lab">Reciting (open)</span>
+          <span class="kpi-val">74.8%</span>
+          <span class="kpi-sub">32.5% anchor held</span>
+        </div>
+        
+        <div class="kpi is-slate">
+          <span class="kpi-lab">Composing (open)</span>
+          <span class="kpi-val">24.3%</span>
+          <span class="kpi-sub">67.5% anchor held</span>
+        </div>
+        
+      </div>
       
 
-      <dl class="facts rel-facts">
-        <dt>Size</dt><dd>2,658,816 parameters (8L · 4H · 128D) · 10.1 MB</dd>
-        <dt>Words</dt><dd>wordfirst_parts3 (8,339 tokens, about 2,000 taught everyday words)</dd>
-        <dt>Strangers test</dt><dd>59.0% raw / 55.8 bal.</dd>
-        <dt>Taught words</dt><dd>92.1% (66.3/72)</dd>
-        <dt>Reciting</dt><dd>74.8% exact trained replies on open chat (32.5% on anchor held)</dd>
-        <dt>Composing</dt><dd>24.3% never seen two slot pairs on open chat, 12.7% true recombined (67.5% and 43.4% on anchor held)</dd>
-        <dt>Known limits</dt><dd>Answers one message at a time with no memory. Because training data is purely generated, harder real messages still flip to the wrong mood about 26% of the time and sometimes pick an odd topic in the reply (open test 50.1 balanced).</dd>
-        <dt>Files</dt>
-        <dd class="rel-dl">
-          <a href="/Corn-Jr-Public/static/releases/v0.01/model.bin" download="corn-jr-v0.01.bin"><code>model.bin</code></a>
-          (10.1 MB, sha256 <code>c9ccfee8af8d</code>)
-          <span class="sep">·</span>
-          <a href="/Corn-Jr-Public/static/releases/v0.01/model.json" download="corn-jr-v0.01.json"><code>model.json</code></a>
-          <span class="sep">·</span>
-          <a href="/Corn-Jr-Public/static/releases/v0.01/parity.json" download="corn-jr-v0.01-parity.json"><code>parity.json</code></a>
-        </dd>
-      </dl>
+      <div class="viz-grid">
+        
+        <section class="viz-box">
+          <h3>Core scores</h3>
+          <div class="bar-list">
+            
+            <div class="bar-row">
+              <span class="bar-lab">Unseen combinations</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 95.0%"></span></span>
+              <span class="bar-num">95.0%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Taught words</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 92.1%"></span></span>
+              <span class="bar-num">92.1%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Matching follow up</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 86.0%"></span></span>
+              <span class="bar-num">86.0%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Strangers (raw)</span>
+              <span class="bar-track"><span class="bar-fill is-slate" style="width: 59.0%"></span></span>
+              <span class="bar-num">59.0%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Open test (balanced)</span>
+              <span class="bar-track"><span class="bar-fill is-amber" style="width: 50.1%"></span></span>
+              <span class="bar-num">50.1%</span>
+            </div>
+            
+          </div>
+        </section>
+        
+
+        
+        <section class="viz-box">
+          <h3>Recited vs. composed replies</h3>
+          <div class="split-legend">
+            <span><i class="sw-dot is-amber"></i>Exact trained reply</span>
+            <span><i class="sw-dot is-slate"></i>New pair composed</span>
+          </div>
+          <div class="split-list">
+            
+            <div class="split-row">
+              <div class="split-head"><strong>Open chat</strong><span>74.8% recited · 24.3% new pair (12.7% recombined)</span></div>
+              <div class="split-track">
+                <span class="split-seg is-amber" style="width: 74.8%" title="Recited 74.8%"></span>
+                <span class="split-seg is-slate" style="width: 24.3%" title="Composed 24.3%"></span>
+              </div>
+            </div>
+            
+            <div class="split-row">
+              <div class="split-head"><strong>Anchor held</strong><span>32.5% recited · 67.5% new pair (43.4% recombined)</span></div>
+              <div class="split-track">
+                <span class="split-seg is-amber" style="width: 32.5%" title="Recited 32.5%"></span>
+                <span class="split-seg is-slate" style="width: 67.5%" title="Composed 67.5%"></span>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+      </div>
+
+      
+      <section class="viz-box viz-wide">
+        <h3>Contrast and negation words on unseen strangers</h3>
+        <div class="op-grid">
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">at least</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 90.0%"></span></span>
+            <span class="bar-num">90.0%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">did not</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 84.2%"></span></span>
+            <span class="bar-num">84.2%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">no one</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 81.8%"></span></span>
+            <span class="bar-num">81.8%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">then</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 79.0%"></span></span>
+            <span class="bar-num">79.0%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">is not</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 78.6%"></span></span>
+            <span class="bar-num">78.6%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">thought</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 77.5%"></span></span>
+            <span class="bar-num">77.5%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">even though</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 71.8%"></span></span>
+            <span class="bar-num">71.8%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">though</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 68.8%"></span></span>
+            <span class="bar-num">68.8%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">but</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 67.2%"></span></span>
+            <span class="bar-num">67.2%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">not</span>
+            <span class="bar-track"><span class="bar-fill is-amber" style="width: 56.0%"></span></span>
+            <span class="bar-num">56.0%</span>
+          </div>
+          
+        </div>
+      </section>
+      
+
+      <div class="rel-bottom">
+        <dl class="facts rel-facts">
+          <dt>Words</dt><dd>wordfirst_parts3 (8,339 tokens, about 2,000 taught words)</dd>
+          <dt>Files</dt>
+          <dd class="rel-dl">
+            <a href="/Corn-Jr-Public/static/releases/v0.01/model.bin" download="corn-jr-v0.01.bin"><code>model.bin</code></a>
+            (10.1 MB, sha256 <code>c9ccfee8af8d</code>)<span class="sep">&nbsp;·</span>
+            <a href="/Corn-Jr-Public/static/releases/v0.01/model.json" download="corn-jr-v0.01.json"><code>model.json</code></a><span class="sep">&nbsp;·</span>
+            <a href="/Corn-Jr-Public/static/releases/v0.01/parity.json" download="corn-jr-v0.01-parity.json"><code>parity.json</code></a>
+          </dd>
+        </dl>
+        
+        <div class="rel-limit">
+          <span class="rel-limit-lab">Known limits</span>
+          <p>Answers one message at a time with no memory. Because training data is purely generated, harder real messages still flip to the wrong mood about 26% of the time and sometimes pick an odd topic in the reply.</p>
+        </div>
+        
+      </div>
     </article>
     
 
     <div class="rel-note">
       <h3>Loading the weights yourself</h3>
-      <p><code>model.bin</code> stores every tensor (without the tied output head) as raw float32 values in the exact order and shapes listed inside <code>model.json</code>. The browser engine (<code>static/corn-web.js</code>) runs it directly with no extra libraries.</p>
+      <p>Each build holds raw float32 weights (<code>model.bin</code>) alongside the word list and config (<code>model.json</code>), verified to match PyTorch inside plain JavaScript (<code>static/corn-web.js</code>).</p>
     </div>
   </div>
 </section>

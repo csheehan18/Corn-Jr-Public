@@ -4,23 +4,44 @@
       "id": "v0.01",
       "title": "Pure synthetic reader",
       "date": "2026-12-19",
-      "vocab": "wordfirst_parts3 (8,339 tokens, about 2,000 taught everyday words)",
-      "summary": "First public drop of the small Corn-Jr, trained from scratch using only generated text. He writes a short mood note before replying, knows everyday feelings and events, and handles contrast words much more cleanly than earlier runs.",
-      "highlights": [
-        "Writes a short mood note before every reply, including a shrug note for small bad news brushed off as okay.",
-        "Scores 92.1% (66.3/72) on the taught words test while keeping 95.0% on unseen word combinations and 86.0% on matching questions.",
-        "On unseen everyday lines he recites a trained reply 74.8% of the time and composes a new pair 24.3% of the time (12.7% true recombined known parts). On the anchor held set he recites 32.5% and composes 67.5% (43.4% true recombined).",
-        "Scores on unseen contrast and negation words: at least 90.0%, did not 84.2%, no one 81.8%, then 79.0%, is not 78.6%, thought 77.5%, even though 71.8%."
-      ],
+      "vocab": "wordfirst_parts3 (8,339 tokens, about 2,000 taught words)",
+      "summary": "First public drop of the small Corn-Jr, trained from scratch using only generated text. He writes a short mood note before replying, knows everyday feelings and events, and handles contrast words cleanly.",
       "metrics": {
         "strangers": "59.0% raw / 55.8 bal.",
         "taught_words": "92.1% (66.3/72)",
         "reciting": "74.8% open",
         "composing": "24.3% open"
       },
-      "reciting_detail": "74.8% exact trained replies on open chat (32.5% on anchor held)",
-      "composing_detail": "24.3% never seen two slot pairs on open chat, 12.7% true recombined (67.5% and 43.4% on anchor held)",
-      "limits": "Answers one message at a time with no memory. Because training data is purely generated, harder real messages still flip to the wrong mood about 26% of the time and sometimes pick an odd topic in the reply (open test 50.1 balanced)."
+      "kpis": [
+        { "label": "Strangers test", "value": "59.0%", "sub": "55.8 balanced", "tone": "slate" },
+        { "label": "Taught words", "value": "92.1%", "sub": "66.3 of 72 pairs", "tone": "green" },
+        { "label": "Reciting (open)", "value": "74.8%", "sub": "32.5% anchor held", "tone": "amber" },
+        { "label": "Composing (open)", "value": "24.3%", "sub": "67.5% anchor held", "tone": "slate" }
+      ],
+      "split_bars": [
+        { "label": "Open chat", "recited": 74.8, "composed": 24.3, "note": "74.8% recited · 24.3% new pair (12.7% recombined)" },
+        { "label": "Anchor held", "recited": 32.5, "composed": 67.5, "note": "32.5% recited · 67.5% new pair (43.4% recombined)" }
+      ],
+      "extra_bars": [
+        { "label": "Unseen combinations", "value": 95.0, "tone": "green" },
+        { "label": "Taught words", "value": 92.1, "tone": "green" },
+        { "label": "Matching follow up", "value": 86.0, "tone": "green" },
+        { "label": "Strangers (raw)", "value": 59.0, "tone": "slate" },
+        { "label": "Open test (balanced)", "value": 50.1, "tone": "amber" }
+      ],
+      "op_bars": [
+        { "label": "at least", "value": 90.0 },
+        { "label": "did not", "value": 84.2 },
+        { "label": "no one", "value": 81.8 },
+        { "label": "then", "value": 79.0 },
+        { "label": "is not", "value": 78.6 },
+        { "label": "thought", "value": 77.5 },
+        { "label": "even though", "value": 71.8 },
+        { "label": "though", "value": 68.8 },
+        { "label": "but", "value": 67.2 },
+        { "label": "not", "value": 56.0 }
+      ],
+      "limits": "Answers one message at a time with no memory. Because training data is purely generated, harder real messages still flip to the wrong mood about 26% of the time and sometimes pick an odd topic in the reply."
     }
   ]
 }
