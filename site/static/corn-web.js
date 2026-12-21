@@ -124,6 +124,7 @@
     this.chunks = spec.chunks;
     this.apostrophe = !!spec.apostrophe;
     this.space = !!spec.space;
+    this.cleanNums = !!spec.clean_nums;
     this.syllables = [];
     this.id = new Map();
     for (var i = 0; i < this.nWords; i++) this.id.set(this.table[i], i);
@@ -206,7 +207,7 @@
   }
 
   SpeltTokenizer.prototype.readLine = function (text) {
-    var clean = tidy(text), ids = [], unknown = [];
+    var clean = tidy(text, this.cleanNums), ids = [], unknown = [];
     var coded = (clean && this.space) ? spaceStart(clean, this) : clean;
     var ps = coded ? splitWith(this.apostrophe ? APOS_PIECE : PIECE, coded) : [];
     for (var i = 0; i < ps.length; i++) {
@@ -244,8 +245,30 @@
     return w;
   }
 
-  function tidy(line) {
+  function cleanNumsText(s) {
+    s = s.replace(/([,?!])([A-Za-z])/g, "$1 $2");
+    s = s.replace(/([A-Za-z]),(\d)/g, "$1, $2");
+    s = s.replace(/([?!])(\d)/g, "$1 $2");
+    for (var k = 0; k < 2; k++) s = s.replace(/(\d)\s*([+=-])\s*(\d)/g, "$1 $2 $3");
+    s = s.replace(/(\d)\s*=(?=\s|$|[?.!])/g, "$1 =");
+    s = s.replace(/\$\s+(\d)/g, "$$$1");
+    s = s.replace(/(\d+(?:\.\d+)?)\s*\$/g, "$$$1");
+    s = s.replace(/(\d)\s*%/g, "$1 percent");
+    var unit = function (re, sg, pl) {
+      s = s.replace(re, function (m, d, off, str) {
+        return d + (d === "1" && (off === 0 || !/\d/.test(str.charAt(off - 1))) ? " " + sg : " " + pl);
+      });
+    };
+    unit(/(\d)\s*(?:mins?|minutes?)\b/gi, "minute", "minutes");
+    unit(/(\d)\s*(?:hrs?|hours?)\b/gi, "hour", "hours");
+    unit(/(\d)\s*(?:secs?|seconds?)\b/gi, "second", "seconds");
+    s = s.replace(/(\d)(am|pm)\b/gi, "$1 $2");
+    return s;
+  }
+
+  function tidy(line, cleanNums) {
     var s = line.replace(/[’‘]/g, "'").trim();
+    if (cleanNums) s = cleanNumsText(s);
     s = s.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, tidyWord);
     s = s.replace(/\bhave have to\b/g, "have to");
     s = s.replace(/'/g, "");
@@ -711,7 +734,7 @@
     // The word-first models' extras: the tidier, the best-of rules, and the
     // score each greedy reply gets (scripts/wordfirst_talk.py, run in Python).
     (ref.tidy || []).forEach(function (e) {
-      var got = tidy(e.typed);
+      var got = tidy(e.typed, !!model.meta.clean_nums);
       if (got !== e.tidied) out.bad.push("tidy " + JSON.stringify(e.typed) + ": " + JSON.stringify(got) + ", not " + JSON.stringify(e.tidied));
     });
     (ref.flags || []).forEach(function (e) {
