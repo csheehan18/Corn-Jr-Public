@@ -656,7 +656,26 @@ kbd{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;border:1px
   }
 }
 
+/* Home actions, Start Here spotlight, and About links */
+.home-actions{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
+.rel-btn-ghost{color:var(--ink);background:transparent;border:1px solid var(--ink)}
+.rel-btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.home-jump{font-size:15px;font-style:italic;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:1px}
+.home-jump:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.home-start{margin-top:30px;padding:18px 22px 16px;background:var(--slip);border:1px solid var(--rule)}
+.home-start h2.small{margin-bottom:8px}
+.start-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.start-list li{line-height:1.42}
+.start-list a{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:baseline}
+.start-list .st-body{font-size:15.5px;color:var(--soft)}
+.start-list .st-body strong{color:var(--ink);font-weight:600}
+.start-list a:hover .st-body,.start-list a:hover .st-body strong{color:var(--accent)}
+.about-links{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:15.5px;color:var(--muted)}
+.about-links a{color:var(--ink);border-bottom:1px solid var(--rule)}
+.about-links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
 @media (max-width:760px){
+  .start-list{grid-template-columns:minmax(0,1fr)}
   .page{padding:0 16px}
   .grid,.toc li,.entries li,.specimen,.shelf-fig figcaption,.index-part h2{grid-template-columns:minmax(0,1fr)}
   .grid > *, .toc li > *, .entries li > *{grid-column:1 !important}

@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=19429e760015">
-<script defer src="/Corn-Jr-Public/static/library.js?v=19429e760015"></script>
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=1224a5f1b238">
+<script defer src="/Corn-Jr-Public/static/library.js?v=1224a5f1b238"></script>
 <script type="speculationrules">
 {"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
 </script>
@@ -27,6 +27,13 @@
 <section class="grid titlepage">
   <h1>The Record</h1>
   <p class="sub">Twenty threads on one shelf, and the 411 findings that settle them</p>
+  
+  <div class="home-actions">
+    <a class="rel-btn" href="/Corn-Jr-Public/demo.html">Try v0.02 live in browser</a>
+    <a class="rel-btn rel-btn-ghost" href="/Corn-Jr-Public/releases.html">Releases &amp; benchmarks</a>
+    <a class="home-jump" href="#start-here">Start here: 5 key findings</a>
+  </div>
+  
 </section>
 
 <figure class="shelf-fig">
@@ -363,8 +370,52 @@
 </figure>
 
 <section class="grid intro">
-  <div class="prose">This is the log of building Corn-Jr from scratch. Each finding is written up by the AI agents I work with after a real test, recording the wins right next to the dead ends and mistakes. Together, they trace my ideas, my questions, and what I am learning along the way.</div>
+  <div class="prose">This is the open research log of building Corn-Jr from scratch on a single RTX 3080. I design the experiments, pre-register pass bars, and audit raw model outputs by hand; the AI coding agents I work with help execute runs and file each finding, recording wins right beside dead ends and mistakes.</div>
 </section>
+
+
+<section class="home-start" id="start-here">
+  <h2 class="small">Start here</h2>
+  <ol class="start-list">
+    
+    <li style="--c:var(--c1)">
+      <a href="/Corn-Jr-Public/finding/53.html">
+        <span class="fn">53</span>
+        <span class="st-body"><strong>Check the measurement</strong> — Two automated checks were grading the harness instead of the model.</span>
+      </a>
+    </li>
+    
+    <li style="--c:var(--c4)">
+      <a href="/Corn-Jr-Public/finding/145.html">
+        <span class="fn">145</span>
+        <span class="st-body"><strong>Structure vs. vocabulary</strong> — Reading failures by hand showed a depth wall was one carrier phrase, not structure.</span>
+      </a>
+    </li>
+    
+    <li style="--c:var(--c4)">
+      <a href="/Corn-Jr-Public/finding/170.html">
+        <span class="fn">170</span>
+        <span class="st-body"><strong>Seed noise vs. pass bar</strong> — Retraining across seeds showed 54-item noise against a 3 to 4 item kill band; rewrote the rule and guarded it.</span>
+      </a>
+    </li>
+    
+    <li style="--c:var(--c4)">
+      <a href="/Corn-Jr-Public/finding/176.html">
+        <span class="fn">176</span>
+        <span class="st-body"><strong>Compositional branching</strong> — Naming both branches in the plan fixed a 60% wrong-action failure on conditional requests (576 of 576).</span>
+      </a>
+    </li>
+    
+    <li style="--c:var(--c5)">
+      <a href="/Corn-Jr-Public/finding/390.html">
+        <span class="fn">390</span>
+        <span class="st-body"><strong>Read before you reply</strong> — An intermediate observation step showed 99.9% reply faithfulness, isolating remaining errors to everyday events.</span>
+      </a>
+    </li>
+    
+  </ol>
+</section>
+
 
 <section class="two">
   <div>
@@ -434,7 +485,7 @@
     </ol>
     
     <p class="aside"><a href="/Corn-Jr-Public/random.html">Open a finding at random</a></p>
-    <p class="aside"><a href="/Corn-Jr-Public/demo.html">Chat</a>: try Corn-Jr (about 2.7M parameters), right in your browser</p>
+    <p class="aside"><a href="/Corn-Jr-Public/demo.html">Chat</a>: try Corn-Jr (2.66M parameters), right in your browser</p>
   </div>
 </section>
 

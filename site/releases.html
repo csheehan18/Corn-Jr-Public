@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=19429e760015">
-<script defer src="/Corn-Jr-Public/static/library.js?v=19429e760015"></script>
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=1224a5f1b238">
+<script defer src="/Corn-Jr-Public/static/library.js?v=1224a5f1b238"></script>
 <script type="speculationrules">
 {"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
 </script>
@@ -501,7 +501,7 @@
 
     <div class="rel-note">
       <h3>Loading the weights yourself</h3>
-      <p>Each build holds raw float32 weights (<code>model.bin</code>) alongside the word list and config (<code>model.json</code>), verified to match PyTorch inside plain JavaScript (<code>static/corn-web.js</code>).</p>
+      <p>Each build holds raw float32 weights (<code>model.bin</code>), the word list and config (<code>model.json</code>), and golden PyTorch reference logits and scores (<code>parity.json</code>), verified live in your browser by plain JavaScript (<code>static/corn-web.js</code>) before replies run.</p>
     </div>
   </div>
 </section>
