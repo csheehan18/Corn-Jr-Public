@@ -1,6 +1,50 @@
 {
   "releases": [
     {
+      "id": "v0.03",
+      "title": "Composing, not reciting",
+      "date": "2026-12-20",
+      "vocab": "wordfirst_parts3 (8,339 tokens, about 2,000 taught words)",
+      "summary": "Trained from scratch on pure generated text using sparse factored reply pairs so he builds fresh replies instead of reciting memorized lines. Cuts open chat reciting from 71.1% down to 58.3% (44.8% in live chat), adds varied openers and warm statements, and separates casual greetings, goodbyes, and thanks into clean intent notes.",
+      "metrics": {
+        "strangers": "65.8% raw / 61.2 bal.",
+        "taught_words": "91.2% (65.7/72)",
+        "reciting": "58.3% open",
+        "composing": "41.7% open"
+      },
+      "kpis": [
+        { "label": "Strangers test", "value": "65.8%", "sub": "72.1% on Set R (best)", "tone": "green" },
+        { "label": "Taught words", "value": "91.2%", "sub": "65.7 of 72 pairs", "tone": "green" },
+        { "label": "Copied replies (open)", "value": "58.3%", "sub": "down 12.8 pts (44.8% live)", "tone": "green" },
+        { "label": "New replies (open)", "value": "41.7%", "sub": "75.4% on anchor held", "tone": "green" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 58.3, "mixed": 27.9, "other_new": 13.8, "note": "58.3% copied · 27.9% mixed · 13.8% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 24.6, "mixed": 55.2, "other_new": 20.2, "note": "24.6% copied · 55.2% mixed · 20.2% new wording" }
+      ],
+      "split_caption": "Every reply is checked against all 743,824 replies from training. Mixed known parts means he joined a known reaction and follow up that never appeared together. New wording means at least one part was phrased a way training never showed (novelty, not quality; 40.4% of open replies are clean novel with 1.7% stray nouns and 0% mood clashes).",
+      "extra_bars": [
+        { "label": "Unseen combinations", "value": 96.3, "tone": "green" },
+        { "label": "Taught words", "value": 91.2, "tone": "green" },
+        { "label": "Matching follow up", "value": 86.4, "tone": "green" },
+        { "label": "Strangers (raw)", "value": 65.8, "tone": "slate" },
+        { "label": "Open test (balanced)", "value": 54.8, "tone": "slate" }
+      ],
+      "op_bars": [
+        { "label": "at least", "value": 90.0 },
+        { "label": "did not", "value": 88.5 },
+        { "label": "though", "value": 88.0 },
+        { "label": "then", "value": 84.1 },
+        { "label": "is not", "value": 75.8 },
+        { "label": "but", "value": 73.5 },
+        { "label": "even though", "value": 73.2 },
+        { "label": "not", "value": 55.2 },
+        { "label": "thought", "value": 53.7 },
+        { "label": "no one", "value": 43.8 }
+      ],
+      "limits": "Answers one message at a time with no memory. Sparse reply composition cuts reciting sharply and lifts Set R to 72.1% and matching follow up to 86.4%, while softer shrug mood recall sits lower at 47.9% (61.2% balanced). Unfamiliar real messages still flip to the wrong mood about 23% of the time and can miss sarcasm or subtle context."
+    },
+    {
       "id": "v0.02",
       "title": "Surface-order everyday reader",
       "date": "2026-12-20",

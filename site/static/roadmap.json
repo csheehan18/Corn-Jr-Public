@@ -1,6 +1,6 @@
 {
   "subtitle": "Where the small Corn-Jr model is headed, one release at a time.",
-  "current": "v0.02",
+  "current": "v0.03",
   "chapters": [
     {
       "id": "v0.01",
@@ -25,7 +25,7 @@
       "id": "v0.02",
       "tag": "v0.02",
       "status": "shipped",
-      "status_label": "Live now",
+      "status_label": "Shipped",
       "title": "Surface Order Everyday Reader",
       "summary": "Trained from scratch on pure generated text with natural contractions, multi sentence chat rhythm, and left to right mood notes for contrast words.",
       "items": [
@@ -43,29 +43,31 @@
     {
       "id": "v0.03",
       "tag": "v0.03",
-      "status": "next",
-      "status_label": "Next up",
+      "status": "shipped",
+      "status_label": "Live now",
       "title": "Composing, Not Reciting",
-      "summary": "Focusing purely on shifting Corn-Jr away from reciting memorized training replies and toward composing fresh replies from parts.",
+      "summary": "Shifted Corn-Jr away from reciting memorized training replies toward composing fresh replies from parts, with varied openers, warm statements, and clean casual greetings, goodbyes, and thanks.",
       "items": [
-        { "state": "next", "text": "Cut copied replies on open chat (down from 71.1%)" },
-        { "state": "todo", "text": "Join known reactions and follow ups in new pairs" },
-        { "state": "todo", "text": "Phrase replies in fresh wording training never showed" },
-        { "state": "todo", "text": "Hold mood reading and taught word accuracy steady" },
-        { "state": "todo", "text": "Verify every reply against all training replies" }
+        { "state": "done", "text": "Cut copied replies on open chat from 71.1% down to 58.3% (44.8% live)" },
+        { "state": "done", "text": "Doubled mixed known parts (14.2% to 27.9% open, 55.2% on anchor held)" },
+        { "state": "done", "text": "Broke stock openers, added warm remarks, and added hello, bye, and thanks notes" },
+        { "state": "done", "text": "Hit 72.1% on Set R, 86.4% matching follow up, and 65.8% strangers raw" },
+        { "state": "done", "text": "Verified every reply against all 743,824 training replies (1.7% stray nouns, 0% mood clashes)" }
       ],
-      "goal_label": "Goal",
-      "goal": "Compose fresh replies instead of reciting training lines"
+      "goal_label": "Shipped stats",
+      "goal": "2.66M params · 58.3% copied (44.8% live) · 65.8% raw · 10.1 MB",
+      "cta": { "label": "Try v0.03", "href": "/demo?model=v0.03" },
+      "cta2": { "label": "Weights", "href": "/releases#v0.03" }
     },
     {
       "id": "v0.04",
       "tag": "v0.04",
-      "status": "exploring",
-      "status_label": "Exploring",
+      "status": "next",
+      "status_label": "Next up",
       "title": "Tool Description Reader",
       "summary": "Teaching Corn-Jr to decide whether to call a brand new tool just by reading its description, without matching keywords.",
       "items": [
-        { "state": "todo", "text": "Simple yes or no check for each tool and message" },
+        { "state": "next", "text": "Simple yes or no check for each tool and message" },
         { "state": "todo", "text": "Brand new tools held back for testing" },
         { "state": "todo", "text": "Tricky pairs with negation, past tense, and small talk" },
         { "state": "todo", "text": "Swap one word in a description and flip the answer" }
