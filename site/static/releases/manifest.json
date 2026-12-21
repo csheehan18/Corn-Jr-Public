@@ -1,6 +1,52 @@
 {
   "releases": [
     {
+      "id": "v0.04",
+      "title": "Multi-turn memory and mental math",
+      "date": "2026-12-21",
+      "vocab": "wordfirst_parts4 (8,473 tokens: about 2,000 taught words, single digits 0 to 9, and math marks)",
+      "summary": "Upgrades Corn-Jr to rotary positions (RoPE) with a 512-token context window so he remembers earlier turns in a chat, corrects himself when you update a detail, picks between two options, and knows who he is. Also introduces single-digit tokenization and explicit scratchpad notes so he can do zero-shot two-digit addition and subtraction with carries and borrows, while cutting open chat copying down to 49.1% (31.1% in creative chat).",
+      "metrics": {
+        "strangers": "64.5% raw / 61.6 bal.",
+        "taught_words": "94.0% (67.7/72)",
+        "reciting": "49.1% open",
+        "composing": "50.9% open"
+      },
+      "kpis": [
+        { "label": "Zero-shot 2-digit math", "value": "73.3%", "sub": "9/10 on this seed (unseen)", "tone": "green" },
+        { "label": "Multi-turn recall", "value": "97% / 91%", "sub": "mood / focus (12/12 corr)", "tone": "green" },
+        { "label": "Taught words", "value": "94.0%", "sub": "67.7 of 72 pairs (best)", "tone": "green" },
+        { "label": "Copied replies (open)", "value": "49.1%", "sub": "down 9.2 pts (31.1% creative)", "tone": "green" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 49.1, "mixed": 25.9, "other_new": 25.1, "note": "49.1% copied · 25.9% mixed · 25.1% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 19.0, "mixed": 53.7, "other_new": 27.3, "note": "19.0% copied · 53.7% mixed · 27.3% new wording" }
+      ],
+      "split_caption": "Every reply is checked against all 822,930 replies from training. Mixed known parts means he joined a known reaction and follow up that never appeared together. New wording means at least one part was phrased a way training never showed (50.2% of open replies are clean novel with 0.8% stray nouns and 0% mood clashes; 66.8% clean novel in creative sampling).",
+      "extra_bars": [
+        { "label": "Quantity in mood (unseen)", "value": 94.4, "tone": "green" },
+        { "label": "Unseen combinations", "value": 94.9, "tone": "green" },
+        { "label": "Taught words", "value": 94.0, "tone": "green" },
+        { "label": "Matching follow up", "value": 80.6, "tone": "green" },
+        { "label": "Zero-shot 2-digit math", "value": 73.3, "tone": "green" },
+        { "label": "Strangers (raw)", "value": 64.5, "tone": "slate" },
+        { "label": "Open test (balanced)", "value": 52.8, "tone": "slate" }
+      ],
+      "op_bars": [
+        { "label": "at least", "value": 90.0 },
+        { "label": "though", "value": 89.6 },
+        { "label": "did not", "value": 78.6 },
+        { "label": "then", "value": 71.2 },
+        { "label": "is not", "value": 68.8 },
+        { "label": "no one", "value": 66.7 },
+        { "label": "even though", "value": 66.2 },
+        { "label": "thought", "value": 65.6 },
+        { "label": "not", "value": 64.5 },
+        { "label": "but", "value": 54.7 }
+      ],
+      "limits": "Now remembers multi-turn chats up to 512 tokens and reads digits cleanly, though mixing math turns into a long chat can occasionally carry a number note into the next turn. Zero-shot two-digit math works via step by step notes (73.3% three-seed mean, 9/10 on this checkpoint), while three-digit word conversion (57.8% word to digit, 70.8% digit to word), cross-format comparisons (52.8%), and clock phrases still miss often. On unfamiliar real messages, strangers score 64.5% raw / 61.6% balanced (64.0% balanced and 75.1% Set R on this seed) with 24.5% wrong-side flips and 52.9% shrug recall."
+    },
+    {
       "id": "v0.03",
       "title": "Composing, not reciting",
       "date": "2026-12-20",

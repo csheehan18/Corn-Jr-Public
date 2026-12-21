@@ -93,7 +93,10 @@
 
   function complain(read) {
     if (model.tok.kind === "spelt") {
-      say("He cannot read " + quote(read.unknown) + ": he knows letters and the marks of his messages, and no numbers or other symbols.");
+      var hasNums = model.tok.id.has("0");
+      say("He cannot read " + quote(read.unknown) + ": " +
+          (hasNums ? "he knows letters, digits, and basic marks, not other symbols."
+                   : "he knows letters and the marks of his messages, and no numbers or other symbols."));
       input.setAttribute("aria-invalid", "true");
       return;
     }
@@ -330,7 +333,7 @@
       again.disabled = !rows.length;
       return;
     }
-    var from = chat.view(), seen = Math.min(chat.hist.length, chat.window);
+    var from = chat.view(), seen = Math.min(chat.hist.length - from, chat.window);
     rows.forEach(function (r) { r.el.classList.toggle("gone", r.end <= from); });
     room.textContent = rows.length ? "he is reading " + seen + " of " + chat.window + " pieces" +
       (from > 0 ? "; the pale lines have slid out of his view" : "") : "";
@@ -353,10 +356,10 @@
     var typed = text.replace(/\s+/g, " ").trim(), card = model.meta.card || {};
     shut("away"); say(""); input.removeAttribute("aria-invalid"); input.value = "";
     var mine = row("you", "You", read.text), his = row("him", "Corn-Jr", ""), ids = [];
-    mine.end = chat.hist.length + f.user.length + read.ids.length + f.say.length;
+    mine.end = chat.hist.length + f.user.length + read.ids.length + (model.meta.reads ? f.obs.length : f.say.length);
     his.el.classList.add("writing");
     busy = true; lock(true); again.disabled = false;
-    if (model.oneLine && read.text !== typed) mine.body.title = "you typed: " + typed;
+    if ((model.oneLine || model.multiWf) && read.text !== typed) mine.body.title = "you typed: " + typed;
     var run = ++epoch, it = chat.reply(read.ids, read.text);
     (function step() {
       if (run !== epoch) return;        // the conversation was cleared under him
@@ -475,7 +478,28 @@
     var set = function (id, txt) { var el = $(id); if (el) el.textContent = txt; };
     set("fact-name", card.name || "");
     set("fact-seed", card.seed != null ? String(card.seed) : "");
-    set("fact-size", (card.params || 0).toLocaleString() + " parameters: " + m.meta.n_layer + " layers, " + m.meta.n_head + " heads, " + m.meta.n_embd + " wide");
+    set("fact-size", (card.params || 0).toLocaleString() + " parameters: " + m.meta.n_layer + " layers, " + m.meta.n_head + " heads, " + m.meta.n_embd + " wide" + (m.posEnc === "rope" ? " (RoPE)" : ""));
+    var win = m.T - m.meta.decode.max_new - (m.meta.decode.read_extra || 0);
+    set("fact-ctx", m.oneLine
+      ? "One message at a time, up to " + win + " tokens (no chat memory)"
+      : "Multi-turn chat memory up to " + m.T + " tokens (" + win + " context + reply, RoPE)");
+    if (lines) lines.setAttribute("data-empty", m.oneLine
+      ? "Say something to start. Each message is read on its own."
+      : "Say something to start. Corn-Jr remembers earlier messages in this chat.");
+    if (kept) kept.textContent = m.oneLine
+      ? "Runs locally in your browser · each message is answered on its own · nothing is edited or hidden."
+      : "Runs locally in your browser · remembers earlier turns in this chat · nothing is edited or hidden.";
+    var opWrap = $("openers");
+    if (opWrap && m.meta.openers && m.meta.openers.length) {
+      while (opWrap.children.length > 1) opWrap.removeChild(opWrap.lastElementChild);
+      picks = m.meta.openers.map(function (o) {
+        var b = document.createElement("button");
+        b.type = "button"; b.disabled = busy; b.textContent = o;
+        b.addEventListener("click", function () { tell(b.textContent, false); });
+        opWrap.appendChild(b);
+        return b;
+      });
+    }
     set("fact-words", nWords.toLocaleString() + (t.kind === "spelt" ? " words known whole; any other word is spelled from smaller letter pieces" : " words"));
     set("fact-world", (card.world || "") + ": " + Math.round((card.tokens_seen || 0) / 1000000) + "M tokens");
     set("fact-date", card.exported || "");

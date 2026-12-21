@@ -17,8 +17,8 @@
 <link rel="x-demo-model" id="demo-model" href="/Corn-Jr-Public/static/demo/model.json">
 <link rel="x-demo-weights" id="demo-weights" href="/Corn-Jr-Public/static/demo/model.bin">
 <link rel="x-demo-parity" id="demo-parity" href="/Corn-Jr-Public/static/demo/parity.json">
-<script defer src="/Corn-Jr-Public/static/corn-web.js?v=6696dfbbc2e3"></script>
-<script defer src="/Corn-Jr-Public/static/demo.js?v=6696dfbbc2e3"></script>
+<script defer src="/Corn-Jr-Public/static/corn-web.js?v=ee0e2db1892f"></script>
+<script defer src="/Corn-Jr-Public/static/demo.js?v=ee0e2db1892f"></script>
 
 </head>
 <body>
@@ -35,7 +35,7 @@
 <section class="chat-shell" id="talk">
   <header class="chat-title">
     <h1>Chat with Corn-Jr</h1>
-    <p class="chat-sub">2,658,816 parameters, running live in your browser. Nothing you type leaves this page.</p>
+    <p class="chat-sub">2,659,584 parameters, running live in your browser. Nothing you type leaves this page.</p>
   </header>
 
   <div class="chat-card">
@@ -44,7 +44,7 @@
       <label class="model-pick-wrap" for="model-pick">
         <span class="model-pick-lab">Model</span>
         <select id="model-pick" class="model-pick" aria-label="Choose model version">
-          <option value="v0.03">v0.03 · Composing, not reciting (2.66M)</option><option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
+          <option value="v0.04">v0.04 · Multi-turn memory and mental math (2.66M)</option><option value="v0.03">v0.03 · Composing, not reciting (2.66M)</option><option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
         </select>
       </label>
       
@@ -56,7 +56,7 @@
     </div>
 
     <div class="slip chat-slip">
-      <ol class="lines chat-lines" id="lines" aria-live="polite" aria-label="Conversation" data-empty="Say something to start. Each message is read on its own."></ol>
+      <ol class="lines chat-lines" id="lines" aria-live="polite" aria-label="Conversation" data-empty="Say something to start. Corn-Jr remembers earlier messages in this chat."></ol>
       <form class="say chat-say" id="say" autocomplete="off">
         <label class="k sr-only" for="line">Message</label>
         <input id="line" name="line" type="text" maxlength="200" placeholder="Send a message…" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" disabled>
@@ -71,12 +71,12 @@
   
   <div class="openers chat-openers" id="openers">
     <span class="chat-openers-lab">Try:</span>
-    <button type="button" disabled>Hi!</button><button type="button" disabled>How are you?</button><button type="button" disabled>I aced my test!</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>I feel sad today.</button><button type="button" disabled>My bus was late this morning.</button><button type="button" disabled>I fixed my bike today.</button><button type="button" disabled>I lost my keys.</button><button type="button" disabled>My sister is visiting this weekend.</button><button type="button" disabled>I am so tired.</button><button type="button" disabled>I finally finished my book.</button><button type="button" disabled>Good night!</button>
+    <button type="button" disabled>Hi!</button><button type="button" disabled>Who are you?</button><button type="button" disabled>What&#39;s 29 + 19?</button><button type="button" disabled>What&#39;s 74 - 28?</button><button type="button" disabled>Which is bigger, 9 or 23?</button><button type="button" disabled>Should I get ramen or salmon tonight?</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>My train is 46 minutes late.</button><button type="button" disabled>I aced my test!</button><button type="button" disabled>I feel sad today.</button><button type="button" disabled>Good night!</button>
   </div>
   
 
   <p class="keep chat-foot">
-    <span id="kept">Runs locally in your browser · each message is answered on its own · nothing is edited or hidden.</span>
+    <span id="kept">Runs locally in your browser · remembers earlier turns in this chat · nothing is edited or hidden.</span>
     <button type="button" id="save" disabled title="Download this chat as JSONL">Export chat</button>
   </p>
 
@@ -84,16 +84,16 @@
     <summary>About this model</summary>
     <div class="prose doc chat-details-body">
       <p>A tiny model trained from scratch on everyday messages to see how well a few million weights can read what someone means. Your message is tidied to match training (expanded contractions, capital letter, ending punctuation). Then six replies are generated: his top pick plus five draws. Any reply with invented words, repeats, or no ending is dropped, and the highest scoring one is shown.</p>
-      <p>Composition and anti-stock upgrade: sparse factored replies cut open reciting from 71.1% to 58.3% (44.8% live), Set R 72.1%, Anchor held 86.4%, plus clean hello, bye, and thanks social notes.</p>
+      <p>v0.04: RoPE-512 multi-turn memory, playful self-awareness, choices and corrections, and zero-shot single-digit mental math (pure generated text).</p>
       <dl class="facts">
-        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.03</code>, seed <span id="fact-seed">1337</span></dd>
-        <dt>Size</dt><dd id="fact-size">2,658,816 parameters: 8 layers, 4 heads, 128 wide</dd>
-        <dt>Context</dt><dd>One message at a time, up to 68 tokens (no chat memory yet)</dd>
-        <dt>Vocabulary</dt><dd id="fact-words">4,990 words known whole; any other word is spelled from smaller letter pieces</dd>
-        <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts3</code>: 217M tokens</dd>
+        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.04</code>, seed <span id="fact-seed">1337</span></dd>
+        <dt>Size</dt><dd id="fact-size">2,659,584 parameters: 8 layers, 4 heads, 128 wide</dd>
+        <dt>Context</dt><dd id="fact-ctx">Multi-turn chat memory up to 512 tokens (416 context + reply, RoPE)</dd>
+        <dt>Vocabulary</dt><dd id="fact-words">5,014 words known whole; any other word is spelled from smaller letter pieces</dd>
+        <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts4</code>: 217M tokens</dd>
         <dt>Weights</dt><dd><a id="fact-dl" href="/Corn-Jr-Public/static/demo/model.bin" download="corn-jr.bin">Download float32 weights</a> · <a href="/Corn-Jr-Public/releases.html">All releases</a></dd>
         <dt>Check</dt><dd id="check">not checked yet</dd>
-        <dt>Published</dt><dd id="fact-date">20 December 2026</dd>
+        <dt>Published</dt><dd id="fact-date">21 December 2026</dd>
       </dl>
       <p class="hint"><button type="button" id="words-open" aria-expanded="false" aria-controls="words">Show known vocabulary</button></p>
       <div class="fold" id="words"><div><p class="wordlist"></p></div></div>

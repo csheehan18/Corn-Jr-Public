@@ -28,9 +28,9 @@
    frame a conversation, the decode settings -- is read from model.json.
    No constant here belongs to a version of the world.
 
-   What it implements and nothing else: learned positions, pre-LayerNorm
-   without bias, exact GELU, tied embeddings. The export refuses a
-   checkpoint built otherwise.
+   What it implements and nothing else: learned or rotary (RoPE) positions,
+   pre-LayerNorm without bias, exact GELU, tied embeddings. The export refuses
+   a checkpoint built otherwise.
 
    No DOM in here: scripts/library/demo_parity.js runs this same file under
    node, and static/demo.js is the page. */
@@ -376,6 +376,9 @@
     this.tok = meta.tokenizer.kind === "spelt" ? new SpeltTokenizer(meta.tokenizer) : new Tokenizer(meta.tokenizer);
     this.said = new Set(meta.said || []);
     this.oneLine = meta.turns === "one";
+    this.multiWf = meta.turns === "multi" && (meta.tokenizer.kind === "spelt" || !!meta.reads || !!(meta.decode && meta.decode.best));
+    this.posEnc = meta.pos_enc || "learned";
+    this.ropeTheta = meta.rope_theta || 10000.0;
     this.C = meta.n_embd; this.H = meta.n_head; this.L = meta.n_layer;
     this.T = meta.block_size; this.V = meta.vocab_size; this.eps = meta.ln_eps;
     this.params = total;
@@ -384,13 +387,28 @@
       t[x.name] = w.subarray(x.offset, x.offset + x.shape.reduce(function (a, b) { return a * b; }, 1));
     });
     this.wte = t["wte.weight"]; this.wpe = t["wpe.weight"]; this.lnf = t["ln_f.weight"];
+    if (this.posEnc === "rope") {
+      var D = this.C / this.H, half = D / 2;
+      this.ropeCos = new Float64Array(this.T * D);
+      this.ropeSin = new Float64Array(this.T * D);
+      var inv = new Float64Array(half);
+      for (var ri = 0; ri < half; ri++) inv[ri] = 1 / Math.pow(this.ropeTheta, (2 * ri) / D);
+      for (var pos = 0; pos < this.T; pos++) {
+        var rbase = pos * D;
+        for (var rj = 0; rj < half; rj++) {
+          var ang = pos * inv[rj], cs = Math.cos(ang), sn = Math.sin(ang);
+          this.ropeCos[rbase + rj] = cs; this.ropeCos[rbase + half + rj] = cs;
+          this.ropeSin[rbase + rj] = sn; this.ropeSin[rbase + half + rj] = sn;
+        }
+      }
+    }
     this.blocks = [];
     for (var l = 0; l < this.L; l++) {
       var p = "blocks." + l + ".";
       this.blocks.push({ ln1: t[p + "ln_1.weight"], attn: t[p + "attn.c_attn.weight"], proj: t[p + "attn.c_proj.weight"],
                          ln2: t[p + "ln_2.weight"], fc: t[p + "mlp.c_fc.weight"], out: t[p + "mlp.c_proj.weight"] });
     }
-    var need = [this.wte, this.wpe, this.lnf];
+    var need = this.posEnc === "rope" ? [this.wte, this.lnf] : [this.wte, this.wpe, this.lnf];
     this.blocks.forEach(function (b) { need.push(b.ln1, b.attn, b.proj, b.ln2, b.fc, b.out); });
     if (need.some(function (x) { return !x; })) throw new Error("model.json is missing a tensor this port reads");
   }
@@ -447,11 +465,30 @@
     var m = this.m, C = m.C, H = m.H, D = C / H, p = this.ids.length, x = this.x, h = this.h, y = this.y;
     if (p >= m.T) throw new Error("the window is full");
     var scale = 1 / Math.sqrt(D), i, t, d;
-    for (i = 0; i < C; i++) x[i] = m.wte[id * C + i] + m.wpe[p * C + i];
+    if (m.posEnc === "rope") {
+      for (i = 0; i < C; i++) x[i] = m.wte[id * C + i];
+    } else {
+      for (i = 0; i < C; i++) x[i] = m.wte[id * C + i] + m.wpe[p * C + i];
+    }
     for (var l = 0; l < m.L; l++) {
       var b = m.blocks[l], K = this.K[l], V = this.V[l], qkv = this.qkv, att = this.att;
       layernorm(x, b.ln1, m.eps, h);
       matvec(b.attn, 3 * C, C, h, qkv);
+      if (m.posEnc === "rope") {
+        var half = D / 2, rb = p * D;
+        for (var rh = 0; rh < H; rh++) {
+          var qo = rh * D, ko = C + rh * D;
+          for (d = 0; d < half; d++) {
+            var cs = m.ropeCos[rb + d], sn = m.ropeSin[rb + d];
+            var q0 = qkv[qo + d], q1 = qkv[qo + half + d];
+            qkv[qo + d] = q0 * cs - q1 * sn;
+            qkv[qo + half + d] = q1 * cs + q0 * sn;
+            var k0 = qkv[ko + d], k1 = qkv[ko + half + d];
+            qkv[ko + d] = k0 * cs - k1 * sn;
+            qkv[ko + half + d] = k1 * cs + k0 * sn;
+          }
+        }
+      }
       for (i = 0; i < C; i++) { K[p * C + i] = qkv[C + i]; V[p * C + i] = qkv[2 * C + i]; }
       for (var hd = 0; hd < H; hd++) {
         var o = hd * D, top = -Infinity, sum = 0;
@@ -523,14 +560,24 @@
   // he wrote. A long chat loses its start, as it did when it was measured.
   function Chat(model, rng) {
     this.m = model; this.s = new Session(model); this.rng = rng || Math.random;
-    this.window = model.T - model.meta.decode.max_new;
+    this.window = model.T - model.meta.decode.max_new - (model.meta.decode.read_extra || 0);
     this.reset();
   }
 
-  Chat.prototype.reset = function () { this.hist = this.m.meta.frame.open.slice(); this.s.ids.length = 0; };
+  Chat.prototype.reset = function () {
+    this.hist = this.m.meta.frame.open.slice();
+    this.turnStarts = [this.hist.length];
+    this.turnTexts = [];
+    this.viewStart = 0;
+    this.s.ids.length = 0;
+  };
 
   // The first position of the history he still reads.
-  Chat.prototype.view = function () { return this.m.oneLine ? this.hist.length : Math.max(0, this.hist.length - this.window); };
+  Chat.prototype.view = function () {
+    if (this.m.oneLine) return this.hist.length;
+    if (this.m.multiWf) return this.viewStart;
+    return Math.max(0, this.hist.length - this.window);
+  };
 
   // One candidate reply to the prompt in `ids`: drawn at `how`, scored as
   // scripts/wordfirst_talk.py score() scores it -- the mean log-probability,
@@ -565,22 +612,34 @@
     return { ids: out, readIds: readIds, replyIds: replyIds, ended: ended, score: n ? lp / n : -Infinity };
   };
 
-  // One message, one reply (the word-first models: their deck holds no second
-  // turn). The greedy reply and `best` draws at the decode settings; a draw
-  // that breaks a rule is dropped and the one he scores highest is kept, or
-  // the highest of all when none passes (scripts/wordfirst_talk.py best_of).
+  // Word-first reply with best-of-N scoring: single-turn (`oneLine`) or
+  // multi-turn (`multiWf`, sliding cleanly on complete turn boundaries so
+  // earlier `<|obs|>` notes stay intact and never produce half-turns).
   // Yields -1 while he works, then the kept reply's ids. this.last says what
   // he weighed.
   Chat.prototype.replyOne = function* (lineIds, userText) {
     var m = this.m, f = m.meta.frame, d = m.meta.decode, tok = m.tok, reads = !!m.meta.reads;
-    var ids = f.open.concat(f.user, lineIds, reads ? f.obs : f.say), best = d.best || 0, cands = [];
+    var cur = f.user.concat(lineIds, reads ? f.obs : f.say);
+    var ids, checkUser = userText;
+    if (m.multiWf) {
+      var ti = 0;
+      while (ti < this.turnStarts.length - 1 &&
+             f.open.length + (this.hist.length - this.turnStarts[ti]) + cur.length > this.window) ti++;
+      var start = this.turnStarts[ti];
+      this.viewStart = ti === 0 ? 0 : start;
+      ids = f.open.concat(this.hist.slice(start), cur);
+      if (this.turnTexts.length > ti) checkUser = this.turnTexts.slice(ti).join(" ") + " " + userText;
+    } else {
+      ids = f.open.concat(cur);
+    }
+    var best = d.best || 0, cands = [];
     var hows = best ? [{ greedy: true }] : [];
     for (var k = 0; k < (best || 1); k++) hows.push({ temperature: d.temperature, top_k: d.top_k, min_p: d.min_p });
     for (k = 0; k < hows.length; k++) {
       var c = yield* this.draw(ids, hows[k]);
       c.read = reads ? tok.decode(c.readIds).trim() : "";
       c.text = tok.decode(c.replyIds).trim();
-      c.flags = flags(tok, m.said, userText, c.text, c.ended);
+      c.flags = flags(tok, m.said, checkUser, c.text, c.ended);
       cands.push(c);
       yield -1;
     }
@@ -588,7 +647,13 @@
     var pool = ok.length ? ok : cands, pick = pool[0];
     pool.forEach(function (c) { if (c.score > pick.score) pick = c; });
     this.last = { cands: cands, pick: cands.indexOf(pick), nonePass: !ok.length, read: pick.read || "" };
-    this.hist = ids.concat(pick.ids, f.end);
+    if (m.multiWf) {
+      this.hist = this.hist.concat(cur, pick.ids, f.end);
+      this.turnTexts.push(userText);
+      this.turnStarts.push(this.hist.length);
+    } else {
+      this.hist = ids.concat(pick.ids, f.end);
+    }
     for (k = 0; k < pick.replyIds.length; k++) yield pick.replyIds[k];
   };
 
@@ -596,7 +661,7 @@
   // it: yields -1 while he is reading a long history, then each id of his
   // reply. Returns after the reply is closed in the history.
   Chat.prototype.reply = function* (lineIds, userText) {
-    if (this.m.oneLine) { yield* this.replyOne(lineIds, userText || this.m.tok.decode(lineIds)); return; }
+    if (this.m.oneLine || this.m.multiWf) { yield* this.replyOne(lineIds, userText || this.m.tok.decode(lineIds)); return; }
     var m = this.m, f = m.meta.frame, d = m.meta.decode, s = this.s;
     this.hist = this.hist.concat(f.user, lineIds, f.say);
     var ids = this.hist.slice(-this.window);

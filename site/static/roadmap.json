@@ -1,6 +1,6 @@
 {
   "subtitle": "Where the small Corn-Jr model is headed, one release at a time.",
-  "current": "v0.03",
+  "current": "v0.04",
   "chapters": [
     {
       "id": "v0.01",
@@ -44,7 +44,7 @@
       "id": "v0.03",
       "tag": "v0.03",
       "status": "shipped",
-      "status_label": "Live now",
+      "status_label": "Shipped",
       "title": "Composing, Not Reciting",
       "summary": "Shifted Corn-Jr away from reciting memorized training replies toward composing fresh replies from parts, with varied openers, warm statements, and clean casual greetings, goodbyes, and thanks.",
       "items": [
@@ -62,6 +62,25 @@
     {
       "id": "v0.04",
       "tag": "v0.04",
+      "status": "shipped",
+      "status_label": "Live now",
+      "title": "Multi-Turn Memory and Mental Math",
+      "summary": "Upgraded to rotary positions (RoPE) with a 512-token context window for multi-turn chat memory, playful self-awareness, choices and mid-chat corrections, single-digit tokenization, and zero-shot two-digit mental math.",
+      "items": [
+        { "state": "done", "text": "RoPE-512 multi-turn memory (97% mood / 91% focus recall, 12/12 corrections)" },
+        { "state": "done", "text": "Zero-shot two-digit carry and borrow math via step by step notes (73.3% mean, 9/10 live)" },
+        { "state": "done", "text": "Single-digit vocabulary with 94.4% unseen quantity-in-mood reading" },
+        { "state": "done", "text": "Playful self-awareness and zero-shortcut A or B choices (27/30 ask, 22/24 self)" },
+        { "state": "done", "text": "Cut open copying down to 49.1% (31.1% creative), 94.0% taught words, 0.8% stray nouns" }
+      ],
+      "goal_label": "Shipped stats",
+      "goal": "2.66M params · RoPE-512 · 9/10 zero-shot math · 10.1 MB",
+      "cta": { "label": "Try v0.04", "href": "/demo?model=v0.04" },
+      "cta2": { "label": "Weights", "href": "/releases#v0.04" }
+    },
+    {
+      "id": "v0.05",
+      "tag": "v0.05",
       "status": "next",
       "status_label": "Next up",
       "title": "Tool Description Reader",
@@ -76,15 +95,15 @@
       "goal": "Pick new tools purely from their description"
     },
     {
-      "id": "v0.05",
-      "tag": "v0.05+",
+      "id": "v0.06",
+      "tag": "v0.06+",
       "status": "later",
       "status_label": "Later",
       "title": "Small Daily Companion",
       "summary": "Turning a sharp tiny reader into a fast, private local assistant that runs anywhere.",
       "items": [
-        { "state": "todo", "text": "Remember earlier messages in a chat" },
         { "state": "todo", "text": "Connect verified tool reading to live tools" },
+        { "state": "todo", "text": "Longer multi-turn chats with live tool results" },
         { "state": "todo", "text": "More natural, grounded replies" },
         { "state": "todo", "text": "Even smaller download for the browser" }
       ],
