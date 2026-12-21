@@ -40,9 +40,9 @@
     <span class="rm-scope">Small model track (about 2.3 to 2.7M params)</span>
   </div>
 
-  <div class="rm-track" role="img" aria-label="Progress from v0.01 to v0.04+">
+  <div class="rm-track" role="img" aria-label="Progress from v0.01 to v0.05+">
     <div class="rm-rail">
-      <div class="rm-rail-fill" style="width: 12.5%"></div>
+      <div class="rm-rail-fill" style="width: 50%"></div>
     </div>
     <ol class="rm-nodes">
       
@@ -53,24 +53,31 @@
         </a>
       </li>
       
-      <li class="rm-node is-next">
+      <li class="rm-node is-shipped">
         <a href="#ch-v0.02">
           <span class="rm-node-pip" aria-hidden="true"></span>
           <span class="rm-node-tag">v0.02</span>
         </a>
       </li>
       
-      <li class="rm-node is-exploring">
+      <li class="rm-node is-next">
         <a href="#ch-v0.03">
           <span class="rm-node-pip" aria-hidden="true"></span>
           <span class="rm-node-tag">v0.03</span>
         </a>
       </li>
       
-      <li class="rm-node is-later">
+      <li class="rm-node is-exploring">
         <a href="#ch-v0.04">
           <span class="rm-node-pip" aria-hidden="true"></span>
-          <span class="rm-node-tag">v0.04+</span>
+          <span class="rm-node-tag">v0.04</span>
+        </a>
+      </li>
+      
+      <li class="rm-node is-later">
+        <a href="#ch-v0.05">
+          <span class="rm-node-pip" aria-hidden="true"></span>
+          <span class="rm-node-tag">v0.05+</span>
         </a>
       </li>
       
@@ -83,7 +90,7 @@
       <header class="rm-col-head">
         <div class="rm-col-meta">
           <span class="rm-tag">v0.01</span>
-          <span class="rm-stamp is-shipped">Live now</span>
+          <span class="rm-stamp is-shipped">Shipped</span>
         </div>
         <h2>Pure Synthetic Reader</h2>
         <p class="rm-col-sum">Trained from scratch using only generated messages. Writes a short mood note before replying, runs right in your browser, and ships at 10.1 MB.</p>
@@ -130,56 +137,107 @@
       </footer>
     </article>
     
-    <article class="rm-col is-next" id="ch-v0.02">
+    <article class="rm-col is-shipped" id="ch-v0.02">
       <header class="rm-col-head">
         <div class="rm-col-meta">
           <span class="rm-tag">v0.02</span>
+          <span class="rm-stamp is-shipped">Live now</span>
+        </div>
+        <h2>Surface Order Everyday Reader</h2>
+        <p class="rm-col-sum">Trained from scratch on pure generated text with natural contractions, multi sentence chat rhythm, and left to right mood notes for contrast words.</p>
+      </header>
+
+      <ul class="rm-items">
+        
+        <li class="rm-item is-done">
+          <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+          <span>Natural contractions and multi sentence chat rhythm</span>
+        </li>
+        
+        <li class="rm-item is-done">
+          <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+          <span>Left to right mood notes for contrast words</span>
+        </li>
+        
+        <li class="rm-item is-done">
+          <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+          <span>65.7% raw / 62.3 bal. on unseen strangers (+6.5 bal.)</span>
+        </li>
+        
+        <li class="rm-item is-done">
+          <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+          <span>93.5% on taught words, 97.3% on unseen combinations</span>
+        </li>
+        
+        <li class="rm-item is-done">
+          <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.4l3 3 6.6-6.8"/></svg></span>
+          <span>Wrong side mood flips cut from 26% to 23%</span>
+        </li>
+        
+      </ul>
+
+      <footer class="rm-col-foot">
+        <span class="rm-goal-lab">Shipped stats</span>
+        <span class="rm-goal">2.66M params · 65.7% raw / 62.3 bal. · 10.1 MB</span>
+        
+        <div class="rm-ctas">
+          <a class="rel-btn" href="/Corn-Jr-Public/demo.html?model=v0.02">Try v0.02</a>
+          <a class="rm-link2" href="/Corn-Jr-Public/releases.html#v0.02">Weights</a>
+        </div>
+        
+      </footer>
+    </article>
+    
+    <article class="rm-col is-next" id="ch-v0.03">
+      <header class="rm-col-head">
+        <div class="rm-col-meta">
+          <span class="rm-tag">v0.03</span>
           <span class="rm-stamp is-next">Next up</span>
         </div>
-        <h2>Breaking 70% Reading</h2>
-        <p class="rm-col-sum">Bringing in real everyday situations beyond generated templates while keeping strict checks against test data.</p>
+        <h2>Composing, Not Reciting</h2>
+        <p class="rm-col-sum">Focusing purely on shifting Corn-Jr away from reciting memorized training replies and toward composing fresh replies from parts.</p>
       </header>
 
       <ul class="rm-items">
         
         <li class="rm-item is-next">
           <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.2L12.5 8l-4 3.8"/></svg></span>
-          <span>Real everyday situations (work, health, money, fun)</span>
+          <span>Cut copied replies on open chat (down from 71.1%)</span>
         </li>
         
         <li class="rm-item is-todo">
           <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
-          <span>Strict overlap checks against every test set</span>
+          <span>Join known reactions and follow ups in new pairs</span>
         </li>
         
         <li class="rm-item is-todo">
           <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
-          <span>Test whether data or model size is the limit</span>
+          <span>Phrase replies in fresh wording training never showed</span>
         </li>
         
         <li class="rm-item is-todo">
           <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
-          <span>Fewer off topic endings in replies</span>
+          <span>Hold mood reading and taught word accuracy steady</span>
         </li>
         
         <li class="rm-item is-todo">
           <span class="rm-ico" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.6"/></svg></span>
-          <span>Keep plain and shrug replies honest</span>
+          <span>Verify every reply against all training replies</span>
         </li>
         
       </ul>
 
       <footer class="rm-col-foot">
         <span class="rm-goal-lab">Goal</span>
-        <span class="rm-goal">70%+ raw accuracy on unseen strangers</span>
+        <span class="rm-goal">Compose fresh replies instead of reciting training lines</span>
         
       </footer>
     </article>
     
-    <article class="rm-col is-exploring" id="ch-v0.03">
+    <article class="rm-col is-exploring" id="ch-v0.04">
       <header class="rm-col-head">
         <div class="rm-col-meta">
-          <span class="rm-tag">v0.03</span>
+          <span class="rm-tag">v0.04</span>
           <span class="rm-stamp is-exploring">Exploring</span>
         </div>
         <h2>Tool Description Reader</h2>
@@ -217,10 +275,10 @@
       </footer>
     </article>
     
-    <article class="rm-col is-later" id="ch-v0.04">
+    <article class="rm-col is-later" id="ch-v0.05">
       <header class="rm-col-head">
         <div class="rm-col-meta">
-          <span class="rm-tag">v0.04+</span>
+          <span class="rm-tag">v0.05+</span>
           <span class="rm-stamp is-later">Later</span>
         </div>
         <h2>Small Daily Companion</h2>

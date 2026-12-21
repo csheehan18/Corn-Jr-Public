@@ -1,12 +1,12 @@
 {
   "subtitle": "Where the small Corn-Jr model is headed, one release at a time.",
-  "current": "v0.01",
+  "current": "v0.02",
   "chapters": [
     {
       "id": "v0.01",
       "tag": "v0.01",
       "status": "shipped",
-      "status_label": "Live now",
+      "status_label": "Shipped",
       "title": "Pure Synthetic Reader",
       "summary": "Trained from scratch using only generated messages. Writes a short mood note before replying, runs right in your browser, and ships at 10.1 MB.",
       "items": [
@@ -24,23 +24,42 @@
     {
       "id": "v0.02",
       "tag": "v0.02",
-      "status": "next",
-      "status_label": "Next up",
-      "title": "Breaking 70% Reading",
-      "summary": "Bringing in real everyday situations beyond generated templates while keeping strict checks against test data.",
+      "status": "shipped",
+      "status_label": "Live now",
+      "title": "Surface Order Everyday Reader",
+      "summary": "Trained from scratch on pure generated text with natural contractions, multi sentence chat rhythm, and left to right mood notes for contrast words.",
       "items": [
-        { "state": "next", "text": "Real everyday situations (work, health, money, fun)" },
-        { "state": "todo", "text": "Strict overlap checks against every test set" },
-        { "state": "todo", "text": "Test whether data or model size is the limit" },
-        { "state": "todo", "text": "Fewer off topic endings in replies" },
-        { "state": "todo", "text": "Keep plain and shrug replies honest" }
+        { "state": "done", "text": "Natural contractions and multi sentence chat rhythm" },
+        { "state": "done", "text": "Left to right mood notes for contrast words" },
+        { "state": "done", "text": "65.7% raw / 62.3 bal. on unseen strangers (+6.5 bal.)" },
+        { "state": "done", "text": "93.5% on taught words, 97.3% on unseen combinations" },
+        { "state": "done", "text": "Wrong side mood flips cut from 26% to 23%" }
       ],
-      "goal_label": "Goal",
-      "goal": "70%+ raw accuracy on unseen strangers"
+      "goal_label": "Shipped stats",
+      "goal": "2.66M params · 65.7% raw / 62.3 bal. · 10.1 MB",
+      "cta": { "label": "Try v0.02", "href": "/demo?model=v0.02" },
+      "cta2": { "label": "Weights", "href": "/releases#v0.02" }
     },
     {
       "id": "v0.03",
       "tag": "v0.03",
+      "status": "next",
+      "status_label": "Next up",
+      "title": "Composing, Not Reciting",
+      "summary": "Focusing purely on shifting Corn-Jr away from reciting memorized training replies and toward composing fresh replies from parts.",
+      "items": [
+        { "state": "next", "text": "Cut copied replies on open chat (down from 71.1%)" },
+        { "state": "todo", "text": "Join known reactions and follow ups in new pairs" },
+        { "state": "todo", "text": "Phrase replies in fresh wording training never showed" },
+        { "state": "todo", "text": "Hold mood reading and taught word accuracy steady" },
+        { "state": "todo", "text": "Verify every reply against all training replies" }
+      ],
+      "goal_label": "Goal",
+      "goal": "Compose fresh replies instead of reciting training lines"
+    },
+    {
+      "id": "v0.04",
+      "tag": "v0.04",
       "status": "exploring",
       "status_label": "Exploring",
       "title": "Tool Description Reader",
@@ -55,8 +74,8 @@
       "goal": "Pick new tools purely from their description"
     },
     {
-      "id": "v0.04",
-      "tag": "v0.04+",
+      "id": "v0.05",
+      "tag": "v0.05+",
       "status": "later",
       "status_label": "Later",
       "title": "Small Daily Companion",
