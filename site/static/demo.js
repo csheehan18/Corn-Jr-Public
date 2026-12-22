@@ -686,6 +686,10 @@
       if (tok !== loadEpoch) return;
       model = m;
       updateFacts(m, releaseId);
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        var tag = releaseId || "default";
+        window.goatcounter.count({ path: "model/" + tag, title: "Load model " + tag, event: true });
+      }
       say("Checking him against PyTorch.");
       return verify(urls.parity);
     }).then(function (got) {

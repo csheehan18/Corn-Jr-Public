@@ -69,7 +69,13 @@
 
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]");
-    if (a) last = a;
+    if (a) {
+      last = a;
+      if (a.hasAttribute("download") && window.goatcounter && typeof window.goatcounter.count === "function") {
+        var name = a.getAttribute("download") || a.getAttribute("href").split("/").pop() || "file";
+        window.goatcounter.count({ path: "download/" + name, title: "Download " + name, event: true });
+      }
+    }
   }, true);
 
   addEventListener("pageswap", function (e) {
