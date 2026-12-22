@@ -1,6 +1,57 @@
 {
   "releases": [
     {
+      "id": "v0.07",
+      "title": "Dynamic chat and stronger tools",
+      "date": "2026-12-22",
+      "vocab": "wordfirst_parts5 (8,508 tokens: about 2,000 taught words, single digits 0 to 9, full PEMDAS operators, and math/tool marks)",
+      "summary": "Upgrades everyday chat with compositional multi-slot replies, word echoing, 55+ slotted jokes and Mad-Libs quips, split advice and roleplay tags, honest feelings answers, synthetic multi-piece name copying, and two-stage diverse selection with cross-chat anti-repeat (pushing new-chat reply variety from 17% to 74% with zero garbles). Also upgrades zero-shot tool reading (tools_v9: read-only vs write contrasts, read-vs-write checks, play vs pause, and snake_case name copying) and conflicting-digit number comparisons. Beats v0.06 across every core 3-seed benchmark: strangers 66.7% raw / 62.4% balanced (set R 71.9%), everyday chat 81.5%, math 88.1%, and zero-shot numbers 84.3% (94.1% on this published seed).",
+      "metrics": {
+        "strangers": "66.7% raw / 62.4 bal.",
+        "taught_words": "93.5% (67.3/72)",
+        "reciting": "44.2% open",
+        "composing": "55.8% open"
+      },
+      "kpis": [
+        { "label": "Zero-shot numbers", "value": "84.3%", "sub": "94.1% on this seed (new all-time high)", "tone": "green" },
+        { "label": "Full PEMDAS math", "value": "88.1%", "sub": "88.6% on seed (100% PEMDAS, M4, M6)", "tone": "green" },
+        { "label": "Everyday chat suite", "value": "81.5%", "sub": "83.3% on seed (up 5.6 pts vs v0.06)", "tone": "green" },
+        { "label": "New-chat variety", "value": "74.0%", "sub": "up from 17% (55+ slotted jokes & quips)", "tone": "green" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 44.2, "mixed": 30.0, "other_new": 25.9, "note": "44.2% copied · 30.0% mixed · 25.9% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 17.1, "mixed": 54.5, "other_new": 28.4, "note": "17.1% copied · 54.5% mixed · 28.4% new wording" }
+      ],
+      "split_caption": "Same core word-first anchor deck as v0.06, now paired with compositional multi-slot chat replies, two-stage greedy-read plus diverse-reply selection, and cross-chat anti-repeat so fresh chats stay varied without losing mood or math accuracy.",
+      "extra_bars": [
+        { "label": "4-part clause purity (strangers)", "value": 100.0, "tone": "green" },
+        { "label": "Tool off-topic rejection (T6)", "value": 98.3, "tone": "green" },
+        { "label": "Tool info/utility checks (T7)", "value": 96.0, "tone": "green" },
+        { "label": "Tool description negation (T9)", "value": 93.3, "tone": "green" },
+        { "label": "Tool meta & status (T8)", "value": 91.7, "tone": "green" },
+        { "label": "Full math suite (70 checks)", "value": 88.1, "tone": "green" },
+        { "label": "Zero-shot numbers (94.1% seed)", "value": 84.3, "tone": "green" },
+        { "label": "Everyday chat suite (72 checks)", "value": 81.5, "tone": "green" },
+        { "label": "Tool scope & noisy flips (T10)", "value": 80.6, "tone": "green" },
+        { "label": "New-chat variety (10x10 chats)", "value": 74.0, "tone": "green" },
+        { "label": "Number comparisons (N3, 92% seed)", "value": 69.4, "tone": "slate" },
+        { "label": "Strangers (raw, 71.9% set R)", "value": 66.7, "tone": "slate" }
+      ],
+      "op_bars": [
+        { "label": "at least", "value": 90.0 },
+        { "label": "though", "value": 89.9 },
+        { "label": "did not", "value": 82.6 },
+        { "label": "no one", "value": 78.6 },
+        { "label": "then", "value": 77.1 },
+        { "label": "thought", "value": 64.3 },
+        { "label": "but", "value": 62.6 },
+        { "label": "is not", "value": 62.5 },
+        { "label": "even though", "value": 59.4 },
+        { "label": "not", "value": 41.7 }
+      ],
+      "limits": "Handles arithmetic up to two-digit steps and 5 to 6 number PEMDAS chains, refusing division by zero, decimals, large products, and algebra honestly; cross-format number comparisons average 69.4% (92% on this published seed). Creative writing (full stories, poems, code) is honestly declined with a quick joke offer. Unseen user name recall averages 3.7/6 (4/6 on this seed), and some snake_case web-search tool names can still drift in phrasing. On unfamiliar real messages, strangers average 66.7% raw / 62.4% balanced across three seeds (23.4% wrong-side flips, 50.0% shrug recall, 75 plain punts)."
+    },
+    {
       "id": "v0.06",
       "title": "PEMDAS math and everyday chat",
       "date": "2026-12-22",

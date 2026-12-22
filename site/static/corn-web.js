@@ -311,14 +311,43 @@
 
   var NUM_WORD_RE = /\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|half|quarter|plus|minus|times|divided|multiply|multiplied|subtract|add|sum|total|squared|cubed|power|budget|dollar|dollars|buck|bucks|cent|cents|price|cost|costs|percent|clock|noon|midnight|o'clock|oclock)\b/i;
   var PRONOUN_FOCUS = new Set(["him", "her", "them", "it", "us", "me", "you", "they", "he", "she"]);
-  var NON_MOOD_PREFIX = ["self", "tool", "num", "ask", "mem", "hello", "bye", "thanks", "cant", "plain"];
+  var NON_MOOD_PREFIX = ["self", "tool", "num", "ask", "mem", "hello", "bye", "thanks", "cant", "plain", "play"];
 
   function opener2(text) {
     var ws = words(text).map(function (w) { return w.toLowerCase(); });
     return ws.length >= 2 ? ws[0] + " " + ws[1] : (ws[0] || "");
   }
 
-  function everydayPenalty(read, reply, curUser, checkUser, prevReplies) {
+  function isDeterministicRead(read) {
+    var rl = (read || "").trim().toLowerCase();
+    return rl === "num" || rl.indexOf("num.") === 0 ||
+           rl === "tool" || rl.indexOf("tool.") === 0 ||
+           rl === "mem" || rl.indexOf("mem.") === 0;
+  }
+
+  var RECENT_KEY = "corn_recent_replies_v1";
+  function loadRecentReplies() {
+    try {
+      if (typeof localStorage === "undefined") return [];
+      var raw = localStorage.getItem(RECENT_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.slice(-6) : [];
+    } catch (e) { return []; }
+  }
+  function saveRecentReply(text) {
+    try {
+      if (typeof localStorage === "undefined" || !text) return;
+      var arr = loadRecentReplies();
+      arr.push(text.trim());
+      localStorage.setItem(RECENT_KEY, JSON.stringify(arr.slice(-6)));
+    } catch (e) {}
+  }
+
+  function normMsg(text) {
+    return (text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function everydayPenalty(read, reply, curUser, checkUser, prevReplies, histUsers) {
     var pen = 0, rd = (read || "").trim(), rl = rd.toLowerCase();
     var isNonMood = false;
     for (var i = 0; i < NON_MOOD_PREFIX.length; i++) {
@@ -330,12 +359,17 @@
       if (parts.length >= 3) {
         var foc = parts[2].split(/\s+/)[0].replace(/[,?!]+$/g, "");
         if (/^[a-z]+$/.test(foc) && !PRONOUN_FOCUS.has(foc)) {
-          var seen = new Set();
+          var curSeen = new Set(), allSeen = new Set();
+          words(curUser || "").forEach(function (w) {
+            var lw = w.toLowerCase().replace(/'/g, "");
+            curSeen.add(lw); curSeen.add(stem(lw));
+          });
           words(checkUser || curUser || "").forEach(function (w) {
             var lw = w.toLowerCase().replace(/'/g, "");
-            seen.add(lw); seen.add(stem(lw));
+            allSeen.add(lw); allSeen.add(stem(lw));
           });
-          if (!seen.has(foc) && !seen.has(stem(foc))) pen -= 8.0;
+          if (!allSeen.has(foc) && !allSeen.has(stem(foc))) pen -= 8.0;
+          else if (!curSeen.has(foc) && !curSeen.has(stem(foc))) pen -= 4.0;
         }
       }
     }
@@ -346,6 +380,14 @@
       var recent = prevReplies.slice(-2), rLow = reply.trim().toLowerCase(), rOp = opener2(reply);
       if (recent.some(function (pr) { return pr.trim().toLowerCase() === rLow; })) pen -= 6.0;
       else if (rOp && rOp.indexOf(" ") > 0 && recent.some(function (pr) { return opener2(pr) === rOp; })) pen -= 2.5;
+    }
+    var curNorm = normMsg(curUser);
+    var isRepObs = (rl === "self. repeat" || rl.indexOf("self. repeat.") === 0 || rl.indexOf("self. repeat ") === 0);
+    var recU = (histUsers || []).slice(-5).map(normMsg).filter(Boolean);
+    if (isRepObs) {
+      if (!curNorm || recU.indexOf(curNorm) < 0) pen -= 10.0;
+    } else if (curNorm && recU.slice(-2).indexOf(curNorm) >= 0) {
+      pen -= 4.0;
     }
     return pen;
   }
@@ -745,18 +787,27 @@
     var hows = best ? [{ greedy: true }] : [];
     for (var k = 0; k < (best || 1); k++) hows.push({ temperature: d.temperature, top_k: d.top_k, min_p: d.min_p });
     var useGuards = !!m.meta.everyday_guards;
+    var antiRepReplies = useGuards ? loadRecentReplies().concat(this.replyTexts) : this.replyTexts;
     for (k = 0; k < hows.length; k++) {
       var c = yield* this.draw(ids, hows[k]);
       c.read = reads ? tok.decode(c.readIds).trim() : "";
       c.text = tok.decode(c.replyIds).trim();
       c.flags = flags(tok, m.said, checkUser, c.text, c.ended);
-      c.adjScore = c.score + (useGuards ? everydayPenalty(c.read, c.text, userText, checkUser, this.replyTexts) : 0);
+      c.guardPen = useGuards ? everydayPenalty(c.read, c.text, userText, checkUser, antiRepReplies, this.turnTexts) : 0;
+      c.adjScore = c.score + c.guardPen;
       cands.push(c);
       yield -1;
     }
     var ok = cands.filter(function (c) { return !(c.flags.a || c.flags.b || c.flags.c); });
     var pool = ok.length ? ok : cands, pick = pool[0];
     pool.forEach(function (c) { if (c.adjScore > pick.adjScore) pick = c; });
+    if (useGuards && !isDeterministicRead(pick.read)) {
+      var cleanChat = pool.filter(function (c) { return c.guardPen === 0 && c.text && c.ended; });
+      if (cleanChat.length > 1) {
+        pick = cleanChat[Math.floor(Math.random() * cleanChat.length)];
+      }
+      saveRecentReply(pick.text);
+    }
     this.last = { cands: cands, pick: cands.indexOf(pick), nonePass: !ok.length, read: pick.read || "" };
     if (m.multiWf) {
       this.hist = this.hist.concat(cur, pick.ids, f.end);

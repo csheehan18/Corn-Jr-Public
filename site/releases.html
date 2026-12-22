@@ -52,7 +52,23 @@
         <tbody>
           
           <tr>
-            <td><strong>v0.06</strong> <span class="rel-badge">latest</span></td>
+            <td><strong>v0.07</strong> <span class="rel-badge">latest</span></td>
+            <td>2026-12-22</td>
+            <td>2.66M</td>
+            <td>10.2 MB</td>
+            <td>66.7% raw / 62.4 bal.</td>
+            <td>93.5% (67.3/72)</td>
+            <td>44.2% open</td>
+            <td>55.8% open</td>
+            <td class="rel-actions">
+              <a href="/Corn-Jr-Public/demo.html?model=v0.07">Try</a>
+              <span class="sep">·</span>
+              <a href="/Corn-Jr-Public/static/releases/v0.07/model.bin" download="corn-jr-v0.07.bin">Weights</a>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>v0.06</strong></td>
             <td>2026-12-22</td>
             <td>2.66M</td>
             <td>10.2 MB</td>
@@ -151,6 +167,254 @@
       </table>
     </div>
 
+    
+    <article class="rel-card" id="v0.07">
+      <div class="rel-card-head">
+        <div>
+          <h2>v0.07 <span class="rel-title">· Dynamic chat and stronger tools</span></h2>
+          <p class="rel-sub">2026-12-22 · <code>corn-jr-v0.07</code> (seed 2) · 2,664,064 params (8L · 4H · 128D) · 10.2 MB</p>
+        </div>
+        <div class="rel-card-cta">
+          <a class="rel-btn" href="/Corn-Jr-Public/demo.html?model=v0.07">Try v0.07</a>
+        </div>
+      </div>
+
+      <p class="rel-sum">Upgrades everyday chat with compositional multi-slot replies, word echoing, 55+ slotted jokes and Mad-Libs quips, split advice and roleplay tags, honest feelings answers, synthetic multi-piece name copying, and two-stage diverse selection with cross-chat anti-repeat (pushing new-chat reply variety from 17% to 74% with zero garbles). Also upgrades zero-shot tool reading (tools_v9: read-only vs write contrasts, read-vs-write checks, play vs pause, and snake_case name copying) and conflicting-digit number comparisons. Beats v0.06 across every core 3-seed benchmark: strangers 66.7% raw / 62.4% balanced (set R 71.9%), everyday chat 81.5%, math 88.1%, and zero-shot numbers 84.3% (94.1% on this published seed).</p>
+
+      
+      <div class="kpi-grid">
+        
+        <div class="kpi is-green">
+          <span class="kpi-lab">Zero-shot numbers</span>
+          <span class="kpi-val">84.3%</span>
+          <span class="kpi-sub">94.1% on this seed (new all-time high)</span>
+        </div>
+        
+        <div class="kpi is-green">
+          <span class="kpi-lab">Full PEMDAS math</span>
+          <span class="kpi-val">88.1%</span>
+          <span class="kpi-sub">88.6% on seed (100% PEMDAS, M4, M6)</span>
+        </div>
+        
+        <div class="kpi is-green">
+          <span class="kpi-lab">Everyday chat suite</span>
+          <span class="kpi-val">81.5%</span>
+          <span class="kpi-sub">83.3% on seed (up 5.6 pts vs v0.06)</span>
+        </div>
+        
+        <div class="kpi is-green">
+          <span class="kpi-lab">New-chat variety</span>
+          <span class="kpi-val">74.0%</span>
+          <span class="kpi-sub">up from 17% (55+ slotted jokes &amp; quips)</span>
+        </div>
+        
+      </div>
+      
+
+      <div class="viz-grid">
+        
+        <section class="viz-box">
+          <h3>Core scores</h3>
+          <div class="bar-list">
+            
+            <div class="bar-row">
+              <span class="bar-lab">4-part clause purity (strangers)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 100.0%"></span></span>
+              <span class="bar-num">100.0%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Tool off-topic rejection (T6)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 98.3%"></span></span>
+              <span class="bar-num">98.3%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Tool info/utility checks (T7)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 96.0%"></span></span>
+              <span class="bar-num">96.0%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Tool description negation (T9)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 93.3%"></span></span>
+              <span class="bar-num">93.3%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Tool meta &amp; status (T8)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 91.7%"></span></span>
+              <span class="bar-num">91.7%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Full math suite (70 checks)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 88.1%"></span></span>
+              <span class="bar-num">88.1%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Zero-shot numbers (94.1% seed)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 84.3%"></span></span>
+              <span class="bar-num">84.3%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Everyday chat suite (72 checks)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 81.5%"></span></span>
+              <span class="bar-num">81.5%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Tool scope &amp; noisy flips (T10)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 80.6%"></span></span>
+              <span class="bar-num">80.6%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">New-chat variety (10x10 chats)</span>
+              <span class="bar-track"><span class="bar-fill is-green" style="width: 74.0%"></span></span>
+              <span class="bar-num">74.0%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Number comparisons (N3, 92% seed)</span>
+              <span class="bar-track"><span class="bar-fill is-slate" style="width: 69.4%"></span></span>
+              <span class="bar-num">69.4%</span>
+            </div>
+            
+            <div class="bar-row">
+              <span class="bar-lab">Strangers (raw, 71.9% set R)</span>
+              <span class="bar-track"><span class="bar-fill is-slate" style="width: 66.7%"></span></span>
+              <span class="bar-num">66.7%</span>
+            </div>
+            
+          </div>
+        </section>
+        
+
+        
+        <section class="viz-box">
+          <h3>Copied vs. new replies</h3>
+          <div class="split-legend">
+            <span><i class="sw-dot is-amber"></i>Copied word for word</span>
+            <span><i class="sw-dot is-green"></i>Mixed known parts</span>
+            <span><i class="sw-dot is-slate"></i>New wording</span>
+          </div>
+          <div class="split-list">
+            
+            <div class="split-row">
+              <div class="split-head"><strong>Open chat (286 everyday lines)</strong><span>44.2% copied · 30.0% mixed · 25.9% new wording</span></div>
+              <div class="split-track">
+                <span class="split-seg is-amber" style="width: 44.2%" title="Copied word for word: 44.2%"></span>
+                <span class="split-seg is-green" style="width: 30.0%" title="Mixed known parts: 30.0%"></span>
+                <span class="split-seg is-slate" style="width: 25.9%" title="New wording: 25.9%"></span>
+              </div>
+            </div>
+            
+            <div class="split-row">
+              <div class="split-head"><strong>Anchor held (700 new combos)</strong><span>17.1% copied · 54.5% mixed · 28.4% new wording</span></div>
+              <div class="split-track">
+                <span class="split-seg is-amber" style="width: 17.1%" title="Copied word for word: 17.1%"></span>
+                <span class="split-seg is-green" style="width: 54.5%" title="Mixed known parts: 54.5%"></span>
+                <span class="split-seg is-slate" style="width: 28.4%" title="New wording: 28.4%"></span>
+              </div>
+            </div>
+            
+          </div>
+          <p class="split-note">Same core word-first anchor deck as v0.06, now paired with compositional multi-slot chat replies, two-stage greedy-read plus diverse-reply selection, and cross-chat anti-repeat so fresh chats stay varied without losing mood or math accuracy.</p>
+        </section>
+        
+      </div>
+
+      
+      <section class="viz-box viz-wide">
+        <h3>Contrast and negation words on unseen strangers</h3>
+        <div class="op-grid">
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">at least</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 90.0%"></span></span>
+            <span class="bar-num">90.0%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">though</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 89.9%"></span></span>
+            <span class="bar-num">89.9%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">did not</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 82.6%"></span></span>
+            <span class="bar-num">82.6%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">no one</span>
+            <span class="bar-track"><span class="bar-fill is-green" style="width: 78.6%"></span></span>
+            <span class="bar-num">78.6%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">then</span>
+            <span class="bar-track"><span class="bar-fill is-slate" style="width: 77.1%"></span></span>
+            <span class="bar-num">77.1%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">thought</span>
+            <span class="bar-track"><span class="bar-fill is-amber" style="width: 64.3%"></span></span>
+            <span class="bar-num">64.3%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">but</span>
+            <span class="bar-track"><span class="bar-fill is-amber" style="width: 62.6%"></span></span>
+            <span class="bar-num">62.6%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">is not</span>
+            <span class="bar-track"><span class="bar-fill is-amber" style="width: 62.5%"></span></span>
+            <span class="bar-num">62.5%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">even though</span>
+            <span class="bar-track"><span class="bar-fill is-amber" style="width: 59.4%"></span></span>
+            <span class="bar-num">59.4%</span>
+          </div>
+          
+          <div class="bar-row">
+            <span class="bar-lab mono">not</span>
+            <span class="bar-track"><span class="bar-fill is-amber" style="width: 41.7%"></span></span>
+            <span class="bar-num">41.7%</span>
+          </div>
+          
+        </div>
+      </section>
+      
+
+      <div class="rel-bottom">
+        <dl class="facts rel-facts">
+          <dt>Words</dt><dd>wordfirst_parts5 (8,508 tokens: about 2,000 taught words, single digits 0 to 9, full PEMDAS operators, and math/tool marks)</dd>
+          <dt>Files</dt>
+          <dd class="rel-dl">
+            <a href="/Corn-Jr-Public/static/releases/v0.07/model.bin" download="corn-jr-v0.07.bin"><code>model.bin</code></a>
+            (10.2 MB, sha256 <code>2b1f7bb1857d</code>)<span class="sep">&nbsp;·</span>
+            <a href="/Corn-Jr-Public/static/releases/v0.07/model.json" download="corn-jr-v0.07.json"><code>model.json</code></a><span class="sep">&nbsp;·</span>
+            <a href="/Corn-Jr-Public/static/releases/v0.07/parity.json" download="corn-jr-v0.07-parity.json"><code>parity.json</code></a>
+          </dd>
+        </dl>
+        
+        <div class="rel-limit">
+          <span class="rel-limit-lab">Known limits</span>
+          <p>Handles arithmetic up to two-digit steps and 5 to 6 number PEMDAS chains, refusing division by zero, decimals, large products, and algebra honestly; cross-format number comparisons average 69.4% (92% on this published seed). Creative writing (full stories, poems, code) is honestly declined with a quick joke offer. Unseen user name recall averages 3.7/6 (4/6 on this seed), and some snake_case web-search tool names can still drift in phrasing. On unfamiliar real messages, strangers average 66.7% raw / 62.4% balanced across three seeds (23.4% wrong-side flips, 50.0% shrug recall, 75 plain punts).</p>
+        </div>
+        
+      </div>
+    </article>
     
     <article class="rel-card" id="v0.06">
       <div class="rel-card-head">
