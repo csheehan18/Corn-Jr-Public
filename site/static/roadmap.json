@@ -98,8 +98,8 @@
       "cta2": { "label": "Weights", "href": "/releases#v0.05" }
     },
     {
-      "id": "v0.06",
-      "tag": "v0.06+",
+      "id": "next",
+      "tag": "Coming next",
       "status": "next",
       "status_label": "Next up",
       "title": "Small Daily Companion",
