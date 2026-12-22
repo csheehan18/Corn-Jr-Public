@@ -356,11 +356,11 @@
     if (f.open.length + f.user.length + read.ids.length + f.say.length > chat.window) { say("That is more than he reads at once."); return; }
     var typed = text.replace(/\s+/g, " ").trim(), card = model.meta.card || {};
     shut("away"); say(""); input.removeAttribute("aria-invalid"); input.value = "";
-    var mine = row("you", "You", read.text), his = row("him", "Corn-Jr", ""), ids = [];
+    var mine = row("you", "You", typed), his = row("him", "Corn-Jr", ""), ids = [];
     mine.end = chat.hist.length + f.user.length + read.ids.length + (model.meta.reads ? f.obs.length : f.say.length);
     his.el.classList.add("writing");
     busy = true; lock(true); again.disabled = false;
-    if ((model.oneLine || model.multiWf) && read.text !== typed) mine.body.title = "you typed: " + typed;
+    if ((model.oneLine || model.multiWf) && read.text !== typed) mine.body.title = "model read: " + read.text;
     var run = ++epoch, it = chat.reply(read.ids, read.text);
     (function step() {
       if (run !== epoch) return;        // the conversation was cleared under him
@@ -468,9 +468,11 @@
   function explainToolNote(note, verdict) {
     var s = (note || "").trim().toLowerCase();
     if (!s.startsWith("tool.")) return "He did not read this as a tool check.";
-    if (s.indexOf("tool. not.") === 0) return "Detected negation in the user message, so he blocked the tool call.";
+    if (s.indexOf("tool. not.") === 0) return "Detected negation, cancel, or conditional phrasing, so he blocked the tool call.";
     if (s.indexOf("tool. past.") === 0) return "Detected past tense (something already happened, not a new request), so he skipped the tool.";
-    if (s.indexOf("tool. chat.") === 0) return "Detected casual small talk rather than a request, so he skipped the tool.";
+    if (s.indexOf("tool. about.") === 0) return "Detected a question about the tool or its status rather than a request to run it.";
+    if (s.indexOf("tool. block.") === 0) return "The tool description forbids, prevents, or only reads instead of performing that action.";
+    if (s.indexOf("tool. chat.") === 0) return "Detected casual or off-topic chat rather than a request for this tool, so he skipped it.";
     var act = s.match(/tool\. ask\. ([^\s/]+) \/ ([^\s=]+) = (yes|no)/);
     var scope = s.match(/= (?:yes|no)\. ([^\s/.]+) \/ ([^\s=]+) = (yes|no)/);
     var tgt = s.indexOf("target other") >= 0 ? "other" : (s.indexOf("target same") >= 0 ? "same" : "");

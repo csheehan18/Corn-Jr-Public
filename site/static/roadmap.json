@@ -1,6 +1,6 @@
 {
   "subtitle": "Where the small Corn-Jr model is headed, one release at a time.",
-  "current": "v0.05",
+  "current": "v0.06",
   "chapters": [
     {
       "id": "v0.01",
@@ -82,7 +82,7 @@
       "id": "v0.05",
       "tag": "v0.05",
       "status": "shipped",
-      "status_label": "Live now",
+      "status_label": "Shipped",
       "title": "Tool Description Reader",
       "summary": "Taught Corn-Jr to decide whether to call a brand-new tool just by reading its description and the user message, without relying on keywords, while upgrading chat hygiene, prices, clock times, and everyday generalization.",
       "items": [
@@ -96,6 +96,25 @@
       "goal": "2.66M params · 89.2% zero-shot tools · 97.2% trap rejection · 10.1 MB",
       "cta": { "label": "Try v0.05", "href": "/demo?model=v0.05" },
       "cta2": { "label": "Weights", "href": "/releases#v0.05" }
+    },
+    {
+      "id": "v0.06",
+      "tag": "v0.06",
+      "status": "shipped",
+      "status_label": "Live now",
+      "title": "PEMDAS Math and Everyday Chat",
+      "summary": "Upgrades Corn-Jr to full order of operations arithmetic (PEMDAS, mul/div, remainders, negatives, 5 to 6 number chains), natural raw casual chat without rewriting your messages, self-aware banter and repeat detection, follow-up replies, and upgraded zero-shot tools.",
+      "items": [
+        { "state": "done", "text": "Full PEMDAS math via Pick-Compute-Substitute notes: 87.1% mean, 88.6% live seed, 100% on PEMDAS traps" },
+        { "state": "done", "text": "Raw casual typing, emoji and symbol cleanup, and browser decoder grounding guards (no auto-correcting your bubble)" },
+        { "state": "done", "text": "Everyday chat suite jumped from 34.7% to 75.9% (+41.2 pts): multi-intent, follow-ups, chained math, and repeat awareness" },
+        { "state": "done", "text": "New highs on open balanced mood reading (57.5%), open reply novelty (55.8% novel / 44.2% copied), and numbers (82.4% live seed)" },
+        { "state": "done", "text": "Upgraded tools_v8: 100% off-topic and keyword-trap rejection, 83% 1-word flips and 92% scope flips on live seed" }
+      ],
+      "goal_label": "Shipped stats",
+      "goal": "2.66M params · 88.6% PEMDAS · 57.5% open bal. · 44.2% copied · 10.2 MB",
+      "cta": { "label": "Try v0.06", "href": "/demo?model=v0.06" },
+      "cta2": { "label": "Weights", "href": "/releases#v0.06" }
     },
     {
       "id": "next",

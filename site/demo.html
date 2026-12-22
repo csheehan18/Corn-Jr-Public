@@ -17,8 +17,8 @@
 <link rel="x-demo-model" id="demo-model" href="/Corn-Jr-Public/static/demo/model.json">
 <link rel="x-demo-weights" id="demo-weights" href="/Corn-Jr-Public/static/demo/model.bin">
 <link rel="x-demo-parity" id="demo-parity" href="/Corn-Jr-Public/static/demo/parity.json">
-<script defer src="/Corn-Jr-Public/static/corn-web.js?v=c8c7b4724908"></script>
-<script defer src="/Corn-Jr-Public/static/demo.js?v=c8c7b4724908"></script>
+<script defer src="/Corn-Jr-Public/static/corn-web.js?v=4dac0ff490a4"></script>
+<script defer src="/Corn-Jr-Public/static/demo.js?v=4dac0ff490a4"></script>
 
 </head>
 <body>
@@ -35,7 +35,7 @@
 <section class="chat-shell" id="talk">
   <header class="chat-title">
     <h1>Chat with Corn-Jr</h1>
-    <p class="chat-sub">2,659,584 parameters, running live in your browser. Nothing you type leaves this page.</p>
+    <p class="chat-sub">2,664,064 parameters, running live in your browser. Nothing you type leaves this page.</p>
   </header>
 
   <div class="chat-card">
@@ -44,7 +44,7 @@
       <label class="model-pick-wrap" for="model-pick">
         <span class="model-pick-lab">Model</span>
         <select id="model-pick" class="model-pick" aria-label="Choose model version">
-          <option value="v0.05">v0.05 · Tool description reader (2.66M)</option><option value="v0.04">v0.04 · Multi-turn memory and mental math (2.66M)</option><option value="v0.03">v0.03 · Composing, not reciting (2.66M)</option><option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
+          <option value="v0.06">v0.06 · PEMDAS math and everyday chat (2.66M)</option><option value="v0.05">v0.05 · Tool description reader (2.66M)</option><option value="v0.04">v0.04 · Multi-turn memory and mental math (2.66M)</option><option value="v0.03">v0.03 · Composing, not reciting (2.66M)</option><option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
         </select>
       </label>
       
@@ -64,14 +64,14 @@
       </form>
     </div>
 
-    <p class="cannot chat-status" id="cannot" role="status">Loading model (10.1 MB)…</p>
+    <p class="cannot chat-status" id="cannot" role="status">Loading model (10.2 MB)…</p>
     <noscript><p class="cannot chat-status">JavaScript is required to run this model in your browser.</p></noscript>
   </div>
 
   
   <div class="openers chat-openers" id="openers">
     <span class="chat-openers-lab">Try:</span>
-    <button type="button" disabled>Hi!</button><button type="button" disabled>Who are you?</button><button type="button" disabled>Can you do math?</button><button type="button" disabled>What&#39;s 29 + 19?</button><button type="button" disabled>What&#39;s 74 - 28?</button><button type="button" disabled>Should I get ramen or salmon tonight?</button><button type="button" disabled>That sandwich cost $14.50 and it was amazing.</button><button type="button" disabled>My train leaves at 3:45pm.</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>Good night!</button>
+    <button type="button" disabled>Whats up</button><button type="button" disabled>Hello! What can you do?</button><button type="button" disabled>Tell me a joke!</button><button type="button" disabled>What is 2 + 3 * 4?</button><button type="button" disabled>What&#39;s (12 + 8) * 3?</button><button type="button" disabled>What is 15 / 5?</button><button type="button" disabled>Should I get pasta or pizza tonight?</button><button type="button" disabled>My name is Alex!</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>Good night!</button>
   </div>
   
 
@@ -127,16 +127,16 @@
     <summary>About this model</summary>
     <div class="prose doc chat-details-body">
       <p>A tiny model trained from scratch on everyday messages to see how well a few million weights can read what someone means. Your message is tidied to match training (expanded contractions, capital letter, ending punctuation). Then six replies are generated: his top pick plus five draws. Any reply with invented words, repeats, or no ending is dropped, and the highest scoring one is shown.</p>
-      <p>v0.05: zero-shot tool description reader (89.2% across 16 unseen domains, 90.3% on this seed), chat hygiene, grounded prices and times, RoPE-512 memory, and mental math.</p>
+      <p>Full PEMDAS math, everyday chat and raw casual typing, self-aware banter, and upgraded zero-shot tools.</p>
       <dl class="facts">
-        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.05</code>, seed <span id="fact-seed">2</span></dd>
-        <dt>Size</dt><dd id="fact-size">2,659,584 parameters: 8 layers, 4 heads, 128 wide</dd>
-        <dt>Context</dt><dd id="fact-ctx">Multi-turn chat memory up to 512 tokens (416 context + reply, RoPE)</dd>
-        <dt>Vocabulary</dt><dd id="fact-words">5,014 words known whole; any other word is spelled from smaller letter pieces</dd>
-        <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts4</code>: 220M tokens</dd>
+        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.06</code>, seed <span id="fact-seed">2</span></dd>
+        <dt>Size</dt><dd id="fact-size">2,664,064 parameters: 8 layers, 4 heads, 128 wide</dd>
+        <dt>Context</dt><dd id="fact-ctx">Multi-turn chat memory up to 512 tokens (364 context + reply, RoPE)</dd>
+        <dt>Vocabulary</dt><dd id="fact-words">5,020 words known whole; any other word is spelled from smaller letter pieces</dd>
+        <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts5</code>: 224M tokens</dd>
         <dt>Weights</dt><dd><a id="fact-dl" href="/Corn-Jr-Public/static/demo/model.bin" download="corn-jr.bin">Download float32 weights</a> · <a href="/Corn-Jr-Public/releases.html">All releases</a></dd>
         <dt>Check</dt><dd id="check">not checked yet</dd>
-        <dt>Published</dt><dd id="fact-date">21 December 2026</dd>
+        <dt>Published</dt><dd id="fact-date">22 December 2026</dd>
       </dl>
       <p class="hint"><button type="button" id="words-open" aria-expanded="false" aria-controls="words">Show known vocabulary</button></p>
       <div class="fold" id="words"><div><p class="wordlist"></p></div></div>

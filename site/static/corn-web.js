@@ -207,7 +207,7 @@
   }
 
   SpeltTokenizer.prototype.readLine = function (text) {
-    var clean = tidy(text, this.cleanNums), ids = [], unknown = [];
+    var clean = this.rawCasual ? tidyCasual(text) : tidy(text, this.cleanNums), ids = [], unknown = [];
     var coded = (clean && this.space) ? spaceStart(clean, this) : clean;
     var ps = coded ? splitWith(this.apostrophe ? APOS_PIECE : PIECE, coded) : [];
     for (var i = 0; i < ps.length; i++) {
@@ -246,10 +246,16 @@
   }
 
   function cleanNumsText(s) {
+    s = s.replace(/\u00d7/g, "*").replace(/\u00f7/g, "/").replace(/\u2212/g, "-");
     s = s.replace(/([,?!])([A-Za-z])/g, "$1 $2");
     s = s.replace(/([A-Za-z]),(\d)/g, "$1, $2");
     s = s.replace(/([?!])(\d)/g, "$1 $2");
-    for (var k = 0; k < 2; k++) s = s.replace(/(\d)\s*([+=-])\s*(\d)/g, "$1 $2 $3");
+    if (!/^tool\s*:/i.test(s)) {
+      s = s.replace(/([\d\)])\s*[xX]\s*(?=[\d\(])/g, "$1 * ");
+      s = s.replace(/([\d\)])\s*([+\-*/^=])\s*(?=[\d\(])/g, "$1 $2 ");
+    } else {
+      for (var j = 0; j < 2; j++) s = s.replace(/(\d)\s*([+=-])\s*(\d)/g, "$1 $2 $3");
+    }
     s = s.replace(/(\d)\s*=(?=\s|$|[?.!])/g, "$1 =");
     s = s.replace(/\$\s+(\d)/g, "$$$1");
     s = s.replace(/(\d+(?:\.\d+)?)\s*\$/g, "$$$1");
@@ -270,6 +276,78 @@
       s = s.replace(/\bmessage\s*:\s*/i, "Message: ");
     }
     return s;
+  }
+
+  var DOUBLE_KEEP_2 = new Set(("good cool too feel sleep still really pretty sorry coffee pizza boss hmm oof aww err " +
+    "all off see need week food mood soon room book look took door poor free tree keep deep " +
+    "miss mess less pass call fall tall wall well tell sell will fill kill bill full pull " +
+    "add odd egg inn yay zzz happy funny sunny puppy bunny tummy yummy dizzy fuzzy").split(" "));
+
+  function tidyCasual(line) {
+    var s = line.replace(/[\u2019\u2018]/g, "'").replace(/[\u201c\u201d]/g, "").trim();
+    if (!s) return s;
+    s = s.replace(/\u2014/g, " - ").replace(/\u2013/g, " - ").replace(/\u2026/g, ".");
+    s = s.replace(/\.{2,}/g, ".");
+    s = s.replace(/\s*&\s*/g, " and ");
+    s = s.replace(/(^|\s)(?::\)|:-\)|:D|:-D|;\)|;-\)|<3)(?=\s|$|[.!?])/g, "$1 haha");
+    s = s.replace(/(^|\s)(?::\(|:-\(|:'\(|T_T)(?=\s|$|[.!?])/g, "$1 sad");
+    s = cleanNumsText(s);
+    s = s.replace(/[^A-Za-z0-9\s'.,?!:$+\-*/^()=_]/g, " ");
+    s = s.replace(/(^|\s)'+|'+$/g, "$1");
+    s = s.replace(/[A-Za-z]{3,}/g, function (w) {
+      if (!/([A-Za-z])\1{2,}/.test(w)) return w;
+      var c2 = w.replace(/([A-Za-z])\1{2,}/g, "$1$1");
+      return DOUBLE_KEEP_2.has(c2.toLowerCase()) ? c2 : w.replace(/([A-Za-z])\1{2,}/g, "$1");
+    });
+    var letters = s.match(/[A-Za-z]/g) || [], alphaWords = s.match(/[A-Za-z]+/g) || [], ups = 0;
+    for (var i = 0; i < letters.length; i++) if (letters[i] >= "A" && letters[i] <= "Z") ups++;
+    if (alphaWords.length >= 2 && letters.length >= 4 && ups / letters.length >= 0.80 && !/^tool\s*:/i.test(s)) {
+      s = s.toLowerCase().replace(/\bi\b/g, "I").replace(/\bi'(m|ve|ll|d)\b/g, function (m, g) { return "I'" + g; });
+      s = s.charAt(0).toUpperCase() + s.slice(1);
+    }
+    s = s.replace(/\bi\b/g, "I").replace(/\s+/g, " ").trim().replace(/ +([,.?!])/g, "$1");
+    return s;
+  }
+
+  var NUM_WORD_RE = /\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|half|quarter|plus|minus|times|divided|multiply|multiplied|subtract|add|sum|total|squared|cubed|power|budget|dollar|dollars|buck|bucks|cent|cents|price|cost|costs|percent|clock|noon|midnight|o'clock|oclock)\b/i;
+  var PRONOUN_FOCUS = new Set(["him", "her", "them", "it", "us", "me", "you", "they", "he", "she"]);
+  var NON_MOOD_PREFIX = ["self", "tool", "num", "ask", "mem", "hello", "bye", "thanks", "cant", "plain"];
+
+  function opener2(text) {
+    var ws = words(text).map(function (w) { return w.toLowerCase(); });
+    return ws.length >= 2 ? ws[0] + " " + ws[1] : (ws[0] || "");
+  }
+
+  function everydayPenalty(read, reply, curUser, checkUser, prevReplies) {
+    var pen = 0, rd = (read || "").trim(), rl = rd.toLowerCase();
+    var isNonMood = false;
+    for (var i = 0; i < NON_MOOD_PREFIX.length; i++) {
+      var p = NON_MOOD_PREFIX[i];
+      if (rl === p || rl.indexOf(p + ".") === 0 || rl.indexOf(p + " ") === 0) { isNonMood = true; break; }
+    }
+    if (!isNonMood && rl) {
+      var parts = rl.split(".").map(function (x) { return x.trim(); }).filter(Boolean);
+      if (parts.length >= 3) {
+        var foc = parts[2].split(/\s+/)[0].replace(/[,?!]+$/g, "");
+        if (/^[a-z]+$/.test(foc) && !PRONOUN_FOCUS.has(foc)) {
+          var seen = new Set();
+          words(checkUser || curUser || "").forEach(function (w) {
+            var lw = w.toLowerCase().replace(/'/g, "");
+            seen.add(lw); seen.add(stem(lw));
+          });
+          if (!seen.has(foc) && !seen.has(stem(foc))) pen -= 8.0;
+        }
+      }
+    }
+    if ((rl === "num" || rl.indexOf("num.") === 0) && !(/\d/.test(curUser || "") || NUM_WORD_RE.test(curUser || ""))) {
+      pen -= 10.0;
+    }
+    if (prevReplies && prevReplies.length && reply) {
+      var recent = prevReplies.slice(-2), rLow = reply.trim().toLowerCase(), rOp = opener2(reply);
+      if (recent.some(function (pr) { return pr.trim().toLowerCase() === rLow; })) pen -= 6.0;
+      else if (rOp && rOp.indexOf(" ") > 0 && recent.some(function (pr) { return opener2(pr) === rOp; })) pen -= 2.5;
+    }
+    return pen;
   }
 
   function tidy(line, cleanNums) {
@@ -403,6 +481,7 @@
     if (w.length !== total) throw new Error("model.bin holds " + w.length + " weights; model.json describes " + total);
     this.meta = meta;
     this.tok = meta.tokenizer.kind === "spelt" ? new SpeltTokenizer(meta.tokenizer) : new Tokenizer(meta.tokenizer);
+    this.tok.rawCasual = !!meta.raw_casual;
     this.said = new Set(meta.said || []);
     this.oneLine = meta.turns === "one";
     this.multiWf = meta.turns === "multi" && (meta.tokenizer.kind === "spelt" || !!meta.reads || !!(meta.decode && meta.decode.best));
@@ -597,6 +676,7 @@
     this.hist = this.m.meta.frame.open.slice();
     this.turnStarts = [this.hist.length];
     this.turnTexts = [];
+    this.replyTexts = [];
     this.viewStart = 0;
     this.s.ids.length = 0;
   };
@@ -664,21 +744,24 @@
     var best = d.best || 0, cands = [];
     var hows = best ? [{ greedy: true }] : [];
     for (var k = 0; k < (best || 1); k++) hows.push({ temperature: d.temperature, top_k: d.top_k, min_p: d.min_p });
+    var useGuards = !!m.meta.everyday_guards;
     for (k = 0; k < hows.length; k++) {
       var c = yield* this.draw(ids, hows[k]);
       c.read = reads ? tok.decode(c.readIds).trim() : "";
       c.text = tok.decode(c.replyIds).trim();
       c.flags = flags(tok, m.said, checkUser, c.text, c.ended);
+      c.adjScore = c.score + (useGuards ? everydayPenalty(c.read, c.text, userText, checkUser, this.replyTexts) : 0);
       cands.push(c);
       yield -1;
     }
     var ok = cands.filter(function (c) { return !(c.flags.a || c.flags.b || c.flags.c); });
     var pool = ok.length ? ok : cands, pick = pool[0];
-    pool.forEach(function (c) { if (c.score > pick.score) pick = c; });
+    pool.forEach(function (c) { if (c.adjScore > pick.adjScore) pick = c; });
     this.last = { cands: cands, pick: cands.indexOf(pick), nonePass: !ok.length, read: pick.read || "" };
     if (m.multiWf) {
       this.hist = this.hist.concat(cur, pick.ids, f.end);
       this.turnTexts.push(userText);
+      this.replyTexts.push(pick.text || "");
       this.turnStarts.push(this.hist.length);
     } else {
       this.hist = ids.concat(pick.ids, f.end);
@@ -740,7 +823,7 @@
     // The word-first models' extras: the tidier, the best-of rules, and the
     // score each greedy reply gets (scripts/wordfirst_talk.py, run in Python).
     (ref.tidy || []).forEach(function (e) {
-      var got = tidy(e.typed, !!model.meta.clean_nums);
+      var got = model.meta.raw_casual ? tidyCasual(e.typed) : tidy(e.typed, !!model.meta.clean_nums);
       if (got !== e.tidied) out.bad.push("tidy " + JSON.stringify(e.typed) + ": " + JSON.stringify(got) + ", not " + JSON.stringify(e.tidied));
     });
     (ref.flags || []).forEach(function (e) {
@@ -809,5 +892,6 @@
   }
 
   return { Tokenizer: Tokenizer, SpeltTokenizer: SpeltTokenizer, Model: Model, Session: Session, Chat: Chat,
-           sample: sample, argmax: argmax, tidy: tidy, flags: flags, parity: parity, load: load, checkTool: checkTool };
+           sample: sample, argmax: argmax, tidy: tidy, tidyCasual: tidyCasual, everydayPenalty: everydayPenalty,
+           flags: flags, parity: parity, load: load, checkTool: checkTool };
 });
