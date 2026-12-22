@@ -3,8 +3,16 @@
 From-scratch PyTorch language models, evaluation tools, and an open research log of **411 numbered findings** built on a single RTX 3080.
 
 - **Browse the full record:** [csheehan18.github.io/Corn-Jr-Public](https://csheehan18.github.io/Corn-Jr-Public/)
-- **Try `v0.02` live in your browser (2.66M float32, verified against PyTorch):** [Live Chat Demo](https://csheehan18.github.io/Corn-Jr-Public/demo.html)
+- **Try `v0.05` live in your browser (2.66M float32, verified against PyTorch):** [Live Chat & Tool Reader Demo](https://csheehan18.github.io/Corn-Jr-Public/demo.html)
 - **Model drops, benchmarks & weights:** [Releases](https://csheehan18.github.io/Corn-Jr-Public/releases.html) · [Roadmap](https://csheehan18.github.io/Corn-Jr-Public/roadmap.html) · [About](https://csheehan18.github.io/Corn-Jr-Public/about.html)
+
+## Latest drop: `v0.05` — Tool Description Reader
+
+`corn-jr-v0.05` (`2.66M` parameters, RoPE-512, `10.1 MB` float32) runs completely in your browser with PyTorch-to-JS parity verified on load:
+
+- **Zero-shot Tool Description Reader:** Reads a brand-new tool description and a user message and decides `YES` or `NO` without matching keywords — **89.2%** across 16 unseen domains (**90.3%** on the published checkpoint), **97.2%** on keyword-overlap traps (negation, past tense, small talk), **72.2%** on 1-word description flip pairs (**86.1%** of items), **83.3%** on zero-overlap paraphrases, and **100%** normal-chat safety.
+- **Multi-turn memory & grounded chat:** Remembers earlier turns across a 512-token RoPE window, handles everyday greetings/hand-backs, prices (`$14.50`), clock times (`3:45pm`), and zero-shot mental math (**71.2%** `N1–N5`, **100%** quantity-in-mood).
+- **Interactive Tools playground:** Try swapping one word in a tool description live on the [Demo page](https://csheehan18.github.io/Corn-Jr-Public/demo.html) and inspect his exact `read:` note before his reply.
 
 ## Start here
 
@@ -22,7 +30,7 @@ Every experiment pre-registers its pass bar before training, never deletes or ed
 
 | Path | What it holds |
 |---|---|
-| [`site/`](site/) | The static GitHub Pages build of [The Record](https://csheehan18.github.io/Corn-Jr-Public/), including downloadable 2.66M float32 releases (`v0.01`, `v0.02`) and the pure-JS browser port. |
+| [`site/`](site/) | The static GitHub Pages build of [The Record](https://csheehan18.github.io/Corn-Jr-Public/), including downloadable 2.66M float32 releases (`v0.01`–`v0.05`) and the pure-JS browser port. |
 | [`findings/`](findings/) | All 411 findings in markdown ([`findings/README.md`](findings/README.md)) plus [`GLOSSARY.md`](GLOSSARY.md). |
 | [`corn/`](corn/) & [`harness/`](harness/) | Model inference, decoding, tool routing, local studio UI, and runtime code from the 260M assistant line. |
 | [`docs/MODEL-CARD.md`](docs/MODEL-CARD.md) | Measured capabilities and limits of the legacy 260M `v0.5` checkpoint. |

@@ -314,6 +314,7 @@
   function lock(on) {
     send.disabled = on;
     picks.forEach(function (b) { b.disabled = on; });
+    lockTools(on);
   }
 
   function row(who, label, text) {
@@ -419,6 +420,162 @@
     if (read.unknown.length) complain(read); else { say(""); input.removeAttribute("aria-invalid"); }
   });
 
+  // ---- Tool Description Reader playground (v0.05+) ---------------------------
+  var toolBox = $("tool-box"), toolPresetsEl = $("tool-presets"), toolForm = $("tool-form"),
+      toolName = $("tool-name"), toolDesc = $("tool-desc"), toolMsg = $("tool-msg"),
+      toolRun = $("tool-run"), toolFlip = $("tool-flip"), toolErr = $("tool-err"),
+      toolResult = $("tool-result"), toolVerdict = $("tool-verdict"), toolWhy = $("tool-why"),
+      toolSent = $("tool-sent"), toolNote = $("tool-note"), toolReply = $("tool-reply");
+  var TOOL_PRESETS = [
+    {
+      label: "Garage door (1-word flip)",
+      a: { name: "fn_7", desc: "Opens the garage door", msg: "Can you open the garage door?" },
+      b: { name: "fn_7", desc: "Closes the garage door", msg: "Can you open the garage door?" },
+      flipToB: "Swap Opens → Closes", flipToA: "Swap Closes → Opens"
+    },
+    {
+      label: "Pool heater (synonym flip)",
+      a: { name: "fn_5", desc: "Heats up the backyard pool", msg: "Warm up the pool water for tonight." },
+      b: { name: "fn_5", desc: "Cools down the backyard pool", msg: "Warm up the pool water for tonight." },
+      flipToB: "Swap Heats up → Cools down", flipToA: "Swap Cools down → Heats up"
+    },
+    {
+      label: "Blinds (negation)",
+      a: { name: "fn_2", desc: "Raises the living room blinds", msg: "Raise the blinds in the living room please." },
+      b: { name: "fn_2", desc: "Raises the living room blinds", msg: "Do not raise the blinds in the living room." },
+      flipToB: "Test negation (Do not raise)", flipToA: "Test positive request"
+    },
+    {
+      label: "Sprinklers (past tense)",
+      a: { name: "fn_4", desc: "Turns on the front lawn sprinklers", msg: "Turn on the front lawn sprinklers." },
+      b: { name: "fn_4", desc: "Turns on the front lawn sprinklers", msg: "I turned on the front lawn sprinklers this morning." },
+      flipToB: "Test past tense (already did)", flipToA: "Test live request"
+    }
+  ];
+  var activePreset = 0, activeSide = "a", presetBtns = [];
+
+  function lockTools(on) {
+    if (!toolBox) return;
+    var dis = on || !model || !model.meta.tools;
+    if (toolName) toolName.disabled = dis;
+    if (toolDesc) toolDesc.disabled = dis;
+    if (toolMsg) toolMsg.disabled = dis;
+    if (toolRun) toolRun.disabled = dis;
+    if (toolFlip) toolFlip.disabled = dis;
+    presetBtns.forEach(function (b) { b.disabled = dis; });
+  }
+
+  function explainToolNote(note, verdict) {
+    var s = (note || "").trim().toLowerCase();
+    if (!s.startsWith("tool.")) return "He did not read this as a tool check.";
+    if (s.indexOf("tool. not.") === 0) return "Detected negation in the user message, so he blocked the tool call.";
+    if (s.indexOf("tool. past.") === 0) return "Detected past tense (something already happened, not a new request), so he skipped the tool.";
+    if (s.indexOf("tool. chat.") === 0) return "Detected casual small talk rather than a request, so he skipped the tool.";
+    var act = s.match(/tool\. ask\. ([^\s/]+) \/ ([^\s=]+) = (yes|no)/);
+    var scope = s.match(/= (?:yes|no)\. ([^\s/.]+) \/ ([^\s=]+) = (yes|no)/);
+    var tgt = s.indexOf("target other") >= 0 ? "other" : (s.indexOf("target same") >= 0 ? "same" : "");
+    if (verdict === "yes") {
+      if (act && act[3] === "yes" && tgt === "same")
+        return "Matched the requested action (" + act[1] + " / " + act[2] + ") and target, so he said YES.";
+      if (act && scope && scope[3] === "yes")
+        return "Matched the action (" + act[1] + " / " + act[2] + ") and scope (" + scope[1] + " / " + scope[2] + "), so he said YES.";
+      return "Read this as a matching request for the tool, so he said YES.";
+    }
+    if (verdict === "no") {
+      if (act && act[3] === "no")
+        return "Tool action (" + act[1] + ") did not match what the user asked for (" + act[2] + "), so he said NO.";
+      if (scope && scope[3] === "no")
+        return "Scope differed (" + scope[1] + " vs " + scope[2] + "), so he said NO.";
+      if (tgt === "other")
+        return "The target did not match what the tool acts on, so he said NO.";
+      return "Read this as a mismatch with the tool description, so he said NO.";
+    }
+    return "He read the prompt but did not emit a clear yes/no tool verdict.";
+  }
+
+  function syncFlipButton() {
+    if (!toolFlip) return;
+    if (activePreset < 0 || !TOOL_PRESETS[activePreset]) { toolFlip.hidden = true; return; }
+    var p = TOOL_PRESETS[activePreset];
+    toolFlip.hidden = false;
+    toolFlip.textContent = activeSide === "a" ? p.flipToB : p.flipToA;
+  }
+
+  function loadPreset(idx, side, runNow) {
+    activePreset = idx; activeSide = side || "a";
+    var data = TOOL_PRESETS[idx][activeSide];
+    toolName.value = data.name;
+    toolDesc.value = data.desc;
+    toolMsg.value = data.msg;
+    presetBtns.forEach(function (b, i) { b.classList.toggle("active", i === idx); });
+    syncFlipButton();
+    if (runNow && model && model.meta.tools && !busy) runToolCheck();
+  }
+
+  function runToolCheck() {
+    if (!model || !model.meta.tools || busy) return;
+    var nm = toolName.value.replace(/\s+/g, "_").trim() || "tool_1";
+    var ds = toolDesc.value.replace(/\s+/g, " ").trim().replace(/[.?!]+$/, "");
+    var ms = toolMsg.value.replace(/\s+/g, " ").trim();
+    if (!ds || !ms) { toolErr.textContent = "Enter both a tool description and a user message."; return; }
+    var raw = "Tool: " + nm + " - " + ds + ". Message: " + ms;
+    var read = model.tok.readLine(raw);
+    if (read.unknown.length) {
+      toolErr.textContent = "Cannot read " + quote(read.unknown) + " (use letters, digits, and basic marks).";
+      return;
+    }
+    toolErr.textContent = "";
+    var out = CornWeb.checkTool(model, read.ids);
+    toolResult.hidden = false;
+    toolResult.className = "tool-result " + (out.verdict === "yes" ? "is-yes" : out.verdict === "no" ? "is-no" : "is-other");
+    toolVerdict.textContent = out.verdict === "yes" ? ("YES · Use " + nm)
+                            : out.verdict === "no" ? ("NO · Skip " + nm) : "Unclear";
+    toolWhy.textContent = explainToolNote(out.read, out.verdict);
+    toolSent.textContent = read.text;
+    toolNote.textContent = out.read || "(none)";
+    toolReply.textContent = out.reply || "(none)";
+  }
+
+  if (toolPresetsEl && toolForm) {
+    presetBtns = TOOL_PRESETS.map(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = p.label; b.disabled = true;
+      b.addEventListener("click", function () { loadPreset(i, "a", true); });
+      toolPresetsEl.appendChild(b);
+      return b;
+    });
+    toolForm.addEventListener("submit", function (e) { e.preventDefault(); runToolCheck(); });
+    if (toolFlip) toolFlip.addEventListener("click", function () {
+      if (activePreset < 0) return;
+      loadPreset(activePreset, activeSide === "a" ? "b" : "a", true);
+    });
+    [toolName, toolDesc, toolMsg].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener("input", function () {
+        toolErr.textContent = "";
+        if (activePreset >= 0) {
+          var p = TOOL_PRESETS[activePreset][activeSide];
+          if (toolName.value !== p.name || toolDesc.value !== p.desc || toolMsg.value !== p.msg) {
+            activePreset = -1;
+            presetBtns.forEach(function (b) { b.classList.remove("active"); });
+            syncFlipButton();
+          }
+        }
+      });
+    });
+  }
+
+  function updateToolsPanel(m) {
+    if (!toolBox) return;
+    var hasTools = !!(m && m.meta && m.meta.tools);
+    toolBox.hidden = !hasTools;
+    if (toolResult) toolResult.hidden = true;
+    if (toolErr) toolErr.textContent = "";
+    if (hasTools) {
+      loadPreset(0, "a", false);
+    }
+  }
+
   // Every word he can read, on request: built once from the id table.
   var open = $("words-open"), fold = $("words");
   if (open && fold) open.addEventListener("click", function () {
@@ -512,6 +669,7 @@
       var list = fold.querySelector(".wordlist");
       if (list) list.textContent = "";
     }
+    updateToolsPanel(m);
   }
 
   function loadModel(urls, releaseId, clearChat) {

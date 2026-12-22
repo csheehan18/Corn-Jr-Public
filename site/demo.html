@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=1224a5f1b238">
-<script defer src="/Corn-Jr-Public/static/library.js?v=1224a5f1b238"></script>
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=38c40fc8cf8c">
+<script defer src="/Corn-Jr-Public/static/library.js?v=38c40fc8cf8c"></script>
 <script type="speculationrules">
 {"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
 </script>
@@ -17,8 +17,8 @@
 <link rel="x-demo-model" id="demo-model" href="/Corn-Jr-Public/static/demo/model.json">
 <link rel="x-demo-weights" id="demo-weights" href="/Corn-Jr-Public/static/demo/model.bin">
 <link rel="x-demo-parity" id="demo-parity" href="/Corn-Jr-Public/static/demo/parity.json">
-<script defer src="/Corn-Jr-Public/static/corn-web.js?v=2fc565ea301d"></script>
-<script defer src="/Corn-Jr-Public/static/demo.js?v=2fc565ea301d"></script>
+<script defer src="/Corn-Jr-Public/static/corn-web.js?v=c8c7b4724908"></script>
+<script defer src="/Corn-Jr-Public/static/demo.js?v=c8c7b4724908"></script>
 
 </head>
 <body>
@@ -44,7 +44,7 @@
       <label class="model-pick-wrap" for="model-pick">
         <span class="model-pick-lab">Model</span>
         <select id="model-pick" class="model-pick" aria-label="Choose model version">
-          <option value="v0.04">v0.04 · Multi-turn memory and mental math (2.66M)</option><option value="v0.03">v0.03 · Composing, not reciting (2.66M)</option><option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
+          <option value="v0.05">v0.05 · Tool description reader (2.66M)</option><option value="v0.04">v0.04 · Multi-turn memory and mental math (2.66M)</option><option value="v0.03">v0.03 · Composing, not reciting (2.66M)</option><option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
         </select>
       </label>
       
@@ -71,7 +71,7 @@
   
   <div class="openers chat-openers" id="openers">
     <span class="chat-openers-lab">Try:</span>
-    <button type="button" disabled>Hi!</button><button type="button" disabled>Who are you?</button><button type="button" disabled>What&#39;s 29 + 19?</button><button type="button" disabled>What&#39;s 74 - 28?</button><button type="button" disabled>Which is bigger, 9 or 23?</button><button type="button" disabled>Should I get ramen or salmon tonight?</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>My train is 46 minutes late.</button><button type="button" disabled>I aced my test!</button><button type="button" disabled>I feel sad today.</button><button type="button" disabled>Good night!</button>
+    <button type="button" disabled>Hi!</button><button type="button" disabled>Who are you?</button><button type="button" disabled>Can you do math?</button><button type="button" disabled>What&#39;s 29 + 19?</button><button type="button" disabled>What&#39;s 74 - 28?</button><button type="button" disabled>Should I get ramen or salmon tonight?</button><button type="button" disabled>That sandwich cost $14.50 and it was amazing.</button><button type="button" disabled>My train leaves at 3:45pm.</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>Good night!</button>
   </div>
   
 
@@ -80,17 +80,60 @@
     <button type="button" id="save" disabled title="Download this chat as JSONL">Export chat</button>
   </p>
 
+  <details class="tool-box" id="tool-box" open hidden>
+    <summary class="tool-box-head">
+      <span class="tool-box-title">Tool Description Reader</span>
+      <span class="tool-box-tag">Zero-shot · runs locally</span>
+    </summary>
+    <div class="tool-box-body">
+      <p class="tool-box-intro">Describe any brand-new tool and a user message. Corn-Jr reads both on a fresh turn (without touching your chat above) and decides <strong>YES</strong> or <strong>NO</strong>.</p>
+      <div class="tool-presets" id="tool-presets" role="group" aria-label="Example tool tests"></div>
+      <form class="tool-form" id="tool-form" autocomplete="off">
+        <div class="tool-row">
+          <label class="tool-field tool-field-sm">
+            <span>Tool name</span>
+            <input id="tool-name" type="text" maxlength="28" value="fn_7" spellcheck="false" disabled>
+          </label>
+          <label class="tool-field tool-field-grow">
+            <span>Tool description</span>
+            <input id="tool-desc" type="text" maxlength="120" value="Opens the garage door" spellcheck="false" disabled>
+          </label>
+        </div>
+        <label class="tool-field">
+          <span>User message</span>
+          <input id="tool-msg" type="text" maxlength="140" value="Can you open the garage door?" spellcheck="false" disabled>
+        </label>
+        <div class="tool-actions">
+          <button type="submit" class="tool-run" id="tool-run" disabled>Check tool</button>
+          <button type="button" class="tool-flip" id="tool-flip" hidden disabled>Flip 1 word</button>
+          <span class="tool-err" id="tool-err" role="status"></span>
+        </div>
+      </form>
+      <div class="tool-result" id="tool-result" hidden aria-live="polite">
+        <div class="tool-verdict-row">
+          <span class="tool-verdict" id="tool-verdict"></span>
+          <span class="tool-why" id="tool-why"></span>
+        </div>
+        <dl class="tool-trace">
+          <dt>Prompt</dt><dd id="tool-sent"></dd>
+          <dt>Read note</dt><dd id="tool-note"></dd>
+          <dt>Reply</dt><dd id="tool-reply"></dd>
+        </dl>
+      </div>
+    </div>
+  </details>
+
   <details class="chat-details">
     <summary>About this model</summary>
     <div class="prose doc chat-details-body">
       <p>A tiny model trained from scratch on everyday messages to see how well a few million weights can read what someone means. Your message is tidied to match training (expanded contractions, capital letter, ending punctuation). Then six replies are generated: his top pick plus five draws. Any reply with invented words, repeats, or no ending is dropped, and the highest scoring one is shown.</p>
-      <p>v0.04: RoPE-512 multi-turn memory, playful self-awareness, choices and corrections, and zero-shot single-digit mental math (pure generated text).</p>
+      <p>v0.05: zero-shot tool description reader (89.2% across 16 unseen domains, 90.3% on this seed), chat hygiene, grounded prices and times, RoPE-512 memory, and mental math.</p>
       <dl class="facts">
-        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.04</code>, seed <span id="fact-seed">1337</span></dd>
+        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.05</code>, seed <span id="fact-seed">2</span></dd>
         <dt>Size</dt><dd id="fact-size">2,659,584 parameters: 8 layers, 4 heads, 128 wide</dd>
         <dt>Context</dt><dd id="fact-ctx">Multi-turn chat memory up to 512 tokens (416 context + reply, RoPE)</dd>
         <dt>Vocabulary</dt><dd id="fact-words">5,014 words known whole; any other word is spelled from smaller letter pieces</dd>
-        <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts4</code>: 217M tokens</dd>
+        <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts4</code>: 220M tokens</dd>
         <dt>Weights</dt><dd><a id="fact-dl" href="/Corn-Jr-Public/static/demo/model.bin" download="corn-jr.bin">Download float32 weights</a> · <a href="/Corn-Jr-Public/releases.html">All releases</a></dd>
         <dt>Check</dt><dd id="check">not checked yet</dd>
         <dt>Published</dt><dd id="fact-date">21 December 2026</dd>

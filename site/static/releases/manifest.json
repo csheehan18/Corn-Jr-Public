@@ -1,6 +1,55 @@
 {
   "releases": [
     {
+      "id": "v0.05",
+      "title": "Tool description reader",
+      "date": "2026-12-21",
+      "vocab": "wordfirst_parts4 (8,473 tokens: about 2,000 taught words, single digits 0 to 9, and math/tool marks)",
+      "summary": "Teaches Corn-Jr to decide whether to call a brand-new tool just by reading its description and the user message, scoring 89.2% zero-shot across 16 unseen domains (90.3% on this seed) with 97.2% on keyword-overlap traps and 0% misfires in normal chat. Also improves everyday chat hand-backs, unspaced math, prices and clock times, lifts strangers to 65.8% raw / 62.2% balanced, lifts zero-shot numbers to 71.2%, and cuts anchor held copying to a new low of 15.5%.",
+      "metrics": {
+        "strangers": "65.8% raw / 62.2 bal.",
+        "taught_words": "94.0% (67.7/72)",
+        "reciting": "49.2% open",
+        "composing": "50.8% open"
+      },
+      "kpis": [
+        { "label": "Zero-shot tools", "value": "89.2%", "sub": "90.3% on this seed (16 unseen domains)", "tone": "green" },
+        { "label": "Keyword-trap rejection", "value": "97.2%", "sub": "12/12 on this seed (100% chat safe)", "tone": "green" },
+        { "label": "Zero-shot numbers", "value": "71.2%", "sub": "up 5.2 pts (100% qty-in-mood)", "tone": "green" },
+        { "label": "Strangers test", "value": "65.8%", "sub": "62.2 bal. (72.1% Set R on seed)", "tone": "green" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 49.2, "mixed": 25.3, "other_new": 25.5, "note": "49.2% copied · 25.3% mixed · 25.5% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 15.5, "mixed": 58.5, "other_new": 26.0, "note": "15.5% copied · 58.5% mixed · 26.0% new wording" }
+      ],
+      "split_caption": "Every reply is checked against all 840,137 replies from training. Mixed known parts means he joined a known reaction and follow up that never appeared together. New wording means at least one part was phrased a way training never showed (49.7% of open replies are clean novel with 0.8% stray nouns and 0% mood clashes; anchor held copying dropped to 15.5%).",
+      "extra_bars": [
+        { "label": "Tool keyword traps (zero-shot)", "value": 97.2, "tone": "green" },
+        { "label": "Unseen tools (zero-shot)", "value": 91.7, "tone": "green" },
+        { "label": "Unseen combinations", "value": 94.1, "tone": "green" },
+        { "label": "Taught words", "value": 94.0, "tone": "green" },
+        { "label": "Tool paraphrases (zero-shot)", "value": 83.3, "tone": "green" },
+        { "label": "Matching follow up", "value": 78.0, "tone": "green" },
+        { "label": "1-word tool flip pairs", "value": 72.2, "tone": "green" },
+        { "label": "Zero-shot numbers mean", "value": 71.2, "tone": "green" },
+        { "label": "Strangers (raw)", "value": 65.8, "tone": "slate" },
+        { "label": "Open test (balanced)", "value": 51.4, "tone": "slate" }
+      ],
+      "op_bars": [
+        { "label": "at least", "value": 90.0 },
+        { "label": "though", "value": 81.7 },
+        { "label": "then", "value": 76.4 },
+        { "label": "did not", "value": 75.0 },
+        { "label": "but", "value": 69.6 },
+        { "label": "even though", "value": 64.3 },
+        { "label": "no one", "value": 64.3 },
+        { "label": "thought", "value": 62.5 },
+        { "label": "not", "value": 58.3 },
+        { "label": "is not", "value": 54.5 }
+      ],
+      "limits": "Checks one tool description per turn with a binary yes or no verdict rather than running tools automatically. On brand-new tools, single-word minimal-pair flips pass 72.2% of pairs (86.1% of items, 9/12 on this seed), with multi-word scope flips like front vs back porch still the hardest case; opaque tool names with underscores can occasionally drift in his spoken reply even when the yes/no note is right. Zero-shot two-digit carry and borrow math averages 60.0% across three seeds and cross-format comparisons average 41.7%. On unfamiliar real messages, strangers score 65.8% raw / 62.2% balanced with 23.3% wrong-side flips and 51.7% shrug recall."
+    },
+    {
       "id": "v0.04",
       "title": "Multi-turn memory and mental math",
       "date": "2026-12-21",

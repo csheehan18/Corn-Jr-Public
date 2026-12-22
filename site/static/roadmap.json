@@ -1,6 +1,6 @@
 {
   "subtitle": "Where the small Corn-Jr model is headed, one release at a time.",
-  "current": "v0.04",
+  "current": "v0.05",
   "chapters": [
     {
       "id": "v0.01",
@@ -63,7 +63,7 @@
       "id": "v0.04",
       "tag": "v0.04",
       "status": "shipped",
-      "status_label": "Live now",
+      "status_label": "Shipped",
       "title": "Multi-Turn Memory and Mental Math",
       "summary": "Upgraded to rotary positions (RoPE) with a 512-token context window for multi-turn chat memory, playful self-awareness, choices and mid-chat corrections, single-digit tokenization, and zero-shot two-digit mental math.",
       "items": [
@@ -81,24 +81,27 @@
     {
       "id": "v0.05",
       "tag": "v0.05",
-      "status": "next",
-      "status_label": "Next up",
+      "status": "shipped",
+      "status_label": "Live now",
       "title": "Tool Description Reader",
-      "summary": "Teaching Corn-Jr to decide whether to call a brand new tool just by reading its description, without matching keywords.",
+      "summary": "Taught Corn-Jr to decide whether to call a brand-new tool just by reading its description and the user message, without relying on keywords, while upgrading chat hygiene, prices, clock times, and everyday generalization.",
       "items": [
-        { "state": "next", "text": "Simple yes or no check for each tool and message" },
-        { "state": "todo", "text": "Brand new tools held back for testing" },
-        { "state": "todo", "text": "Tricky pairs with negation, past tense, and small talk" },
-        { "state": "todo", "text": "Swap one word in a description and flip the answer" }
+        { "state": "done", "text": "Zero-shot binary tool reader: 89.2% across 16 unseen domains (90.3% live seed)" },
+        { "state": "done", "text": "97.2% rejection on keyword-overlap traps (negation, past tense, small talk; 100% chat safe)" },
+        { "state": "done", "text": "72.2% on 1-word description flip pairs (86.1% items) and 83.3% on zero-overlap paraphrases" },
+        { "state": "done", "text": "Lifted strangers to 65.8% raw / 62.2 bal., numbers to 71.2% (+5.2 pts), and anchor held copying down to 15.5%" },
+        { "state": "done", "text": "Interactive Tool Description Reader playground right in the browser demo" }
       ],
-      "goal_label": "Goal",
-      "goal": "Pick new tools purely from their description"
+      "goal_label": "Shipped stats",
+      "goal": "2.66M params · 89.2% zero-shot tools · 97.2% trap rejection · 10.1 MB",
+      "cta": { "label": "Try v0.05", "href": "/demo?model=v0.05" },
+      "cta2": { "label": "Weights", "href": "/releases#v0.05" }
     },
     {
       "id": "v0.06",
       "tag": "v0.06+",
-      "status": "later",
-      "status_label": "Later",
+      "status": "next",
+      "status_label": "Next up",
       "title": "Small Daily Companion",
       "summary": "Turning a sharp tiny reader into a fast, private local assistant that runs anywhere.",
       "items": [

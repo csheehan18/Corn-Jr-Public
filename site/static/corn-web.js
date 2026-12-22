@@ -263,6 +263,12 @@
     unit(/(\d)\s*(?:hrs?|hours?)\b/gi, "hour", "hours");
     unit(/(\d)\s*(?:secs?|seconds?)\b/gi, "second", "seconds");
     s = s.replace(/(\d)(am|pm)\b/gi, "$1 $2");
+    if (/^tool\s*:/i.test(s)) {
+      s = s.replace(/^tool\s*:\s*/i, "Tool: ");
+      s = s.replace(/^(Tool:\s*\S+\s*-\s*)([a-z])/, function (m, a, b) { return a + b.toUpperCase(); });
+      s = s.replace(/\bmessage\s*:\s*([a-z])/i, function (m, a) { return "Message: " + a.toUpperCase(); });
+      s = s.replace(/\bmessage\s*:\s*/i, "Message: ");
+    }
     return s;
   }
 
@@ -769,6 +775,39 @@
     });
   }
 
+  // Isolated single-turn greedy check for binary tool descriptions (does not
+  // alter the active multi-turn chat history). Mirrors scripts/probe_tools.py.
+  function checkTool(model, lineIds) {
+    var f = model.meta.frame, d = model.meta.decode, tok = model.tok;
+    var tail = model.meta.reads ? f.obs : f.say;
+    var ids = f.open.concat(f.user, lineIds, tail);
+    var s = new Session(model), i, out = [];
+    var limit = (d.max_new || 48) + (d.read_extra || 36);
+    for (i = 0; i < ids.length; i++) s.push(ids[i]);
+    for (var k = 0; k < limit && s.ids.length <= model.T; k++) {
+      var t = argmax(s.logits());
+      var piece = tok.table[t];
+      if (piece.indexOf("<|") === 0 && !(model.meta.reads && piece === "<|say|>")) break;
+      out.push(t);
+      if (s.ids.length >= model.T) break;
+      s.push(t);
+    }
+    var read = "", reply = "";
+    if (model.meta.reads) {
+      var sayId = tok.id.get("<|say|>"), si = out.indexOf(sayId);
+      if (si >= 0) { read = tok.decode(out.slice(0, si)).trim(); reply = tok.decode(out.slice(si + 1)).trim(); }
+      else { read = tok.decode(out).trim(); }
+    } else {
+      reply = tok.decode(out).trim();
+    }
+    var ol = read.toLowerCase(), verdict = "other";
+    if (ol.indexOf("tool.") === 0) {
+      if (/\byes$/.test(ol)) verdict = "yes";
+      else if (/\bno$/.test(ol)) verdict = "no";
+    }
+    return { read: read, reply: reply, verdict: verdict };
+  }
+
   return { Tokenizer: Tokenizer, SpeltTokenizer: SpeltTokenizer, Model: Model, Session: Session, Chat: Chat,
-           sample: sample, argmax: argmax, tidy: tidy, flags: flags, parity: parity, load: load };
+           sample: sample, argmax: argmax, tidy: tidy, flags: flags, parity: parity, load: load, checkTool: checkTool };
 });
