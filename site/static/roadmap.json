@@ -1,136 +1,104 @@
 {
-  "subtitle": "Where the small Corn-Jr model is headed, one release at a time.",
-  "current": "v0.06",
+  "subtitle": "Long-term goals for Corn-Jr, independent of any single release. For version history, see Releases.",
   "chapters": [
     {
-      "id": "v0.01",
-      "tag": "v0.01",
-      "status": "shipped",
-      "status_label": "Shipped",
-      "title": "Pure Synthetic Reader",
-      "summary": "Trained from scratch using only generated messages. Writes a short mood note before replying, runs right in your browser, and ships at 10.1 MB.",
-      "items": [
-        { "state": "done", "text": "Warm everyday chat voice and reply pools" },
-        { "state": "done", "text": "Short mood note before every reply" },
-        { "state": "done", "text": "2,000 taught everyday words (4,990 known whole)" },
-        { "state": "done", "text": "Clean shrug and contrast notes (92.1% on taught words)" },
-        { "state": "done", "text": "Runs live in the browser with downloadable weights" }
-      ],
-      "goal_label": "Shipped stats",
-      "goal": "2.66M params · 59.0% raw / 55.8 bal. · 10.1 MB",
-      "cta": { "label": "Try v0.01", "href": "/demo?model=v0.01" },
-      "cta2": { "label": "Weights", "href": "/releases#v0.01" }
-    },
-    {
-      "id": "v0.02",
-      "tag": "v0.02",
-      "status": "shipped",
-      "status_label": "Shipped",
-      "title": "Surface Order Everyday Reader",
-      "summary": "Trained from scratch on pure generated text with natural contractions, multi sentence chat rhythm, and left to right mood notes for contrast words.",
-      "items": [
-        { "state": "done", "text": "Natural contractions and multi sentence chat rhythm" },
-        { "state": "done", "text": "Left to right mood notes for contrast words" },
-        { "state": "done", "text": "65.7% raw / 62.3 bal. on unseen strangers (+6.5 bal.)" },
-        { "state": "done", "text": "93.5% on taught words, 97.3% on unseen combinations" },
-        { "state": "done", "text": "Wrong side mood flips cut from 26% to 23%" }
-      ],
-      "goal_label": "Shipped stats",
-      "goal": "2.66M params · 65.7% raw / 62.3 bal. · 10.1 MB",
-      "cta": { "label": "Try v0.02", "href": "/demo?model=v0.02" },
-      "cta2": { "label": "Weights", "href": "/releases#v0.02" }
-    },
-    {
-      "id": "v0.03",
-      "tag": "v0.03",
-      "status": "shipped",
-      "status_label": "Shipped",
-      "title": "Composing, Not Reciting",
-      "summary": "Shifted Corn-Jr away from reciting memorized training replies toward composing fresh replies from parts, with varied openers, warm statements, and clean casual greetings, goodbyes, and thanks.",
-      "items": [
-        { "state": "done", "text": "Cut copied replies on open chat from 71.1% down to 58.3% (44.8% live)" },
-        { "state": "done", "text": "Doubled mixed known parts (14.2% to 27.9% open, 55.2% on anchor held)" },
-        { "state": "done", "text": "Broke stock openers, added warm remarks, and added hello, bye, and thanks notes" },
-        { "state": "done", "text": "Hit 72.1% on Set R, 86.4% matching follow up, and 65.8% strangers raw" },
-        { "state": "done", "text": "Verified every reply against all 743,824 training replies (1.7% stray nouns, 0% mood clashes)" }
-      ],
-      "goal_label": "Shipped stats",
-      "goal": "2.66M params · 58.3% copied (44.8% live) · 65.8% raw · 10.1 MB",
-      "cta": { "label": "Try v0.03", "href": "/demo?model=v0.03" },
-      "cta2": { "label": "Weights", "href": "/releases#v0.03" }
-    },
-    {
-      "id": "v0.04",
-      "tag": "v0.04",
-      "status": "shipped",
-      "status_label": "Shipped",
-      "title": "Multi-Turn Memory and Mental Math",
-      "summary": "Upgraded to rotary positions (RoPE) with a 512-token context window for multi-turn chat memory, playful self-awareness, choices and mid-chat corrections, single-digit tokenization, and zero-shot two-digit mental math.",
-      "items": [
-        { "state": "done", "text": "RoPE-512 multi-turn memory (97% mood / 91% focus recall, 12/12 corrections)" },
-        { "state": "done", "text": "Zero-shot two-digit carry and borrow math via step by step notes (73.3% mean, 9/10 live)" },
-        { "state": "done", "text": "Single-digit vocabulary with 94.4% unseen quantity-in-mood reading" },
-        { "state": "done", "text": "Playful self-awareness and zero-shortcut A or B choices (27/30 ask, 22/24 self)" },
-        { "state": "done", "text": "Cut open copying down to 49.1% (31.1% creative), 94.0% taught words, 0.8% stray nouns" }
-      ],
-      "goal_label": "Shipped stats",
-      "goal": "2.66M params · RoPE-512 · 9/10 zero-shot math · 10.1 MB",
-      "cta": { "label": "Try v0.04", "href": "/demo?model=v0.04" },
-      "cta2": { "label": "Weights", "href": "/releases#v0.04" }
-    },
-    {
-      "id": "v0.05",
-      "tag": "v0.05",
-      "status": "shipped",
-      "status_label": "Shipped",
-      "title": "Tool Description Reader",
-      "summary": "Taught Corn-Jr to decide whether to call a brand-new tool just by reading its description and the user message, without relying on keywords, while upgrading chat hygiene, prices, clock times, and everyday generalization.",
-      "items": [
-        { "state": "done", "text": "Zero-shot binary tool reader: 89.2% across 16 unseen domains (90.3% live seed)" },
-        { "state": "done", "text": "97.2% rejection on keyword-overlap traps (negation, past tense, small talk; 100% chat safe)" },
-        { "state": "done", "text": "72.2% on 1-word description flip pairs (86.1% items) and 83.3% on zero-overlap paraphrases" },
-        { "state": "done", "text": "Lifted strangers to 65.8% raw / 62.2 bal., numbers to 71.2% (+5.2 pts), and anchor held copying down to 15.5%" },
-        { "state": "done", "text": "Interactive Tool Description Reader playground right in the browser demo" }
-      ],
-      "goal_label": "Shipped stats",
-      "goal": "2.66M params · 89.2% zero-shot tools · 97.2% trap rejection · 10.1 MB",
-      "cta": { "label": "Try v0.05", "href": "/demo?model=v0.05" },
-      "cta2": { "label": "Weights", "href": "/releases#v0.05" }
-    },
-    {
-      "id": "v0.06",
-      "tag": "v0.06",
+      "id": "foundation",
+      "tag": "Foundation",
       "status": "shipped",
       "status_label": "Live now",
-      "title": "PEMDAS Math and Everyday Chat",
-      "summary": "Upgrades Corn-Jr to full order of operations arithmetic (PEMDAS, mul/div, remainders, negatives, 5 to 6 number chains), natural raw casual chat without rewriting your messages, self-aware banter and repeat detection, follow-up replies, and upgraded zero-shot tools.",
+      "title": "Everyday Reading & Replies",
+      "summary": "A small model trained from scratch that writes a short mood note before replying, composes fresh responses instead of reciting, and runs entirely in your browser.",
       "items": [
-        { "state": "done", "text": "Full PEMDAS math via Pick-Compute-Substitute notes: 87.1% mean, 88.6% live seed, 100% on PEMDAS traps" },
-        { "state": "done", "text": "Raw casual typing, emoji and symbol cleanup, and browser decoder grounding guards (no auto-correcting your bubble)" },
-        { "state": "done", "text": "Everyday chat suite jumped from 34.7% to 75.9% (+41.2 pts): multi-intent, follow-ups, chained math, and repeat awareness" },
-        { "state": "done", "text": "New highs on open balanced mood reading (57.5%), open reply novelty (55.8% novel / 44.2% copied), and numbers (82.4% live seed)" },
-        { "state": "done", "text": "Upgraded tools_v8: 100% off-topic and keyword-trap rejection, 83% 1-word flips and 92% scope flips on live seed" }
-      ],
-      "goal_label": "Shipped stats",
-      "goal": "2.66M params · 88.6% PEMDAS · 57.5% open bal. · 44.2% copied · 10.2 MB",
-      "cta": { "label": "Try v0.06", "href": "/demo?model=v0.06" },
-      "cta2": { "label": "Weights", "href": "/releases#v0.06" }
-    },
-    {
-      "id": "next",
-      "tag": "Coming next",
-      "status": "next",
-      "status_label": "Next up",
-      "title": "Small Daily Companion",
-      "summary": "Turning a sharp tiny reader into a fast, private local assistant that runs anywhere.",
-      "items": [
-        { "state": "todo", "text": "Connect verified tool reading to live tools" },
-        { "state": "todo", "text": "Longer multi-turn chats with live tool results" },
-        { "state": "todo", "text": "More natural, grounded replies" },
-        { "state": "todo", "text": "Even smaller download for the browser" }
+        { "state": "done", "text": "Short mood note before every reply" },
+        { "state": "done", "text": "Compositional replies that mix and phrase freshly" },
+        { "state": "done", "text": "Handles casual typing, contractions, emojis, and contrast words" },
+        { "state": "done", "text": "Honest uncertainty and clean refusals when it does not know" },
+        { "state": "done", "text": "In-browser inference with PyTorch-to-JS parity verification" }
       ],
       "goal_label": "Goal",
-      "goal": "Tiny, honest, tool using local assistant"
+      "goal": "Reliable, transparent small reader",
+      "cta": { "label": "Try live demo", "href": "/demo" },
+      "cta2": { "label": "Releases", "href": "/releases" }
+    },
+    {
+      "id": "core-skills",
+      "tag": "Core skills",
+      "status": "shipped",
+      "status_label": "Live now",
+      "title": "Memory, Math & Tool Reading",
+      "summary": "Structured scratchpads and rotary context let a few million parameters track conversations, solve multi-step arithmetic, and judge brand-new tools by description.",
+      "items": [
+        { "state": "done", "text": "Multi-turn chat memory with mid-chat corrections and choices" },
+        { "state": "done", "text": "Step-by-step PEMDAS math (negatives, remainders, multi-number chains)" },
+        { "state": "done", "text": "Zero-shot tool description reader with off-topic and negation traps" },
+        { "state": "done", "text": "Leaves your chat bubble untouched with grounding guards" }
+      ],
+      "goal_label": "Goal",
+      "goal": "Verifiable skills in a tiny footprint"
+    },
+    {
+      "id": "real-chat",
+      "tag": "Reading",
+      "status": "next",
+      "status_label": "Next up",
+      "title": "Real-Chat Grounding",
+      "summary": "Closing the gap between clean training examples and messy, subtle everyday messages from real people.",
+      "items": [
+        { "state": "next", "text": "Stronger bare negation, sarcasm, and subtle context reading" },
+        { "state": "todo", "text": "Higher recall on shrug, neutral, and mixed-mood messages" },
+        { "state": "todo", "text": "More natural, varied replies with less copying on open chat" },
+        { "state": "todo", "text": "Broader everyday vocabulary without over-looping data" }
+      ],
+      "goal_label": "Goal",
+      "goal": "Accurate reading on unfamiliar real text"
+    },
+    {
+      "id": "tools-numbers",
+      "tag": "Action",
+      "status": "next",
+      "status_label": "Next up",
+      "title": "Reliable Tools & Numbers",
+      "summary": "Turning verified description reading and mental math into steady, repeatable behavior during real multi-turn tasks.",
+      "items": [
+        { "state": "next", "text": "Connect verified tool reading to live local tools with confirmation" },
+        { "state": "todo", "text": "Lower seed variance on word-to-digit, digit-to-word, and comparisons" },
+        { "state": "todo", "text": "Cleaner tool-name copying and multi-word scope distinctions" },
+        { "state": "todo", "text": "Longer multi-turn chats carrying live tool results" }
+      ],
+      "goal_label": "Goal",
+      "goal": "Dependable, tool-using local assistant"
+    },
+    {
+      "id": "measurement",
+      "tag": "Rigor",
+      "status": "exploring",
+      "status_label": "Exploring",
+      "title": "Honest Measurement",
+      "summary": "Keeping every change anchored to raw-output audits and multi-seed checks so progress is real, not benchmark noise.",
+      "items": [
+        { "state": "todo", "text": "Multi-seed checks before trusting any jump or scaling change" },
+        { "state": "todo", "text": "Balanced, un-looped replay mixes that test true generalization" },
+        { "state": "todo", "text": "Automated audits for mood clashes, copying, and regressions" },
+        { "state": "todo", "text": "Clear separation between novelty, fluency, and accuracy" }
+      ],
+      "goal_label": "Goal",
+      "goal": "Every claim backed by a clean measurement"
+    },
+    {
+      "id": "deployment",
+      "tag": "Anywhere",
+      "status": "later",
+      "status_label": "Later",
+      "title": "Lightweight Local Companion",
+      "summary": "Making Corn-Jr fast, private, and effortless to run on everyday devices with zero cloud dependency.",
+      "items": [
+        { "state": "todo", "text": "Smaller browser downloads without losing parity or accuracy" },
+        { "state": "todo", "text": "Simple local runtime with user-owned data and persona files" },
+        { "state": "todo", "text": "Optional voice and desktop interfaces once thoroughly measured" },
+        { "state": "todo", "text": "Offline-first defaults where nothing leaves your machine" }
+      ],
+      "goal_label": "Goal",
+      "goal": "Tiny, private companion on everyday hardware"
     }
   ]
 }
