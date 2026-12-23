@@ -1,6 +1,57 @@
 {
   "releases": [
     {
+      "id": "v0.08",
+      "title": "Deeper model and real-chat reading",
+      "date": "2026-12-22",
+      "vocab": "wordfirst_parts5 (8,508 tokens: about 2,000 taught words, single digits 0 to 9, full PEMDAS operators, and math/tool marks)",
+      "summary": "Scales Corn-Jr from 8 layers (2.66M weights) to 10 layers (3.06M weights) with unified 4-part mood composition, oversampled negative examples, 116 extra taught words, authentic human conversation phrasing mined from real dialogue datasets (real_skel_v2 and real_skel_v3), and a balanced all-1.00x Stage-2 replay mix with zero over-looped synthetic banks. Sets new all-time highs on unfamiliar real messages: 72.7% good/bad balanced and 70.2% raw across three Stage-2 seeds (74.2% good/bad balanced, 71.5% raw, 80.7% Set R, and 18.4% wrong-side flips on this published seed), reproduced across a second independent Stage-1 seed (73.8% good/bad balanced, 70.2% raw, 95.7% math). Also lifts full PEMDAS math to 91.9% (94.3% on this seed) and holds zero-shot tool reading at 90.8% (89.2% on this seed, 88.6% NameCopy).",
+      "metrics": {
+        "strangers": "70.2% raw / 64.2 bal.",
+        "taught_words": "93.5% (67.3/72)",
+        "reciting": "44.2% open",
+        "composing": "55.8% open"
+      },
+      "kpis": [
+        { "label": "Strangers (raw)", "value": "70.2%", "sub": "71.5% on seed (80.7% Set R, 74.2% GB-bal)", "tone": "green" },
+        { "label": "Wrong-side flips", "value": "19.6%", "sub": "18.4% on seed (down from 23.4% in v0.07)", "tone": "green" },
+        { "label": "Full PEMDAS math", "value": "91.9%", "sub": "94.3% on seed (100% M1, M3, M6)", "tone": "green" },
+        { "label": "Zero-shot tools", "value": "90.8%", "sub": "89.2% on seed (88.6% NameCopy, 62/70)", "tone": "green" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 44.2, "mixed": 30.0, "other_new": 25.9, "note": "44.2% copied · 30.0% mixed · 25.9% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 17.1, "mixed": 54.5, "other_new": 28.4, "note": "17.1% copied · 54.5% mixed · 28.4% new wording" }
+      ],
+      "split_caption": "Shares the same word-first anchor deck and chat decoding pipeline as v0.07, now inside a deeper 10-layer backbone trained with authentic human conversation phrasing and an un-looped 1.00x Stage-2 replay mix.",
+      "extra_bars": [
+        { "label": "Tool off-topic rejection (T6)", "value": 100.0, "tone": "green" },
+        { "label": "Tool info/utility checks (T7)", "value": 100.0, "tone": "green" },
+        { "label": "Tool meta & status (T8)", "value": 100.0, "tone": "green" },
+        { "label": "4-part clause purity (strangers)", "value": 99.0, "tone": "green" },
+        { "label": "Full math suite (70 checks)", "value": 94.3, "tone": "green" },
+        { "label": "Tool description negation (T9)", "value": 100.0, "tone": "green" },
+        { "label": "Zero-shot tool suite (T1-T10)", "value": 89.2, "tone": "green" },
+        { "label": "Tool name copy (62/70)", "value": 88.6, "tone": "green" },
+        { "label": "Everyday chat suite (72 checks)", "value": 81.9, "tone": "green" },
+        { "label": "Set R strangers (raw)", "value": 80.7, "tone": "green" },
+        { "label": "Good/bad balanced (strangers)", "value": 74.2, "tone": "green" },
+        { "label": "Zero-shot numbers (51 checks)", "value": 72.5, "tone": "slate" }
+      ],
+      "op_bars": [
+        { "label": "did not", "value": 100.0 },
+        { "label": "though", "value": 90.0 },
+        { "label": "at least", "value": 90.0 },
+        { "label": "thought", "value": 80.0 },
+        { "label": "then", "value": 78.6 },
+        { "label": "even though", "value": 75.0 },
+        { "label": "is not", "value": 72.7 },
+        { "label": "no one", "value": 71.4 },
+        { "label": "but", "value": 70.8 },
+        { "label": "not", "value": 47.1 }
+      ],
+      "limits": "On zero-shot numbers, N1 word-to-digit and N2 digit-to-word conversions have higher seed variance than in v0.07: this published seed scores 72.5% (37/51) and the three-seed Stage-2 mean is 78.4%, while an alternate Stage-1 seed reaches 82.4% with 95.7% math. On unfamiliar real messages, bare negation (not) stays the weakest operator at 47.1%, and okay/shrug recall sits at 46.2% (37/80) with 23 plain punts. Creative writing requests (full stories, poems, code) are still honestly declined with a quick joke offer."
+    },
+    {
       "id": "v0.07",
       "title": "Dynamic chat and stronger tools",
       "date": "2026-12-22",
