@@ -1,6 +1,57 @@
 {
   "releases": [
     {
+      "id": "v0.10",
+      "title": "Dynamic 1-to-5 beat flow",
+      "date": "2026-12-23",
+      "vocab": "wordfirst_parts5 (8,508 tokens: about 2,000 taught words, single digits 0 to 9, full PEMDAS operators, and math/tool marks)",
+      "summary": "Breaks Corn-Jr free of fixed three-sentence templates with 80 permuted 1-to-5 beat blueprints, spoken transition phrases, practical advice and dilemma guidance, story-arc multi-turn memory, clean topic and coding mode resets, exact-case inline name recall, disaster sarcasm and expectation reversals, and chunked two-digit division across 4.22M training replies. Lifts open-chat new replies from 74.7% to 91.3% across three seeds (89.9% new with 0.0% stray nouns and 0.0% mood clashes on this published seed) and anchor-held new replies to 99.1% (98.7% clean novel with 0.0% stray nouns and 0.0% duplicate echoes on this seed). Sets new highs on full PEMDAS math at 96.2% mean (98.6% on this seed, 69/70), zero-shot tools at 93.3% mean (95.4% on this seed, 96.8% NameCopy, 80.0% zero-overlap paraphrases), 100% five-turn topic callbacks across all three seeds with 0.0% self-play repeats, 94.6% on a 31-check live-chat gap suite, 87.5% on everyday casual chat (88.9% on this seed), 93.5% on zero-shot numbers (96.1% on this seed), and 68.4% raw / 63.4% balanced on strangers (68.8% raw / 63.7% balanced on this seed).",
+      "metrics": {
+        "strangers": "68.4% raw / 63.4 bal. (68.8% seed)",
+        "taught_words": "93.5% (67.3/72)",
+        "reciting": "8.7% open",
+        "composing": "91.3% open"
+      },
+      "kpis": [
+        { "label": "Full PEMDAS math", "value": "96.2%", "sub": "98.6% on seed (69/70, 100% M1-M6)", "tone": "green" },
+        { "label": "New replies (open)", "value": "91.3%", "sub": "89.9% on seed (0.0% stray nouns, 98.7% anchor new)", "tone": "green" },
+        { "label": "Zero-shot tools", "value": "93.3%", "sub": "95.4% on seed (96.8% NameCopy, 80% paraphrase)", "tone": "green" },
+        { "label": "Multi-turn callback", "value": "100%", "sub": "all 3 seeds on MT3 (0.0% repeats, 94.6% live-gap)", "tone": "green" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 8.7, "mixed": 33.2, "other_new": 58.0, "note": "8.7% copied · 33.2% mixed · 58.0% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 0.9, "mixed": 18.0, "other_new": 81.1, "note": "0.9% copied · 18.0% mixed · 81.1% new wording" }
+      ],
+      "split_caption": "Every reply is checked against all 4,217,751 distinct replies across all 16 training slices. Across three seeds, 91.3% of open replies are new (89.7% clean novel, 0.1% stray nouns, 0.0% mood clashes, 95.3% unique, 3.4% top-10 share) and 99.1% of anchor-held replies are new (98.4% clean novel, 0.2% stray nouns); this published seed composes 89.9% new replies on open chat and 98.7% on anchor held, both with 0.0% stray nouns and 0.0% mood clashes.",
+      "extra_bars": [
+        { "label": "Multi-turn topic callback (MT3)", "value": 100.0, "tone": "green" },
+        { "label": "Tool off-topic, utility, meta & neg (T5-T9)", "value": 100.0, "tone": "green" },
+        { "label": "Anchor held clean novel (700 items)", "value": 98.7, "tone": "green" },
+        { "label": "Full PEMDAS math suite (69/70)", "value": 98.6, "tone": "green" },
+        { "label": "Tool name copy (60/62 on seed)", "value": 96.8, "tone": "green" },
+        { "label": "Zero-shot numbers (49/51 on seed)", "value": 96.1, "tone": "green" },
+        { "label": "Zero-shot tool suite (124/130)", "value": 95.4, "tone": "green" },
+        { "label": "Live-chat gap suite (29/31 on seed)", "value": 93.5, "tone": "green" },
+        { "label": "New replies on open chat (seed)", "value": 89.9, "tone": "green" },
+        { "label": "Everyday casual chat (64/72)", "value": 88.9, "tone": "green" },
+        { "label": "Tool zero-overlap paraphrases (T4)", "value": 80.0, "tone": "green" },
+        { "label": "Set R strangers (raw on seed)", "value": 72.6, "tone": "green" }
+      ],
+      "op_bars": [
+        { "label": "though", "value": 92.5 },
+        { "label": "did not", "value": 90.9 },
+        { "label": "at least", "value": 90.0 },
+        { "label": "even though", "value": 83.3 },
+        { "label": "but", "value": 77.4 },
+        { "label": "not", "value": 65.0 },
+        { "label": "then", "value": 63.3 },
+        { "label": "is not", "value": 50.0 },
+        { "label": "no one", "value": 50.0 },
+        { "label": "thought", "value": 28.6 }
+      ],
+      "limits": "On unfamiliar real messages, this published seed scores 68.8% raw and 63.7% balanced (71.2% good/bad balanced, 72.6% Set R, 66.0% two-clause Set T, 22.0% wrong-side flips, 48.8% okay/shrug recall, 20 plain punts, and 63.3% raw / 58.7% balanced on open chat), while the three-seed mean is 68.4% raw and 63.4% balanced (21.5% wrong-side flips, 59.3% balanced on open chat). Explicit expectation cues (thought, n=7 in-line) remain noisy at 28.6% on this seed (45.0% three-seed mean), and cue-free five-turn callbacks average 58% across three seeds (62% on this seed). Creative writing and coding requests (full stories, poems, code) are still declined honestly."
+    },
+    {
       "id": "v0.09",
       "title": "Unique voice and open recall",
       "date": "2026-12-23",
