@@ -3,16 +3,17 @@
 From-scratch PyTorch language models, evaluation tools, and an open research log of **411 numbered findings** built on a single RTX 3080.
 
 - **Browse the full record:** [csheehan18.github.io/Corn-Jr-Public](https://csheehan18.github.io/Corn-Jr-Public/)
-- **Try `v0.06` live in your browser (2.66M float32, verified against PyTorch):** [Live Chat, Math & Tool Reader Demo](https://csheehan18.github.io/Corn-Jr-Public/demo.html)
+- **Try `v0.08` live in your browser (3.06M float32, verified against PyTorch):** [Live Chat, Math & Tool Reader Demo](https://csheehan18.github.io/Corn-Jr-Public/demo.html)
 - **Model drops, benchmarks & weights:** [Releases](https://csheehan18.github.io/Corn-Jr-Public/releases.html) · [Roadmap](https://csheehan18.github.io/Corn-Jr-Public/roadmap.html) · [About](https://csheehan18.github.io/Corn-Jr-Public/about.html)
 
-## Latest drop: `v0.06` — PEMDAS Math & Everyday Chat
+## Latest drop: `v0.08` — Deeper Model & Real-Chat Reading
 
-`corn-jr-v0.06` (`2.66M` parameters, RoPE-512, `wordfirst_parts5`, `10.2 MB` float32) runs completely in your browser with PyTorch-to-JS parity verified on load:
+`corn-jr-v0.08` (`3.06M` parameters, 10L × 128d RoPE-512, `wordfirst_parts5`, `11.7 MB` float32) runs completely in your browser with PyTorch-to-JS parity verified on load:
 
-- **Full P-E-M-D-A-S & multi-step math:** Solves parentheses, exponents, multiplication, division with remainders, negatives, 5–6 number chains, `$A ± $B` price word problems, clock times, and chained follow-ups (`now plus 5`) via step-by-step `read:` scratchpads — **87.1%** 3-seed mean (**88.6%** on the published checkpoint), **100%** on PEMDAS order traps across all 3 seeds (`42/42`), **100%** honest `div0`/`cant` refusals, and **82.4%** on zero-shot numbers on the published seed.
-- **Everyday chat & raw casual typing:** No longer rewrites your chat bubble (`"Whats up"` stays `"Whats up"`), handles messy typing/caps/emojis/`&` cleanly, detects user repetition (`"heyyy"` twice), handles follow-ups (`"another one!"`, `"why?"`), open-ended everyday advice, and multi-intent messages — jumping from **34.7% → 75.9%** on 72 held-out everyday chat checks, lifting open balanced mood reading to a new high of **57.5%** (`+6.1` pts), and cutting open reciting to a new low of **44.2%** (`55.8%` novel, `0%` mood clashes).
-- **Upgraded zero-shot Tool Description Reader (`tools_v8`):** **100%** off-topic & keyword-trap rejection, **83%** on 1-word description flip pairs, and **92%** on scope flips on the published seed, with the interactive Tools playground right on the [Demo page](https://csheehan18.github.io/Corn-Jr-Public/demo.html).
+- **Deeper 10-layer backbone & real-chat reading:** Scales from 8 layers (`2.66M`) to 10 layers (`3.06M`) with unified 4-part mood composition, oversampled negative examples, 116 extra taught words, authentic human conversation phrasing mined from real dialogue datasets (`real_skel_v2` and `real_skel_v3`), and a balanced all-1.00× Stage-2 replay mix. Sets new all-time highs on unfamiliar real messages: **72.7%** good/bad balanced and **70.2%** raw across three Stage-2 seeds (**74.2%** good/bad balanced, **71.5%** raw, **80.7%** Set R, **99.0%** 4-part clause purity, and **18.4%** wrong-side flips on this published seed; **19.6%** flip mean, down from 23.4% in `v0.07`).
+- **Full PEMDAS math & everyday chat:** Lifts full PEMDAS math to **91.9%** (**94.3%** on this seed, 100% M1/M3/M6) and scores **81.9%** on the 72-check everyday chat suite with **44.2%** open reciting / **55.8%** novel replies.
+- **Zero-shot Tool Description Reader:** Holds at **90.8%** (**89.2%** on this seed, **88.6%** NameCopy 62/70, **100%** on T6 off-topic rejection, T7 info/utility, T8 meta/status, and T9 description negation), with the interactive Tools playground right on the [Demo page](https://csheehan18.github.io/Corn-Jr-Public/demo.html).
+- **Known limits:** Zero-shot numbers have higher seed variance (`72.5%`, 37/51 on this seed; `78.4%` 3-seed mean; alternate Stage-1 seed reaches `82.4%` with `95.7%` math). Bare negation (`not`) stays the weakest operator at `47.1%`, okay/shrug recall sits at `46.2%` (37/80), and creative writing requests are declined honestly.
 
 ## Start here
 
@@ -30,13 +31,13 @@ Every experiment pre-registers its pass bar before training, never deletes or ed
 
 | Path | What it holds |
 |---|---|
-| [`site/`](site/) | The static GitHub Pages build of [The Record](https://csheehan18.github.io/Corn-Jr-Public/), including downloadable 2.66M float32 releases (`v0.01`–`v0.06`) and the pure-JS browser port. |
+| [`site/`](site/) | The static GitHub Pages build of [The Record](https://csheehan18.github.io/Corn-Jr-Public/), including downloadable float32 releases (`v0.01`–`v0.08`) and the pure-JS browser port. |
 | [`findings/`](findings/) | All 411 findings in markdown ([`findings/README.md`](findings/README.md)) plus [`GLOSSARY.md`](GLOSSARY.md). |
 | [`corn/`](corn/) & [`harness/`](harness/) | Model inference, decoding, tool routing, local studio UI, and runtime code from the 260M assistant line. |
 | [`docs/MODEL-CARD.md`](docs/MODEL-CARD.md) | Measured capabilities and limits of the legacy 260M `v0.5` checkpoint. |
 | [`VISION.md`](VISION.md) | Original project notes and design direction. |
 
-*Note: Versioned 2.66M browser releases (`model.bin`, `model.json`, `parity.json`) are published in `site/static/releases/`. Training scripts, synthetic data generators, sealed eval sets, and the legacy 260M checkpoint remain in the private working repo.*
+*Note: Versioned browser releases (`model.bin`, `model.json`, `parity.json`) are published in `site/static/releases/`. Training scripts, synthetic data generators, sealed eval sets, and the legacy 260M checkpoint remain in the private working repo.*
 
 ## License
 
