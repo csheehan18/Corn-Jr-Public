@@ -1,6 +1,57 @@
 {
   "releases": [
     {
+      "id": "v0.09",
+      "title": "Unique voice and open recall",
+      "date": "2026-12-23",
+      "vocab": "wordfirst_parts5 (8,508 tokens: about 2,000 taught words, single digits 0 to 9, full PEMDAS operators, and math/tool marks)",
+      "summary": "Rebuilds Corn-Jr's speaking voice and training loop on the 10-layer (3.06M weight) backbone with isolated conversation-boundary attention, answer-focused skill loss, 3.47M compositional training replies, preserved open-phrase copying, 717 grounded topic nouns, and open-vocabulary multi-turn recall across 925 taught and synthetic nouns. Cuts open chat copying from 44.2% to 25.3% across three seeds (24.8% copied and 75.2% new replies on this published seed, with 0.0% hallucinated nouns, 0.0% mood clashes, and 93.7% unique replies), lifts long-range multi-turn topic callbacks from 25% to 96.0% (100% on this seed with 0.0% 6-turn self-play repeats), lifts zero-shot numbers from 78.4% to 94.1% (90.2% on this seed, 96.1% best), lifts zero-shot tools to 92.8% (93.8% on this seed, 94.0% NameCopy, 70.0% zero-overlap paraphrases), lifts full PEMDAS math to 93.3% (97.1% on this seed), and lifts bare negation (not) on strangers to 73.9% on this seed (59.5% three-seed mean).",
+      "metrics": {
+        "strangers": "69.1% raw / 63.2 bal.",
+        "taught_words": "93.5% (67.3/72)",
+        "reciting": "25.3% open",
+        "composing": "74.7% open"
+      },
+      "kpis": [
+        { "label": "New replies (open)", "value": "74.7%", "sub": "75.2% on seed (0.0% stray nouns, 93.7% unique)", "tone": "green" },
+        { "label": "Multi-turn callback", "value": "96.0%", "sub": "100% on seed across 33 unseen nouns (0% repeats)", "tone": "green" },
+        { "label": "Full PEMDAS math", "value": "93.3%", "sub": "97.1% on seed (68/70, 100% M1/M3/M4/M5/M6)", "tone": "green" },
+        { "label": "Zero-shot numbers", "value": "94.1%", "sub": "90.2% on seed, 96.1% best (up 15.7 pts vs v0.08)", "tone": "green" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 25.3, "mixed": 28.2, "other_new": 46.5, "note": "25.3% copied · 28.2% mixed · 46.5% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 14.6, "mixed": 48.0, "other_new": 37.4, "note": "14.6% copied · 48.0% mixed · 37.4% new wording" }
+      ],
+      "split_caption": "Every reply is checked against all 3,469,784 distinct replies across all 16 training slices. Across three seeds, 74.7% of open replies are new (72.0% clean novel, 0.2% stray nouns, 0.0% mood clashes, 93.5% unique, 4.4% top-10 share); this published seed composes 75.2% new replies (24.8% copied) on open chat with 0.0% stray nouns and 88.1% new replies (11.9% copied) on anchor held.",
+      "extra_bars": [
+        { "label": "4-part clause purity (strangers)", "value": 100.0, "tone": "green" },
+        { "label": "Multi-turn topic callback (MT3)", "value": 100.0, "tone": "green" },
+        { "label": "Tool traps, meta & negation (T3/T8/T9)", "value": 100.0, "tone": "green" },
+        { "label": "Full math suite (70 checks)", "value": 97.1, "tone": "green" },
+        { "label": "Tool name copy (63/67)", "value": 94.0, "tone": "green" },
+        { "label": "Zero-shot tool suite (T1-T10)", "value": 93.8, "tone": "green" },
+        { "label": "Tool scope & noisy flips (T10)", "value": 91.7, "tone": "green" },
+        { "label": "Zero-shot numbers (51 checks)", "value": 90.2, "tone": "green" },
+        { "label": "Everyday chat suite (72 checks)", "value": 81.9, "tone": "green" },
+        { "label": "Set R strangers (raw)", "value": 75.6, "tone": "green" },
+        { "label": "New replies on open chat", "value": 75.2, "tone": "green" },
+        { "label": "Cue-free multi-turn callback (MT3b)", "value": 75.0, "tone": "green" }
+      ],
+      "op_bars": [
+        { "label": "did not", "value": 100.0 },
+        { "label": "at least", "value": 94.7 },
+        { "label": "though", "value": 92.1 },
+        { "label": "then", "value": 78.6 },
+        { "label": "not", "value": 73.9 },
+        { "label": "but", "value": 73.6 },
+        { "label": "is not", "value": 70.0 },
+        { "label": "no one", "value": 62.5 },
+        { "label": "even though", "value": 62.5 },
+        { "label": "thought", "value": 50.0 }
+      ],
+      "limits": "On unfamiliar real messages, strangers average 69.1% raw and 63.2% balanced across three seeds (67.9% raw and 63.2% balanced on this published seed, 70.7% raw and 65.3% balanced on seed 2) with 22.7% wrong-side flips (23.9% on this seed) and 46.2% okay/shrug recall (50.0% on this seed, 18 plain punts). Two-clause Set T scores 58.9% raw on this seed (63.6% three-seed mean) and explicit expectation cues (thought, n=6 in-line) split 50.0% on this seed (66.7% three-seed mean). Cue-free long-range multi-turn callbacks average 58% across three seeds (75% on this seed), zero-overlap tool paraphrases average 70.0%, and creative writing requests (full stories, poems, code) are still declined honestly."
+    },
+    {
       "id": "v0.08",
       "title": "Deeper model and real-chat reading",
       "date": "2026-12-22",
