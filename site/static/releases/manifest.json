@@ -1,6 +1,57 @@
 {
   "releases": [
     {
+      "id": "v0.11",
+      "title": "Window swarm and pocket stories",
+      "date": "2026-12-24",
+      "vocab": "wordfirst_parts5 (8,508 tokens: about 2,000 taught words, single digits 0 to 9, full PEMDAS operators, and math/tool/swarm marks)",
+      "summary": "Adds a parallel Document Window Swarm (scanning multi-page documents across Web Workers with 3-token early eviction, two-wave multi-hop note synthesis, cross-page arithmetic, conflict detection, and honest refusals, scoring 90.0% on a 10-document everyday stress test on this seed and solving 117,717-token documents in 1.3s), extends 1-to-5 beat dynamic slotting across all conversational slices with coherent micro-stories, 96 topic-keyed jokes, and rhyming pocket poems, and retires repeat-scolding so repeating any prompt delivers a fresh response in the same realm with 16-reply anti-repeat memory. Lifts open-chat new replies to 92.0% mean (92.3% new and 91.3% clean novel on this seed with 0.0% stray nouns and 0.0% mood clashes), anchor-held new replies to 99.4% mean (99.3% on this seed), everyday casual chat to 90.7% mean (94.4% best, 88.9% on this seed with 100% same-prompt fresh-in-realm multi-turn), zero-shot numbers to 94.8% mean (94.1% on this seed), and strangers to 69.2% raw mean (70.1% raw and 73.7% good/bad balanced on this seed).",
+      "metrics": {
+        "strangers": "69.2% raw / 62.7 bal. (70.1% seed)",
+        "taught_words": "93.5% (67.3/72)",
+        "reciting": "8.0% open (7.7% seed)",
+        "composing": "92.0% open (92.3% seed)"
+      },
+      "kpis": [
+        { "label": "Window swarm docs", "value": "90.0%", "sub": "9/10 everyday docs on seed (100% 2-wave & 117k-tok)", "tone": "green" },
+        { "label": "New replies (open)", "value": "92.0%", "sub": "92.3% on seed (0.0% stray nouns, 99.3% anchor new)", "tone": "green" },
+        { "label": "Everyday casual chat", "value": "90.7%", "sub": "94.4% best, 88.9% seed (100% E6 fresh-in-realm)", "tone": "green" },
+        { "label": "Strangers (raw)", "value": "69.2%", "sub": "70.1% raw on seed (73.7% GB-bal, 72.6% Set R)", "tone": "green" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 8.0, "mixed": 29.4, "other_new": 62.6, "note": "8.0% copied · 29.4% mixed · 62.6% new wording" },
+        { "label": "Anchor held (700 new combos)", "recited": 0.6, "mixed": 10.4, "other_new": 89.0, "note": "0.6% copied · 10.4% mixed · 89.0% new wording" }
+      ],
+      "split_caption": "Every reply is checked against all 4,331,020 distinct replies across all 17 training slices. Across three seeds, 92.0% of open replies are new (90.7% clean novel, 0.0% stray nouns, 0.0% mood clashes) and 99.4% of anchor-held replies are new (97.1% clean novel, 0.1% stray nouns); this published seed composes 92.3% new replies (91.3% clean novel) on open chat and 99.3% new replies on anchor held, with 0.0% mood clashes on both.",
+      "extra_bars": [
+        { "label": "Swarm 2-wave multi-hop & refusals (S5/S6)", "value": 100.0, "tone": "green" },
+        { "label": "Multi-turn topic callback (MT3 on seed)", "value": 100.0, "tone": "green" },
+        { "label": "Greeting & same-prompt variety (16/16, 5/5)", "value": 100.0, "tone": "green" },
+        { "label": "Tool 1-word minimal-pair flips (24/24 seed)", "value": 100.0, "tone": "green" },
+        { "label": "Anchor held new replies (700 items, seed)", "value": 99.3, "tone": "green" },
+        { "label": "Tool name copy (68/70 on seed)", "value": 97.1, "tone": "green" },
+        { "label": "Full PEMDAS math suite (66/70 on seed)", "value": 94.3, "tone": "green" },
+        { "label": "Zero-shot numbers (48/51 on seed, 94.8% mean)", "value": 94.1, "tone": "green" },
+        { "label": "Zero-shot tool suite (122/130 on seed)", "value": 93.8, "tone": "green" },
+        { "label": "New replies on open chat (seed)", "value": 92.3, "tone": "green" },
+        { "label": "Everyday 10-doc window swarm (9/10 seed)", "value": 90.0, "tone": "green" },
+        { "label": "Strangers raw on seed (73.7% GB-bal)", "value": 70.1, "tone": "green" }
+      ],
+      "op_bars": [
+        { "label": "at least", "value": 100.0 },
+        { "label": "though", "value": 90.0 },
+        { "label": "did not", "value": 84.6 },
+        { "label": "no one", "value": 77.8 },
+        { "label": "even though", "value": 70.8 },
+        { "label": "but", "value": 70.2 },
+        { "label": "not", "value": 63.3 },
+        { "label": "thought", "value": 50.0 },
+        { "label": "is not", "value": 50.0 },
+        { "label": "then", "value": 48.1 }
+      ],
+      "limits": "On unfamiliar real messages, this published seed scores 70.1% raw and 62.0% balanced (73.7% good/bad balanced, 72.6% Set R, 73.8% Set Q, 66.0% Set T, 21.2% wrong-side flips, 38.8% okay/shrug recall, and 21 plain punts), while the three-seed mean is 69.2% raw and 62.7% balanced (21.1% wrong-side flips, 43.8% okay recall). In-line then shifts score 48.1% on this seed (66.3% three-seed mean), and explicit expectation cues (thought, n=10 in-line) split 50.0% on this seed (40.0% three-seed mean). On the 76-check synthetic swarm benchmark, three seeds average 86.4% (88.2% on this seed, 89.5% best), with dense multi-entity decoy tables (like five-team coach lists) occasionally evicting the target window. Micro-stories and pocket poems stay short (2 to 5 sentences or lines), a small share of 96-key puns can blend punchlines on cold keys, and coding or live-internet requests are still declined honestly."
+    },
+    {
       "id": "v0.10",
       "title": "Dynamic 1-to-5 beat flow",
       "date": "2026-12-23",

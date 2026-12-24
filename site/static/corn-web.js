@@ -330,13 +330,17 @@
            rl === "join" || rl.indexOf("join.") === 0;
   }
 
-  var RECENT_KEY = "corn_recent_replies_v1";
+  var RECENT_KEY = "corn_recent_replies_v2";
+  var GUARD_CONTENT_STOP = new Set(("that this with from have your what when where which there their about would could " +
+    "should just really always still right here over into some more very much good nice great like make makes feel feels " +
+    "want going know").split(" "));
+
   function loadRecentReplies() {
     try {
       if (typeof localStorage === "undefined") return [];
       var raw = localStorage.getItem(RECENT_KEY);
       var arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr.slice(-6) : [];
+      return Array.isArray(arr) ? arr.slice(-16) : [];
     } catch (e) { return []; }
   }
   function saveRecentReply(text) {
@@ -344,15 +348,33 @@
       if (typeof localStorage === "undefined" || !text) return;
       var arr = loadRecentReplies();
       arr.push(text.trim());
-      localStorage.setItem(RECENT_KEY, JSON.stringify(arr.slice(-6)));
+      localStorage.setItem(RECENT_KEY, JSON.stringify(arr.slice(-16)));
     } catch (e) {}
+  }
+
+  function guardClauses(text) {
+    var out = new Set();
+    String(text || "").split(/[.!?:\n,]+/).forEach(function (seg) {
+      var norm = seg.trim().toLowerCase().replace(/\s+/g, " ");
+      if (norm.length >= 20) out.add(norm);
+    });
+    return out;
+  }
+
+  function guardContentSet(text) {
+    var out = new Set();
+    words(text || "").forEach(function (w) {
+      var low = w.toLowerCase().replace(/'/g, ""), st = stem(low);
+      if (st.length >= 4 && !GUARD_CONTENT_STOP.has(low) && !GUARD_CONTENT_STOP.has(st)) out.add(st);
+    });
+    return out;
   }
 
   function normMsg(text) {
     return (text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
 
-  function everydayPenalty(read, reply, curUser, checkUser, prevReplies, histUsers) {
+  function everydayPenalty(read, reply, curUser, checkUser, prevReplies, _histUsers) {
     var pen = 0, rd = (read || "").trim(), rl = rd.toLowerCase();
     var isNonMood = false;
     for (var i = 0; i < NON_MOOD_PREFIX.length; i++) {
@@ -382,17 +404,42 @@
       pen -= 10.0;
     }
     if (prevReplies && prevReplies.length && reply) {
-      var recent = prevReplies.slice(-2), rLow = reply.trim().toLowerCase(), rOp = opener2(reply);
-      if (recent.some(function (pr) { return pr.trim().toLowerCase() === rLow; })) pen -= 6.0;
-      else if (rOp && rOp.indexOf(" ") > 0 && recent.some(function (pr) { return opener2(pr) === rOp; })) pen -= 2.5;
+      var recent = prevReplies.slice(-16).map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+      var rLow = reply.trim().toLowerCase(), rOp = opener2(reply);
+      var rCl = guardClauses(reply), rCs = guardContentSet(reply);
+      if (recent.some(function (pr) { return pr.toLowerCase() === rLow; })) {
+        pen -= 10.0;
+      } else {
+        var hasSharedClause = false;
+        for (var ci = 0; ci < recent.length && !hasSharedClause; ci++) {
+          var pCl = guardClauses(recent[ci]);
+          rCl.forEach(function (cl) { if (pCl.has(cl)) hasSharedClause = true; });
+        }
+        if (hasSharedClause) {
+          pen -= 8.0;
+        } else {
+          var hasJaccard = false;
+          if (rCs.size >= 4) {
+            for (var ji = 0; ji < recent.length && !hasJaccard; ji++) {
+              var pCs = guardContentSet(recent[ji]);
+              if (pCs.size < 4) continue;
+              var inter = 0;
+              rCs.forEach(function (tok) { if (pCs.has(tok)) inter++; });
+              var uni = rCs.size + pCs.size - inter;
+              if (uni > 0 && inter / uni >= 0.48) hasJaccard = true;
+            }
+          }
+          if (hasJaccard) pen -= 5.0;
+          else if (rOp && rOp.indexOf(" ") > 0 && recent.slice(-8).some(function (pr) { return opener2(pr) === rOp; })) pen -= 3.5;
+        }
+      }
     }
-    var curNorm = normMsg(curUser);
-    var isRepObs = (rl === "self. repeat" || rl.indexOf("self. repeat.") === 0 || rl.indexOf("self. repeat ") === 0);
-    var recU = (histUsers || []).slice(-5).map(normMsg).filter(Boolean);
-    if (isRepObs) {
-      if (!curNorm || recU.indexOf(curNorm) < 0) pen -= 10.0;
-    } else if (curNorm && recU.slice(-2).indexOf(curNorm) >= 0) {
-      pen -= 4.0;
+    if (rl === "self. repeat" || rl.indexOf("self. repeat.") === 0 || rl.indexOf("self. repeat ") === 0) {
+      pen -= 10.0;
+    }
+    if (rl.indexOf("self. fun.") === 0 || rl.indexOf("play. story.") === 0 || rl.indexOf("play. poem.") === 0) {
+      var cparts = rl.split(".").map(function (x) { return x.trim(); }).filter(Boolean);
+      if (cparts.length < 3 || !/^[a-z]+$/.test(cparts[2])) pen -= 10.0;
     }
     return pen;
   }
@@ -752,17 +799,31 @@
   Chat.prototype.draw = function* (ids, how) {
     var m = this.m, s = this.s, out = [], lp = 0, n = 0, ended = false, i;
     var reads = !!m.meta.reads, limit = m.meta.decode.max_new + (m.meta.decode.read_extra || 0);
+    var curHow = how, seenSay = !reads;
     for (i = s.keep(ids); i < ids.length; i++) s.push(ids[i]);
     for (var k = 0; k < limit && s.ids.length <= m.T; k++) {
       var lg = s.logits(), top = lg[argmax(lg)], z = 0;
       for (i = 0; i < lg.length; i++) z += Math.exp(lg[i] - top);
-      var t = how.greedy ? argmax(lg) : sample(lg, how.temperature, how.top_k, this.rng, how.min_p);
+      var t = curHow.greedy ? argmax(lg) : sample(lg, curHow.temperature, curHow.top_k, this.rng, curHow.min_p);
       lp += lg[t] - top - Math.log(z); n++;
       var piece = m.tok.table[t];
       if (piece.indexOf("<|") === 0 && !(reads && piece === "<|say|>")) {
         ended = piece === "<|end|>";
         if (!ended) { lp -= lg[t] - top - Math.log(z); n--; }
         break;
+      }
+      if (!seenSay && piece === "<|say|>") {
+        seenSay = true;
+        if (!how.greedy && how.twoPhase) {
+          var obsLow = m.tok.decode(out).trim().toLowerCase();
+          if (obsLow.indexOf("self. fun") === 0) {
+            curHow = { greedy: true };
+          } else if (obsLow.indexOf("play. story") === 0 || obsLow.indexOf("play. poem") === 0) {
+            curHow = { temperature: 0.44, top_k: 18, min_p: 0.32 };
+          } else {
+            curHow = { temperature: 0.88, top_k: 50, min_p: 0.08 };
+          }
+        }
       }
       out.push(t);
       if (s.ids.length >= m.T) break;
@@ -799,12 +860,17 @@
       ids = f.open.concat(cur);
     }
     var best = d.best || 0, cands = [];
-    var hows = best ? [{ greedy: true }] : [];
-    for (var k = 0; k < (best || 1); k++) hows.push({ temperature: d.temperature, top_k: d.top_k, min_p: d.min_p });
     var useGuards = !!m.meta.everyday_guards;
+    var effBest = useGuards ? Math.max(best || 6, 8) : best;
+    var sampHow = useGuards
+      ? { temperature: 1.0, top_k: 64, min_p: 0.12, twoPhase: true }
+      : { temperature: d.temperature, top_k: d.top_k, min_p: d.min_p };
+    var hows = effBest ? [{ greedy: true }] : [];
+    for (var k = 0; k < (effBest || 1); k++) hows.push(sampHow);
     var antiRepReplies = useGuards ? loadRecentReplies().concat(this.replyTexts) : this.replyTexts;
     for (k = 0; k < hows.length; k++) {
       var c = yield* this.draw(ids, hows[k]);
+      c.idx = k;
       c.read = reads ? tok.decode(c.readIds).trim() : "";
       c.text = tok.decode(c.replyIds).trim();
       c.flags = flags(tok, m.said, checkUser, c.text, c.ended);
@@ -812,14 +878,26 @@
       c.adjScore = c.score + c.guardPen;
       cands.push(c);
       yield -1;
+      // Fast-path exact deterministic skills (math, tools, name recall) directly from greedy cand[0]
+      if (k === 0 && useGuards && isDeterministicRead(c.read) && c.ended && c.text) break;
     }
     var ok = cands.filter(function (c) { return !(c.flags.a || c.flags.b || c.flags.c); });
     var pool = ok.length ? ok : cands, pick = pool[0];
     pool.forEach(function (c) { if (c.adjScore > pick.adjScore) pick = c; });
     if (useGuards && !isDeterministicRead(pick.read)) {
-      var cleanChat = pool.filter(function (c) { return c.guardPen === 0 && c.text && c.ended; });
-      if (cleanChat.length > 1) {
-        pick = cleanChat[Math.floor(Math.random() * cleanChat.length)];
+      var seenTxt = new Set(), sampledClean = [];
+      pool.forEach(function (c) {
+        var key = (c.text || "").trim().toLowerCase();
+        if (c.idx > 0 && c.guardPen === 0 && key && c.ended && !seenTxt.has(key)) {
+          seenTxt.add(key);
+          sampledClean.push(c);
+        }
+      });
+      if (sampledClean.length >= 1) {
+        pick = sampledClean[Math.floor(Math.random() * sampledClean.length)];
+      } else {
+        var anyClean = pool.filter(function (c) { return c.guardPen === 0 && c.text && c.ended; });
+        if (anyClean.length > 1) pick = anyClean[Math.floor(Math.random() * anyClean.length)];
       }
       saveRecentReply(pick.text);
     }
