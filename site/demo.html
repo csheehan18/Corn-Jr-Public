@@ -17,8 +17,8 @@
 <link rel="x-demo-model" id="demo-model" href="/Corn-Jr-Public/static/demo/model.json">
 <link rel="x-demo-weights" id="demo-weights" href="/Corn-Jr-Public/static/demo/model.bin">
 <link rel="x-demo-parity" id="demo-parity" href="/Corn-Jr-Public/static/demo/parity.json">
-<script defer src="/Corn-Jr-Public/static/corn-web.js?v=5b019ffdb2de"></script>
-<script defer src="/Corn-Jr-Public/static/demo.js?v=7ba8da0cd0ca"></script>
+<script defer src="/Corn-Jr-Public/static/corn-web.js?v=0a018b8da577"></script>
+<script defer src="/Corn-Jr-Public/static/demo.js?v=0a018b8da577"></script>
 
 <script data-goatcounter="https://corn-jr.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -48,7 +48,7 @@
         <span class="model-pick-lab">Model</span>
         <select id="model-pick" class="model-pick" aria-label="Choose model version">
           
-          <option value="v0.11">v0.11 · Window swarm and pocket stories (3.06M)</option><option value="v0.10">v0.10 · Dynamic 1-to-5 beat flow (3.06M)</option><option value="v0.09">v0.09 · Unique voice and open recall (3.06M)</option><option value="v0.08">v0.08 · Deeper model and real-chat reading (3.06M)</option><option value="v0.07">v0.07 · Dynamic chat and stronger tools (2.66M)</option><option value="v0.06">v0.06 · PEMDAS math and everyday chat (2.66M)</option><option value="v0.05">v0.05 · Tool description reader (2.66M)</option><option value="v0.04">v0.04 · Multi-turn memory and mental math (2.66M)</option><option value="v0.03">v0.03 · Composing, not reciting (2.66M)</option><option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
+          <option value="v0.12">v0.12 · Audited math, swarm and chat (3.06M)</option><option value="v0.11">v0.11 · Window swarm and pocket stories (3.06M)</option><option value="v0.10">v0.10 · Dynamic 1-to-5 beat flow (3.06M)</option><option value="v0.09">v0.09 · Unique voice and open recall (3.06M)</option><option value="v0.08">v0.08 · Deeper model and real-chat reading (3.06M)</option><option value="v0.07">v0.07 · Dynamic chat and stronger tools (2.66M)</option><option value="v0.06">v0.06 · PEMDAS math and everyday chat (2.66M)</option><option value="v0.05">v0.05 · Tool description reader (2.66M)</option><option value="v0.04">v0.04 · Multi-turn memory and mental math (2.66M)</option><option value="v0.03">v0.03 · Composing, not reciting (2.66M)</option><option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
         </select>
       </label>
       
@@ -240,13 +240,13 @@
     <summary>About this model</summary>
     <div class="prose doc chat-details-body">
       <p>A tiny model trained from scratch on everyday messages to see how well a few million weights can read what someone means. Your message is tidied to match training (expanded contractions, capital letter, ending punctuation). Then six replies are generated: his top pick plus five draws. Any reply with invented words, repeats, or no ending is dropped, and the highest scoring one is shown.</p>
-      <p>Window Swarm, obs-keyed stories/jokes/poems, and zero-repeat 1-to-5 beat chat</p>
+      <p>Audited v9j full-mix single-stage 10L x 128d RoPE-512 (v9f 3-digit math, v9d tools/namecopy, v9g swarm, v9i world, v9j selfask)</p>
       <dl class="facts">
-        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.11</code>, seed <span id="fact-seed">2</span></dd>
+        <dt>Checkpoint</dt><dd><code id="fact-name">corn-jr-v0.12</code>, seed <span id="fact-seed">1</span></dd>
         <dt>Size</dt><dd id="fact-size">3,057,792 parameters: 10 layers, 4 heads, 128 wide</dd>
         <dt>Context</dt><dd id="fact-ctx">Multi-turn chat memory up to 512 tokens (364 context + reply, RoPE)</dd>
         <dt>Vocabulary</dt><dd id="fact-words">5,020 words known whole; any other word is spelled from smaller letter pieces</dd>
-        <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts5</code>: 123M tokens</dd>
+        <dt>Training</dt><dd id="fact-world"><code>wordfirst_parts5</code>: 246M tokens</dd>
         <dt>Weights</dt><dd><a id="fact-dl" href="/Corn-Jr-Public/static/demo/model.bin" download="corn-jr.bin">Download float32 weights</a> · <a href="/Corn-Jr-Public/releases.html">All releases</a></dd>
         <dt>Check</dt><dd id="check">not checked yet</dd>
         <dt>Published</dt><dd id="fact-date">24 December 2026</dd>

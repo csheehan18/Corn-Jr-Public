@@ -1,6 +1,56 @@
 {
   "releases": [
     {
+      "id": "v0.12",
+      "title": "Audited math, swarm and chat",
+      "date": "2026-12-24",
+      "vocab": "wordfirst_parts5 (8,508 tokens: about 2,000 taught words, single digits 0 to 9, full PEMDAS operators, and math/tool/swarm marks)",
+      "summary": "Full single-stage 80M audited rebuild combining upgraded 3-digit place-value math, rebalanced zero-shot tool reading and NameCopy, an anti-shortcut unified window swarm, a cleaned everyday world slice (removing 176,587 broken refusal, topic-mismatched play, and mislabeled plain/conflict blocks), and a cleaned selfask slice (relabeling 391 non-live factual trivia prompts to cant. facts and clearing cross-slice conflicts). Sets new highs on the 76-check window swarm at 98.7% (75/76, 95.1% skip), everyday casual chat at 95.8% (69/72), zero-shot numbers at 94.1% (48/51), full PEMDAS math at 98.6% (69/70) with 89.6% (466/520) on zero-leak math_500, and balanced four-way strangers accuracy at 66.1% (62.5% okay/shrug recall, 100.0% four-part arithmetic purity).",
+      "metrics": {
+        "strangers": "67.4% raw / 66.1 bal. (seed 1)",
+        "taught_words": "95.8% (69/72 everyday)",
+        "reciting": "9.1% open (seed 1)",
+        "composing": "90.9% open (seed 1)"
+      },
+      "kpis": [
+        { "label": "Window swarm (76)", "value": "98.7%", "sub": "75/76 checks (100% S1/S2/S4/S5/S6, 95.1% skip)", "tone": "green" },
+        { "label": "Everyday casual chat", "value": "95.8%", "sub": "69/72 checks (100% E1/E3/E5/E7/E8/E9/E10)", "tone": "green" },
+        { "label": "PEMDAS & 3-digit math", "value": "98.6%", "sub": "69/70 probe_math (89.6% zero-leak math_500)", "tone": "green" },
+        { "label": "Strangers (balanced)", "value": "66.1%", "sub": "67.4% raw (62.5% okay recall, 100% SC3)", "tone": "green" }
+      ],
+      "split_bars": [
+        { "label": "Open chat (286 everyday lines)", "recited": 9.1, "mixed": 28.0, "other_new": 62.9, "note": "9.1% copied · 28.0% mixed · 62.9% new wording" }
+      ],
+      "split_caption": "Every reply is checked against all 4,228,137 distinct replies across all 17 training slices of mix_comp_v9j. On open chat (286 everyday lines), this published seed composes 90.9% new replies (89.2% clean novel, 0.0% stray nouns, 0.0% mood clashes, 1.7% duplicate echoes, 96.2% unique).",
+      "extra_bars": [
+        { "label": "4-part clause purity (SC3 strangers)", "value": 100.0, "tone": "green" },
+        { "label": "Swarm S1/S2/S4/S5/S6 checks", "value": 100.0, "tone": "green" },
+        { "label": "Multi-turn topic callback (MT3)", "value": 100.0, "tone": "green" },
+        { "label": "Window swarm suite (75/76)", "value": 98.7, "tone": "green" },
+        { "label": "Full PEMDAS math suite (69/70)", "value": 98.6, "tone": "green" },
+        { "label": "Tool name copy (67/69)", "value": 97.1, "tone": "green" },
+        { "label": "Everyday casual chat (69/72)", "value": 95.8, "tone": "green" },
+        { "label": "Zero-shot numbers (48/51)", "value": 94.1, "tone": "green" },
+        { "label": "Zero-shot tool suite (133/142)", "value": 93.7, "tone": "green" },
+        { "label": "New replies on open chat (seed 1)", "value": 90.9, "tone": "green" },
+        { "label": "Zero-leak math_500 (466/520)", "value": 89.6, "tone": "green" },
+        { "label": "Strangers balanced (67.4% raw)", "value": 66.1, "tone": "slate" }
+      ],
+      "op_bars": [
+        { "label": "did not", "value": 100.0 },
+        { "label": "at least", "value": 90.0 },
+        { "label": "though", "value": 88.6 },
+        { "label": "but", "value": 79.5 },
+        { "label": "then", "value": 70.0 },
+        { "label": "even though", "value": 66.7 },
+        { "label": "is not", "value": 66.7 },
+        { "label": "not", "value": 63.3 },
+        { "label": "thought", "value": 57.1 },
+        { "label": "no one", "value": 57.1 }
+      ],
+      "limits": "This drop is a single seed (seed 1, not yet three-seed averaged). On unfamiliar real messages, four-way balanced accuracy climbs to 66.1% (62.5% okay/shrug recall, 39 plain punts) and open-test balanced accuracy reads 56.1% (58.0% raw), while raw four-set accuracy sits at 67.4% (67.9% good/bad balanced, 21.4% wrong-side flips, below v0.11's 70.1% raw). On zero-leak math_500, M7_PEMDAS scores 40/60 (66.7%) and M6_POW scores 30/40 (75.0%), while external log-likelihood benchmarks score 26.0% on ArithMark-2.0 and 27.1% on ArithMark-3.0. Zero-shot tool zero-overlap paraphrases (T4) remain 7/10, cue-free five-turn callbacks read 100%/88%, and coding, long essays, or live-internet lookups are still declined honestly."
+    },
+    {
       "id": "v0.11",
       "title": "Window swarm and pocket stories",
       "date": "2026-12-24",
