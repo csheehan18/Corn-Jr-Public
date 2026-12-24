@@ -746,20 +746,40 @@
     return n;
   };
 
-  // corn/model.py _sample_next: temperature, keep the top k, drop every word
-  // under min_p times the likeliest (on the tempered scores), draw.
-  function sample(logits, temperature, topK, rng, minP) {
+  // corn/model.py _sample_next + standard nucleus (top_p): temperature, top_k,
+  // min_p (relative to peak probability), and top_p (cumulative nucleus mass),
+  // always keeping at least the top-1 token so creative sampling stays coherent.
+  function sample(logits, temperature, topK, rng, minP, topP) {
     var n = logits.length, k = Math.min(topK || n, n), temp = Math.max(temperature, 1e-6);
     var sorted = Float64Array.from(logits).sort(), thresh = sorted[n - k], top = sorted[n - 1];
     if (minP) thresh = Math.max(thresh, top + temp * Math.log(minP));
-    var p = new Float64Array(n), sum = 0, i, best = 0;
+    var cand = [], sum = 0, i, best = 0;
     for (i = 0; i < n; i++) {
       if (logits[i] > logits[best]) best = i;
-      if (logits[i] >= thresh) { p[i] = Math.exp((logits[i] - top) / temp); sum += p[i]; }
+      if (logits[i] >= thresh) {
+        var w = Math.exp((logits[i] - top) / temp);
+        cand.push([i, w]);
+        sum += w;
+      }
+    }
+    if (!cand.length) return best;
+    if (topP && topP > 0 && topP < 1 && cand.length > 1) {
+      cand.sort(function (a, b) { return b[1] - a[1]; });
+      var cut = topP * sum, acc = 0, kept = [];
+      for (i = 0; i < cand.length; i++) {
+        kept.push(cand[i]);
+        acc += cand[i][1];
+        if (acc >= cut) break;
+      }
+      cand = kept;
+      sum = acc;
     }
     var r = rng() * sum;
-    for (i = 0; i < n; i++) { if (p[i] > 0) { r -= p[i]; if (r < 0) return i; } }
-    return best;
+    for (i = 0; i < cand.length; i++) {
+      r -= cand[i][1];
+      if (r < 0) return cand[i][0];
+    }
+    return cand[0][0];
   }
 
   function argmax(a) { var b = 0; for (var i = 1; i < a.length; i++) if (a[i] > a[b]) b = i; return b; }
@@ -799,12 +819,17 @@
   Chat.prototype.draw = function* (ids, how) {
     var m = this.m, s = this.s, out = [], lp = 0, n = 0, ended = false, i;
     var reads = !!m.meta.reads, limit = m.meta.decode.max_new + (m.meta.decode.read_extra || 0);
-    var curHow = how, seenSay = !reads;
+    // Two-phase decoding: keep `<|obs|>` routing greedy so skill tags never
+    // drift, allow controlled key sampling only after creative key prefixes
+    // (`self. fun.`, `play. story.`, `play. poem.`), then switch to creative
+    // nucleus + min-p sampling after `<|say|>`.
+    var twoPhase = !how.greedy && !!how.twoPhase && reads;
+    var curHow = twoPhase ? { greedy: true } : how, seenSay = !reads;
     for (i = s.keep(ids); i < ids.length; i++) s.push(ids[i]);
     for (var k = 0; k < limit && s.ids.length <= m.T; k++) {
       var lg = s.logits(), top = lg[argmax(lg)], z = 0;
       for (i = 0; i < lg.length; i++) z += Math.exp(lg[i] - top);
-      var t = curHow.greedy ? argmax(lg) : sample(lg, curHow.temperature, curHow.top_k, this.rng, curHow.min_p);
+      var t = curHow.greedy ? argmax(lg) : sample(lg, curHow.temperature, curHow.top_k, this.rng, curHow.min_p, curHow.top_p);
       lp += lg[t] - top - Math.log(z); n++;
       var piece = m.tok.table[t];
       if (piece.indexOf("<|") === 0 && !(reads && piece === "<|say|>")) {
@@ -814,18 +839,26 @@
       }
       if (!seenSay && piece === "<|say|>") {
         seenSay = true;
-        if (!how.greedy && how.twoPhase) {
+        if (twoPhase) {
           var obsLow = m.tok.decode(out).trim().toLowerCase();
           if (obsLow.indexOf("self. fun") === 0) {
             curHow = { greedy: true };
           } else if (obsLow.indexOf("play. story") === 0 || obsLow.indexOf("play. poem") === 0) {
-            curHow = { temperature: 0.44, top_k: 18, min_p: 0.32 };
+            curHow = { temperature: 0.55, top_k: 24, top_p: 0.88, min_p: 0.22 };
           } else {
-            curHow = { temperature: 0.88, top_k: 50, min_p: 0.08 };
+            curHow = { temperature: 0.78, top_k: 40, top_p: 0.90, min_p: 0.12 };
           }
         }
       }
       out.push(t);
+      if (!seenSay && twoPhase) {
+        var partialObs = m.tok.decode(out).trim().toLowerCase();
+        if (partialObs === "self. fun." || partialObs === "play. story." || partialObs === "play. poem.") {
+          curHow = { temperature: 0.90, top_k: 32, top_p: 0.92, min_p: 0.05 };
+        } else if (partialObs.indexOf("self. fun.") === 0 || partialObs.indexOf("play. story.") === 0 || partialObs.indexOf("play. poem.") === 0) {
+          curHow = { greedy: true };
+        }
+      }
       if (s.ids.length >= m.T) break;
       s.push(t);
       if (k % 12 === 11) yield -1;
@@ -839,6 +872,15 @@
     return { ids: out, readIds: readIds, replyIds: replyIds, ended: ended, score: n ? lp / n : -Infinity };
   };
 
+  function obsFamily(read) {
+    var rl = (read || "").trim().toLowerCase();
+    if (!rl) return "";
+    var parts = rl.split(".").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!parts.length) return "";
+    if ((parts[0] === "self" || parts[0] === "play") && parts.length >= 2) return parts[0] + "." + parts[1];
+    return parts[0];
+  }
+
   // Word-first reply with best-of-N scoring: single-turn (`oneLine`) or
   // multi-turn (`multiWf`, sliding cleanly on complete turn boundaries so
   // earlier `<|obs|>` notes stay intact and never produce half-turns).
@@ -847,11 +889,17 @@
   Chat.prototype.replyOne = function* (lineIds, userText) {
     var m = this.m, f = m.meta.frame, d = m.meta.decode, tok = m.tok, reads = !!m.meta.reads;
     var cur = f.user.concat(lineIds, reads ? f.obs : f.say);
+    var useGuards = !!m.meta.everyday_guards;
     var ids, checkUser = userText;
     if (m.multiWf) {
-      var ti = 0;
+      // Keep multi-turn history inside the model's trained effective window
+      // (at most 5 prior turns and 220 tokens when guards are active) so long
+      // chats slide cleanly without drifting into untrained RoPE distances.
+      var maxCtx = useGuards ? Math.min(this.window, 220) : this.window;
+      var maxPriorTurns = useGuards ? 5 : Infinity;
+      var ti = Math.max(0, (this.turnStarts.length - 1) - maxPriorTurns);
       while (ti < this.turnStarts.length - 1 &&
-             f.open.length + (this.hist.length - this.turnStarts[ti]) + cur.length > this.window) ti++;
+             f.open.length + (this.hist.length - this.turnStarts[ti]) + cur.length > maxCtx) ti++;
       var start = this.turnStarts[ti];
       this.viewStart = ti === 0 ? 0 : start;
       ids = f.open.concat(this.hist.slice(start), cur);
@@ -860,11 +908,10 @@
       ids = f.open.concat(cur);
     }
     var best = d.best || 0, cands = [];
-    var useGuards = !!m.meta.everyday_guards;
     var effBest = useGuards ? Math.max(best || 6, 8) : best;
     var sampHow = useGuards
-      ? { temperature: 1.0, top_k: 64, min_p: 0.12, twoPhase: true }
-      : { temperature: d.temperature, top_k: d.top_k, min_p: d.min_p };
+      ? { temperature: 0.78, top_k: 40, top_p: 0.90, min_p: 0.12, twoPhase: true }
+      : { temperature: d.temperature, top_k: d.top_k, top_p: d.top_p, min_p: d.min_p };
     var hows = effBest ? [{ greedy: true }] : [];
     for (var k = 0; k < (effBest || 1); k++) hows.push(sampHow);
     var antiRepReplies = useGuards ? loadRecentReplies().concat(this.replyTexts) : this.replyTexts;
@@ -885,19 +932,39 @@
     var pool = ok.length ? ok : cands, pick = pool[0];
     pool.forEach(function (c) { if (c.adjScore > pick.adjScore) pick = c; });
     if (useGuards && !isDeterministicRead(pick.read)) {
+      var greedyFam = cands[0] && cands[0].guardPen === 0 ? obsFamily(cands[0].read) : "";
       var seenTxt = new Set(), sampledClean = [];
       pool.forEach(function (c) {
         var key = (c.text || "").trim().toLowerCase();
         if (c.idx > 0 && c.guardPen === 0 && key && c.ended && !seenTxt.has(key)) {
+          if (greedyFam && obsFamily(c.read) !== greedyFam) return;
           seenTxt.add(key);
           sampledClean.push(c);
         }
       });
-      if (sampledClean.length >= 1) {
-        pick = sampledClean[Math.floor(Math.random() * sampledClean.length)];
-      } else {
-        var anyClean = pool.filter(function (c) { return c.guardPen === 0 && c.text && c.ended; });
-        if (anyClean.length > 1) pick = anyClean[Math.floor(Math.random() * anyClean.length)];
+      // Coherence-gated Boltzmann selection: keep only sampled candidates within
+      // a tight log-prob margin of the best clean score so creative variety is
+      // preserved without ever picking low-probability word salad.
+      var cleanPool = sampledClean.length ? sampledClean : pool.filter(function (c) { return c.guardPen === 0 && c.text && c.ended; });
+      if (cleanPool.length) {
+        var bestClean = -Infinity;
+        cleanPool.forEach(function (c) { if (c.adjScore > bestClean) bestClean = c.adjScore; });
+        var coherent = cleanPool.filter(function (c) { return c.adjScore >= bestClean - 0.22; });
+        if (coherent.length === 1) {
+          pick = coherent[0];
+        } else if (coherent.length > 1) {
+          var wSum = 0, ws = coherent.map(function (c) {
+            var w = Math.exp((c.adjScore - bestClean) / 0.08);
+            wSum += w;
+            return w;
+          });
+          var rPick = this.rng() * wSum;
+          pick = coherent[0];
+          for (var ci = 0; ci < coherent.length; ci++) {
+            rPick -= ws[ci];
+            if (rPick < 0) { pick = coherent[ci]; break; }
+          }
+        }
       }
       saveRecentReply(pick.text);
     }
