@@ -39,6 +39,9 @@
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.CornWeb = api;
+  if (typeof WorkerGlobalScope !== "undefined" && typeof self !== "undefined" && self instanceof WorkerGlobalScope) {
+    api._installWorker(self);
+  }
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
@@ -311,7 +314,7 @@
 
   var NUM_WORD_RE = /\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|half|quarter|plus|minus|times|divided|multiply|multiplied|subtract|add|sum|total|squared|cubed|power|budget|dollar|dollars|buck|bucks|cent|cents|price|cost|costs|percent|clock|noon|midnight|o'clock|oclock)\b/i;
   var PRONOUN_FOCUS = new Set(["him", "her", "them", "it", "us", "me", "you", "they", "he", "she"]);
-  var NON_MOOD_PREFIX = ["self", "tool", "num", "ask", "mem", "hello", "bye", "thanks", "cant", "plain", "play"];
+  var NON_MOOD_PREFIX = ["self", "tool", "num", "ask", "mem", "hello", "bye", "thanks", "cant", "plain", "play", "read", "join"];
 
   function opener2(text) {
     var ws = words(text).map(function (w) { return w.toLowerCase(); });
@@ -322,7 +325,9 @@
     var rl = (read || "").trim().toLowerCase();
     return rl === "num" || rl.indexOf("num.") === 0 ||
            rl === "tool" || rl.indexOf("tool.") === 0 ||
-           rl === "mem" || rl.indexOf("mem.") === 0;
+           rl === "mem" || rl.indexOf("mem.") === 0 ||
+           rl === "read" || rl.indexOf("read.") === 0 ||
+           rl === "join" || rl.indexOf("join.") === 0;
   }
 
   var RECENT_KEY = "corn_recent_replies_v1";
@@ -518,6 +523,7 @@
   }
 
   function Model(meta, buffer) {
+    this.rawBuffer = buffer;
     var w = floats(buffer), last = meta.tensors[meta.tensors.length - 1];
     var total = last.offset + last.shape.reduce(function (a, b) { return a * b; }, 1);
     if (w.length !== total) throw new Error("model.bin holds " + w.length + " weights; model.json describes " + total);
@@ -608,6 +614,7 @@
     this.x = new Float64Array(m.C); this.h = new Float64Array(m.C); this.y = new Float64Array(m.C);
     this.qkv = new Float64Array(3 * m.C); this.mid = new Float64Array(4 * m.C);
     this.att = new Float64Array(m.T); this.out = new Float64Array(m.C);
+    this.lg = new Float64Array(m.V);
   }
 
   // Read one more piece. Leaves the last block's output in this.x.
@@ -672,6 +679,14 @@
     layernorm(this.x, m.lnf, m.eps, this.h);
     matvec(m.wte, m.V, m.C, this.h, out);
     return out;
+  };
+
+  // Allocation-free greedy argmax over the tied output layer (for high-speed swarm scanning).
+  Session.prototype.topToken = function () {
+    var m = this.m;
+    layernorm(this.x, m.lnf, m.eps, this.h);
+    matvec(m.wte, m.V, m.C, this.h, this.lg);
+    return argmax(this.lg);
   };
 
   // How much of the cache is still good for this window: positions are
@@ -942,7 +957,512 @@
     return { read: read, reply: reply, verdict: verdict };
   }
 
+  // ---- Document Window Swarm & Iterative Note Synthesis (corn/swarm.py) ------
+  var SWARM_STOPWORDS = new Set(("a an the is are was were be been being do does did have has had will would can " +
+    "could should may might in on at to for of with by from about as into what where when who whom which how why " +
+    "much many and or but if then than that this these those it its they them their there here any all total " +
+    "overall document page file notes text mention mentioned according").split(" "));
+  var SWARM_WORD_RX = /[A-Za-z0-9]+(?:'[A-Za-z]+)?/g;
+  var SWARM_SENT_SPLIT_RX = /(?<=[.!?])\s+|\n+/;
+
+  function swarmCleanText(raw) {
+    var s = String(raw || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    s = s.replace(/\$\s*(\d+(?:\.\d+)?)/g, function (_m, d) { return d + (d === "1" ? " dollar" : " dollars"); });
+    s = s.replace(/;/g, ",").replace(/%/g, " percent");
+    s = s.replace(/[\[{]/g, "(").replace(/[\]}]/g, ")");
+    s = s.replace(/\|/g, ",").replace(/#/g, " ");
+    s = tidyCasual(s);
+    s = s.replace(/\s*-\s*(?=[.,?!:)]|$)/g, "");
+    s = s.replace(/\(\s*\)/g, "");
+    s = s.replace(/\s+/g, " ").trim();
+    if (s && ".?!".indexOf(s.charAt(s.length - 1)) < 0) s += ".";
+    return s;
+  }
+
+  function swarmCleanQuestion(rawQ) {
+    var s = swarmCleanText(rawQ);
+    if (s.slice(-1) === ".") s = s.slice(0, -1) + "?";
+    return s;
+  }
+
+  function swarmEncodeSafe(tok, text) {
+    if (!text) return [];
+    if (tok.kind !== "spelt") {
+      try { return tok.encode(text); } catch (e) { return tok.readLine(text).ids; }
+    }
+    var re = tok.apostrophe ? APOS_PIECE : PIECE;
+    var ps = text.match(re) || [], out = [];
+    for (var i = 0; i < ps.length; i++) {
+      var got = tok.piece(ps[i]);
+      if (got) Array.prototype.push.apply(out, got);
+    }
+    return out;
+  }
+
+  function swarmFormatReadUser(question, chunk, tok) {
+    var line = "Read: " + swarmCleanQuestion(question) + " Text: " + swarmCleanText(chunk);
+    return (tok.kind === "spelt" && tok.space) ? spaceStart(line, tok) : line;
+  }
+
+  function swarmFormatNotesUser(notes, question, tok) {
+    var q = swarmCleanQuestion(question), body;
+    if (!notes || !notes.length) {
+      body = "none.";
+    } else {
+      var parts = [];
+      for (var i = 0; i < Math.min(notes.length, 6); i++) {
+        var nc = tidyCasual(notes[i]).trim().replace(/[.?!]+$/, "");
+        parts.push("(" + (i + 1) + ") " + nc);
+      }
+      body = parts.join(" ") + ".";
+    }
+    var line = "Notes: " + body + " Ask: " + q;
+    return (tok.kind === "spelt" && tok.space) ? spaceStart(line, tok) : line;
+  }
+
+  var SWARM_META_HDR_RX = /^(?:from|to|cc|bcc|date|sent|subject)\s*:.+$/i;
+  var SWARM_PURE_TITLE_RX = /^(?:#{1,6}\s+.+|\d+[.)]\s+[A-Z][^\n.?!]{1,68}|[A-Z0-9][A-Z0-9\s&/\-(),]{3,72}|[A-Z][A-Za-z0-9\s&/\-(),'’]{2,64})$/;
+
+  function swarmStripSectionHeaders(para) {
+    var lines = String(para || "").split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (lines.length <= 1) return String(para || "").trim().replace(/^#{1,6}\s+/, "");
+    var kept = [];
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (SWARM_META_HDR_RX.test(ln)) continue;
+      if (i === 0 && ".?!".indexOf(ln.slice(-1)) < 0 && SWARM_PURE_TITLE_RX.test(ln)) continue;
+      kept.push(ln.replace(/^#{1,6}\s+/, ""));
+    }
+    return kept.length ? kept.join(" ") : lines[lines.length - 1].replace(/^#{1,6}\s+/, "");
+  }
+
+  function swarmChunkDocument(text, tok, opts) {
+    opts = opts || {};
+    var winTok = opts.windowTokens || 168;
+    var ovTok = opts.overlapTokens || 32;
+    var mergeTok = opts.mergeParaTokens || 28;
+    var raw = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    var rawParas = raw.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
+    if (!rawParas.length) {
+      var c = swarmCleanText(raw);
+      if (!c) return { windows: [], docTokens: 0, windowTokens: [] };
+      var cLen = swarmEncodeSafe(tok, c).length;
+      return { windows: [c], docTokens: cLen, windowTokens: [cLen] };
+    }
+
+    function paraPieces(p) {
+      var pNorm = swarmStripSectionHeaders(p);
+      var out = [], sents = pNorm.split(SWARM_SENT_SPLIT_RX);
+      for (var si = 0; si < sents.length; si++) {
+        var st = sents[si];
+        var stC = st && st.trim() ? swarmCleanText(st) : "";
+        if (!stC || stC === ".") continue;
+        var nIds = swarmEncodeSafe(tok, " " + stC).length;
+        if (nIds <= winTok) {
+          out.push([stC, nIds]);
+        } else {
+          var ws = stC.split(/\s+/), curW = [], curN = 0;
+          for (var wi = 0; wi < ws.length; wi++) {
+            var wn = swarmEncodeSafe(tok, " " + ws[wi]).length;
+            if (curW.length && curN + wn > winTok - 4) {
+              var sub = swarmCleanText(curW.join(" "));
+              out.push([sub, swarmEncodeSafe(tok, " " + sub).length]);
+              curW = [ws[wi]]; curN = wn;
+            } else {
+              curW.push(ws[wi]); curN += wn;
+            }
+          }
+          if (curW.length) {
+            var sub2 = swarmCleanText(curW.join(" "));
+            out.push([sub2, swarmEncodeSafe(tok, " " + sub2).length]);
+          }
+        }
+      }
+      return out;
+    }
+
+    var totalDocTokens = 0, windows = [], winTokCounts = [], bufSents = [], bufTok = 0;
+    for (var pi = 0; pi < rawParas.length; pi++) {
+      var pieces = paraPieces(rawParas[pi]);
+      if (!pieces.length) continue;
+      var pTok = 0;
+      for (var k = 0; k < pieces.length; k++) pTok += pieces[k][1];
+      totalDocTokens += pTok;
+
+      if (pTok <= winTok) {
+        if (bufSents.length && (bufTok + pTok <= mergeTok)) {
+          for (k = 0; k < pieces.length; k++) bufSents.push(pieces[k][0]);
+          bufTok += pTok;
+        } else {
+          if (bufSents.length) { windows.push(bufSents.join(" ")); winTokCounts.push(bufTok); }
+          bufSents = pieces.map(function (x) { return x[0]; });
+          bufTok = pTok;
+        }
+      } else {
+        if (bufSents.length) {
+          windows.push(bufSents.join(" ")); winTokCounts.push(bufTok);
+          bufSents = []; bufTok = 0;
+        }
+        var idx = 0, nP = pieces.length;
+        while (idx < nP) {
+          var curS = [], curT = 0, j = idx;
+          while (j < nP && (!curS.length || curT + pieces[j][1] <= winTok)) {
+            curS.push(pieces[j][0]); curT += pieces[j][1]; j++;
+          }
+          windows.push(curS.join(" ")); winTokCounts.push(curT);
+          if (j >= nP) break;
+          var backTok = 0, nextI = j;
+          while (nextI > idx + 1 && backTok + pieces[nextI - 1][1] <= ovTok) {
+            nextI--; backTok += pieces[nextI][1];
+          }
+          idx = Math.max(idx + 1, nextI);
+        }
+      }
+    }
+    if (bufSents.length) { windows.push(bufSents.join(" ")); winTokCounts.push(bufTok); }
+    return { windows: windows, docTokens: totalDocTokens, windowTokens: winTokCounts };
+  }
+
+  function swarmSharedOverlap(prevWin, curWin) {
+    if (!prevWin || !curWin) return "";
+    var lim = Math.min(prevWin.length, curWin.length, 360);
+    for (var k = lim; k > 11; k--) {
+      var pref = curWin.slice(0, k);
+      if (prevWin.slice(-k) === pref) return pref;
+    }
+    return "";
+  }
+
+  function swarmPreskim(windows, query, maxWindows) {
+    var all = windows.map(function (w, i) { return { index: i, text: w }; });
+    if (!maxWindows || maxWindows <= 0 || windows.length <= maxWindows) return all;
+    var qWords = (String(query || "").match(SWARM_WORD_RX) || []).map(function (w) { return w.toLowerCase(); });
+    var qTerms = qWords.filter(function (w) { return w.length >= 2 && !SWARM_STOPWORDS.has(w); });
+    if (!qTerms.length) return all.slice(0, maxWindows);
+    var qPrefSet = new Set();
+    qTerms.forEach(function (t) { if (t.length >= 5) qPrefSet.add(t.slice(0, 4)); });
+    var qPrefs = Array.from(qPrefSet);
+
+    var nDocs = windows.length, docSets = [], docPref = [], df = {}, pfDf = {};
+    qTerms.forEach(function (t) { df[t] = 0; });
+    qPrefs.forEach(function (p) { pfDf[p] = 0; });
+
+    for (var i = 0; i < nDocs; i++) {
+      var ws = new Set(), ps = new Set();
+      var matches = windows[i].match(SWARM_WORD_RX) || [];
+      for (var m = 0; m < matches.length; m++) {
+        var lw = matches[m].toLowerCase();
+        ws.add(lw);
+        if (lw.length >= 5) ps.add(lw.slice(0, 4));
+      }
+      docSets.push(ws); docPref.push(ps);
+      Object.keys(df).forEach(function (t) { if (ws.has(t)) df[t]++; });
+      Object.keys(pfDf).forEach(function (p) { if (ps.has(p)) pfDf[p]++; });
+    }
+
+    var scored = [];
+    for (i = 0; i < nDocs; i++) {
+      var sc = 0, wsI = docSets[i], psI = docPref[i];
+      for (var ti = 0; ti < qTerms.length; ti++) {
+        var t = qTerms[ti];
+        if (wsI.has(t)) sc += Math.log(1 + (nDocs - df[t] + 0.5) / (df[t] + 0.5));
+      }
+      for (var pi2 = 0; pi2 < qPrefs.length; pi2++) {
+        var p = qPrefs[pi2];
+        if (psI.has(p)) sc += 0.35 * Math.log(1 + (nDocs - pfDf[p] + 0.5) / (pfDf[p] + 0.5));
+      }
+      scored.push({ sc: sc, idx: i });
+    }
+    scored.sort(function (a, b) { return b.sc !== a.sc ? b.sc - a.sc : a.idx - b.idx; });
+    var topIdxs = scored.slice(0, maxWindows).map(function (x) { return x.idx; }).sort(function (a, b) { return a - b; });
+    return topIdxs.map(function (idx) { return { index: idx, text: windows[idx] }; });
+  }
+
+  var SWARM_CARRIER = new Set(("spent budget dollars dollar total left city where room people person team home " +
+    "office stationed price cost fee time day date same place location coach captain professor dr chef director " +
+    "pastor aunt uncle cousin grandma grandpa lives arrives percent field court studio hall confirmed paid crew " +
+    "specialists laptops volunteers seats boxes attendees miles hours held used").split(" "));
+
+  function swarmStemS(w) {
+    var s = w.toLowerCase().replace(/'/g, "");
+    if (s.length > 4 && s.slice(-1) === "s" && s.slice(-2) !== "ss") return s.slice(0, -1);
+    return s;
+  }
+
+  function swarmTokMatch(a, b) {
+    return a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5));
+  }
+
+  function swarmInVocabPref(t, wordSet, rawArr) {
+    if (wordSet.has(t)) return true;
+    if (t.length >= 5) {
+      var p5 = t.slice(0, 5);
+      for (var i = 0; i < rawArr.length; i++) {
+        if (rawArr[i].slice(0, 5) === p5) return true;
+      }
+    }
+    return false;
+  }
+
+  var SWARM_STRUCTURAL_CAPS = new Set(("project projects room rooms field fields court studio hall " +
+    "aunt uncle cousin grandma grandpa coach captain professor dr chef director pastor " +
+    "monday tuesday wednesday thursday friday saturday sunday january february march april " +
+    "may june july august september october november december").split(" "));
+  var SWARM_GENERIC_Q_WORDS = new Set(("time begin begins began start starts started arrive arrives " +
+    "scheduled located held cost costs charge charges much many each person people split " +
+    "equally among left after across visits combined remain remaining list listed taking place").split(" "));
+
+  function swarmVerifyGroundedHit(obs, fact, chunk, query) {
+    if (!fact || /^\s*\//.test(fact)) return false;
+    var cWords = new Set(), cRaw5Set = new Set();
+    ((String(chunk || "").match(SWARM_WORD_RX)) || []).forEach(function (rawW) {
+      var lw = rawW.toLowerCase();
+      if (lw.slice(-2) === "'s") {
+        var base = lw.slice(0, -2);
+        cWords.add(base); cWords.add(swarmStemS(base));
+        if (base.length >= 5) cRaw5Set.add(base);
+      }
+      var clean = lw.replace(/'/g, "");
+      cWords.add(clean); cWords.add(swarmStemS(clean));
+      if (clean.length >= 5) cRaw5Set.add(clean);
+    });
+    var cRaw5 = Array.from(cRaw5Set);
+
+    var qWords = new Set(), qRaw5Set = new Set(), qProper = [], qDistinctive = [];
+    if (query) {
+      var rawQToks = String(query || "").match(SWARM_WORD_RX) || [];
+      for (var qi = 0; qi < rawQToks.length; qi++) {
+        var rawQw = rawQToks[qi];
+        var isCap = rawQw.charAt(0) >= "A" && rawQw.charAt(0) <= "Z";
+        var lqw = rawQw.toLowerCase();
+        var qbase = lqw.slice(-2) === "'s" ? lqw.slice(0, -2) : lqw.replace(/'/g, "");
+        var qstem = swarmStemS(qbase);
+        qWords.add(qbase); qWords.add(qstem);
+        if (qbase.length >= 5) qRaw5Set.add(qbase);
+        if (qi > 0 && isCap && qbase.length >= 2 && !SWARM_STRUCTURAL_CAPS.has(qbase) && !SWARM_STRUCTURAL_CAPS.has(qstem)) {
+          if (qProper.indexOf(qstem) < 0) qProper.push(qstem);
+        }
+        if (qstem.length >= 4 && !SWARM_STOPWORDS.has(qstem) && !SWARM_STOPWORDS.has(qbase) &&
+            !SWARM_GENERIC_Q_WORDS.has(qstem) && !SWARM_GENERIC_Q_WORDS.has(qbase)) {
+          if (qDistinctive.indexOf(qstem) < 0) qDistinctive.push(qstem);
+        }
+      }
+    }
+    var qRaw5 = Array.from(qRaw5Set);
+    if (query) {
+      if (qProper.length && !qProper.some(function (qp) { return swarmInVocabPref(qp, cWords, cRaw5); })) return false;
+      if (!qProper.length && qDistinctive.length && !qDistinctive.some(function (qd) { return swarmInVocabPref(qd, cWords, cRaw5); })) return false;
+    }
+
+    var m = String(obs || "").trim().match(/^read\.\s*check\.\s*([^/.]+?)\s*\/\s*([^/.]+?)\./i);
+    if (m) {
+      var a = m[1].toLowerCase().replace(/[^a-z0-9 ]+/g, "").trim();
+      var b = m[2].toLowerCase().replace(/[^a-z0-9 ]+/g, "").trim();
+      if (!a || !b) return false;
+      var normToks = function (str) {
+        return str.split(/\s+/).filter(function (w) { return w.length >= 2; })
+          .map(swarmStemS).filter(function (w) { return !SWARM_STOPWORDS.has(w); });
+      };
+      var aArr = normToks(a), bArr = normToks(b);
+      var bInQ = (!query) || bArr.some(function (bt) { return swarmInVocabPref(bt, qWords, qRaw5); });
+      if (bInQ) {
+        var matchedAnchor = false;
+        for (var ia = 0; ia < aArr.length && !matchedAnchor; ia++) {
+          for (var ib = 0; ib < bArr.length; ib++) {
+            var at = aArr[ia], bt = bArr[ib];
+            if (!swarmTokMatch(at, bt)) continue;
+            var inC = swarmInVocabPref(at, cWords, cRaw5) || swarmInVocabPref(bt, cWords, cRaw5);
+            var inQ = (!query) || swarmInVocabPref(bt, qWords, qRaw5) || swarmInVocabPref(at, qWords, qRaw5);
+            if (inC && inQ) { matchedAnchor = true; break; }
+          }
+        }
+        if (!matchedAnchor) return false;
+      } else {
+        if (qProper.length) {
+          if (!qProper.every(function (qp) { return swarmInVocabPref(qp, cWords, cRaw5); })) return false;
+        } else if (qDistinctive.length) {
+          var needN = Math.min(2, qDistinctive.length);
+          var hitsN = qDistinctive.filter(function (qd) { return swarmInVocabPref(qd, cWords, cRaw5); }).length;
+          if (hitsN < needN) return false;
+        } else {
+          return false;
+        }
+      }
+    }
+
+    var fTokens = ((String(fact || "").match(SWARM_WORD_RX)) || []).map(function (w) { return w.toLowerCase(); });
+    if (!fTokens.length) return false;
+    var cleanFtoks = [];
+    for (var j = 0; j < fTokens.length; j++) {
+      var rawFw = fTokens[j];
+      var fw = rawFw.slice(-2) === "'s" ? rawFw.slice(0, -2) : rawFw.replace(/'/g, "");
+      cleanFtoks.push(fw);
+      if (SWARM_CARRIER.has(fw) || SWARM_STOPWORDS.has(fw)) continue;
+      if (/^\d+$/.test(fw)) {
+        if (!cWords.has(fw)) return false;
+        continue;
+      }
+      var fws = swarmStemS(fw);
+      if (fws.length <= 2) continue;
+      if (!cWords.has(fw) && !cWords.has(fws)) return false;
+    }
+
+    if (query && (" " + String(query).toLowerCase() + " ").indexOf(" or ") < 0 && !/\d/.test(fact)) {
+      var nonStop = cleanFtoks.filter(function (fw2) { return !SWARM_STOPWORDS.has(fw2); });
+      if (nonStop.length && nonStop.every(function (fw2) { return qWords.has(fw2) || qWords.has(swarmStemS(fw2)); })) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function swarmParseReadObs(obs, chunk, query) {
+    var s = String(obs || "").trim().replace(/\.+$/, "");
+    if (!s || s === "skip" || /\. skip$/.test(s) || s.indexOf("read. skip") === 0) {
+      var checked = s.indexOf("read. check.") === 0;
+      return { kind: "skip", checked: checked, fact: "", need: null };
+    }
+    var body = "";
+    var hi = s.indexOf(". hit.");
+    if (hi >= 0) body = s.slice(hi + 6).trim();
+    else if (s.indexOf("hit.") === 0) body = s.slice(4).trim();
+    else return { kind: "skip", checked: s.indexOf("read. check.") === 0, fact: "", need: null };
+
+    var needQ = null;
+    var ni = body.indexOf(". need.");
+    if (ni >= 0) {
+      var factPart = body.slice(0, ni).trim();
+      var needPart = body.slice(ni + 7).trim().replace(/[.?!]+$/, "");
+      body = factPart;
+      needQ = needPart || null;
+    }
+    body = body.replace(/\.+$/, "").trim();
+    if (!body) return { kind: "skip", checked: true, fact: "", need: null };
+    if (chunk !== undefined && chunk !== null && !swarmVerifyGroundedHit(s, body, chunk, query)) {
+      return { kind: "skip", checked: false, fact: "", need: null };
+    }
+    return { kind: "hit", checked: true, fact: body, need: needQ };
+  }
+
+  function swarmReadWindow(model, session, query, chunk) {
+    var s = session || new Session(model);
+    var f = model.meta.frame, tok = model.tok;
+    var uLine = swarmFormatReadUser(query, chunk, tok);
+    var uIds = swarmEncodeSafe(tok, uLine);
+    var tail = model.meta.reads ? f.obs : f.say;
+    var maxPrompt = model.T - 72 - f.open.length - f.user.length - tail.length;
+    if (uIds.length > maxPrompt) uIds = uIds.slice(0, Math.max(1, maxPrompt));
+    var ids = f.open.concat(f.user, uIds, tail);
+
+    var endId = tok.id.get("<|end|>"), sayId = tok.id.get("<|say|>"), nlId = tok.id.get("\n");
+    var skipId = tok.id.get(" skip");
+    for (var i = s.keep(ids); i < ids.length; i++) s.push(ids[i]);
+
+    var out = [], genToks = 0, maxNew = Math.min(68, model.T - s.ids.length);
+    for (var k = 0; k < maxNew; k++) {
+      var t = s.topToken();
+      genToks++;
+      if (t === endId || t === sayId || t === nlId) break;
+      out.push(t);
+      if (t === skipId || s.ids.length >= model.T) break;
+      s.push(t);
+    }
+    var obsTxt = tok.decode(out).trim();
+    var parsed = swarmParseReadObs(obsTxt, chunk, query);
+    var status = parsed.kind === "hit" ? "hit" : (parsed.checked ? "decoy" : "skip");
+    return {
+      status: status,
+      obs: obsTxt,
+      fact: parsed.fact,
+      need: parsed.need,
+      genTokens: genToks,
+      promptTokens: ids.length
+    };
+  }
+
+  function swarmSynthesize(model, session, notes, question) {
+    var s = session || new Session(model);
+    var f = model.meta.frame, tok = model.tok;
+    var uLine = swarmFormatNotesUser(notes, question, tok);
+    var uIds = swarmEncodeSafe(tok, uLine);
+    var tail = model.meta.reads ? f.obs : f.say;
+    var maxPrompt = model.T - 88 - f.open.length - f.user.length - tail.length;
+    if (uIds.length > maxPrompt) uIds = uIds.slice(0, Math.max(1, maxPrompt));
+    var ids = f.open.concat(f.user, uIds, tail);
+
+    var endId = tok.id.get("<|end|>"), sayId = tok.id.get("<|say|>");
+    for (var i = s.keep(ids); i < ids.length; i++) s.push(ids[i]);
+
+    var out = [], genToks = 0, maxNew = Math.min(84, model.T - s.ids.length);
+    for (var k = 0; k < maxNew; k++) {
+      var t = s.topToken();
+      genToks++;
+      if (t === endId) break;
+      out.push(t);
+      if (s.ids.length >= model.T) break;
+      s.push(t);
+    }
+    var joinObs = "", answer = "";
+    var si = out.indexOf(sayId);
+    if (si >= 0) {
+      joinObs = tok.decode(out.slice(0, si)).trim();
+      answer = tok.decode(out.slice(si + 1)).trim();
+    } else {
+      joinObs = tok.decode(out).trim();
+    }
+    return { joinObs: joinObs, answer: answer, genTokens: genToks, prompt: uLine };
+  }
+
+  function _installWorker(scope) {
+    var wModel = null, wSession = null;
+    scope.onmessage = function (ev) {
+      var msg = ev.data || {};
+      try {
+        if (msg.type === "init") {
+          wModel = new Model(msg.meta, msg.buffer);
+          wSession = new Session(wModel);
+          scope.postMessage({ type: "ready" });
+          return;
+        }
+        if (!wModel) throw new Error("Worker model not initialized");
+        if (msg.type === "readWindow") {
+          var t0 = performance.now();
+          var res = swarmReadWindow(wModel, wSession, msg.query, msg.chunk);
+          var ms = performance.now() - t0;
+          scope.postMessage({
+            type: "windowDone",
+            jobId: msg.jobId,
+            wave: msg.wave,
+            windowIdx: msg.windowIdx,
+            query: msg.query,
+            res: res,
+            ms: ms
+          });
+          return;
+        }
+        if (msg.type === "synthesize") {
+          var t1 = performance.now();
+          var syn = swarmSynthesize(wModel, wSession, msg.notes, msg.question);
+          var ms2 = performance.now() - t1;
+          scope.postMessage({
+            type: "synthDone",
+            jobId: msg.jobId,
+            res: syn,
+            ms: ms2
+          });
+          return;
+        }
+      } catch (err) {
+        scope.postMessage({ type: "error", jobId: msg.jobId, error: String(err && err.message ? err.message : err) });
+      }
+    };
+  }
+
   return { Tokenizer: Tokenizer, SpeltTokenizer: SpeltTokenizer, Model: Model, Session: Session, Chat: Chat,
            sample: sample, argmax: argmax, tidy: tidy, tidyCasual: tidyCasual, everydayPenalty: everydayPenalty,
-           flags: flags, parity: parity, load: load, checkTool: checkTool };
+           flags: flags, parity: parity, load: load, checkTool: checkTool,
+           SWARM_STOPWORDS: SWARM_STOPWORDS, swarmCleanText: swarmCleanText, swarmCleanQuestion: swarmCleanQuestion,
+           swarmChunkDocument: swarmChunkDocument, swarmSharedOverlap: swarmSharedOverlap, swarmPreskim: swarmPreskim,
+           swarmParseReadObs: swarmParseReadObs, swarmReadWindow: swarmReadWindow, swarmSynthesize: swarmSynthesize,
+           _installWorker: _installWorker };
 });

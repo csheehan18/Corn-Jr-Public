@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Spectral+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=0393b3879666">
-<script defer src="/Corn-Jr-Public/static/library.js?v=0393b3879666"></script>
+<link rel="stylesheet" href="/Corn-Jr-Public/static/library.css?v=c1444d007959">
+<script defer src="/Corn-Jr-Public/static/library.js?v=c1444d007959"></script>
 <script type="speculationrules">
 {"prerender": [{"where": {"and": [{"href_matches": "/Corn-Jr-Public/*"}, {"not": {"href_matches": "/Corn-Jr-Public/random.html"}}, {"not": {"href_matches": "/Corn-Jr-Public/static/*"}}]}, "eagerness": "moderate"}]}
 </script>
@@ -17,8 +17,8 @@
 <link rel="x-demo-model" id="demo-model" href="/Corn-Jr-Public/static/demo/model.json">
 <link rel="x-demo-weights" id="demo-weights" href="/Corn-Jr-Public/static/demo/model.bin">
 <link rel="x-demo-parity" id="demo-parity" href="/Corn-Jr-Public/static/demo/parity.json">
-<script defer src="/Corn-Jr-Public/static/corn-web.js?v=41d0339633f3"></script>
-<script defer src="/Corn-Jr-Public/static/demo.js?v=41d0339633f3"></script>
+<script defer src="/Corn-Jr-Public/static/corn-web.js?v=54cf281a67e5"></script>
+<script defer src="/Corn-Jr-Public/static/demo.js?v=54cf281a67e5"></script>
 
 <script data-goatcounter="https://corn-jr.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -43,9 +43,11 @@
   <div class="chat-card">
     <div class="chat-head">
       
+      
       <label class="model-pick-wrap" for="model-pick">
         <span class="model-pick-lab">Model</span>
         <select id="model-pick" class="model-pick" aria-label="Choose model version">
+          
           <option value="v0.10">v0.10 · Dynamic 1-to-5 beat flow (3.06M)</option><option value="v0.09">v0.09 · Unique voice and open recall (3.06M)</option><option value="v0.08">v0.08 · Deeper model and real-chat reading (3.06M)</option><option value="v0.07">v0.07 · Dynamic chat and stronger tools (2.66M)</option><option value="v0.06">v0.06 · PEMDAS math and everyday chat (2.66M)</option><option value="v0.05">v0.05 · Tool description reader (2.66M)</option><option value="v0.04">v0.04 · Multi-turn memory and mental math (2.66M)</option><option value="v0.03">v0.03 · Composing, not reciting (2.66M)</option><option value="v0.02">v0.02 · Surface-order everyday reader (2.66M)</option><option value="v0.01">v0.01 · Pure synthetic reader (2.66M)</option>
         </select>
       </label>
@@ -73,7 +75,7 @@
   
   <div class="openers chat-openers" id="openers">
     <span class="chat-openers-lab">Try:</span>
-    <button type="button" disabled>Hi!</button><button type="button" disabled>Who are you?</button><button type="button" disabled>Can you do math?</button><button type="button" disabled>What&#39;s 29 + 19?</button><button type="button" disabled>What&#39;s 74 - 28?</button><button type="button" disabled>Should I get ramen or salmon tonight?</button><button type="button" disabled>That sandwich cost $14.50 and it was amazing.</button><button type="button" disabled>My train leaves at 3:45pm.</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>Good night!</button>
+    <button type="button" disabled>Whats up</button><button type="button" disabled>Hello! What can you do?</button><button type="button" disabled>Tell me a joke!</button><button type="button" disabled>What is 2 + 3 * 4?</button><button type="button" disabled>What&#39;s (12 + 8) * 3?</button><button type="button" disabled>What is 15 / 5?</button><button type="button" disabled>Should I get pasta or pizza tonight?</button><button type="button" disabled>My name is Alex!</button><button type="button" disabled>I got a new puppy!</button><button type="button" disabled>Good night!</button>
   </div>
   
 
@@ -81,6 +83,115 @@
     <span id="kept">Runs locally in your browser · remembers earlier turns in this chat · nothing is edited or hidden.</span>
     <button type="button" id="save" disabled title="Download this chat as JSONL">Export chat</button>
   </p>
+
+  <details class="tool-box swarm-box" id="swarm-box" open hidden>
+    <summary class="tool-box-head">
+      <span class="tool-box-title">Document Window Swarm</span>
+      <span class="tool-box-tag">Parallel Web Workers · runs locally</span>
+    </summary>
+    <div class="tool-box-body">
+      <p class="tool-box-intro">Drop in any text file (or pick a multi-page sample below) and ask a question. Parallel Corn-Jr workers slice the document into ~160-token windows, evict irrelevant pages in <strong>3 tokens</strong>, fire a second wave when a note points elsewhere, and synthesize the surviving notes.</p>
+      <div class="tool-presets" id="swarm-presets" role="group" aria-label="Example multi-page swarm documents"></div>
+
+      <div class="swarm-drop" id="swarm-drop">
+        <input id="swarm-file" type="file" accept=".txt,.md,.csv,.log,.json,.tsv,.py,.js,.ts,.html,.xml,.yml,.yaml" hidden>
+        <div class="swarm-file-bar">
+          <button type="button" class="tool-flip swarm-up-btn" id="swarm-up-btn" disabled>Upload file</button>
+          <span class="swarm-file-name" id="swarm-file-name">sample_multihop_dossier.txt</span>
+          <span class="swarm-doc-stats" id="swarm-doc-stats"></span>
+          <button type="button" class="swarm-doc-toggle" id="swarm-doc-toggle" aria-expanded="false">View / edit text</button>
+        </div>
+        <p class="swarm-drop-hint">Or drag &amp; drop any <code>.txt</code>, <code>.md</code>, <code>.csv</code>, or <code>.log</code> file here — nothing leaves your browser.</p>
+        <div class="swarm-doc-wrap" id="swarm-doc-wrap" hidden>
+          <label class="sr-only" for="swarm-doc">Document text</label>
+          <textarea id="swarm-doc" class="swarm-doc" rows="7" spellcheck="false" disabled></textarea>
+        </div>
+      </div>
+
+      <form class="tool-form swarm-form" id="swarm-form" autocomplete="off">
+        <label class="tool-field">
+          <span>Question across document</span>
+          <input id="swarm-q" type="text" maxlength="160" value="Where is Project Falcon based?" spellcheck="false" disabled>
+        </label>
+        <div class="swarm-controls">
+          <label class="swarm-sel-wrap">
+            <span>Workers</span>
+            <select id="swarm-nworkers" class="swarm-sel" disabled>
+              <option value="2">2 workers</option>
+              <option value="4" selected>4 workers</option>
+              <option value="6">6 workers</option>
+              <option value="8">8 workers</option>
+            </select>
+          </label>
+          <label class="swarm-sel-wrap">
+            <span>Scan mode</span>
+            <select id="swarm-maxwin" class="swarm-sel" disabled>
+              <option value="48" selected>Auto pre-skim (&gt;48 windows)</option>
+              <option value="24">Fast pre-skim (top 24 windows)</option>
+              <option value="0">100% brute-force (all windows)</option>
+            </select>
+          </label>
+          <button type="submit" class="tool-run" id="swarm-run" disabled>Dispatch Swarm</button>
+          <button type="button" class="tool-flip" id="swarm-stop" hidden>Stop</button>
+          <span class="tool-err" id="swarm-err" role="status"></span>
+        </div>
+      </form>
+
+      <div class="swarm-stage" id="swarm-stage" hidden aria-live="polite">
+        <div class="swarm-banner" id="swarm-banner">
+          <div class="swarm-banner-left">
+            <span class="swarm-phase" id="swarm-phase">WAVE 1</span>
+            <span class="swarm-status-txt" id="swarm-status-txt">Ready</span>
+          </div>
+          <span class="swarm-tele" id="swarm-tele"></span>
+        </div>
+
+        <div class="swarm-sec-head">
+          <span class="swarm-sec-title">Live Corn-Jr Workers</span>
+          <span class="swarm-sec-sub" id="swarm-worker-sub">Each worker runs the full 3.06M model on its own thread</span>
+        </div>
+        <div class="swarm-workers" id="swarm-workers"></div>
+
+        <div class="swarm-sec-head">
+          <span class="swarm-sec-title">Document Window Map</span>
+          <div class="swarm-legend">
+            <span><i class="sw-pip is-queued"></i>Queued</span>
+            <span><i class="sw-pip is-active"></i>Scanning</span>
+            <span><i class="sw-pip is-skip"></i>3-tok skip</span>
+            <span><i class="sw-pip is-decoy"></i>Decoy rejected</span>
+            <span><i class="sw-pip is-hit"></i>Note hit</span>
+          </div>
+        </div>
+        <div class="swarm-grid" id="swarm-grid" role="list" aria-label="Document windows"></div>
+
+        <div class="swarm-inspect" id="swarm-inspect" hidden>
+          <div class="swarm-inspect-head">
+            <strong id="swarm-ins-title">Window #01</strong>
+            <span id="swarm-ins-meta"></span>
+          </div>
+          <div class="swarm-ins-traces" id="swarm-ins-traces"></div>
+          <p class="swarm-ins-text" id="swarm-ins-text"></p>
+        </div>
+
+        <div class="swarm-notes-box">
+          <span class="swarm-sec-title">Shared Notes Scratchpad</span>
+          <div class="swarm-notes-list" id="swarm-notes-list"><span class="swarm-notes-empty">Waiting for worker hits…</span></div>
+        </div>
+
+        <div class="tool-result swarm-final" id="swarm-final" hidden>
+          <div class="tool-verdict-row">
+            <span class="tool-verdict" id="swarm-verdict">ANSWER</span>
+            <span class="tool-why swarm-answer" id="swarm-answer"></span>
+          </div>
+          <dl class="tool-trace">
+            <dt>Pass-B ask</dt><dd id="swarm-join-sent"></dd>
+            <dt>Join note</dt><dd id="swarm-join-obs"></dd>
+            <dt>Throughput</dt><dd id="swarm-perf"></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </details>
 
   <details class="tool-box" id="tool-box" open hidden>
     <summary class="tool-box-head">
